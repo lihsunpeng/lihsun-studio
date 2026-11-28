@@ -161,8 +161,11 @@ window.POSTERS = [
    ],
    demoZh:'依準則重排（中性灰藍色塊，不模仿原作風格）：機車獨佔最大方塊；標題進第二大方塊；城市與電線桿進小方塊；訂位資訊放螺旋收斂處。',
    demoEn:'Re-layout by the rule (neutral grey-blue blocks, not imitating the original’s style): locomotive alone in the largest block; title in the second; cities and poles in small blocks; booking info at the spiral’s end.',
-   srcZh:'未使用原圖。左圖為自繪示意線稿（只標示塊面位置），授權：自製。原作著作權：A. M. Cassandre 遺產（ADAGP 管理），歐盟保護至 2038 年底。',
-   srcEn:'Original not used. The figure on the left is a self-drawn schematic (block positions only), own work. Copyright of the original: Estate of A. M. Cassandre (ADAGP), EU protection until end of 2038.',
+   origLinks:[['卡桑德爾遺產官方頁（版權人）','https://www.cassandre-france.com/nord-express-poster-1927-cassandre'],['MoMA 典藏頁','https://www.moma.org/collection/works/105963']],
+   origNoteZh:'官方頁由版權人（遺產管理人）維護，頁面上可看到原作與授權說明；MoMA 典藏頁是博物館館藏紀錄。兩頁都是外部網站，請以一般瀏覽器開啟。',
+   origNoteEn:'The official page is run by the rights holder (the Estate) and shows the poster with its legal status; MoMA’s page is the museum record. Both are external sites — open them in a normal browser.',
+   srcZh:'未使用原圖。右側為自繪示意線稿（只標示塊面位置），授權：自製。原作著作權：A. M. Cassandre 遺產（ADAGP 管理），歐盟保護至 2038 年底。',
+   srcEn:'Original not used. The figure on the right is a self-drawn schematic (block positions only), own work. Copyright of the original: Estate of A. M. Cassandre (ADAGP), EU protection until end of 2038.',
    links:[['Cassandre 遺產官網','https://www.cassandre-france.com/nord-express-poster-1927-cassandre'],['MoMA','https://www.moma.org/collection/works/105963'],['V&A','https://collections.vam.ac.uk/item/O89673/nord-express-poster-cassandre-adolphe-mouron/']]
  },
  { id:'rodchenko', no:6, img:'img/rodchenko.jpg', w:1000, h:797, portrait:false,

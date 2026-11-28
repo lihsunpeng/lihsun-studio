@@ -91,6 +91,17 @@
   }
 
   // ---- 區塊 ----
+  function origHtml(p) {
+    if (p.wire) {
+      return '<figure class="orig"><div class="cap"><b>原作 Original</b></div>' +
+        '<div class="origbox" style="aspect-ratio:' + p.w + '/' + p.h + '"><div class="origin">' +
+        '<p class="lock">🔒</p><p class="big">版權保護中，請點連結看原作</p><p class="en" lang="en">Copyright protected — please follow the links to view the original.</p>' +
+        '<a class="btn lnk" href="' + p.origLinks[0][1] + '" target="_blank" rel="noopener noreferrer">' + esc(p.origLinks[0][0]) + ' ↗</a>' +
+        '<a class="btn lnk" href="' + p.origLinks[1][1] + '" target="_blank" rel="noopener noreferrer">' + esc(p.origLinks[1][0]) + ' ↗</a>' +
+        '<p class="note">' + esc(p.origNoteZh) + '<span class="en" lang="en" style="display:block">' + esc(p.origNoteEn) + '</span></p></div></div></figure>';
+    }
+    return '<figure class="orig"><div class="cap"><b>原作 Original</b> <small class="en" lang="en">(clean, no grid)</small></div><div class="origbox" style="aspect-ratio:' + p.w + '/' + p.h + '"><img class="origimg" src="' + p.img + '" alt="' + esc(p.nameZh + ' 原作 ' + p.nameEn) + ' original" width="' + p.w + '" height="' + p.h + '"></div></figure>';
+  }
   function posterHtml(p) {
     var st = state[p.id];
     var a = p.analysis.map(function (x) { return '<li>' + esc(x[0]) + '<span class="en" lang="en">' + esc(x[1]) + '</span></li>'; }).join('');
@@ -99,7 +110,8 @@
     return '<article class="poster" id="' + p.id + '" data-id="' + p.id + '">' +
       '<header><h2><span>' + p.no + '．' + esc(p.nameZh) + '</span><span class="en" lang="en">' + esc(p.nameEn) + '</span></h2>' +
       '<div class="meta"><span class="tag">' + esc(p.year.split('（')[0].split('／')[0]) + '</span><span class="tag o">' + esc(p.designerZh.split('（')[0]) + '</span>' + (p.wire ? '<span class="tag k">未放原圖・自繪示意 Schematic only</span>' : '') + '</div></header>' +
-      '<div class="cols"><div class="figcol"><div class="fig">' + stageHtml(p, st) + '</div>' +
+      '<div class="pair">' + origHtml(p) + '<figure class="anal"><div class="cap"><b>分析圖</b> Analysis <small class="en" lang="en">(grid overlaid)</small></div><div class="fig">' + stageHtml(p, st) + '</div></figure></div>' +
+      '<div class="cols"><div class="figcol">' +
       '<div class="ctrl"><button class="btn" data-act="grid" aria-pressed="' + st.grid + '">網格 <small class="en" lang="en">Grid</small></button>' +
       '<button class="btn" data-act="marks" aria-pressed="' + st.marks + '">標示 <small class="en" lang="en">Marks</small></button>' +
       '<button class="btn" data-act="fx">↔ 左右翻轉 <small class="en" lang="en">Flip H</small></button>' +

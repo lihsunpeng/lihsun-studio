@@ -7,7 +7,7 @@ const TAG_LABEL = {
   soon: '即將推出'
 };
 
-const VERSION = '5';
+const VERSION = '6';
 let data = null;
 let active = 'all';
 
