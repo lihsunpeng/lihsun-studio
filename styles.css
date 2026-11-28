@@ -221,6 +221,7 @@ h1 .en, .tagline .en {
 .tag.t-architecture { background: var(--orange); }
 .tag.t-office { background: var(--pink-1); color: #5b2333; }
 .tag.t-education { background: var(--pink-3); }
+.tag.t-poster { background: #6d3344; }
 .tag.t-soon { background: #fff; color: var(--muted); border: 1.5px dashed var(--pink-1); }
 .tag.t-3d { background: var(--pink-2); }
 

@@ -3,10 +3,11 @@ const TAG_LABEL = {
   architecture: '建築',
   office: '辦公室',
   education: '教學',
+  poster: '海報構圖',
   soon: '即將推出'
 };
 
-const VERSION = '4';
+const VERSION = '5';
 let data = null;
 let active = 'all';
 

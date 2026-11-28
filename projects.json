@@ -34,6 +34,11 @@
       "labelEn": "Education"
     },
     {
+      "id": "poster",
+      "labelZh": "海報構圖 Poster Composition",
+      "labelEn": "Poster Composition"
+    },
+    {
       "id": "soon",
       "labelZh": "即將推出",
       "labelEn": "Coming Soon"
@@ -98,6 +103,20 @@
         "3d",
         "architecture",
         "education"
+      ],
+      "status": "live",
+      "year": 2026
+    },
+    {
+      "id": "poster-golden-ratio",
+      "nameZh": "20 世紀初經典海報｜黃金比例構圖示範",
+      "nameEn": "Early-20th-Century Posters — Golden Ratio Analysis",
+      "summaryZh": "慕夏、霍爾魏因、弗拉格、利西茨基、卡桑德爾、羅欽可六張海報，疊上黃金分割網格與螺旋，標出重點元素，並依同一準則重新排版示範。",
+      "summaryEn": "Six classic posters overlaid with a golden-ratio grid and spiral, key elements marked, then re-laid out by the same rule.",
+      "url": "https://lihsunpeng.github.io/lihsun-studio/posters/?v=1",
+      "thumb": "thumbs/poster.jpg",
+      "tags": [
+        "poster"
       ],
       "status": "live",
       "year": 2026

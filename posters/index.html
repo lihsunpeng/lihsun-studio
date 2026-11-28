@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>20 世紀初經典海報｜黃金比例構圖示範 Golden Ratio Poster Analysis</title>
+<meta name="description" content="六張 20 世紀初經典海報（慕夏、霍爾魏因、弗拉格、利西茨基、卡桑德爾、羅欽可）的黃金比例構圖分析與示範。Golden-ratio composition analysis of six early-20th-century posters.">
+<meta name="theme-color" content="#F894BB">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="poster.css?v=1">
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="../?v=5">← 回平台 <span class="en" lang="en">Platform</span></a>
+    <span class="badge">彭立勛博士 互動設計平台 ／ 海報構圖 Poster Composition</span>
+  </div>
+
+  <header class="hero">
+    <h1>20 世紀初經典海報｜黃金比例構圖示範
+      <span class="en" lang="en">Early-20th-Century Posters — Golden Ratio Composition Analysis</span></h1>
+    <p>把六張經典海報疊上黃金分割網格與螺旋，標出重點元素落在哪條線、哪個收斂點，再依同一準則重新排版做示範。不符合的地方也照實寫出來，不硬套。</p>
+    <p class="en" lang="en">Six classic posters overlaid with a golden-ratio grid and spiral; we mark where key elements fall, then re-lay each out by the same rule. Where a poster does not fit, we say so.</p>
+  </header>
+
+  <section class="method" aria-labelledby="mh">
+    <h2 id="mh">方法 <span class="en" lang="en">Method（SOP：黃金比例構圖法）</span></h2>
+    <ol>
+      <li>網格縮放貼齊版面四邊（不裁切），可左右、上下翻轉；預設是「平均偏差最小」的方向。<span class="en-line en" lang="en"> Grid scaled to the sheet edges, flippable; default is the lowest mean deviation.</span></li>
+      <li>最大方塊＝第一眼的主視覺；螺旋收斂處＝視線終點。<span class="en-line en" lang="en"> Largest block = first look; spiral end = where the eye rests.</span></li>
+      <li>偏差 ≤2.5% 視為貼齊（SOP 容許 2–3%）。<span class="en-line en" lang="en"> ≤2.5% counts as aligned.</span></li>
+    </ol>
+    <div class="legend"><span><i class="lg-line"></i>黃金矩形分割線 Grid</span><span><i class="lg-spiral"></i>螺旋 Spiral</span><span><i class="lg-eye"></i>收斂點 Spiral eye</span><span><i class="lg-mark"></i>重點元素標示 Marked elements</span></div>
+  </section>
+
+  <nav class="pnav" id="pnav" aria-label="海報導覽 Poster navigation"></nav>
+  <main id="list"></main>
+
+  <footer class="foot">
+    <p>海報構圖 Poster Composition v1　·　圖片來源與授權見各張底部。</p>
+    <p class="en" lang="en">Image sources and licences are listed under each poster. Analysis coordinates are eyeballed (±1–2%).</p>
+  </footer>
+</div>
+
+<div class="fbar" role="toolbar" aria-label="工具列 Toolbar">
+  <button class="btn" id="gGrid" aria-pressed="true">網格 <span class="lbl-en en" lang="en">Grid</span></button>
+  <button class="btn" id="gMarks" aria-pressed="true">標示 <span class="lbl-en en" lang="en">Marks</span></button>
+  <button class="btn ico" id="gTop" aria-label="回到頂端 Back to top">↑</button>
+  <a class="btn ico" href="../?v=5" aria-label="回平台 Platform">⌂</a>
+</div>
+
+<div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="放大檢視 Zoom view">
+  <div class="zbar"><div class="t" id="ztitle"></div>
+    <div class="zbtns">
+      <button class="btn" id="zminus" aria-label="縮小">－</button><span class="btn" id="zlvl" style="cursor:default">100%</span><button class="btn" id="zplus" aria-label="放大">＋</button>
+      <button class="btn" id="zfit">適合</button>
+      <button class="btn" id="zgrid" aria-pressed="true">網格</button>
+      <button class="btn" id="zmarks" aria-pressed="true">標示</button>
+      <button class="btn" id="zclose">關閉 ✕</button>
+    </div>
+  </div>
+  <div class="zscroll" id="zscroll"></div>
+</div>
+
+<script src="golden.js?v=1"></script>
+<script src="elements.js?v=1"></script>
+<script src="data.js?v=1"></script>
+<script src="poster.js?v=1"></script>
+</body>
+</html>
