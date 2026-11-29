@@ -1,0 +1,14 @@
+/* 平台首頁：設計鈕放右下，避開頁尾；手機放左上，避開標題列 */
+#xdock{z-index:16;left:auto;right:calc(12px + var(--xsar));top:auto;bottom:calc(28px + var(--xsab))}
+@media (max-width:760px){
+  #xdock{left:calc(8px + var(--xsal));right:auto;bottom:auto;top:calc(12px + var(--xsat));flex-direction:column;align-items:flex-start}
+  #xdock .xtoggle{min-height:44px}
+  #xdock .xitems{flex-direction:column;align-items:flex-start}
+}
+/* 試套用：朗克洛式一卡一地方色（不改卡片連結與即將推出） */
+body.x-try .card:not(.soon){border-color:var(--local, var(--p1, #3D9BB3))}
+@media (max-width:760px){
+  #mmwrap{--mmw:1200px}
+}
+/* 本頁全域 svg{max-width:100%} 會把心智圖縮成手機寬、點擊熱區變太小 */
+#mmwrap svg{max-width:none}
