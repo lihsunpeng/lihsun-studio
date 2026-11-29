@@ -1,0 +1,16 @@
+/* 海報構圖：設計鈕避开底部工具列與頂部返回列 */
+#xdock{z-index:16;left:auto;right:calc(12px + var(--xsar));top:auto;bottom:calc(72px + var(--xsab))}
+@media (max-width:760px){
+  #xdock{left:calc(8px + var(--xsal));right:auto;bottom:auto;top:calc(58px + var(--xsat));flex-direction:column;align-items:flex-start}
+  #xdock .xtoggle{min-height:44px}
+  #xdock .xitems{flex-direction:column;align-items:flex-start}
+}
+/* 試套用：地拉那式大膽色塊當每張海報的章節開頭（不改原作圖像） */
+body.x-try .poster>header{border-radius:14px;padding:10px 14px;color:#fff}
+body.x-try .poster{border-color:var(--p1,#2A9D8F)}
+body.x-try #pnav .on,body.x-try .fbar{background:var(--p1,#2A9D8F);color:#fff;border-color:transparent}
+@media (max-width:760px){
+  #mmwrap{--mmw:1200px}
+}
+/* 本頁全域 svg{max-width:100%} 會把心智圖縮成手機寬、點擊熱區變太小 */
+#mmwrap svg{max-width:none}
