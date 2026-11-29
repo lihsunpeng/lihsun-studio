@@ -140,14 +140,30 @@ h1 .en, .tagline .en {
   background: #fff;
   color: var(--ink);
   border-radius: 999px;
-  padding: 8px 14px;
-  min-height: 40px;
+  padding: 6px 12px;
+  min-height: 44px;
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
-  line-height: 1;
+  line-height: 1.2;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  max-width: 100%;
   transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.15s;
 }
+.chip .zh { display: block; }
+.chip .en {
+  display: block;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  opacity: 0.8;
+  font-family: "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+}
+.chip.is-on .en { opacity: 0.95; }
 .chip:hover { border-color: var(--pink-1); transform: translateY(-1px); }
 .chip.is-on {
   background: linear-gradient(90deg, var(--pink-1), var(--orange));
@@ -218,12 +234,13 @@ h1 .en, .tagline .en {
   color: #fff; background: var(--pink-2);
   border-radius: 999px; padding: 3px 8px;
 }
-.tag.t-architecture { background: var(--orange); }
+.tag.t-intro { background: var(--pink-3); }
+.tag.t-footsteps { background: var(--orange); }
+.tag.t-taipei { background: var(--pink-2); }
+.tag.t-greek { background: #c45c6a; }
 .tag.t-office { background: var(--pink-1); color: #5b2333; }
-.tag.t-education { background: var(--pink-3); }
 .tag.t-poster { background: #6d3344; }
 .tag.t-soon { background: #fff; color: var(--muted); border: 1.5px dashed var(--pink-1); }
-.tag.t-3d { background: var(--pink-2); }
 
 .name-zh { margin: 0; font-size: 18px; font-weight: 800; color: var(--ink); line-height: 1.3; }
 .name-en { margin: 0; font-size: 12.5px; color: var(--muted); font-weight: 500; }
@@ -289,6 +306,9 @@ footer {
   .tagline .en { display: none; }
   .toolbar { margin-top: 12px; margin-bottom: 10px; }
   .toolbar h2 { font-size: 17px; }
+  .filters { gap: 6px; }
+  .chip { padding: 5px 10px; font-size: 12px; min-height: 40px; }
+  .chip .en { font-size: 9px; }
   .blob { opacity: 0.25; }
 }
 

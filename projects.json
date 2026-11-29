@@ -14,28 +14,33 @@
       "labelEn": "All"
     },
     {
-      "id": "3d",
-      "labelZh": "3D 互動",
-      "labelEn": "3D Interactive"
+      "id": "intro",
+      "labelZh": "自我介紹影片",
+      "labelEn": "Intro Video"
     },
     {
-      "id": "architecture",
-      "labelZh": "建築",
-      "labelEn": "Architecture"
+      "id": "footsteps",
+      "labelZh": "石板路上的足跡",
+      "labelEn": "Cobblestones"
+    },
+    {
+      "id": "taipei",
+      "labelZh": "台北建築島",
+      "labelEn": "Architecture Island"
+    },
+    {
+      "id": "greek",
+      "labelZh": "希臘三柱式",
+      "labelEn": "Greek Orders"
     },
     {
       "id": "office",
-      "labelZh": "辦公室",
-      "labelEn": "Office"
-    },
-    {
-      "id": "education",
-      "labelZh": "教學",
-      "labelEn": "Education"
+      "labelZh": "3D 辦公室",
+      "labelEn": "3D Office"
     },
     {
       "id": "poster",
-      "labelZh": "海報構圖 Poster Composition",
+      "labelZh": "海報構圖",
       "labelEn": "Poster Composition"
     },
     {
@@ -46,6 +51,20 @@
   ],
   "projects": [
     {
+      "id": "intro-55s",
+      "nameZh": "我是彭立勛：退休後把教室搬到世界（55 秒）",
+      "nameEn": "Li-Hsun Peng: Moving My Classroom into the World (55 sec)",
+      "summaryZh": "創設系退休老師彭立勛的 55 秒自我介紹，帶你走進石板路上的足跡、台北建築島、希臘三柱式與 3D 辦公室。",
+      "summaryEn": "A 55-second introduction by retired teacher Li-Hsun Peng, walking you through his interactive works.",
+      "url": "https://lihsunpeng.github.io/lihsun-studio/intro/?v=1",
+      "thumb": "thumbs/intro.jpg",
+      "tags": [
+        "intro"
+      ],
+      "status": "live",
+      "year": 2026
+    },
+    {
       "id": "taipei-arch-island",
       "nameZh": "台北建築島",
       "nameEn": "Taipei Architecture Island",
@@ -54,8 +73,7 @@
       "url": "https://lihsunpeng.github.io/taipei-arch-island/?v=50",
       "thumb": "thumbs/taipei.jpg",
       "tags": [
-        "3d",
-        "architecture"
+        "taipei"
       ],
       "status": "live",
       "year": 2026
@@ -69,7 +87,6 @@
       "url": "https://lihsunpeng.github.io/lixun-office-3d/index.html?v=20261122c",
       "thumb": "thumbs/office.jpg",
       "tags": [
-        "3d",
         "office"
       ],
       "status": "live",
@@ -84,9 +101,7 @@
       "url": "https://lihsunpeng.github.io/greek-orders-3d/?v=4",
       "thumb": "thumbs/greek.jpg",
       "tags": [
-        "3d",
-        "architecture",
-        "education"
+        "greek"
       ],
       "status": "live",
       "year": 2026
@@ -100,9 +115,7 @@
       "url": "https://lihsunpeng.github.io/europe-footsteps-3d/?v=3",
       "thumb": "thumbs/europe.jpg",
       "tags": [
-        "3d",
-        "architecture",
-        "education"
+        "footsteps"
       ],
       "status": "live",
       "year": 2026

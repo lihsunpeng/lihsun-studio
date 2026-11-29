@@ -1,18 +1,31 @@
 const TAG_LABEL = {
-  '3d': '3D 互動',
-  architecture: '建築',
-  office: '辦公室',
-  education: '教學',
+  intro: '自我介紹影片',
+  footsteps: '石板路上的足跡',
+  taipei: '台北建築島',
+  greek: '希臘三柱式',
+  office: '3D 辦公室',
   poster: '海報構圖',
   soon: '即將推出'
 };
 
-const VERSION = '6';
+const VERSION = '7';
 let data = null;
 let active = 'all';
 
+function escapeHtml(s) {
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
 function catLabel(cat) {
-  return cat.labelZh;
+  const zh = escapeHtml(cat.labelZh || '');
+  const en = cat.labelEn
+    ? `<span class="en" lang="en">${escapeHtml(cat.labelEn)}</span>`
+    : '';
+  return `<span class="zh">${zh}</span>${en}`;
 }
 
 function matches(project, filter) {
@@ -26,7 +39,7 @@ function renderFilters() {
   const cats = data.categories || [];
   nav.innerHTML = cats.map((c) => {
     const on = c.id === active ? ' is-on' : '';
-    return `<button type="button" class="chip${on}" data-id="${c.id}" aria-pressed="${c.id === active}">${catLabel(c)}</button>`;
+    return `<button type="button" class="chip${on}" data-id="${escapeHtml(c.id)}" aria-pressed="${c.id === active}">${catLabel(c)}</button>`;
   }).join('');
   nav.querySelectorAll('.chip').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -39,21 +52,21 @@ function renderFilters() {
 
 function cardHtml(p) {
   const soon = p.status === 'soon';
-  const tags = (p.tags || []).map((t) => `<span class="tag t-${t}">${TAG_LABEL[t] || t}</span>`).join('');
+  const tags = (p.tags || []).map((t) => `<span class="tag t-${escapeHtml(t)}">${escapeHtml(TAG_LABEL[t] || t)}</span>`).join('');
   const thumb = p.thumb
-    ? `<img src="${p.thumb}" alt="${p.nameZh} 預覽" width="1280" height="800" loading="lazy">`
+    ? `<img src="${escapeHtml(p.thumb)}" alt="${escapeHtml(p.nameZh)} 預覽" width="1280" height="800" loading="lazy">`
     : `<div class="placeholder" aria-hidden="true">✦ ✧ ✦</div>`;
-  const year = p.year ? `<span class="year">${p.year}</span>` : '';
+  const year = p.year ? `<span class="year">${escapeHtml(p.year)}</span>` : '';
   const action = soon || !p.url
-    ? `<div class="soon-label">即將推出</div>`
-    : `<a class="open" href="${p.url}" target="_blank" rel="noopener noreferrer">開啟作品 <span aria-hidden="true">↗</span></a>`;
+    ? `<div class="soon-label">即將推出 <span lang="en">Coming Soon</span></div>`
+    : `<a class="open" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">開啟作品 Open <span aria-hidden="true">↗</span></a>`;
   return `<article class="card${soon ? ' soon' : ''}">
     <div class="thumb">${thumb}${year}</div>
     <div class="body">
       <div class="tags">${tags}</div>
-      <h3 class="name-zh">${p.nameZh}</h3>
-      <p class="name-en">${p.nameEn || ''}</p>
-      <p class="summary">${p.summaryZh}</p>
+      <h3 class="name-zh">${escapeHtml(p.nameZh)}</h3>
+      <p class="name-en">${escapeHtml(p.nameEn || '')}</p>
+      <p class="summary">${escapeHtml(p.summaryZh)}</p>
       ${action}
     </div>
   </article>`;
@@ -74,8 +87,8 @@ function applyPlatform(platform) {
     if (zh) {
       const i = platform.nameZh.indexOf(' ');
       zh.innerHTML = i > 0
-        ? platform.nameZh.slice(0, i) + '<br>' + platform.nameZh.slice(i + 1)
-        : platform.nameZh;
+        ? escapeHtml(platform.nameZh.slice(0, i)) + '<br>' + escapeHtml(platform.nameZh.slice(i + 1))
+        : escapeHtml(platform.nameZh);
     }
   }
   if (platform.nameEn) {
