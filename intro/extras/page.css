@@ -1,0 +1,9 @@
+#xdock{z-index:16;left:auto;right:calc(12px + var(--xsar));top:auto;bottom:calc(72px + var(--xsab))}
+@media (max-width:760px){
+  #xdock{left:calc(8px + var(--xsal));right:auto;bottom:auto;top:calc(58px + var(--xsat));flex-direction:column;align-items:flex-start}
+  #xdock .xtoggle{min-height:44px}
+  #xdock .xitems{flex-direction:column;align-items:flex-start}
+  #mmwrap{--mmw:1200px}
+}
+#mmwrap svg{max-width:none}
+body.x-try .fbar,body.x-try .back{color:#fff}
