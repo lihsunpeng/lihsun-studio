@@ -1,7 +1,7 @@
 :root{
-  --pink-1:#F894BB;--pink-2:#ED6578;--pink-3:#EA3C3C;--orange:#F6925A;
-  --ink:#5b2333;--muted:#b86a82;--bg:#fff6f8;--card:#fff;--cream:#fff0e6;--line:#ffd1df;
-  --shadow:0 10px 28px rgba(237,101,120,.16);--radius:22px;
+  --pink-1:#8FC878;--pink-2:#2F7D3A;--pink-3:#1B5E2E;--orange:#F6925A;
+  --ink:#1F3A1B;--muted:#2F4D2A;--bg:#B5D99C;--card:#fff;--cream:#EEF7E3;--line:#8DB874;
+  --shadow:0 10px 28px rgba(47, 125, 58,.16);--radius:22px;
   --safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px);
   --safe-l:env(safe-area-inset-left,0px);--safe-r:env(safe-area-inset-right,0px);
   --bar-h:64px;
@@ -10,7 +10,7 @@
 html{overflow-x:hidden;max-width:100%;background:var(--bg);scroll-behavior:smooth}
 body{margin:0;overflow-x:hidden;max-width:100%;color:var(--ink);
   font-family:"Noto Sans TC","Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif;
-  background:radial-gradient(1200px 600px at 10% -10%,#ffe4ee 0%,transparent 60%),radial-gradient(900px 500px at 110% 8%,#ffe8d6 0%,transparent 55%),var(--bg);
+  background:radial-gradient(1200px 600px at 10% -10%,#DDEFCB 0%,transparent 60%),radial-gradient(900px 500px at 110% 8%,#EEF7E3 0%,transparent 55%),var(--bg);
   min-height:100dvh;line-height:1.6;
   padding:calc(16px + var(--safe-t)) calc(16px + var(--safe-r)) calc(var(--bar-h) + 40px + var(--safe-b)) calc(16px + var(--safe-l));}
 img,svg{max-width:100%;display:block}
@@ -53,12 +53,12 @@ button{font-family:inherit}
 .poster>header h2 .en{display:block;font-size:.58em;color:var(--muted);font-weight:500;margin-top:2px}
 .meta{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
 .tag{font-size:12px;font-weight:700;color:#fff;background:var(--pink-2);border-radius:999px;padding:3px 10px}
-.tag.o{background:var(--orange)}.tag.k{background:#6d3344}
+.tag.o{background:var(--orange)}.tag.k{background:#2B4A2E}
 .cols{display:grid;grid-template-columns:minmax(0,1.618fr) minmax(0,1fr);gap:20px;margin-top:14px;align-items:start}
 .figcol{min-width:0}
 .textcol{min-width:0}
 
-.stage{position:relative;width:100%;background:#eee;border:1px solid #e8d3da;border-radius:10px;overflow:hidden;container-type:inline-size;max-width:100%}
+.stage{position:relative;width:100%;background:#eee;border:1px solid #8DB874;border-radius:10px;overflow:hidden;container-type:inline-size;max-width:100%}
 .stage img.art{display:block;width:100%;height:100%;object-fit:fill;user-select:none;-webkit-user-drag:none}
 .stage svg.grid{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .stage svg.grid .sq{fill:none;stroke:#e60026;stroke-width:1.2;vector-effect:non-scaling-stroke;opacity:.85}
@@ -107,7 +107,7 @@ button{font-family:inherit}
 
 /* 浮動工具列（固定、留 safe-area） */
 .fbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + var(--safe-b));z-index:50;display:flex;gap:8px;align-items:center;
-  padding:8px 10px;background:rgba(255,255,255,.96);border:2px solid var(--pink-1);border-radius:999px;box-shadow:0 8px 24px rgba(237,101,120,.28);
+  padding:8px 10px;background:rgba(255,255,255,.96);border:2px solid var(--pink-1);border-radius:999px;box-shadow:0 8px 24px rgba(47, 125, 58,.28);
   max-width:calc(100vw - 20px - var(--safe-l) - var(--safe-r));}
 .fbar .btn{min-height:44px;padding:8px 12px;font-size:13px;white-space:nowrap}
 .fbar .btn.ico{padding:8px 14px}
@@ -149,9 +149,9 @@ button{font-family:inherit}
 .pair .cap{display:inline-block;margin:0 0 6px;padding:3px 12px;border-radius:999px;background:var(--cream);border:1.5px solid var(--pink-1);font-size:13px;color:var(--ink)}
 .pair .cap b{color:var(--pink-2)}
 .pair .cap small{font-size:11.5px;color:var(--muted)}
-.origbox{position:relative;width:100%;background:#eee;border:1px solid #e8d3da;border-radius:10px;overflow:hidden}
+.origbox{position:relative;width:100%;background:#eee;border:1px solid #8DB874;border-radius:10px;overflow:hidden}
 .origbox img.origimg{display:block;width:100%;height:100%;object-fit:fill}
-.origin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px;text-align:center;background:linear-gradient(160deg,#fff,#fff0e6);overflow:auto}
+.origin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px;text-align:center;background:linear-gradient(160deg,#fff,#EEF7E3);overflow:auto}
 .origin p{margin:0}
 .origin .lock{font-size:28px}
 .origin .big{font-weight:800;font-size:clamp(15px,2.2vw,19px);color:#a24a10}

@@ -2,19 +2,26 @@
 
 Dr. Lihsun PENG’s Interactive Design Platform
 
-公開網址：https://lihsunpeng.github.io/lihsun-studio/?v=8
+公開網址：https://lihsunpeng.github.io/lihsun-studio/?v=10
 
 這是包在既有專案外面的總入口。點卡片會用新分頁打開原本的網址，各專案的連結、倉庫都不會被改動。分類按鈕以各專案為題目，中英對照；已沒有「教學」分類。
 
 ## 作品（原網址不變）
 
-- 自我介紹影片：我是彭立勛：退休後把教室搬到世界（55 秒） https://lihsunpeng.github.io/lihsun-studio/intro/?v=1（2026-11-29 加入，放在本倉庫 `intro/`，網頁用 1280×720 H.264）
-- 台北建築島 https://lihsunpeng.github.io/taipei-arch-island/?v=50
-- 3D 辦公室 https://lihsunpeng.github.io/lixun-office-3d/index.html?v=20261122c
-- 希臘三柱式 3D https://lihsunpeng.github.io/greek-orders-3d/?v=4
-- 石板路上的足跡 3D https://lihsunpeng.github.io/europe-footsteps-3d/?v=4
-- 海報構圖｜20 世紀初經典海報黃金比例示範 https://lihsunpeng.github.io/lihsun-studio/posters/?v=2（放在本倉庫 `posters/` 資料夾）
+- 自我介紹影片：我是彭立勛：退休後把教室搬到世界（55 秒） https://lihsunpeng.github.io/lihsun-studio/intro/?v=2（2026-11-29 加入，放在本倉庫 `intro/`，網頁用 1280×720 H.264）
+- 台北建築島 https://lihsunpeng.github.io/taipei-arch-island/?v=52
+- 3D 辦公室 https://lihsunpeng.github.io/lixun-office-3d/index.html?v=20261206w1
+- 希臘三柱式 3D https://lihsunpeng.github.io/greek-orders-3d/?v=5
+- 石板路上的足跡 3D https://lihsunpeng.github.io/europe-footsteps-3d/?v=5
+- 海報構圖｜20 世紀初經典海報黃金比例示範 https://lihsunpeng.github.io/lihsun-studio/posters/?v=3（放在本倉庫 `posters/` 資料夾）
 
 ## 如何新增一個專案
 
 編輯 `projects.json`，在 `projects` 陣列加一筆，並把縮圖放到 `thumbs/`。同時在 `categories` 加一個與該專案對應的分類（中英標籤）。把「即將推出」佔位卡改成正式資料，或另加一筆都可以。改完後把 `index.html`、`styles.css`、`app.js` 裡的 `?v=` 與 `app.js` 的 `VERSION` 加一號，再發布。
+
+
+## 每週換底色（2026-12-04 起，每週日 05:42，routine 05-00）
+
+五週一輪，從 2026-12-06 起算：1 淺草綠 #B5D99C（2026-12-06 起）、2 天空藍 #A7D3F2、3 奶油黃 #F7E3A1、4 珊瑚橘 #F6A57A、5 薄荷綠 #A8E6CF（週數 ＝ 天數÷7 對 5 取餘）。不可使用粉紅色。
+
+做法：`python3 theme/rotate_theme.py [週次]`。腳本依 `theme_state.txt`（目前週次）把五個網站「外殼」檔（本倉庫、台北島、3D 辦公室、希臘柱頭、石板路的 css／index.html／extras）內的色票色碼換成下一週的色票（底色、主色、深色、文字色、淡色、邊線，含各頁「色彩計劃」色票），3D 場景程式碼不動。每組色票的文字對比已設計成 WCAG AA（深色字在底色 ≥ 4.5、白字在主色鈕 ≥ 4.5）。換完後 `?v=` 加一號、curl 驗 200、三種尺寸（1440×900、390×844、390×664）跑 qa_page.py。

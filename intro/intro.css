@@ -1,14 +1,14 @@
 :root {
-  --pink-1: #F894BB;
-  --pink-2: #ED6578;
-  --pink-3: #EA3C3C;
+  --pink-1: #8FC878;
+  --pink-2: #2F7D3A;
+  --pink-3: #1B5E2E;
   --orange: #F6925A;
-  --ink: #5b2333;
-  --muted: #b86a82;
-  --bg: #fff6f8;
+  --ink: #1F3A1B;
+  --muted: #2F4D2A;
+  --bg: #B5D99C;
   --card: #ffffff;
-  --line: #ffd1df;
-  --shadow: 0 10px 28px rgba(237, 101, 120, 0.16);
+  --line: #8DB874;
+  --shadow: 0 10px 28px rgba(47, 125, 58, 0.16);
   --safe-b: env(safe-area-inset-bottom, 0px);
   --safe-t: env(safe-area-inset-top, 0px);
   --safe-l: env(safe-area-inset-left, 0px);
@@ -31,8 +31,8 @@ body {
   color: var(--ink);
   font-family: "Noto Sans TC", "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
   background:
-    radial-gradient(1200px 600px at 10% -10%, #ffe4ee 0%, transparent 60%),
-    radial-gradient(900px 500px at 110% 8%, #ffe8d6 0%, transparent 55%),
+    radial-gradient(1200px 600px at 10% -10%, #DDEFCB 0%, transparent 60%),
+    radial-gradient(900px 500px at 110% 8%, #EEF7E3 0%, transparent 55%),
     var(--bg);
   min-height: 100dvh;
   padding: calc(16px + var(--safe-t)) calc(18px + var(--safe-r)) calc(28px + var(--safe-b) + var(--fbar-h)) calc(18px + var(--safe-l));
@@ -165,7 +165,7 @@ footer {
   display: flex;
   justify-content: center;
   padding: 8px 16px calc(8px + var(--safe-b));
-  background: linear-gradient(180deg, rgba(255,246,248,0) 0%, var(--bg) 40%);
+  background: linear-gradient(180deg, rgba(181, 217, 156,0) 0%, var(--bg) 40%);
   pointer-events: none;
 }
 .fbar .btn { pointer-events: auto; min-width: 160px; }

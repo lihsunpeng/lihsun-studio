@@ -25,15 +25,15 @@ window.XCFG = {
     "shoes": "#6B4A2A"
    },
    "tw": {
-    "zh": "粉紅帽T＋卡其短褲＋藍白拖",
-    "shirt": "#F894BB",
+    "zh": "草綠帽T＋卡其短褲＋藍白拖",
+    "shirt": "#8FC878",
     "pants": "#C9B48A",
     "shoes": "#3D8FD8"
    },
    "hq": {
     "zh": "白襯衫＋莓果紅領巾＋深色長褲",
     "shirt": "#FFFFFF",
-    "scarf": "#EA3C3C",
+    "scarf": "#1B5E2E",
     "pants": "#3A3352",
     "shoes": "#6B4A2A"
    },
@@ -48,7 +48,7 @@ window.XCFG = {
     "zh": "橄欖綠背心＋紅領巾＋米白襯衫（蘑菇屋／義大利）",
     "shirt": "#FFF6E8",
     "vest": "#6B8F4E",
-    "scarf": "#EA3C3C",
+    "scarf": "#1B5E2E",
     "pants": "#5C5F66",
     "shoes": "#6B4A2A"
    },
@@ -159,29 +159,29 @@ window.XCFG = {
   ]
  },
  "color": {
-  "ink": "#5b2333",
-  "bg": "#fff6f8",
+  "ink": "#1F3A1B",
+  "bg": "#B5D99C",
   "main": "lenclos",
-  "mainNote": "朗克洛色彩地理學（五個架構輪流當主架構：互動設計平台首頁＝第 5 輪）。學 Jean-Philippe Lenclos「到現場取樣、一地一色票」：把每張作品卡片當成一個地方，從卡片縮圖取樣地方色，只用在該卡的邊框與分類標籤；平台定版粉暖色票維持不變。試套用讓使用者參與選色，可一鍵還原。既有分類、卡片與連結都不改。",
-  "intro": "介面維持平台定版粉暖色票 #F894BB、#ED6578、#EA3C3C、#F6925A；主架構用朗克洛的「現場取樣、一地一色」，讓六張上線卡片各自帶自己的地方色，看起來像一幅小小的色彩地理圖。",
+  "mainNote": "朗克洛色彩地理學（五個架構輪流當主架構：互動設計平台首頁＝第 5 輪）。學 Jean-Philippe Lenclos「到現場取樣、一地一色票」：把每張作品卡片當成一個地方，從卡片縮圖取樣地方色，只用在該卡的邊框與分類標籤；平台定版本週色票維持不變。試套用讓使用者參與選色，可一鍵還原。既有分類、卡片與連結都不改。",
+  "intro": "介面維持平台定版本週色票 #8FC878、#2F7D3A、#1B5E2E、#F6925A；主架構用朗克洛的「現場取樣、一地一色」，讓六張上線卡片各自帶自己的地方色，看起來像一幅小小的色彩地理圖。",
   "tryNote": "按「試套用到畫面」會暫時幫每張上線卡片加上從縮圖取樣的地方色邊框，分類鈕與標題列用主架構四色；隨時可以還原。即將推出的卡片與所有連結都不改。",
   "core": [
    {
-    "hex": "#F894BB",
-    "zh": "櫻花粉",
-    "en": "Sakura Pink",
+    "hex": "#8FC878",
+    "zh": "草綠",
+    "en": "Fresh Green",
     "role": "主色：介面"
    },
    {
-    "hex": "#ED6578",
-    "zh": "珊瑚粉",
-    "en": "Coral",
+    "hex": "#2F7D3A",
+    "zh": "深草綠",
+    "en": "Deep Green",
     "role": "主色：標題"
    },
    {
-    "hex": "#EA3C3C",
-    "zh": "莓果紅",
-    "en": "Berry Red",
+    "hex": "#1B5E2E",
+    "zh": "森林綠",
+    "en": "Forest Green",
     "role": "強調"
    },
    {
@@ -193,13 +193,13 @@ window.XCFG = {
   ],
   "ratio": [
    {
-    "hex": "#fff6f8",
+    "hex": "#B5D99C",
     "label": "底色 Base",
     "pct": 60
    },
    {
-    "hex": "#F894BB",
-    "label": "粉色 Pinks",
+    "hex": "#8FC878",
+    "label": "主色 Greens",
     "pct": 30
    },
    {
@@ -208,7 +208,7 @@ window.XCFG = {
     "pct": 10
    }
   ],
-  "ratioNote": "60-30-10：60% 淺粉底、30% 定版粉色、10% 從各專案縮圖取樣的地方色（只出現在卡片邊框與標籤）。",
+  "ratioNote": "60-30-10：60% 本週底色、30% 定版主色、10% 從各專案縮圖取樣的地方色（只出現在卡片邊框與標籤）。",
   "accentTitle": "從各專案卡片縮圖取樣 Sampled from the project thumbs",
   "accentNote": "學朗克洛：每個「地方」（專案）取一組現場色，不用來取代定版色票。",
   "accents": [
@@ -239,7 +239,7 @@ window.XCFG = {
     "en": "More samples",
     "colors": [
      {
-      "hex": "#E8A0B4",
+      "hex": "#8FC878",
       "zh": "三柱式人物粉"
      },
      {
@@ -251,7 +251,7 @@ window.XCFG = {
   ],
   "apply": {
    "lenclos": {
-    "how": "★ 本專案主架構。從六張卡片縮圖取樣，一卡一地方色：只用在該卡邊框與標籤，不改標題字、不改連結、不改定版粉暖色票。",
+    "how": "★ 本專案主架構。從六張卡片縮圖取樣，一卡一地方色：只用在該卡邊框與標籤，不改標題字、不改連結、不改定版本週色票。",
     "palette": {
      "p1": "#3D9BB3",
      "p2": "#E07A3D",
@@ -272,7 +272,7 @@ window.XCFG = {
     "how": "「相鄰不同色」：依卡片排列，相鄰兩張邊框不重複。",
     "palette": {
      "p1": "#3F88C5",
-     "p2": "#F2A1B4",
+     "p2": "#8FC878",
      "p3": "#F3C13A",
      "p4": "#E4572E"
     }
@@ -371,7 +371,7 @@ window.XCFG = {
    {
     "zh": "希臘三柱式",
     "en": "Greek Orders",
-    "color": "#E8A0B4",
+    "color": "#8FC878",
     "cap": "希臘三柱式卡片",
     "img": "extras/mm/greek_t.webp",
     "full": "extras/mm/greek.webp",
@@ -475,7 +475,7 @@ window.XCFG = {
  },
  "sopColor": [
   "主架構是朗克洛：一卡一地方色，只用在邊框與標籤。",
-  "定版粉暖色票不換。",
+  "定版本週色票不換。",
   "不改分類、卡片與連結。",
   "試套用可還原。"
  ],
@@ -498,7 +498,7 @@ window.XCFG.color.onTry = function(pal, id){
     'thumbs/intro.jpg': '#5A6B48',
     'thumbs/taipei.jpg': '#3D9BB3',
     'thumbs/office.jpg': '#C9A07A',
-    'thumbs/greek.jpg': '#E8A0B4',
+    'thumbs/greek.jpg': '#8FC878',
     'thumbs/europe.jpg': '#E07A3D',
     'thumbs/poster.jpg': '#8A735C'
   };

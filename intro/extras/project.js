@@ -35,7 +35,7 @@ window.XCFG = {
     "zh": "義大利段：橄欖綠背心＋紅領巾＋卡其褲",
     "shirt": "#FFF6E8",
     "vest": "#6B8F4E",
-    "scarf": "#EA3C3C",
+    "scarf": "#1B5E2E",
     "pants": "#C9B48A",
     "shoes": "#6B4A2A"
    },
@@ -47,8 +47,8 @@ window.XCFG = {
     "shoes": "#6B4A2A"
    },
    "tw": {
-    "zh": "台灣日常：粉紅帽T＋卡其短褲＋藍白拖",
-    "shirt": "#FBC3D8",
+    "zh": "台灣日常：草綠帽T＋卡其短褲＋藍白拖",
+    "shirt": "#8FC878",
     "pants": "#C9B48A",
     "shoes": "#3D8FD8"
    },
@@ -62,7 +62,7 @@ window.XCFG = {
    "hq": {
     "zh": "辦公室段：白襯衫＋莓果紅領巾＋深色長褲",
     "shirt": "#FFFFFF",
-    "scarf": "#EA3C3C",
+    "scarf": "#1B5E2E",
     "pants": "#3A3352",
     "shoes": "#6B4A2A"
    }
@@ -215,29 +215,29 @@ window.XCFG = {
   ]
  },
  "color": {
-  "ink": "#5b2333",
-  "bg": "#fff6f8",
+  "ink": "#1F3A1B",
+  "bg": "#B5D99C",
   "main": "favela",
   "mainNote": "Favela Painting（五個架構輪流當主架構：自我介紹影片＝第 4 輪・里約貧民窟彩繪）。學 Haas&Hahn「整片山坡用放射／漸層統一」：這頁的頂欄、按鈕與章節框用一組由藍綠走到洋紅、橘黃的彩虹節奏，把旅途與各專案畫面收成同一個故事；影片畫面本身不上色。試套用讓使用者參與選色，可一鍵還原。",
-  "intro": "介面維持平台定版粉暖色票；主架構用 Favela Painting 的「整體漸層統一」，把 55 秒裡的旅途與專案收成一條連續的色彩河流。試套用只改頁面外框與按鈕，不改影片像素。",
+  "intro": "介面維持平台定版本週色票；主架構用 Favela Painting 的「整體漸層統一」，把 55 秒裡的旅途與專案收成一條連續的色彩河流。試套用只改頁面外框與按鈕，不改影片像素。",
   "tryNote": "按「試套用到畫面」會暫時改本頁頂欄與按鈕的漸層（影片畫面不變），隨時可以還原。",
   "core": [
    {
-    "hex": "#F894BB",
-    "zh": "櫻花粉",
-    "en": "Sakura Pink",
+    "hex": "#8FC878",
+    "zh": "草綠",
+    "en": "Fresh Green",
     "role": "主色：介面"
    },
    {
-    "hex": "#ED6578",
-    "zh": "珊瑚粉",
-    "en": "Coral",
+    "hex": "#2F7D3A",
+    "zh": "深草綠",
+    "en": "Deep Green",
     "role": "主色：標題"
    },
    {
-    "hex": "#EA3C3C",
-    "zh": "莓果紅",
-    "en": "Berry Red",
+    "hex": "#1B5E2E",
+    "zh": "森林綠",
+    "en": "Forest Green",
     "role": "強調"
    },
    {
@@ -249,13 +249,13 @@ window.XCFG = {
   ],
   "ratio": [
    {
-    "hex": "#fff6f8",
+    "hex": "#B5D99C",
     "label": "底色 Base",
     "pct": 60
    },
    {
-    "hex": "#F894BB",
-    "label": "粉色 Pinks",
+    "hex": "#8FC878",
+    "label": "主色 Greens",
     "pct": 30
    },
    {
@@ -264,7 +264,7 @@ window.XCFG = {
     "pct": 10
    }
   ],
-  "ratioNote": "60-30-10：60% 淺粉底、30% 定版粉色、10% Favela 彩虹漸層（只出現在頂欄與按鈕）。",
+  "ratioNote": "60-30-10：60% 本週底色、30% 定版主色、10% Favela 彩虹漸層（只出現在頂欄與按鈕）。",
   "accentTitle": "從本片截格取樣 Sampled from the film",
   "accentNote": "從開頭襯衫藍、蘑菇屋石灰、格但斯克磚橘、建築島海色與辦公室粉色取樣。",
   "accents": [
@@ -345,7 +345,7 @@ window.XCFG = {
     "how": "「相鄰不同色」：導覽 11 站的標題色相鄰不重複。",
     "palette": {
      "p1": "#3F88C5",
-     "p2": "#F2A1B4",
+     "p2": "#8FC878",
      "p3": "#F3C13A",
      "p4": "#E4572E"
     }
@@ -572,7 +572,7 @@ window.XCFG = {
   }
  },
  "sopColor": [
-  "介面維持定版粉暖色票；Favela 漸層只占一成。",
+  "介面維持定版本週色票；Favela 漸層只占一成。",
   "試套用不上色到影片像素。",
   "五個架構都能試套、還原。"
  ],
