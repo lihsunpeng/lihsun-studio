@@ -29,8 +29,8 @@ window.DAILY9 = {
   creditEn: "Coaching notes compiled by Dr Wendy. Follow-along clips for moves 1–5 are taken from a public BetterMe short; moves 6–9 from a public short by Ping Feng Hsieh. Copyright remains with the original channels; for personal practice only. This page does not replace individual medical or physiotherapy advice.",
   generalZh: "這是徒手短練習，不是復健處方。有心血管疾病、未控制的高血壓、近期手術或長期關節問題，開始前最好先問過自己的醫師。全程保持呼吸，不要憋氣。飯後不要立刻做比較費力的動作。建議每週做 4 到 5 天；熟練且隔天沒有明顯不適後，再考慮加量。",
   generalEn: "This is a short bodyweight practice, not a rehabilitation prescription. If you have cardiovascular disease, uncontrolled high blood pressure, a recent operation or long-term joint problems, ask your doctor before you start. Keep breathing throughout; do not hold your breath. Avoid the more demanding moves straight after a meal. Aim for four to five days a week; add volume only when the next day feels comfortable.",
-  paletteNoteZh: "本頁色彩固定為黃／黑電影感，不隨平台每週底色輪替。全頁不使用粉紅色。",
-  paletteNoteEn: "This page keeps a fixed yellow-and-black cinematic palette and is not part of the weekly studio colour rotation. No pink is used.",
+  paletteNoteZh: "本頁採用深青底、柔焦色塊與 3D 彩色人物的固定視覺，不隨平台每週底色輪替。全頁不使用粉紅色。",
+  paletteNoteEn: "This page uses a fixed deep-teal, soft colour-field and 3D figure look, and is not part of the weekly studio colour rotation. No pink is used.",
   flows: [
     {
       id: "flow15",
