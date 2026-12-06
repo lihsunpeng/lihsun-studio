@@ -15,7 +15,7 @@ Dr. Lihsun PENG’s Interactive Design Platform
 - 石板路上的足跡 3D https://lihsunpeng.github.io/europe-footsteps-3d/?v=5
 - 海報構圖｜20 世紀初經典海報黃金比例示範 https://lihsunpeng.github.io/lihsun-studio/posters/?v=3（放在本倉庫 `posters/` 資料夾）
 - 文藝復興作品｜黃金比例分割 https://lihsunpeng.github.io/lihsun-studio/renaissance/?v=1（2026-12-06 加入，放在本倉庫 `renaissance/`：15 件繪畫與雕塑、網格與螺旋可翻轉、3D 導覽小人、色彩計劃［主架構布拉諾］、心智圖；底色與每週輪替沿用 `theme/rotate_theme.py`，新檔一律使用當週色票 hex）
-- 特赦卡 The Pardon Card https://lihsunpeng.github.io/lihsun-studio/pardon/?v=1（2026-12-06 加入，放在本倉庫 `pardon/`：諷刺動畫與立勛 AI GIF 同一頁、中英說明；底色沿用當週淺草綠 #B5D99C）
+- 特赦卡 The Pardon Card https://lihsunpeng.github.io/lihsun-studio/pardon/?v=1（2026-12-06 加入，放在本倉庫 `pardon/`：新作 10 秒短片、原作短片、第一／二／三版圖像同一頁，並有中英對照的作品理念、創作背景與特赦卡意義；底色沿用當週淺草綠 #B5D99C。尚未上線，待週五 17:00 再推送）
 
 ## 如何新增一個專案
 

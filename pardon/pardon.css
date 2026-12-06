@@ -135,17 +135,15 @@ h1 .en, .hero .en {
   font-weight: 800;
   color: var(--pink-2);
 }
-.block h2 span, .desc h2 + p {
-  font-weight: 500;
-}
-.block h2 span {
+.block h2 span, .desc h2 span {
   margin-left: 6px;
+  font-weight: 500;
   font-size: 0.78em;
   color: var(--muted);
   font-family: "Noto Sans", "Helvetica Neue", Arial, sans-serif;
 }
 
-.player {
+.player, .still {
   margin: 0 0 10px;
   border-radius: 18px;
   overflow: hidden;
@@ -153,11 +151,12 @@ h1 .en, .hero .en {
   box-shadow: var(--shadow);
   background: #111111;
 }
-.player video {
+.player video, .still img {
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 9;
   background: #111111;
+  object-fit: contain;
   vertical-align: middle;
 }
 
@@ -192,13 +191,18 @@ h1 .en, .hero .en {
   border-radius: 18px;
   box-shadow: var(--shadow);
 }
-.desc p {
+.bilingual {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 28px;
+}
+.bilingual p {
   margin: 0;
   font-size: clamp(14px, 2.5vw, 16px);
   line-height: 1.85;
   overflow-wrap: break-word;
 }
-.en-desc p, .en-desc h2 {
+.bilingual p[lang="en"] {
   font-family: "Noto Sans", "Helvetica Neue", Arial, "Noto Sans TC", sans-serif;
 }
 
@@ -223,6 +227,10 @@ footer {
 }
 .fbar .btn { pointer-events: auto; min-width: 160px; }
 
+@media (max-width: 700px) {
+  .bilingual { grid-template-columns: 1fr; gap: 10px; }
+}
+
 @media (max-width: 420px) and (max-height: 700px) {
   body { padding-top: calc(10px + var(--safe-t)); }
   h1 { font-size: 22px; }
@@ -239,6 +247,7 @@ footer {
 
 @media (prefers-reduced-motion: reduce) {
   .back, .btn { transition: none; }
+  video[autoplay] { /* keep controls; user can play manually */ }
 }
 
 [lang="en"], .foot-en { font-family: "Noto Sans", "Helvetica Neue", Arial, "Noto Sans TC", sans-serif; }
