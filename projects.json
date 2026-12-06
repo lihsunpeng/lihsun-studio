@@ -54,6 +54,11 @@
       "labelEn": "The Pardon Card"
     },
     {
+      "id": "daily9",
+      "labelZh": "每日健身",
+      "labelEn": "Daily Workout"
+    },
+    {
       "id": "soon",
       "labelZh": "即將推出",
       "labelEn": "Coming Soon"
@@ -168,6 +173,20 @@
       "thumb": "thumbs/pardon.jpg",
       "tags": [
         "pardon"
+      ],
+      "status": "live",
+      "year": 2026
+    },
+    {
+      "id": "daily9-moves",
+      "nameZh": "每日 9 個健身動作",
+      "nameEn": "Daily Nine Moves",
+      "summaryZh": "黃黑電影感跟練頁：9 個徒手動作串成一套流程，點開燈箱放大影片，中英對照說明。抬膝、深蹲、登山者與體前彎、嬰兒式等伸展，能夠促進腸道蠕動。",
+      "summaryEn": "A cinematic yellow-and-black follow-along: nine bodyweight moves as one flow, with a lightbox for enlarged video and bilingual notes. High knees, squats, mountain climbers, and stretches such as the forward fold and child’s pose can help promote intestinal motility.",
+      "url": "https://lihsunpeng.github.io/lihsun-studio/daily9/?v=1",
+      "thumb": "thumbs/daily9.jpg",
+      "tags": [
+        "daily9"
       ],
       "status": "live",
       "year": 2026

@@ -7,10 +7,11 @@ const TAG_LABEL = {
   poster: '海報構圖',
   renaissance: '文藝復興作品',
   pardon: '特赦卡',
+  daily9: '每日健身',
   soon: '即將推出'
 };
 
-const VERSION = '12w1';
+const VERSION = '13w1';
 let data = null;
 let active = 'all';
 

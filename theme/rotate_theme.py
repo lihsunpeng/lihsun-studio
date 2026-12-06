@@ -19,7 +19,7 @@ def files(root):
     for x in ('main.js','kirby.js'):
         if os.path.exists(root+'/'+x) and not root.endswith('tai_repo') and not root.endswith('studio_repo') and (x!='kirby.js' or 'office' in root) and not ('footsteps' in root and False): yield root+'/'+x
     for dp,dn,fn in os.walk(root):
-        dn[:]=[d for d in dn if d not in('.git','old','three','node_modules','thumbs','img','mm','motion')]
+        dn[:]=[d for d in dn if d not in('.git','old','three','node_modules','thumbs','img','mm','motion','daily9','video')]
         rel=os.path.relpath(dp,root)
         for f in fn:
             p=os.path.join(dp,f)
