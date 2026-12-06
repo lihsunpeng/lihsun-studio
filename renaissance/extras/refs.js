@@ -28,7 +28,7 @@ window.XREFS = {
       where: '阿爾巴尼亞・地拉那 Tirana, Albania', when: '2000 年代初 early 2000s', who: '時任市長、畫家 Edi Rama',
       palette: ['#F28C28', '#7A3E9D', '#2A9D8F', '#E63946', '#F4D35E'],
       why: '把灰暗的共產時期公寓立面漆上大膽色塊與幾何圖形，低成本快速改變城市氣氛與市民的歸屬感（BBC 稱他是「把色彩帶回阿爾巴尼亞的市長」）。',
-      lesson: '色彩是最便宜、最快的「改造」工具；但要誠實面對：外觀之外的問題仍要解決。',
+      lesson: '色彩是最便宜、最快的「改造」工具；但別忘了：外觀之外的問題仍要另外處理。',
       src: [
         { t: 'Wikipedia: Tirana（Rama 主導立面上色）', u: 'https://en.wikipedia.org/wiki/Tirana' },
         { t: 'Wikipedia: Edi Rama', u: 'https://en.wikipedia.org/wiki/Edi_Rama' }

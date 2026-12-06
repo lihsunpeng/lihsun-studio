@@ -26,4 +26,4 @@
 - `extras/mm/method*.webp`：以蒙娜麗莎（公有領域）加上本站自繪的黃金網格與螺旋製作的示意圖。
 - `thumbs/renaissance.jpg`（平台卡片縮圖）：蒙娜麗莎、維納斯的誕生、雅典學院（公有領域）與大衛像（Jörg Bittner Unna，CC BY 3.0）裁切拼貼，加自繪螺旋線。
 - 座標、分析文字為本站自行目測與撰寫（±1–2%），不是各博物館或作者的說法。
-- 製作流程見 SOP：`/workspace/sop/SOP_文藝復興黃金比例分割網站製作流程.pdf`。
+- 製作流程見 SOP：`/workspace/sop/SOP_文藝復興黃金比例分割網站製作流程_v2.pdf（局部印證版；另保留 _v1.pdf）`。

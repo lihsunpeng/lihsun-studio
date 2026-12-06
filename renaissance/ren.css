@@ -91,9 +91,6 @@ button{font-family:inherit}
 .fit th,.fit td{border-bottom:1px solid var(--line);padding:5px 4px;text-align:left;vertical-align:top}
 .fit th{color:var(--muted);font-weight:700}
 .fit .n{display:inline-block;min-width:20px;height:20px;border-radius:10px;background:#00b7ff;color:#04202b;font:800 12px/20px "Noto Sans",sans-serif;text-align:center;padding:0 5px}
-.ok{color:#0a7f3f;font-weight:800}.mid{color:#b86a00;font-weight:800}.bad{color:#c4281f;font-weight:800}
-.honest{background:var(--cream);border:2px dashed var(--orange);border-radius:14px;padding:10px 12px}
-.honest h3{color:#a24a10}
 .src{font-size:12.5px;background:#fff9f2;border:1px solid var(--line);border-radius:12px;padding:10px 12px;overflow-wrap:anywhere}
 .src b{color:var(--c2)}
 .src a{color:#9C1C0A}
@@ -189,15 +186,61 @@ button{font-family:inherit}
 .gtbl a.nm img{width:40px;height:40px;border-radius:8px;object-fit:cover;border:1.5px solid var(--line);flex:none}
 .gtbl .bar{display:block;height:9px;border-radius:5px;background:var(--line);position:relative;min-width:60px}
 .gtbl .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--c2)}
-.vd{font-weight:800;white-space:nowrap}
-.vd.v1{color:#0a7f3f}.vd.v2{color:#b86a00}.vd.v3{color:#c4281f}
 .gwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.gsum{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
-.gsum span{background:var(--cream);border:1.5px solid var(--line);border-radius:999px;padding:3px 12px;font-size:12.5px;font-weight:700}
 .pnav.filters{margin-bottom:4px}
 .chip.fchip[aria-pressed=true]{background:var(--c2);color:#fff;border-color:transparent}
 .poster[hidden]{display:none}
+
+.tag.cnt{background:#fff;color:var(--c3);border:1.5px solid var(--c2)}
+.tag.cnt .en{font-weight:500}
+.gtbl .cnt{white-space:nowrap}.gtbl .cnt b{font-size:16px;color:var(--c3)}
+.method-note{margin-top:10px;background:var(--cream);border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px}
+
+/* 對得上的部位表 */
+.fit.parts{font-size:13px;table-layout:fixed}
+.fit.parts th{background:var(--cream);padding:6px 8px;font-size:12.5px}
+.fit.parts th:nth-child(1){width:27%}.fit.parts th:nth-child(2){width:28%}.fit.parts th:nth-child(3){width:12%}
+.fit.parts td{padding:8px;overflow-wrap:anywhere}
+.fit.parts .en{display:block;color:var(--muted);font-size:11.5px}
+.fit.parts .n{float:left;margin-right:8px}
+.fit.parts .pn{display:block;overflow:hidden}
+.fit.parts .gt{display:block;font-size:11px;font-weight:700;color:var(--c2)}
+.fit.parts .gt .en{display:inline;font-size:10.5px;font-weight:500}
+.fit.parts .dv{color:var(--c3);font-size:14px}
+.fit.parts tbody tr:nth-child(even){background:var(--cream)}
+.partsec{margin-top:14px}
+
+/* 局部放大圖 */
+.zfigs{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.zfigs.n1{max-width:760px}
+.zfigs.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.zfig{margin:0;min-width:0;cursor:zoom-in;border:1.5px solid var(--line);border-radius:12px;padding:6px;background:#fff}
+.zfig:hover{border-color:var(--c1)}
+.zfig:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.zfig figcaption{font-size:12.5px;padding:6px 2px 0}
+.zfig figcaption small{color:var(--muted);font-size:11.5px}
+.stage.crop{container-type:normal}
+.stage.crop .cin{position:absolute}
+.zscroll .stage.crop{max-width:none}
+#list .cols{margin-top:14px}
+.cols .sec:first-child{margin-top:0}
+
 @media (max-width:640px){
-  .gtbl .hide-s{display:none}
   .poster{border-left-width:8px}
+  .gtbl .hide-s{display:none}
+  .gtbl thead{display:none}
+  .gtbl,.gtbl tbody,.gtbl tr,.gtbl td{display:block;width:100%}
+  .gtbl tr{position:relative;padding:8px 0;border-bottom:1px solid var(--line)}
+  .gtbl td{border:0;padding:2px 0;font-size:13px}
+  .gtbl td.cnt{position:absolute;right:0;top:12px;width:auto}
+  .gtbl a.nm{padding-right:64px}
+  .zfigs.n2{grid-template-columns:minmax(0,1fr)}
+  .fit.parts{table-layout:auto}
+  .fit.parts thead{display:none}
+  .fit.parts,.fit.parts tbody,.fit.parts tr,.fit.parts td{display:block;width:100%}
+  .fit.parts tr{border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;margin:0 0 8px;background:var(--cream)!important}
+  .fit.parts td{border:0;padding:3px 0}
+  .fit.parts td::before{content:attr(data-l);display:block;font-size:11px;font-weight:700;color:var(--muted)}
+  .fit.parts td:first-child::before{display:none}
+  .fit.parts td:first-child{font-size:14px}
 }

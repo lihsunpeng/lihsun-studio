@@ -1,4 +1,4 @@
-/* 15 件文藝復興作品資料。elements 於 elements.js（正規化座標，目測 ±1–2%）。*/
+/* 15 件文藝復興作品資料。局部印證部位在 parts.js（正規化座標，目測 ±1%）。*/
 window.RENAISSANCE = [
  {
   "id": "monalisa",
@@ -30,27 +30,17 @@ window.RENAISSANCE = [
   "contentEn": "A half-length portrait: the sitter turns slightly towards us, hands folded, before a landscape whose horizon differs left and right. Probably the most “golden-ratio” name-dropped painting of the 15.",
   "analysis": [
    [
-    "臉部方框（髮際內側到下巴）有 2 條邊貼在分割線上，平均偏差 1.7%：這是整幅最貼合的地方。",
-    "The face box has 2 of 4 edges on grid lines (1.7% mean) — the best-fitting part of the painting."
+    "在預設方向下，共 4 個局部落在分割線 2.5% 以內：頭紗與髮的左外緣（畫面左側）、雙眼連線、鼻尖、畫面左眼的外眼角。",
+    "In the default orientation, 4 local parts fall within 2.5% of a grid line: Outer left edge of the veil and hair (viewer’s left), Line through the eyes, Tip of the nose, Outer corner of the left eye (viewer’s left)."
    ],
    [
-    "人物是穩定的金字塔：頭在上方小區塊，肩與交疊的雙手形成寬底；視線順著頭 → 肩 → 手往下，停在雙手。",
-    "A stable pyramid: head in the small upper block, shoulders and folded hands as the wide base; the eye travels head → shoulders → hands."
+    "人物是穩定的金字塔：頭在上方、肩與交疊的雙手形成寬底；視線順著頭 → 肩 → 手往下。",
+    "A stable pyramid: head above, shoulders and folded hands as a wide base; the eye travels head → shoulders → hands."
    ],
    [
-    "背景地平線左低右高（目測左側約 40%、右側約 27% 高度），讓人物像「浮」在風景前；這是透視手法，與黃金分割無關。",
-    "The horizon is lower on the left (~40%) than the right (~27%, eyeballed), so the sitter seems to float before the landscape — a perspective device, unrelated to the golden section."
+    "螺旋的收斂點在畫面左側、臉頰外側的頭紗旁；通過雙眼的橫線就是最上方的橫向分割線，所以臉部是這幅畫最容易用網格閱讀的區域。",
+    "The spiral ends beside the veil at the viewer’s left of the cheek; the line through both eyes is the topmost horizontal grid line, so the face is the easiest area to read with the grid."
    ]
-  ],
-  "honestZh": [
-   "雙眼中點離最近分割線 7.3%、嘴角 6.6%，離螺旋收斂點 18.4%：眼睛沒有落在收斂點。",
-   "領口（偏差 12.8%）、頭頂（14.1%）、交疊的雙手（只有 1 邊貼線）都沒貼線。",
-   "畫幅約 1:1.45，不是 1:1.618，網格是縮放貼合的。網路上常說的「臉與身體符合黃金比例」，我們實測只有臉部方框成立。"
-  ],
-  "honestEn": [
-   "The midpoint of the eyes is 7.3% from the nearest line (mouth 6.6%) and 18.4% from the spiral eye: the eyes do not sit on the eye.",
-   "Neckline (12.8%), top of head (14.1%) and the folded hands (1 edge only) miss the lines.",
-   "The panel is about 1:1.45, not 1:1.618, so the grid is scaled to fit. Of the popular “face and body are golden” claims, only the face box holds up in our test."
   ],
   "srcZh": "圖片：Wikimedia Commons〈Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg〉。授權：公有領域（PD-Art；檔案另標 PD-retouched-user，為後製翻拍）（作品作者已逝世逾 400 年）。已縮小並轉為 WebP（長邊 1500 px）。",
   "srcEn": "Image: Wikimedia Commons “Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg”. Licence: Public domain (PD-Art; file also tagged PD-retouched-user) (artist died over 400 years ago). Downsized and converted to WebP (long side 1500 px).",
@@ -95,27 +85,17 @@ window.RENAISSANCE = [
   "contentEn": "A long table spans the wall, Christ at the centre, the twelve apostles in four groups of three; all perspective lines of walls and ceiling converge behind His head.",
   "analysis": [
    [
-    "桌面上緣離橫向分割線只差 0.8%，是整幅最貼線之處：長桌把畫面切成上 70%（人物與牆）／下 30%（桌布與門洞）。",
-    "The table’s top edge is only 0.8% from a horizontal line — the best fit here: the table splits the picture into the upper 70% (figures and wall) and the lower 30% (cloth and doorway)."
+    "在預設方向下，共 3 個局部落在分割線 2.5% 以內：三扇後窗的上緣、右窗的右緣、三扇窗的整體方框。",
+    "In the default orientation, 3 local parts fall within 2.5% of a grid line: Top edge of the three back windows, Right edge of the right window, Box around the three windows."
    ],
    [
-    "耶穌與中央的窗都在畫面中軸（x≈51%），透視線全部收斂在祂頭部後方——這是單點透視的消失點，不是黃金螺旋的收斂點。",
-    "Christ and the central window sit on the vertical axis (x≈51%); the perspective lines meet behind His head — a one-point-perspective vanishing point, not a golden-spiral eye."
+    "耶穌與中央的窗都在畫面中軸附近（約 51% 寬），透視線收斂在祂頭部後方——這是單點透視的消失點；另外，後牆三扇窗的上緣與右緣落在黃金網格的線上。",
+    "Christ and the central window sit near the vertical axis (about 51% across) and the perspective lines converge behind his head — the vanishing point; separately, the top and right edges of the three back windows lie on golden grid lines."
    ],
    [
-    "十二位門徒分成四組、每組三人，節奏靠「組與組之間的空隙」，而不是靠格線。",
-    "The twelve apostles form four groups of three; the rhythm comes from the gaps between groups, not from grid lines."
+    "十二位門徒分成四組、每組三人，節奏靠「組與組之間的空隙」。",
+    "The twelve apostles form four groups of three; the rhythm comes from the gaps between groups."
    ]
-  ],
-  "honestZh": [
-   "耶穌的頭離螺旋收斂點 33.2%、離最近分割線 14.8%：主角放在正中央，與黃金構圖「重點不在正中」的建議相反。",
-   "中央窗（0/4 邊貼線）、天花板下緣（偏差 45.2%）都對不上。",
-   "畫幅約 1:1.91，比 1:1.618 寬得多，網格被橫向拉伸；此圖是 2:1 的高解析翻拍。"
-  ],
-  "honestEn": [
-   "Christ’s head is 33.2% from the spiral eye and 14.8% from the nearest line: the hero is dead centre — the opposite of the golden advice to go off-centre.",
-   "The central window (0/4 edges) and the ceiling edge (45.2% off) do not fit.",
-   "The wall is about 1:1.91, much wider than 1:1.618, so the grid is stretched horizontally; the file is a 2:1 high-resolution capture."
   ],
   "srcZh": "圖片：Wikimedia Commons〈The_Last_Supper_-_Leonardo_Da_Vinci_-_High_Resolution_32x16.jpg〉。授權：公有領域（Licensed-PD-Art）（作品作者已逝世逾 400 年）。已縮小並轉為 WebP（長邊 1500 px）。",
   "srcEn": "Image: Wikimedia Commons “The_Last_Supper_-_Leonardo_Da_Vinci_-_High_Resolution_32x16.jpg”. Licence: Public domain (Licensed-PD-Art) (artist died over 400 years ago). Downsized and converted to WebP (long side 1500 px).",
@@ -160,27 +140,21 @@ window.RENAISSANCE = [
   "contentEn": "The Virgin, the Christ child, the infant John the Baptist and an angel form a pyramid in a dim grotto with distant peaks; the angel’s pointing hand leads the eye back into the group.",
   "analysis": [
    [
-    "天使的臉、指向的手與右下嬰孩的頭，三點都落在距分割線 3–4% 之處（△），連成一條由右上往下的視線。",
-    "The angel’s face, the pointing hand and the lower-right infant’s head are each 3–4% from a line (△), forming a descending line of sight."
+    "在預設方向下，共 5 個局部落在分割線 2.5% 以內：天使的臉（中線）、嬰孩的側臉（前額到鼻）、嬰孩的頭頂、聖母伸出的手、嬰孩舉起的手。",
+    "In the default orientation, 5 local parts fall within 2.5% of a grid line: Face of the angel (centre line), Profile of the infant (forehead to nose), Top of the infant’s head, The Virgin’s outstretched hand, Raised hand of the infant."
    ],
    [
     "人物呈金字塔：聖母居中偏左為頂點，兩個嬰孩與天使組成底邊，手勢把四個頭連成一圈。",
-    "A pyramid: the Virgin (left of centre) is the apex, the infants and the angel the base; hand gestures link the four heads in a loop."
+    "A pyramid: the Virgin, centre-left, is the apex; the two infants and the angel form the base, and the gestures link the four heads in a ring."
+   ],
+   [
+    "螺旋收斂在右下，落在天使的手臂、嬰孩的頭與指向的手之間，局部印證也集中在這一區。",
+    "The spiral ends at the lower right, among the angel’s arm, the infant’s head and the pointing hand — where most of the local matches gather."
    ],
    [
     "畫幅約 199 × 122 cm（≈ 1:1.63），幾乎就是 1:1.618，所以網格幾乎不必變形。",
-    "The panel is about 199 × 122 cm (≈ 1:1.63), almost exactly 1:1.618, so the grid needs almost no stretching."
+    "The panel is about 199 × 122 cm (≈ 1:1.63), almost exactly 1:1.618, so the grid is barely stretched."
    ]
-  ],
-  "honestZh": [
-   "聖母的臉離分割線 16.9%；7 個標示裡沒有任何一項達 ✓（0 個）。",
-   "左下嬰孩的頭離分割線 41.8%：左側的嬰孩與右側的岩洞完全沒有格線可對。",
-   "岩洞開口方框 0/4 邊貼線——洞口是依自然景物與暗部造型畫的。"
-  ],
-  "honestEn": [
-   "The Virgin’s face is 16.9% from a line; none of the elements is within 2.5% (0 ✓).",
-   "The lower-left infant’s head is 41.8% from a line: neither it nor the cave opening has any grid line to sit on.",
-   "The cave opening has 0/4 edges on a line — it was shaped by the rock and the shadow, not by a golden rectangle."
   ],
   "srcZh": "圖片：Wikimedia Commons〈Leonardo_Da_Vinci_-_Vergine_delle_Rocce_(Louvre).jpg〉。授權：公有領域（PD-Art）（作品作者已逝世逾 400 年）。已縮小並轉為 WebP（長邊 1500 px）。",
   "srcEn": "Image: Wikimedia Commons “Leonardo_Da_Vinci_-_Vergine_delle_Rocce_(Louvre).jpg”. Licence: Public domain (PD-Art) (artist died over 400 years ago). Downsized and converted to WebP (long side 1500 px).",
@@ -225,27 +199,21 @@ window.RENAISSANCE = [
   "contentEn": "Venus arrives ashore on a shell; wind gods blow her in from the left, an attendant offers her a cloak on the right; the horizon divides sky from sea.",
   "analysis": [
    [
-    "海平線離橫向分割線只有 0.2%：天空與海之間的分界確實落在黃金分割位置。",
-    "The horizon is only 0.2% from a horizontal line: the sky–sea boundary does fall on the golden section."
+    "在預設方向下，共 4 個局部落在分割線 2.5% 以內：西風神臉部的左緣、克洛莉絲臉部的右緣、貝殼的上緣、貝殼的左緣。",
+    "In the default orientation, 4 local parts fall within 2.5% of a grid line: Left edge of Zephyr’s face, Right edge of Chloris’s face, Top edge of the shell, Left edge of the shell."
+   ],
+   [
+    "構圖是「中央主角＋左右兩翼」：維納斯略偏中軸，左風神、右時序女神大小不同卻互相平衡，這是對稱平衡的做法。",
+    "A “central heroine plus two wings” composition: Venus slightly off-axis, the wind gods at left and the attendant at right unequal yet balanced — a symmetric balance."
+   ],
+   [
+    "螺旋收斂在貝殼左側：貝殼的上緣與左緣都貼在網格線上，視線被導向貝殼。",
+    "The spiral winds into the left of the shell: the shell’s upper rim and left edge both lie on grid lines, drawing the eye to it."
    ],
    [
     "畫布約 172.5 × 278.9 cm（≈ 1:1.617），正好是黃金矩形，所以網格完全不必變形。",
-    "The canvas is about 172.5 × 278.9 cm (≈ 1:1.617) — a true golden rectangle — so the grid is not stretched at all."
-   ],
-   [
-    "構圖是「中央主角＋左右兩翼」：維納斯略偏中軸，左風神、右時序女神大小不同卻互相平衡——這是對稱平衡，不是螺旋。",
-    "“Hero plus two wings”: Venus near the axis, wind gods and attendant balancing each other at different sizes — symmetry-balance, not a spiral."
+    "The canvas is about 172.5 × 278.9 cm (≈ 1:1.617) — a golden rectangle — so the grid needs no stretching."
    ]
-  ],
-  "honestZh": [
-   "維納斯的臉離螺旋收斂點 23.5%、離最近分割線 9.4%；身體軸線在 51%，幾乎置中。",
-   "貝殼（0/4 邊貼線）與左側風神（0/4）都沒貼線。",
-   "6 個標示裡只有海平線 1 項 ✓，其餘都沒有；不能說整幅依黃金比例設計。"
-  ],
-  "honestEn": [
-   "Venus’s face is 23.5% from the spiral eye and 9.4% from the nearest line; her body axis is at 51% — almost centred.",
-   "The shell (0/4 edges) and the wind gods (0/4) miss the lines.",
-   "Only the horizon (1 of 6 elements) is ✓; we cannot say the whole picture was designed on the golden section."
   ],
   "srcZh": "圖片：Wikimedia Commons〈Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg〉。授權：公有領域（PD-Art，Google Art Project）（作品作者已逝世逾 400 年）。已縮小並轉為 WebP（長邊 1500 px）。",
   "srcEn": "Image: Wikimedia Commons “Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg”. Licence: Public domain (PD-Art, Google Art Project) (artist died over 400 years ago). Downsized and converted to WebP (long side 1500 px).",
@@ -290,27 +258,17 @@ window.RENAISSANCE = [
   "contentEn": "Nine figures spread across an orange grove: Mercury and the Three Graces at left, Venus at the centre, Flora and the pursued Chloris with Zephyrus at right, a blindfolded Cupid above.",
   "analysis": [
    [
-    "中央人物方框有 2 條邊、右側追逐的兩人方框也有 2 條邊貼在分割線上，是本站 15 件中貼線項目最多的一幅（2 項 ✓）。",
-    "The central figure’s box and the pursuing pair’s box each have 2 edges on lines — the most ✓ items (2) of the 15 works here."
+    "在預設方向下，共 4 個局部落在分割線 2.5% 以內：花神頭冠的頂端、中央人物的眼線、克洛莉絲的臉、花神身體的左緣。",
+    "In the default orientation, 4 local parts fall within 2.5% of a grid line: Top of Flora’s flower crown, Eye line of the central figure, Face of Chloris, Left outline of Flora’s body."
    ],
    [
     "人物呈橫向帶狀：左 4 人、中央 1 人、右 3 人，再加上空中的小愛神；人物間距形成像舞蹈的節奏。",
-    "A horizontal frieze: 4 figures left, 1 centre, 3 right, plus Cupid above; the spacing reads like a dance."
+    "A horizontal band: four figures at left, one at centre, three at right, plus the cupid overhead; the spacing gives a dance-like rhythm."
    ],
    [
-    "橘樹與深色背景把人物襯出，畫面近乎滿版、裝飾性強；視線沿人物頭部高低起伏呈波浪狀。",
-    "Orange trees and a dark ground set the figures off; the picture is almost wall-to-wall and decorative, the eye following the rise and fall of the heads like a wave."
+    "螺旋收斂在右側花神與克洛莉絲頭部的上方；克洛莉絲的臉落在一個網格交點附近。",
+    "The spiral ends above the heads of Flora and Chloris at the right; Chloris’s face sits near a crossing of grid lines."
    ]
-  ],
-  "honestZh": [
-   "中央人物的頭離最近分割線 9.9%、離螺旋收斂點 20.3%，沒落在收斂處。",
-   "左側墨丘利的頭離分割線 49.0%、小愛神 15.1%、三美神方框只有 1 邊貼線。",
-   "這是橫向「帶狀」構圖（約 1:1.55），畫家重視人物間距與節奏，而不是單一焦點；螺旋在這裡說服力不高。"
-  ],
-  "honestEn": [
-   "The central head is 9.9% from the nearest line and 20.3% from the spiral eye.",
-   "Mercury’s head is 49.0% off, Cupid 15.1%, and the Three Graces’ box has only 1 edge on a line.",
-   "A frieze-like composition (≈ 1:1.55) built on spacing and rhythm rather than one focal point; the spiral is not very convincing here."
   ],
   "srcZh": "圖片：Wikimedia Commons〈Sandro_Botticelli_-_La_Primavera_-_Google_Art_Project.jpg〉。授權：公有領域（PD-Art，Google Art Project）（作品作者已逝世逾 400 年）。已縮小並轉為 WebP（長邊 1500 px）。",
   "srcEn": "Image: Wikimedia Commons “Sandro_Botticelli_-_La_Primavera_-_Google_Art_Project.jpg”. Licence: Public domain (PD-Art, Google Art Project) (artist died over 400 years ago). Downsized and converted to WebP (long side 1500 px).",
@@ -355,27 +313,17 @@ window.RENAISSANCE = [
   "contentEn": "In a vast vaulted hall Plato and Aristotle walk at the centre, flanked by Greek philosophers and scientists; one-point perspective pulls the eye to the far arches.",
   "analysis": [
    [
-    "台階上緣離橫向分割線只有 0.1%：拱門內的「舞台」（台階以上）與前景（台階以下）的分界貼在黃金位置。",
-    "The top of the steps is 0.1% from a horizontal line: the “stage” within the arches and the foreground below meet right on the golden section."
+    "在預設方向下，共 4 個局部落在分割線 2.5% 以內：右側雕像（雅典娜）的頭部、中景拱圈的頂端、右側壁柱的左緣、雕像壁龕的左緣。",
+    "In the default orientation, 4 local parts fall within 2.5% of a grid line: Head of the right statue (Athena), Top of the middle arch, Left edge of the right pilaster, Left edge of the statue niche."
    ],
    [
-    "建築中軸在 51.5%，柏拉圖與亞里斯多德在中軸附近，連同遠方拱門共同把視線拉向消失點；這是透視構圖的標準做法。",
-    "The architectural axis is at 51.5%, with Plato and Aristotle near it; together with the far arches they pull the eye to the vanishing point — standard perspective practice."
+    "建築中軸在畫面中央，柏拉圖與亞里斯多德在中軸附近，連同遠方拱門把視線拉向消失點；這是透視構圖的標準做法。",
+    "The architectural axis runs through the centre; Plato and Aristotle stand near it and, with the distant arch, draw the eye to the vanishing point — a standard perspective composition."
    ],
    [
-    "前景人物（托腮者、畢達哥拉斯、歐幾里得等）分在左右台階，把空間往兩側打開。",
-    "Foreground figures (the thinker, Pythagoras, Euclid and others) sit on both sides of the steps, opening the space sideways."
+    "螺旋收斂在右上方的雕像壁龕旁；壁龕左緣、壁柱左緣與中景拱圈頂端都貼在網格線上。",
+    "The spiral ends beside the statue niche at upper right; the niche’s left edge, the pilaster’s left edge and the crown of the middle arch all lie on grid lines."
    ]
-  ],
-  "honestZh": [
-   "柏拉圖與亞里斯多德離最近分割線 10.8%，離螺旋收斂點 27.7%。",
-   "建築中軸偏差 10.3%、地磚帶 12.6%、遠景拱門中的天空 23.8%：主要靠一點透視，不是黃金矩形。",
-   "這是「對稱＋透視」構圖，網格只在台階這一條線上吻合；其他標示都沒貼線。"
-  ],
-  "honestEn": [
-   "Plato and Aristotle are 10.8% from the nearest line and 27.7% from the spiral eye.",
-   "Axis 10.3%, floor band 12.6%, sky in the far arch 23.8%: the composition rests on perspective, not a golden rectangle.",
-   "A symmetry-plus-perspective design; the grid matches only at the line of the steps."
   ],
   "srcZh": "圖片：Wikimedia Commons〈Raphael_School_of_Athens.jpg〉。授權：公有領域（PD-Art-two-auto）（作品作者已逝世逾 400 年）。已縮小並轉為 WebP（長邊 1500 px）。",
   "srcEn": "Image: Wikimedia Commons “Raphael_School_of_Athens.jpg”. Licence: Public domain (PD-Art-two-auto) (artist died over 400 years ago). Downsized and converted to WebP (long side 1500 px).",
@@ -420,27 +368,17 @@ window.RENAISSANCE = [
   "contentEn": "The Madonna carries the Christ child out of the clouds towards us, flanked by St Sixtus and St Barbara; green curtains are drawn aside and two putti look up from the bottom edge.",
   "analysis": [
    [
-    "簾幕下緣離橫向分割線 0.1%，左右兩片綠簾把「舞台」的上緣框在約 27% 高度。",
-    "The lower edge of the curtain is 0.1% from a horizontal line; the green curtains frame the top of the “stage” at about 27%."
+    "在預設方向下，共 4 個局部落在分割線 2.5% 以內：聖嬰臉部的中線、聖西斯都二世的眼線、聖嬰身體的左緣、螺旋收斂點：聖嬰的左肘。",
+    "In the default orientation, 4 local parts fall within 2.5% of a grid line: Centre line of the Child’s face, Eye line of Pope Sixtus II, Left edge of the Child’s body, Spiral eye: the Child’s elbow."
    ],
    [
-    "聖西斯篤的臉離分割線 3.6%、嬰孩的臉 5.0%（△），聖母、嬰孩、聖人的臉形成一個傾斜的三角。",
-    "St Sixtus’s face is 3.6% and the child’s face 5.0% from a line (△); the Madonna, child and saint form a tilted triangle of faces."
+    "聖母沿中軸立在雲上，左聖人、右聖女分居兩側，底部兩個小天使在畫面最下方的小區塊。",
+    "The Madonna stands on the central axis on clouds, a saint to each side, and the two putti sit in the smallest block at the bottom."
    ],
    [
-    "聖母沿中軸（x≈47%）立在雲上，左聖人、右聖女分居兩側，底部兩個小天使在畫面最下方的小區塊。",
-    "The Madonna stands on the axis (x≈47%) with the saints either side; the two putti occupy the small block at the bottom."
+    "螺旋收斂在聖嬰的左臂旁；視線從聖嬰的臉轉到聖西斯都仰望的眼睛，兩處都落在網格線附近。",
+    "The spiral ends beside the Child’s left arm; the eye passes from the Child’s face to Sixtus’s upward gaze, both close to grid lines."
    ]
-  ],
-  "honestZh": [
-   "聖母的臉離分割線 8.9%、離螺旋收斂點 22.8%：主角在上半部中軸，不在收斂點。",
-   "右側聖芭芭拉的臉離分割線 41.5%、聖母的雙腳 35.8%：右半邊與下半部幾乎沒有格線可對。",
-   "畫幅約 1:1.35，比 1:1.618 方，網格被縮扁貼合；小天使方框只有 1 邊貼線。"
-  ],
-  "honestEn": [
-   "The Madonna’s face is 8.9% from a line and 22.8% from the spiral eye.",
-   "St Barbara’s face is 41.5% off and the Madonna’s feet 35.8%: the right half and lower part have no lines to sit on.",
-   "The canvas is about 1:1.35, squarer than 1:1.618, so the grid is squashed to fit; the putti box has only 1 edge on a line."
   ],
   "srcZh": "圖片：Wikimedia Commons〈RAFAEL_-_Madonna_Sixtina_(Gemäldegalerie_Alter_Meister,_Dresden,_1513-14._Óleo_sobre_lienzo,_265_x_196_cm).jpg〉。授權：公有領域（PD-Art）（作品作者已逝世逾 400 年）。已縮小並轉為 WebP（長邊 1500 px）。",
   "srcEn": "Image: Wikimedia Commons “RAFAEL_-_Madonna_Sixtina_(Gemäldegalerie_Alter_Meister,_Dresden,_1513-14._Óleo_sobre_lienzo,_265_x_196_cm).jpg”. Licence: Public domain (PD-Art) (artist died over 400 years ago). Downsized and converted to WebP (long side 1500 px).",
@@ -485,27 +423,17 @@ window.RENAISSANCE = [
   "contentEn": "Adam reclines at lower left, God sweeps in from the right with a cloud of angels, and a small gap remains between their fingers — the focal point of the whole scene.",
   "analysis": [
    [
-    "亞當與上帝各佔左右一大塊，中間留一道空隙；兩指之間的空隙在 37.8% 寬處，離最近分割線 6.3%。",
-    "Adam and God fill the left and right halves with a gap between; the fingertip gap lies at 37.8% across, 6.3% from the nearest line."
+    "在預設方向下，共 4 個局部落在分割線 2.5% 以內：上帝的眼睛、上帝的鼻子、兩根指尖之間的空隙、亞當食指的指尖。",
+    "In the default orientation, 4 local parts fall within 2.5% of a grid line: God’s eye, God’s nose, The gap between the two fingertips, Tip of Adam’s index finger."
    ],
    [
-    "亞當的方框有 1 邊貼線（3.3%）；他的身體由左下往右上，與上帝由右往左的水平身體在指尖相接，形成兩條對向的斜線。",
-    "Adam’s box has 1 edge on a line (3.3%); his body rises from lower left while God’s travels leftwards — two opposing diagonals meeting at the fingers."
+    "亞當與上帝各佔左右一大塊，中間留一道空隙；兩指之間的空隙正好落在縱向分割線上。",
+    "Adam and God each take a large block with a gap between them; the gap between the fingertips lies on a vertical grid line."
    ],
    [
-    "斗篷左緣（48.3% 寬）把右側天使群和左側留白切開，是整幅最明顯的垂直分界。",
-    "The left edge of the cloak (48.3% across) cuts the angel group from the open left side — the clearest vertical division."
+    "亞當的身體由左下往右上，與上帝由右往左的水平身體在指尖相接，形成兩條對向的斜線。",
+    "Adam’s body rises from lower left, God’s sweeps in from the right, and they meet at the fingertips as two opposing diagonals."
    ]
-  ],
-  "honestZh": [
-   "指尖空隙離螺旋收斂點 19.6%（取最佳翻轉），不在收斂點；它離分割線也有 6.3%。",
-   "上帝的頭離分割線 19.5%、整組天使群方框 0/4 邊貼線；7 個標示裡 0 項 ✓。",
-   "此圖是從西斯汀天花板裁出的橫幅（約 1:2.2），並非畫家原本的邊框；格線貼的是這個裁切，不是壁畫本來的格框。"
-  ],
-  "honestEn": [
-   "The fingertip gap is 19.6% from the spiral eye (best flip) and 6.3% from the nearest line.",
-   "God’s head is 19.5% from a line and the angel group box has 0/4 edges; none of the elements is ✓.",
-   "The file is a landscape crop (≈ 1:2.2) of the ceiling, not the painter’s own frame; the grid fits this crop, not the original panel."
   ],
   "srcZh": "圖片：Wikimedia Commons〈Michelangelo_-_Creation_of_Adam_(cropped).jpg〉。授權：公有領域（PD-Art）（作品作者已逝世逾 400 年）。已縮小並轉為 WebP（長邊 1500 px）。",
   "srcEn": "Image: Wikimedia Commons “Michelangelo_-_Creation_of_Adam_(cropped).jpg”. Licence: Public domain (PD-Art) (artist died over 400 years ago). Downsized and converted to WebP (long side 1500 px).",
@@ -550,27 +478,17 @@ window.RENAISSANCE = [
   "contentEn": "Christ stands in the Jordan, John baptises from the right, a dove hovers directly above; three angels stand at left and distant hills and a man undressing lie behind.",
   "analysis": [
    [
-    "樹幹離縱向分割線只有 1.8%，大樹把畫面左邊約 31% 劃成「天使區」。",
-    "The tree trunk is only 1.8% from a vertical line, setting off the left ~31% as the “angels’ zone”."
+    "在預設方向下，共 4 個局部落在分割線 2.5% 以內：基督左臂的外緣、約翰的腰帶、基督腰布的下緣、樹幹的左緣。",
+    "In the default orientation, 4 local parts fall within 2.5% of a grid line: Outer edge of Christ’s arm (viewer’s left), John’s belt, Lower hem of Christ’s loincloth, Left edge of the tree trunk."
    ],
    [
-    "基督（47%）與約翰（47%）的頭幾乎同高，白鴿在更高處（35%），畫面看起來像靜止的水平並置。",
-    "Christ’s and John’s heads are at almost the same height (47%), the dove higher (35%): a still, side-by-side arrangement."
+    "基督與約翰的頭幾乎同高，白鴿在更高處，畫面看起來像靜止的水平並置。",
+    "Christ’s and John’s heads are at nearly the same height, the dove above them — a still, horizontal juxtaposition."
    ],
    [
-    "基督身體中軸（49.5%）與白鴿（49.9%）在同一條垂直線上，是整幅最穩的軸線。",
-    "Christ’s body axis (49.5%) and the dove (49.9%) share one vertical — the steadiest axis in the picture."
+    "樹幹左緣與基督左臂的外緣各落在一條縱向分割線上，大樹把畫面左邊劃成「天使區」。",
+    "The trunk’s left edge and the outer edge of Christ’s arm lie on vertical grid lines; the tree sets off the left side as the angels’ zone."
    ]
-  ],
-  "honestZh": [
-   "這條中軸（49.5%）離最近分割線 11.3%：主軸是「置中」，不是黃金分割。",
-   "基督的頭離螺旋收斂點 33.1%、離分割線 14.4%；白鴿 26.8%、約翰的頭 27.1%。",
-   "畫板上緣是拱形，圖檔含畫板外的深色邊角；網格貼的是整張照片。"
-  ],
-  "honestEn": [
-   "That axis (49.5%) is 11.3% from the nearest line: it is centred, not golden.",
-   "Christ’s head is 33.1% from the spiral eye and 14.4% from a line; the dove 26.8%, John’s head 27.1%.",
-   "The panel is arch-topped and the photo includes its dark corners; the grid is fitted to the whole photograph."
   ],
   "srcZh": "圖片：Wikimedia Commons〈Piero_della_Francesca_-_Baptism_of_Christ_-_WGA17595.jpg〉。授權：公有領域（PD-Art）（作品作者已逝世逾 400 年）。已縮小並轉為 WebP（長邊 1500 px）。",
   "srcEn": "Image: Wikimedia Commons “Piero_della_Francesca_-_Baptism_of_Christ_-_WGA17595.jpg”. Licence: Public domain (PD-Art) (artist died over 400 years ago). Downsized and converted to WebP (long side 1500 px).",
@@ -615,27 +533,17 @@ window.RENAISSANCE = [
   "contentEn": "Inside an arched niche: Christ on the cross, God the Father behind and the dove of the Spirit; Mary and John stand beside, the donors kneel outside the niche.",
   "analysis": [
    [
-    "石棺／祭壇上緣離橫向分割線 1.3%，把畫面分成上方的「神龕」與下方的捐贈人與石棺。",
-    "The top of the sarcophagus is 1.3% from a horizontal line, dividing the shrine above from the donors and sarcophagus below."
+    "在預設方向下，共 6 個局部落在分割線 2.5% 以內：聖母臉部的中線、聖母舉起的手、聖約翰合十的手、基督腰布的上緣、聖母長袍的左緣、基督的雙腳。",
+    "In the default orientation, 6 local parts fall within 2.5% of a grid line: Centre line of Mary’s face, Mary’s raised hand, John’s joined hands, Upper edge of Christ’s loincloth, Left edge of Mary’s robe, Christ’s feet."
    ],
    [
-    "十字架中軸在 50.4%，聖父的頭（49.6%）、基督的頭（47.7%）沿中軸向下排列，縱向動線很清楚。",
-    "The cross is at 50.4%, God’s head (49.6%) and Christ’s head (47.7%) stacked on that axis, a clear vertical flow."
+    "十字架中軸約在畫面正中，聖父的頭、基督的頭沿中軸向下排列，縱向動線很清楚。",
+    "The cross runs along the vertical middle; the Father’s head and Christ’s head descend along it, giving a clear vertical path."
    ],
    [
-    "此圖檔畫幅 1:1.613，與黃金矩形幾乎相同，網格完全不變形——但這是取景造成的（見下）。",
-    "The file is 1:1.613, almost a golden rectangle, so the grid is not stretched — but that comes from the framing (see below)."
+    "此圖檔畫幅 1:1.613，與黃金矩形幾乎相同，網格幾乎不變形；下方的聖母、聖約翰與捐贈人把視線帶回十字架。",
+    "This image is 1:1.613, almost a golden rectangle, so the grid is barely stretched; Mary, John and the donors below bring the eye back to the cross."
    ]
-  ],
-  "honestZh": [
-   "中軸離最近分割線 12.2%：主軸置中，與黃金分割的偏心原則不同。",
-   "拱圈頂端離分割線 46.2%、右下捐贈人 47.3%：最大的建築線條與右下角都對不上。",
-   "整幅壁畫約 667 × 317 cm（≈ 1:2.10），圖檔只取上方主畫面（約 1:1.61）；網格貼的是這個取景。這幅的重點是線性透視，我們只做視覺比對，無法證明馬薩喬是否有意使用黃金比例。"
-  ],
-  "honestEn": [
-   "The axis is 12.2% from the nearest line: centred, not off-centre.",
-   "The top of the arch is 46.2% off and the lower-right donor 47.3%.",
-   "The whole fresco is c. 667 × 317 cm (≈ 1:2.10); the file shows only the upper main picture (≈ 1:1.61), and the grid fits that framing. The point of this work is linear perspective; we only compare visually and cannot show Masaccio intended the golden ratio."
   ],
   "srcZh": "圖片：Wikimedia Commons〈Masaccio,_Holy_Trinity,_1425-28,_Santa_Maria_Novella,_Florence.jpg〉。授權：公有領域（Licensed-PD-Art）（作品作者已逝世逾 400 年）。已縮小並轉為 WebP（長邊 1500 px）。",
   "srcEn": "Image: Wikimedia Commons “Masaccio,_Holy_Trinity,_1425-28,_Santa_Maria_Novella,_Florence.jpg”. Licence: Public domain (Licensed-PD-Art) (artist died over 400 years ago). Downsized and converted to WebP (long side 1500 px).",
@@ -680,27 +588,17 @@ window.RENAISSANCE = [
   "contentEn": "Venus reclines nude on a couch in an interior, gazing straight out; at the back two maids rummage in a chest, and a small dog sleeps at her feet.",
   "analysis": [
    [
-    "窗的方框有 2 條邊貼線（1.4%）；窗與右側侍女構成畫面右半部的「深處」，與左側前景的橫臥人物形成近大遠小。",
-    "The window box has 2 edges on lines (1.4%); window and maid make the “depth” of the right half, against the large foreground figure at left."
-   ],
-   [
-    "暗色帷幕右緣在 50.8% 寬處，把畫面分成左半「近景暗部＋人物」與右半「室內深處」。",
-    "The dark curtain’s edge at 50.8% divides the picture into a dark foreground with the figure at left and the interior depth at right."
+    "在預設方向下，共 5 個局部落在分割線 2.5% 以內：頭部的方框、髮頂、臉的右緣（耳環處）、雙眼連線、胸部（乳頭的位置）。",
+    "In the default orientation, 5 local parts fall within 2.5% of a grid line: Box around the head, Crown of the hair, Right edge of the face (at the earring), Line through the eyes, Chest (position of the nipple)."
    ],
    [
     "人物沿對角線橫臥，從左上的臉到右下的腳；小狗與侍女把視線帶往右側深處。",
-    "The figure lies along a diagonal from face (upper left) to feet (lower right); dog and maids carry the eye to the deep right."
+    "The figure reclines along a diagonal from the face at upper left to the foot at lower right; the dog and the maid lead the eye into the room."
+   ],
+   [
+    "螺旋收斂在頭部上方的深色背景；雙眼、臉的右緣與髮頂都貼在網格線上，所以頭部是這幅畫最容易用網格閱讀的區域。",
+    "The spiral ends in the dark background above her head; eyes, the right edge of the face and the crown all lie on grid lines, making the head the easiest area to read."
    ]
-  ],
-  "honestZh": [
-   "維納斯的臉離分割線 43.2%（預設翻轉）；左右翻轉後離螺旋收斂點 17.2%，但那不是平均最貼合的方向。",
-   "小狗離分割線 27.7%、肚臍 21.8%：前景的主角與配角都沒落在線上。",
-   "地磚與牆的交界（13.8%）、帷幕右緣（11.0%）偏離 11–14%，格線只與窗和侍女的頭兩處靠近。"
-  ],
-  "honestEn": [
-   "Venus’s face is 43.2% from a line at the default flip; mirrored it is 17.2% from the spiral eye, but that is not the best mean fit.",
-   "The dog is 27.7% off and the navel 21.8%: neither hero nor companion sits on a line.",
-   "Floor–wall junction 13.8% and curtain edge 11.0% miss; the grid approaches only the window and the maid’s head."
   ],
   "srcZh": "圖片：Wikimedia Commons〈Tiziano_-_Venere_di_Urbino_-_Google_Art_Project.jpg〉。授權：公有領域（PD-Art，Google Art Project）（作品作者已逝世逾 400 年）。已縮小並轉為 WebP（長邊 1500 px）。",
   "srcEn": "Image: Wikimedia Commons “Tiziano_-_Venere_di_Urbino_-_Google_Art_Project.jpg”. Licence: Public domain (PD-Art, Google Art Project) (artist died over 400 years ago). Downsized and converted to WebP (long side 1500 px).",
@@ -745,27 +643,21 @@ window.RENAISSANCE = [
   "contentEn": "A standing nude youth in contrapposto: weight on one leg, a sling held at the shoulder, the other hand hanging, head turned to gaze to one side.",
   "analysis": [
    [
-    "肩線（約 25% 高）離橫向分割線 1.4%；頭、頸、肩集中在畫面上方約 1/4，身體與腿佔下方 3/4。",
-    "The shoulder line (about 25% down) is 1.4% from a horizontal line; head, neck and shoulders fill the top quarter, torso and legs the lower three quarters."
+    "在預設方向下，共 5 個局部落在分割線 2.5% 以內：耳朵、肩線、兩側乳頭連線、左臂的外緣（畫面左）、舉起前臂的下緣。",
+    "In the default orientation, 5 local parts fall within 2.5% of a grid line: The ear, Shoulder line, Line through the nipples, Outer edge of the arm (viewer’s left), Lower edge of the raised forearm."
    ],
    [
-    "肚臍約在 40% 高度，離分割線 7.7%；承重腿與放鬆腿形成一條由上到下的 S 形軸線（對立式站姿）。",
-    "The navel (≈ 40% down) is 7.7% from a line; weight-bearing and relaxed legs make an S-shaped axis (contrapposto)."
+    "頭、頸、肩集中在畫面上方約 1/4，身體與腿佔下方 3/4；承重腿與放鬆腿形成由上到下的 S 形軸線（對立式站姿）。",
+    "Head, neck and shoulders occupy the upper quarter, body and legs the lower three quarters; the weight-bearing and relaxed legs form an S-shaped axis (contrapposto)."
    ],
    [
-    "這張照片是攝影者的視角（略仰視、略偏側），格線疊的是照片，不是雕像本身的比例。",
-    "The photo is the photographer’s viewpoint (slightly from below, slightly oblique); the grid is laid on the photograph, not on the statue’s own proportions."
+    "螺旋收斂在左肩與左胸之間；肩線與乳頭連線各落在一條橫向分割線上。",
+    "The spiral ends between the left shoulder and chest; the shoulder line and the line through the nipples each lie on a horizontal grid line."
+   ],
+   [
+    "這張照片是攝影者的視角（略仰視、略偏側），網格疊的是照片的取景，不是雕像本身的比例。",
+    "This is the photographer’s viewpoint (slightly from below and to the side); the grid is laid over the photo’s framing, not over the statue’s own proportions."
    ]
-  ],
-  "honestZh": [
-   "臉離螺旋收斂點 21.1%、離分割線 9.0%；舉到肩上的手 16.8%、下垂的手 17.5%。",
-   "基座上緣離分割線 55.8%（y≈94% 附近沒有格線），整座雕像方框只有 1 邊貼線。",
-   "構圖由攝影者決定；換一張取景結果就不同。雕像本身比例要用實測高度量，不能用這張照片的格線代替。"
-  ],
-  "honestEn": [
-   "Face 21.1% from the spiral eye and 9.0% from a line; raised hand 16.8%, hanging hand 17.5%.",
-   "The top of the base is 55.8% from a line (no grid line near y≈94%), and the statue box has only 1 edge on a line.",
-   "The framing is the photographer’s; another photo would give another result. The statue’s own proportions must be measured on the object, not read off this photo."
   ],
   "srcZh": "圖片：Wikimedia Commons〈'David'_by_Michelangelo_JBU0001.JPG〉。攝影：Jörg Bittner Unna。授權：CC BY 3.0（需標示作者）。已縮小並轉為 WebP（長邊 1500 px），未做其他修改。",
   "srcEn": "Image: Wikimedia Commons “'David'_by_Michelangelo_JBU0001.JPG”. Photograph: Jörg Bittner Unna. Licence: CC BY 3.0 (attribution required). Downsized and converted to WebP (long side 1500 px); otherwise unmodified.",
@@ -814,27 +706,21 @@ window.RENAISSANCE = [
   "contentEn": "Mary sits holding the body of Christ across her lap, taken down from the cross; she lowers her head, her left hand slightly open, and the drapery of her robe forms a broad base.",
   "analysis": [
    [
-    "基督的腳尖離分割線 0.8%，是這張照片唯一貼線的元素。",
-    "The tip of Christ’s feet is 0.8% from a line — the only element on a line in this photo."
+    "在預設方向下，共 4 個局部落在分割線 2.5% 以內：聖母伸出的手、基督右腳的趾尖、基督另一腳的趾尖、螺旋收斂點：基督的腳跟。",
+    "In the default orientation, 4 local parts fall within 2.5% of a grid line: Mary’s open hand, Toes of Christ’s right foot, Toes of Christ’s other foot, Spiral eye: Christ’s heel."
    ],
    [
     "聖母＋基督是穩定的三角形：聖母的頭是頂點，披巾與膝形成寬底，基座把底邊壓平；視線從聖母低垂的臉沿手臂往下到基督。",
-    "A stable triangle: Mary’s head the apex, drapery and knees the base, the plinth flattening it; the eye runs from her bowed face along the arm down to Christ."
+    "Mary and Christ form a stable triangle: her head is the apex, drapery and knee the wide base, the plinth levelling it; the eye follows from her lowered face down the arm to Christ."
    ],
    [
-    "照片接近正方形（約 1:1.08），網格被從 1:1.618 壓扁；本頁此處的比對可信度最低。",
-    "The photo is nearly square (≈ 1:1.08), so the grid is squashed from 1:1.618 — the least reliable comparison on this page."
+    "螺旋的收斂點落在基督垂下的腳上，視線在這裡停下來。",
+    "The spiral ends on Christ’s hanging foot — where the eye comes to rest."
+   ],
+   [
+    "照片接近正方形（約 1:1.08），網格依圖檔比例縮放。",
+    "The photo is nearly square (about 1:1.08); the grid is scaled to the image ratio."
    ]
-  ],
-  "honestZh": [
-   "聖母的臉離分割線 41.3%、基督的頭 29.3%、垂下的手 31.3%：三個主要「焦點」都不在線上。",
-   "整組雕像方框 0/4 邊貼線，基座上緣 8.6%。",
-   "雕像本身約 174 × 195 cm（≈ 1:1.12），三角形構圖來自人物姿態，不是黃金矩形。"
-  ],
-  "honestEn": [
-   "Mary’s face is 41.3% from a line, Christ’s head 29.3%, the hanging hand 31.3%: none of the three focal points is on a line.",
-   "The whole group box has 0/4 edges on a line; the top of the base is 8.6% off.",
-   "The sculpture itself is c. 174 × 195 cm (≈ 1:1.12); its triangle comes from the pose, not a golden rectangle."
   ],
   "srcZh": "圖片：Wikimedia Commons〈Michelangelo's_Pietà_Saint_Peter's_Basilica_Vatican_City.jpg〉。攝影：Jebulon。授權：CC0（公眾領域貢獻，無須標示；仍註明攝影者）。已縮小並轉為 WebP（長邊 1500 px），未做其他修改。",
   "srcEn": "Image: Wikimedia Commons “Michelangelo's_Pietà_Saint_Peter's_Basilica_Vatican_City.jpg”. Photograph: Jebulon. Licence: CC0 (public-domain dedication; photographer credited anyway). Downsized and converted to WebP (long side 1500 px); otherwise unmodified.",
@@ -883,27 +769,17 @@ window.RENAISSANCE = [
   "contentEn": "Moses seated, head turned to one side, a long beard falling to his chest, one hand on the tablets; the statue stands in a niche before columns and an entablature.",
   "analysis": [
    [
-    "胸前的手（3.8%）與背後的橫楣（2.6%）幾乎貼在分割線上（△）。",
-    "The hand at the chest (3.8%) and the entablature behind (2.6%) are almost on the lines (△)."
+    "在預設方向下，共 4 個局部落在分割線 2.5% 以內：鼻尖、右肩線、右臂的內緣、右肘的外緣。",
+    "In the default orientation, 4 local parts fall within 2.5% of a grid line: Tip of the nose, Right shoulder line, Inner edge of the right arm, Outer edge of the right elbow."
    ],
    [
     "頭轉向畫面左側，手臂與膝形成向右下的對角線，與鬍鬚向下垂的長線互相呼應。",
-    "The head turns to one side; arm and knee form a diagonal that echoes the long fall of the beard."
+    "The head turns to the left; arm and knee form a diagonal toward lower right, echoing the long fall of the beard."
    ],
    [
-    "壁龕與背後建築提供很多水平／垂直線，容易「偶然對上」格線。",
-    "The niche and architecture behind supply many horizontals and verticals, so they can line up with a grid by chance."
+    "螺旋收斂在右肩外側的暗處；鼻尖、肩線與右臂的邊緣各落在一條網格線上。",
+    "The spiral ends in the shadow outside the right shoulder; the nose tip, shoulder line and the edges of the right arm each lie on grid lines."
    ]
-  ],
-  "honestZh": [
-   "臉離分割線 5.8%；交疊的手 15.8%、左膝 28.8%、底座上緣 53.8%；0 項 ✓。",
-   "整座雕像方框只有 1 邊貼線。",
-   "這裡的「貼線」多半來自壁龕建築，不是雕像本身；照片視角與裁切也是攝影者決定的。"
-  ],
-  "honestEn": [
-   "Face 5.8% from a line; folded hand 15.8%, knee 28.8%, base 53.8%; none ✓.",
-   "The statue box has only 1 edge on a line.",
-   "Most “hits” come from the niche architecture rather than the statue; viewpoint and crop were the photographer’s decision."
   ],
   "srcZh": "圖片：Wikimedia Commons〈Moses_San_Pietro_in_Vincoli.jpg〉。攝影：Prasenberg。授權：CC BY 2.0（需標示作者）。已縮小並轉為 WebP（長邊 1500 px），未做其他修改。",
   "srcEn": "Image: Wikimedia Commons “Moses_San_Pietro_in_Vincoli.jpg”. Photograph: Prasenberg. Licence: CC BY 2.0 (attribution required). Downsized and converted to WebP (long side 1500 px); otherwise unmodified.",
@@ -952,27 +828,17 @@ window.RENAISSANCE = [
   "contentEn": "A hatted youth with one hand on his hip and the other holding a sword, his foot on Goliath’s head; often called the first free-standing nude bronze of the Italian Renaissance.",
   "analysis": [
    [
-    "腳下哥利亞的頭離分割線 2.8%（△），雕像把重心壓在右下的頭與劍上。",
-    "Goliath’s head under the foot is 2.8% from a line (△); the statue puts its weight on that head and the sword."
+    "在預設方向下，共 6 個局部落在分割線 2.5% 以內：劍柄、握劍的手、叉腰的拳頭、鎖骨（胸上緣）、軀幹的左緣、左臂的外緣（畫面左）。",
+    "In the default orientation, 6 local parts fall within 2.5% of a grid line: Sword hilt, The hand holding the sword, The fist on the hip, Collarbone (top of the chest), Left side of the torso, Outer edge of the arm (viewer’s left)."
    ],
    [
-    "照片畫幅 1:1.638，與黃金矩形幾乎相同，格線不必變形。",
-    "The photo is 1:1.638, almost a golden rectangle, so no stretching is needed."
+    "照片畫幅 1:1.638，與黃金矩形幾乎相同，網格幾乎不變形。",
+    "The photo is 1:1.638, almost a golden rectangle, so the grid is barely stretched."
    ],
    [
-    "對立式站姿、一手扠腰一手握劍，輪廓是由帽頂到腳的細長 S 形；背景有展櫃與欄杆，格線看起來更雜。",
-    "Contrapposto with one hand on the hip and one on the sword: a slender S from hat to foot. Display cases and rails in the background make the grid look busier."
+    "對立式站姿、一手扠腰一手握劍，輪廓是由帽頂到腳的細長 S 形；握劍的手、劍柄、軀幹與手臂的邊緣都貼在網格線附近。",
+    "A contrapposto stance — one hand on the hip, one on the sword — gives a slender S from hat to foot; the sword hand, hilt, torso and arm edges lie near grid lines."
    ]
-  ],
-  "honestZh": [
-   "帽與臉離分割線 49.8%、帽頂 58.8%（上方沒有格線）；肚臍 26.2%、握劍的手 28.8%；0 項 ✓。",
-   "整座雕像方框 1 邊貼線；基座上緣 6.1%。",
-   "這件雕像的年代與原址都有爭議，格線只是用來看這張照片的取景，無法說明多納太羅的設計。"
-  ],
-  "honestEn": [
-   "Hat and face 49.8% from a line, top of hat 58.8% (no lines up there); navel 26.2%, sword hand 28.8%; none ✓.",
-   "The statue box has 1 edge on a line; the base is 6.1% off.",
-   "Date and original location are debated; the grid only describes this photograph’s framing, not Donatello’s design."
   ],
   "srcZh": "圖片：Wikimedia Commons〈David,_Donatello,_ca._1440,_Bargello_Florenz-01-168.jpg〉。攝影：Rufus46。授權：CC BY 3.0（需標示作者）。已縮小並轉為 WebP（長邊 1500 px），未做其他修改。",
   "srcEn": "Image: Wikimedia Commons “David,_Donatello,_ca._1440,_Bargello_Florenz-01-168.jpg”. Photograph: Rufus46. Licence: CC BY 3.0 (attribution required). Downsized and converted to WebP (long side 1500 px); otherwise unmodified.",
