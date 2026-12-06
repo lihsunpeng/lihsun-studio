@@ -1,0 +1,19 @@
+/* 文藝復興：設計鈕避開底部工具列與頂部返回列 */
+#xdock{z-index:16;left:auto;right:calc(12px + var(--xsar));top:auto;bottom:calc(72px + var(--xsab))}
+@media (max-width:760px){
+  /* 手機：設計鈕放在底部工具列上方右側，選單向上展開，不蓋住頁首文字 */
+  #xdock{left:auto;right:calc(8px + var(--xsar));bottom:calc(78px + var(--xsab));top:auto;flex-direction:column-reverse;align-items:flex-end}
+  #xdock .xtoggle{min-height:44px}
+  #xdock .xitems{flex-direction:column;align-items:flex-end}
+}
+/* 試套用：章節標題帶改用該架構的四色（不改作品圖像） */
+body.x-try .poster>header{border-radius:14px;padding:10px 14px;background:var(--bc);color:var(--bt,#fff)}
+body.x-try .poster>header h2 .en{color:inherit;opacity:.85}
+body.x-try .poster>header h2 .nb{background:rgba(255,255,255,.28);color:inherit}
+body.x-try .poster{border-color:var(--bc,#2A9D8F)}
+body.x-try #pnav .on,body.x-try .fbar{background:var(--p1,#2A9D8F);color:#fff;border-color:transparent}
+@media (max-width:760px){
+  #mmwrap{--mmw:1200px}
+}
+/* 本頁全域 svg{max-width:100%} 會把心智圖縮成手機寬、點擊熱區變太小 */
+#mmwrap svg{max-width:none}

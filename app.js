@@ -5,10 +5,11 @@ const TAG_LABEL = {
   greek: '希臘三柱式',
   office: '3D 辦公室',
   poster: '海報構圖',
+  renaissance: '文藝復興作品',
   soon: '即將推出'
 };
 
-const VERSION = '10w1';
+const VERSION = '11w1';
 let data = null;
 let active = 'all';
 
