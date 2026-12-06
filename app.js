@@ -6,10 +6,11 @@ const TAG_LABEL = {
   office: '3D 辦公室',
   poster: '海報構圖',
   renaissance: '文藝復興作品',
+  pardon: '特赦卡',
   soon: '即將推出'
 };
 
-const VERSION = '11w1';
+const VERSION = '12w1';
 let data = null;
 let active = 'all';
 

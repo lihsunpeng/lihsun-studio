@@ -241,6 +241,7 @@ h1 .en, .tagline .en {
 .tag.t-office { background: var(--pink-1); color: #1F3A1B; }
 .tag.t-poster { background: #2B4A2E; }
 .tag.t-renaissance { background: #7A5C3E; }
+.tag.t-pardon { background: #6B5210; }
 .tag.t-soon { background: #fff; color: var(--muted); border: 1.5px dashed var(--pink-1); }
 
 .name-zh { margin: 0; font-size: 18px; font-weight: 800; color: var(--ink); line-height: 1.3; }

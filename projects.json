@@ -49,6 +49,11 @@
       "labelEn": "Renaissance"
     },
     {
+      "id": "pardon",
+      "labelZh": "特赦卡",
+      "labelEn": "The Pardon Card"
+    },
+    {
       "id": "soon",
       "labelZh": "即將推出",
       "labelEn": "Coming Soon"
@@ -149,6 +154,20 @@
       "thumb": "thumbs/renaissance.jpg",
       "tags": [
         "renaissance"
+      ],
+      "status": "live",
+      "year": 2026
+    },
+    {
+      "id": "pardon-card",
+      "nameZh": "特赦卡 The Pardon Card",
+      "nameEn": "The Pardon Card",
+      "summaryZh": "政治諷刺短片，10 秒，16:9。劇場式舞台上，特赦卡永遠搆不到。同一頁可見諷刺動畫與立勛的 AI GIF。",
+      "summaryEn": "A 10-second, 16:9 theatrical political satire. The video and Li-Hsun Peng’s AI GIF appear on the same page.",
+      "url": "https://lihsunpeng.github.io/lihsun-studio/pardon/?v=1",
+      "thumb": "thumbs/pardon.jpg",
+      "tags": [
+        "pardon"
       ],
       "status": "live",
       "year": 2026
