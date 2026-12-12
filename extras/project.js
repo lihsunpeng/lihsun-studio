@@ -26,14 +26,14 @@ window.XCFG = {
    },
    "tw": {
     "zh": "草綠帽T＋卡其短褲＋藍白拖",
-    "shirt": "#8FC878",
+    "shirt": "#7DB8E8",
     "pants": "#C9B48A",
     "shoes": "#3D8FD8"
    },
    "hq": {
     "zh": "白襯衫＋莓果紅領巾＋深色長褲",
     "shirt": "#FFFFFF",
-    "scarf": "#1B5E2E",
+    "scarf": "#175A8A",
     "pants": "#3A3352",
     "shoes": "#6B4A2A"
    },
@@ -48,7 +48,7 @@ window.XCFG = {
     "zh": "橄欖綠背心＋紅領巾＋米白襯衫（蘑菇屋／義大利）",
     "shirt": "#FFF6E8",
     "vest": "#6B8F4E",
-    "scarf": "#1B5E2E",
+    "scarf": "#175A8A",
     "pants": "#5C5F66",
     "shoes": "#6B4A2A"
    },
@@ -159,27 +159,27 @@ window.XCFG = {
   ]
  },
  "color": {
-  "ink": "#1F3A1B",
-  "bg": "#B5D99C",
+  "ink": "#17304A",
+  "bg": "#A7D3F2",
   "main": "lenclos",
   "mainNote": "朗克洛色彩地理學（五個架構輪流當主架構：互動設計平台首頁＝第 5 輪）。學 Jean-Philippe Lenclos「到現場取樣、一地一色票」：把每張作品卡片當成一個地方，從卡片縮圖取樣地方色，只用在該卡的邊框與分類標籤；平台定版本週色票維持不變。試套用讓使用者參與選色，可一鍵還原。既有分類、卡片與連結都不改。",
-  "intro": "介面維持平台定版本週色票 #8FC878、#2F7D3A、#1B5E2E、#F6925A；主架構用朗克洛的「現場取樣、一地一色」，讓六張上線卡片各自帶自己的地方色，看起來像一幅小小的色彩地理圖。",
+  "intro": "介面維持平台定版本週色票 #7DB8E8、#1F6FA8、#175A8A、#F6925A；主架構用朗克洛的「現場取樣、一地一色」，讓六張上線卡片各自帶自己的地方色，看起來像一幅小小的色彩地理圖。",
   "tryNote": "按「試套用到畫面」會暫時幫每張上線卡片加上從縮圖取樣的地方色邊框，分類鈕與標題列用主架構四色；隨時可以還原。即將推出的卡片與所有連結都不改。",
   "core": [
    {
-    "hex": "#8FC878",
+    "hex": "#7DB8E8",
     "zh": "草綠",
     "en": "Fresh Green",
     "role": "主色：介面"
    },
    {
-    "hex": "#2F7D3A",
+    "hex": "#1F6FA8",
     "zh": "深草綠",
     "en": "Deep Green",
     "role": "主色：標題"
    },
    {
-    "hex": "#1B5E2E",
+    "hex": "#175A8A",
     "zh": "森林綠",
     "en": "Forest Green",
     "role": "強調"
@@ -193,12 +193,12 @@ window.XCFG = {
   ],
   "ratio": [
    {
-    "hex": "#B5D99C",
+    "hex": "#A7D3F2",
     "label": "底色 Base",
     "pct": 60
    },
    {
-    "hex": "#8FC878",
+    "hex": "#7DB8E8",
     "label": "主色 Greens",
     "pct": 30
    },
@@ -239,7 +239,7 @@ window.XCFG = {
     "en": "More samples",
     "colors": [
      {
-      "hex": "#8FC878",
+      "hex": "#7DB8E8",
       "zh": "三柱式人物粉"
      },
      {
@@ -272,7 +272,7 @@ window.XCFG = {
     "how": "「相鄰不同色」：依卡片排列，相鄰兩張邊框不重複。",
     "palette": {
      "p1": "#3F88C5",
-     "p2": "#8FC878",
+     "p2": "#7DB8E8",
      "p3": "#F3C13A",
      "p4": "#E4572E"
     }
@@ -371,7 +371,7 @@ window.XCFG = {
    {
     "zh": "希臘三柱式",
     "en": "Greek Orders",
-    "color": "#8FC878",
+    "color": "#7DB8E8",
     "cap": "希臘三柱式卡片",
     "img": "extras/mm/greek_t.webp",
     "full": "extras/mm/greek.webp",
@@ -498,7 +498,7 @@ window.XCFG.color.onTry = function(pal, id){
     'thumbs/intro.jpg': '#5A6B48',
     'thumbs/taipei.jpg': '#3D9BB3',
     'thumbs/office.jpg': '#C9A07A',
-    'thumbs/greek.jpg': '#8FC878',
+    'thumbs/greek.jpg': '#7DB8E8',
     'thumbs/europe.jpg': '#E07A3D',
     'thumbs/poster.jpg': '#8A735C'
   };

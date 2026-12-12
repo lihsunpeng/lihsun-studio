@@ -35,7 +35,7 @@ window.XCFG = {
     "zh": "義大利段：橄欖綠背心＋紅領巾＋卡其褲",
     "shirt": "#FFF6E8",
     "vest": "#6B8F4E",
-    "scarf": "#1B5E2E",
+    "scarf": "#175A8A",
     "pants": "#C9B48A",
     "shoes": "#6B4A2A"
    },
@@ -48,7 +48,7 @@ window.XCFG = {
    },
    "tw": {
     "zh": "台灣日常：草綠帽T＋卡其短褲＋藍白拖",
-    "shirt": "#8FC878",
+    "shirt": "#7DB8E8",
     "pants": "#C9B48A",
     "shoes": "#3D8FD8"
    },
@@ -62,7 +62,7 @@ window.XCFG = {
    "hq": {
     "zh": "辦公室段：白襯衫＋莓果紅領巾＋深色長褲",
     "shirt": "#FFFFFF",
-    "scarf": "#1B5E2E",
+    "scarf": "#175A8A",
     "pants": "#3A3352",
     "shoes": "#6B4A2A"
    }
@@ -215,27 +215,27 @@ window.XCFG = {
   ]
  },
  "color": {
-  "ink": "#1F3A1B",
-  "bg": "#B5D99C",
+  "ink": "#17304A",
+  "bg": "#A7D3F2",
   "main": "favela",
   "mainNote": "Favela Painting（五個架構輪流當主架構：自我介紹影片＝第 4 輪・里約貧民窟彩繪）。學 Haas&Hahn「整片山坡用放射／漸層統一」：這頁的頂欄、按鈕與章節框用一組由藍綠走到洋紅、橘黃的彩虹節奏，把旅途與各專案畫面收成同一個故事；影片畫面本身不上色。試套用讓使用者參與選色，可一鍵還原。",
   "intro": "介面維持平台定版本週色票；主架構用 Favela Painting 的「整體漸層統一」，把 55 秒裡的旅途與專案收成一條連續的色彩河流。試套用只改頁面外框與按鈕，不改影片像素。",
   "tryNote": "按「試套用到畫面」會暫時改本頁頂欄與按鈕的漸層（影片畫面不變），隨時可以還原。",
   "core": [
    {
-    "hex": "#8FC878",
+    "hex": "#7DB8E8",
     "zh": "草綠",
     "en": "Fresh Green",
     "role": "主色：介面"
    },
    {
-    "hex": "#2F7D3A",
+    "hex": "#1F6FA8",
     "zh": "深草綠",
     "en": "Deep Green",
     "role": "主色：標題"
    },
    {
-    "hex": "#1B5E2E",
+    "hex": "#175A8A",
     "zh": "森林綠",
     "en": "Forest Green",
     "role": "強調"
@@ -249,12 +249,12 @@ window.XCFG = {
   ],
   "ratio": [
    {
-    "hex": "#B5D99C",
+    "hex": "#A7D3F2",
     "label": "底色 Base",
     "pct": 60
    },
    {
-    "hex": "#8FC878",
+    "hex": "#7DB8E8",
     "label": "主色 Greens",
     "pct": 30
    },
@@ -345,7 +345,7 @@ window.XCFG = {
     "how": "「相鄰不同色」：導覽 11 站的標題色相鄰不重複。",
     "palette": {
      "p1": "#3F88C5",
-     "p2": "#8FC878",
+     "p2": "#7DB8E8",
      "p3": "#F3C13A",
      "p4": "#E4572E"
     }

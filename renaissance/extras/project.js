@@ -24,7 +24,7 @@ window.XCFG = {
     "vest": "#9E2A2B",
     "sash": "#C9A227",
     "scarf": "#FFFFFF",
-    "pants": "#2F7D3A",
+    "pants": "#1F6FA8",
     "shoes": "#5A3A22",
     "cap": "#9E2A2B"
    },
@@ -248,8 +248,8 @@ window.XCFG = {
   ]
  },
  "color": {
-  "ink": "#1F3A1B",
-  "bg": "#B5D99C",
+  "ink": "#17304A",
+  "bg": "#A7D3F2",
   "main": "burano",
   "mainNote": "布拉諾 Burano（五個架構輪流當主架構：五個都已用過，朗伊爾城、朗克洛各用過 2 次，布拉諾、地拉那、Favela 各 1 次；本頁選「用過最少、且不是姊妹頁〈20 世紀初海報〉所用的地拉那」的布拉諾，也貼近提香所在的威尼斯潟湖）。學布拉諾「相鄰不同色、整排有節奏」：15 件作品的章節標題帶依序輪流使用四種色，相鄰兩件一定不同色，像沿著潟湖島的運河走過一排排彩色房屋。補充說明：色彩只改變頁面外觀節奏，不是這些作品本身的歷史用色。",
   "intro": "這份色彩計劃維持平台定版本週色票（介面、按鈕、底色），再用「布拉諾式相鄰不同色」幫 15 件作品分章。試套用只改章節標題帶、導覽鈕與工具列的顏色，作品圖像不會被重新上色。",
@@ -261,19 +261,19 @@ window.XCFG = {
   ],
   "core": [
    {
-    "hex": "#8FC878",
+    "hex": "#7DB8E8",
     "zh": "草綠",
     "en": "Fresh Green",
     "role": "主色：介面、按鈕"
    },
    {
-    "hex": "#2F7D3A",
+    "hex": "#1F6FA8",
     "zh": "深草綠",
     "en": "Deep Green",
     "role": "主色：標題"
    },
    {
-    "hex": "#1B5E2E",
+    "hex": "#175A8A",
     "zh": "森林綠",
     "en": "Forest Green",
     "role": "強調"
@@ -287,12 +287,12 @@ window.XCFG = {
   ],
   "ratio": [
    {
-    "hex": "#B5D99C",
+    "hex": "#A7D3F2",
     "label": "底色 Base（淺草綠）",
     "pct": 60
    },
    {
-    "hex": "#8FC878",
+    "hex": "#7DB8E8",
     "label": "主色 Greens",
     "pct": 30
    },
@@ -481,7 +481,7 @@ window.XCFG = {
     "img": "extras/mm/monalisa_t.webp",
     "full": "img/monalisa.webp",
     "cap": "李奧納多・達文西，《蒙娜麗莎（喬孔達夫人）》",
-    "text": "#1F3A1B"
+    "text": "#17304A"
    },
    {
     "zh": "帶狀與對角線",
@@ -599,7 +599,7 @@ window.XCFG = {
   }
  },
  "sopColor": [
-  "介面維持定版本週色票（本週：底 #B5D99C、草綠 #8FC878、深草綠 #2F7D3A、森林綠 #1B5E2E、杏橘 #F6925A）；主題色只占一成。",
+  "介面維持定版本週色票（本週：底 #A7D3F2、草綠 #7DB8E8、深草綠 #1F6FA8、森林綠 #175A8A、杏橘 #F6925A）；主題色只占一成。",
   "主架構決定怎麼分配顏色，不換掉定版色。",
   "五個國外範例都寫「套用到本專案」，可一鍵試套、一鍵還原。",
   "完全不用粉色（含 3D 場景、背景、色票）；做完要用色相掃描確認。",
@@ -621,7 +621,7 @@ window.XCFG.color.onTry = function (pal, id) {
   document.body.classList.add('x-try');
   function lum(h) { var v = h.replace('#', ''), n = [0, 2, 4].map(function (i) { return parseInt(v.substr(i, 2), 16) / 255; }).map(function (c) { return c <= .03928 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4); }); return .2126 * n[0] + .7152 * n[1] + .0722 * n[2]; }
   var cols = [pal.p1, pal.p2, pal.p3, pal.p4];
-  document.querySelectorAll('#list .poster').forEach(function (el, i) { var c = cols[i % 4]; el.style.setProperty('--bt', (1.05 / (lum(c) + .05)) >= 3 ? '#fff' : '#1F3A1B'); });
+  document.querySelectorAll('#list .poster').forEach(function (el, i) { var c = cols[i % 4]; el.style.setProperty('--bt', (1.05 / (lum(c) + .05)) >= 3 ? '#fff' : '#17304A'); });
 };
 window.XCFG.color.onReset = function () {
   document.body.classList.remove('x-try');
