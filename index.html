@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="styles.css?v=13w1">
   <link rel="stylesheet" href="extras/extras.css">
   <link rel="stylesheet" href="extras/page.css?v=1w1">
+  <link rel="stylesheet" href="extras/visits.css?v=1">
 </head>
 <body>
   <div class="decor" aria-hidden="true">
@@ -51,6 +52,21 @@
     <p class="empty" id="empty" hidden>這個分類目前還沒有作品。 This category has no works yet.</p>
   </main>
 
+  <section class="visits vc-loading" id="visits" aria-labelledby="vc-title">
+    <h2 id="vc-title">瀏覽人數碼錶 <span lang="en">Visitor Counter</span></h2>
+    <div class="vc-meters">
+      <div class="vc-meter"><b id="vc-total">…</b><span>累積參訪人數</span><small lang="en">Total Visits</small></div>
+      <div class="vc-meter"><b id="vc-week">…</b><span>本星期以來</span><small lang="en">This Week</small></div>
+      <div class="vc-meter"><b id="vc-ncty">…</b><span>參訪國家數</span><small lang="en">Countries</small></div>
+    </div>
+    <div class="vc-ctys">
+      <h3>參訪國別 <span lang="en">Visitor Countries</span></h3>
+      <ul id="vc-list"><li class="vc-msg">讀取中… <small lang="en">Loading…</small></li></ul>
+      <button type="button" id="vc-toggle" aria-expanded="false" hidden>看全部國家 <span lang="en">Show all</span></button>
+    </div>
+    <p class="vc-note">每個瀏覽工作階段只計一次；本星期自週一 00:00（台北時間）起算。 Counted once per browser session; the week starts Monday 00:00 (Taipei time).</p>
+  </section>
+
   <footer>
     <p class="foot-zh">彭立勛博士 互動設計平台 v13</p>
     <p class="foot-en">Each card opens the original project URL in a new tab.</p>
@@ -61,5 +77,6 @@
   <script src="extras/refs.js"></script>
   <script src="extras/project.js"></script>
   <script src="extras/extras.js?v=2w1"></script>
+  <script src="extras/visits.js?v=1"></script>
 </body>
 </html>
