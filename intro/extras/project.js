@@ -9,7 +9,7 @@ window.XCFG = {
   "title": "會動的設計作品應用：立勛導覽小人",
   "titleEn": "Motion Design Application · Li-Hsun the 3D guide",
   "alt": "3D Q 版立勛小人帶看 55 秒自我介紹影片的各段：開頭、旅途照片與各專案畫面",
-  "intro": "同一位 3D Q 版立勛小人（灰白捲髮、無框圓眼鏡、笑臉、中等身材），帶大家走進這支 55 秒影片的 11 段：開頭自我介紹、把教室搬到世界、伊斯坦堡、阿爾貝羅貝洛蘑菇屋、巴里鐘樓、格但斯克，以及石板路上的足跡、台北建築島、希臘三柱式、3D 辦公室，最後是結尾祝福。每段停 1 秒、放大 3 秒再走向下一段。帽子呼應各地與各專案：學位帽、地球儀、圓頂、蘑菇屋、鐘樓、山牆、導遊旗、101、柱頭、耳麥、月桂冠。",
+  "intro": "同一位 3D Q 版立勛小人（灰白捲髮、無框圓眼鏡、笑臉、中等身材），帶大家走進這支 55 秒影片的 11 段：開頭自我介紹、把教室搬到世界、伊斯坦堡、阿爾貝羅貝洛蘑菇屋、巴里鐘樓、格但斯克，以及石板路上的足跡、台北建築島、希臘五柱式、3D 辦公室，最後是結尾祝福。每段停 1 秒、放大 3 秒再走向下一段。帽子呼應各地與各專案：學位帽、地球儀、圓頂、蘑菇屋、鐘樓、山牆、導遊旗、101、柱頭、耳麥、月桂冠。",
   "introEn": "The same cute 3D Li-Hsun walks 11 beats of the 55-second film: opening, the world classroom, travel stills, and each project, then the closing. Stop 1 s, open 3 s, hats echo each place or work.",
   "how": [
    "像本人：灰白捲髮、無框圓眼鏡、笑臉；體型用「中等身材」；跨專案同一角色。",
@@ -149,11 +149,11 @@ window.XCFG = {
     "hatZh": "101 竹節塔帽"
    },
    {
-    "zh": "09 希臘三柱式",
+    "zh": "09 希臘五柱式",
     "en": "Greek Orders",
     "img": "extras/mm/greek_t.webp",
     "full": "extras/mm/greek.webp",
-    "cap": "影片 32 秒：希臘三柱式（本片截格）",
+    "cap": "影片 32 秒：希臘五柱式（本片截格）",
     "region": "gr",
     "hat": "doric",
     "hatZh": "多立克柱頭帽"
@@ -449,10 +449,10 @@ window.XCFG = {
       "cap": "台北建築島（本片 27 秒）"
      },
      {
-      "t": "三柱式",
+      "t": "五柱式",
       "img": "extras/mm/greek_t.webp",
       "full": "extras/mm/greek.webp",
-      "cap": "希臘三柱式（本片 32 秒）"
+      "cap": "希臘五柱式（本片 32 秒）"
      },
      {
       "t": "辦公室",

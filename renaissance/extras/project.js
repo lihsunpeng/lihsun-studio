@@ -12,7 +12,7 @@ window.XCFG = {
   "intro": "同一位 3D Q 版立勛小人（灰白捲髮、無框圓眼鏡、笑臉、中等身材），換上義大利文藝復興各城市的可愛服飾（佛羅倫斯、米蘭、羅馬、威尼斯、烏爾比諾，雕塑家則是沾滿大理石粉的工作服），在拱廊走廊裡帶大家看 15 件作品。走到每件作品前先停 1 秒、舉手指向，再把作品放大 3 秒，然後關上、走向下一件。帽子是各作品的小地標。",
   "introEn": "The same cute 3D Li-Hsun in Italian-Renaissance outfits (Florence, Milan, Rome, Venice, Urbino, and a marble-dusted sculptor’s smock) leads you down an arcaded corridor past the 15 works: stop 1 s, open the work for 3 s, then on. The hat is a little landmark of each work.",
   "how": [
-   "像本人：灰白捲髮、無框圓眼鏡、笑臉；體型用「中等身材」；與石板路、台北島、希臘三柱式、3D 辦公室、海報頁同一個角色。",
+   "像本人：灰白捲髮、無框圓眼鏡、笑臉；體型用「中等身材」；與石板路、台北島、希臘五柱式、3D 辦公室、海報頁同一個角色。",
    "服裝只取城市與時代的色彩和輪廓（外衣、金腰帶、緊身褲、便帽），做成可愛版，不刻板、不搞笑、不畫成歷史人物扮裝；沒有使用粉色。",
    "走到作品前停 1 秒（舉手）→ 放大 3 秒 → 關上再走下一件；有上一件、暫停、下一件；系統「減少動態」時預設暫停。",
    "帽子避開宗教符號，只取構圖與場景線索（畫框、長桌、貝殼、拱廊、簾幕、兩指、筒形拱頂、小狗、投石帶、大理石塊、青銅寬簷帽）。"

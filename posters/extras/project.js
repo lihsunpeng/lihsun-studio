@@ -12,7 +12,7 @@ window.XCFG = {
   "intro": "同一位 3D Q 版立勛小人（灰白捲髮、無框圓眼鏡、笑臉、中等身材），換上 20 世紀初各海報所屬國家與時代的可愛服飾，帶大家看六張作品。走到每張海報前停 1 秒、舉手指向，再把作品放大 3 秒，然後走向下一張，一直循環。卡桑德爾〈北方快車〉原作仍受保護，這一站只展示我們自己畫的線稿，不放原圖。帽子呼應各張主題：黃道帶光環、紳士圓頂帽、星徽高帽、紅楔、蒸汽火車、擴音器。",
   "introEn": "The same cute 3D Li-Hsun, in early-20th-century outfits from each poster’s country, walks six stations: stop 1 s, open 3 s, then on. Cassandre’s Nord Express is shown as our own line drawing only. Hats echo each poster’s motif.",
   "how": [
-   "像本人：灰白捲髮、無框圓眼鏡、笑臉；體型用「中等身材」；與石板路、台北島、希臘三柱式、3D 辦公室同一個角色。",
+   "像本人：灰白捲髮、無框圓眼鏡、笑臉；體型用「中等身材」；與石板路、台北島、希臘五柱式、3D 辦公室同一個角色。",
    "服裝只取該國、該年代的色彩與輪廓，做成可愛版，不刻板、不搞笑、不畫成歷史人物扮裝。",
    "走到作品前停 1 秒（舉手）→ 放大 3 秒 → 關上再走下一張；有上一件、暫停、下一件；系統「減少動態」時預設暫停。"
   ],
