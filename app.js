@@ -11,7 +11,7 @@ const TAG_LABEL = {
   soon: '即將推出'
 };
 
-const VERSION = '16';
+const VERSION = '17';
 let data = null;
 let active = 'all';
 
@@ -64,7 +64,7 @@ function cardHtml(p) {
     ? `<div class="soon-label">即將推出 <span lang="en">Coming Soon</span></div>`
     : `<a class="open" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">開啟作品 Open <span aria-hidden="true">↗</span></a>`;
   const sub = (!soon && p.subUrl)
-    ? `<a class="sub-btn" href="${escapeHtml(p.subUrl)}" target="_blank" rel="noopener noreferrer"><span class="sub-btn-main">${escapeHtml(p.subLabelZh || '補充頁面')}${p.subLabelEn ? ` <span lang="en">${escapeHtml(p.subLabelEn)}</span>` : ''} <span aria-hidden="true">↗</span></span>${p.subNoteZh ? `<span class="sub-btn-note">${escapeHtml(p.subNoteZh)}</span>` : ''}</a>`
+    ? `<a class="sub-btn" href="${escapeHtml(p.subUrl)}"><span class="sub-btn-main">${escapeHtml(p.subLabelZh || '補充頁面')}${p.subLabelEn ? ` <span lang="en">${escapeHtml(p.subLabelEn)}</span>` : ''} <span aria-hidden="true">↗</span></span>${p.subNoteZh ? `<span class="sub-btn-note">${escapeHtml(p.subNoteZh)}</span>` : ''}</a>`
     : '';
   return `<article class="card${soon ? ' soon' : ''}">
     <div class="thumb">${thumb}${year}</div>
