@@ -320,7 +320,18 @@ footer {
 
 [lang="en"], .name-en, .foot-en { font-family: "Noto Sans", "Helvetica Neue", Arial, "Noto Sans TC", sans-serif; }
 
-/* 卡片次要連結（補充頁面，不取代主作品） */
-.card .sub-link{display:inline-block;margin-top:10px;font-weight:700;font-size:.92rem;
-  color:#1F6FA8;text-decoration:none;border-bottom:2px solid #A7D3F2;padding-bottom:2px}
-.card .sub-link:hover{color:#5d1f36;border-bottom-color:#1F6FA8}
+/* 卡片次要按鈕（講義補充，不取代主作品；天空藍描邊、不用粉紅） */
+.card .sub-btn{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  width:100%;min-height:44px;margin-top:2px;padding:8px 16px;
+  border:2px solid #1F6FA8;border-radius:999px;background:#EAF4FC;
+  color:#175A8A;font-weight:800;font-size:14px;line-height:1.35;
+  text-decoration:none;text-align:center;
+  transition:background .15s,color .15s,transform .15s;
+}
+.card .sub-btn:hover{background:#A7D3F2;color:#17304A;transform:translateY(-1px)}
+.card .sub-btn:focus-visible{outline:3px solid #175A8A;outline-offset:2px}
+.card .sub-btn-main{display:block}
+.card .sub-btn-note{display:block;font-size:11.5px;font-weight:600;color:#1F6FA8}
+.card .sub-btn:hover .sub-btn-note{color:#17304A}
+@media (prefers-reduced-motion: reduce){.card .sub-btn{transition:none}.card .sub-btn:hover{transform:none}}
