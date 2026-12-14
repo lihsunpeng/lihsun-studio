@@ -94,7 +94,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 <body>
 <div id="stage"></div>
 <header id="top">
- <a id="title" href="../?v=30"><span class="t1">圓頂演變 Duomo &amp; Cupola</span><span class="t2">The Evolution of the Dome · ←回平台</span></a>
+ <a id="title" href="../?v=31"><span class="t1">圓頂演變 Duomo &amp; Cupola</span><span class="t2">The Evolution of the Dome · ←回平台</span></a>
  <div id="picker"><button id="prevCh" aria-label="上一座">‹</button><select id="chSel" aria-label="選擇教堂 Church"></select><button id="nextCh" aria-label="下一座">›</button></div>
  <nav id="views" aria-label="階段與視角 Phases and views">
   <button class="phase" data-phase="1" aria-pressed="false">第一階段<small>Phase 1 · 1420s</small></button>
@@ -152,8 +152,8 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 <script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/OrbitControls.js';
-import { makeBuilder } from './models.js?v=8';
-import { CHURCHES } from './data.js?v=8';
+import { makeBuilder } from './models.js?v=9';
+import { CHURCHES } from './data.js?v=9';
 
 const el=document.getElementById('stage');
 const renderer=new THREE.WebGLRenderer({antialias:true});

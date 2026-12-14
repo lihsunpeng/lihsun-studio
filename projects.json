@@ -134,10 +134,10 @@
       "id": "domes-evolution",
       "nameZh": "圓頂演變 Duomo & Cupola 3D",
       "nameEn": "The Evolution of the Dome in 3D",
-      "summaryZh": "文藝復興到巴洛克的圓頂造型演變：第一座舊聖器室 3D 彩色模型可旋轉縮放，下方左外觀、右圓頂內部照片對照。",
-      "summaryEn": "From Renaissance to Baroque domes: the Old Sacristy as a rotatable 3D model with exterior and interior photos.",
-      "url": "https://lihsunpeng.github.io/lihsun-studio/domes/?v=8",
-      "thumb": "thumbs/domes.jpg?v=30",
+      "summaryZh": "文藝復興到巴洛克20座圓頂演變：依完工年選擇，每座截框線比例3D彩色模型可旋轉縮放、階段切換，下方左外觀、右圓頂內部照片。",
+      "summaryEn": "20 Renaissance-to-Baroque domes by completion year: frame-traced proportional 3D models, phase toggle, exterior and interior photos.",
+      "url": "https://lihsunpeng.github.io/lihsun-studio/domes/?v=9",
+      "thumb": "thumbs/domes.jpg?v=31",
       "tags": [
         "domes",
         "renaissance"
