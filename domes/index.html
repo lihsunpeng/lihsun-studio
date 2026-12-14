@@ -94,7 +94,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 <body>
 <div id="stage"></div>
 <header id="top">
- <a id="title" href="../?v=27"><span class="t1">圓頂演變 Duomo &amp; Cupola</span><span class="t2">The Evolution of the Dome · ←回平台</span></a>
+ <a id="title" href="../?v=28"><span class="t1">圓頂演變 Duomo &amp; Cupola</span><span class="t2">The Evolution of the Dome · ←回平台</span></a>
  <div id="picker"><button id="prevCh" aria-label="上一座">‹</button><select id="chSel" aria-label="選擇教堂 Church"></select><button id="nextCh" aria-label="下一座">›</button></div>
  <nav id="views" aria-label="階段與視角 Phases and views">
   <button class="phase" data-phase="1" aria-pressed="false">第一階段<small>Phase 1 · 1420s</small></button>
@@ -152,8 +152,8 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 <script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/OrbitControls.js';
-import { makeBuilder } from './models.js?v=5';
-import { CHURCHES } from './data.js?v=5';
+import { makeBuilder } from './models.js?v=6';
+import { CHURCHES } from './data.js?v=6';
 
 const el=document.getElementById('stage');
 const renderer=new THREE.WebGLRenderer({antialias:true});
@@ -482,7 +482,7 @@ setPhase(2);applyPhase();
 
 /* ===== churches 02-20: parametric models from traced frame lines ===== */
 const builder=makeBuilder(THREE,M,{mesh,box,cyl,prism,archPanel,std});
-const ENABLED=6;let cur=1,spec=null,genGroup=null,genPhase2=[];
+const ENABLED=11;let cur=1,spec=null,genGroup=null,genPhase2=[];
 window.__cur=1;
 const sel=document.getElementById('chSel');
 sel.innerHTML='<option value="1">01 舊聖器室 1428</option>'+CHURCHES.filter(s=>s.n<=ENABLED).map(s=>
