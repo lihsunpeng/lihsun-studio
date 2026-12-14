@@ -3,6 +3,7 @@ const TAG_LABEL = {
   footsteps: '石板路上的足跡',
   taipei: '台北建築島',
   greek: '古典五柱式',
+  domes: '圓頂 Domes',
   office: '3D 辦公室',
   poster: '海報構圖',
   renaissance: '文藝復興作品',
@@ -11,7 +12,7 @@ const TAG_LABEL = {
   soon: '即將推出'
 };
 
-const VERSION = '34';
+const VERSION = '35';
 let data = null;
 let active = 'all';
 
@@ -57,7 +58,7 @@ function cardHtml(p) {
   const soon = p.status === 'soon';
   const tags = (p.tags || []).map((t) => `<span class="tag t-${escapeHtml(t)}">${escapeHtml(TAG_LABEL[t] || t)}</span>`).join('');
   const thumb = p.thumb
-    ? `<img src="${escapeHtml(p.thumb)}" alt="${escapeHtml(p.nameZh)} 預覽" width="1280" height="800" loading="lazy">`
+    ? `<img src="${escapeHtml(p.thumb)}" alt="${escapeHtml(p.thumbAlt || (p.nameZh + ' 預覽'))}" width="1280" height="800" loading="lazy">`
     : `<div class="placeholder" aria-hidden="true">✦ ✧ ✦</div>`;
   const year = p.year ? `<span class="year">${escapeHtml(p.year)}</span>` : '';
   const action = soon || !p.url

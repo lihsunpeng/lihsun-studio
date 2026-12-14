@@ -2,7 +2,7 @@
   --pink-1: #7DB8E8;
   --pink-2: #1F6FA8;
   --pink-3: #175A8A;
-  --orange: #F6925A;
+  --orange: #E8A15C;
   --ink: #17304A;
   --muted: #17304A;
   --bg: #A7D3F2;
@@ -49,11 +49,11 @@ button { font-family: inherit; }
   filter: blur(8px); opacity: 0.45;
 }
 .b1 { width: 220px; height: 220px; background: #7DB8E8; top: -60px; right: -40px; }
-.b2 { width: 160px; height: 160px; background: #F6925A; bottom: 12%; left: -50px; opacity: 0.28; }
+.b2 { width: 160px; height: 160px; background: #E8A15C; bottom: 12%; left: -50px; opacity: 0.28; }
 .b3 { width: 120px; height: 120px; background: #1F6FA8; top: 48%; right: -30px; opacity: 0.22; }
 .star { position: absolute; color: #1F6FA8; opacity: 0.35; font-size: 18px; }
 .s1 { top: 18%; left: 8%; }
-.s2 { top: 8%; right: 22%; font-size: 14px; color: #F6925A; }
+.s2 { top: 8%; right: 22%; font-size: 14px; color: #E8A15C; }
 .s3 { bottom: 22%; right: 12%; font-size: 16px; }
 .cloud {
   position: absolute; background: #fff;
