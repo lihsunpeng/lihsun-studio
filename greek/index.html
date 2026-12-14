@@ -94,7 +94,26 @@
   .cta-3d:hover{background:#175A8A}
   footer{margin-top:52px;text-align:center;color:var(--muted);font-size:.9rem}
   footer .back{margin-bottom:10px}
-  @media (max-width:640px){
+  /* ---------- 照片（維基百科／Wikimedia Commons） ---------- */
+  .photo{margin:0}
+  .photo img{width:100%;height:auto;display:block;border-radius:14px;aspect-ratio:1.618/1;object-fit:cover;background:var(--pink)}
+  .photo figcaption{font-size:.86rem;color:var(--muted);margin-top:8px;line-height:1.55}
+  .photo .credit{display:block;font-size:.72rem;opacity:.9;margin-top:2px}
+  .cap-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:18px 0 4px}
+  .cap-strip figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px}
+  .cap-strip img{width:100%;display:block;border-radius:12px;aspect-ratio:4/5;object-fit:cover;background:var(--pink)}
+  .cap-strip figcaption{text-align:center;font-weight:800;margin-top:8px;font-size:.95rem;line-height:1.4}
+  .cap-strip figcaption .en{display:block;font-size:.75rem;color:var(--muted);font-weight:600}
+  .cap-strip .credit{display:block;font-size:.66rem;color:var(--muted);font-weight:400;margin-top:3px;line-height:1.45}
+  .timeline .photo{max-width:580px;margin-top:12px}
+  .timeline .photo.tall img{aspect-ratio:4/5;object-position:top}
+  .card .photo{margin-bottom:12px}
+  .wide-photo{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px}
+  .quiz .photo{margin-bottom:14px}
+  @media (max-width:760px){
+    .cap-strip{grid-template-columns:repeat(2,1fr)}
+    .cap-strip figure:last-child{grid-column:span 2}
+    .cap-strip figure:last-child img{aspect-ratio:1.618/1}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -103,7 +122,7 @@
 </head>
 <body>
 <div class="wrap">
-  <a class="back" href="https://lihsunpeng.github.io/lihsun-studio/?v=21">← 回平台首頁 <span lang="en">Back to Platform</span></a>
+  <a class="back" href="https://lihsunpeng.github.io/lihsun-studio/?v=22">← 回平台首頁 <span lang="en">Back to Platform</span></a>
 
   <header class="hero">
     <p class="kicker">LIHSUN STUDIO ・ 設計史</p>
@@ -134,6 +153,20 @@
     <h2 id="cmp-h">講義比較表<span class="en" lang="en">Comparison Table</span></h2>
     <p class="sec-lede">柱式不只是柱子，而是柱＋楣樑的整套比例系統：以柱徑為模數，推算全體尺寸。
       排列順序由塞利奧（1537）定案，比例依維尼奧拉《五柱式規範》（1562）。</p>
+
+    <div class="cap-strip" aria-label="五柱式柱頭照片">
+      <figure><img src="images/cap-tuscan.jpg" alt="維尼奧拉《五柱式規範》托斯卡尼柱式圖版，無凹槽的樸素柱身" loading="lazy">
+        <figcaption>01 托斯卡尼<span class="en" lang="en">Tuscan</span><span class="credit">照片：Internet Archive Book Images／No restrictions，<a href="https://commons.wikimedia.org/wiki/File:Regola_delli_cinqve_ordini_d%27architettvra_(1563)_(14778998914).jpg">Wikimedia Commons</a>・<a href="https://en.wikipedia.org/wiki/Tuscan_order">維基百科條目</a></span></figcaption></figure>
+      <figure><img src="images/cap-doric.jpg" alt="雅典衛城山門內的多立克柱，簡單圓盤柱頭與淺凹槽" loading="lazy">
+        <figcaption>02 多立克<span class="en" lang="en">Doric</span><span class="credit">照片：Jebulon／CC0，<a href="https://commons.wikimedia.org/wiki/File:Doric_column_inside_the_Propylaea_Acropolis_Athens_Greece.jpg">Wikimedia Commons</a>・<a href="https://en.wikipedia.org/wiki/Doric_order">維基百科條目</a></span></figcaption></figure>
+      <figure><img src="images/cap-ionic.jpg" alt="雅典阿塔羅斯柱廊的愛奧尼克柱頭，一對渦卷清晰可見" loading="lazy">
+        <figcaption>03 愛奧尼克<span class="en" lang="en">Ionic</span><span class="credit">照片：Giovanni Dall'Orto／Attribution，<a href="https://commons.wikimedia.org/wiki/File:3094_-_Athens_-_Sto%C3%A0_of_Attalus_-_Ionic_capital_-_Photo_by_Giovanni_Dall%27Orto,_Nov_9_2009.jpg">Wikimedia Commons</a>・<a href="https://en.wikipedia.org/wiki/Ionic_order">維基百科條目</a></span></figcaption></figure>
+      <figure><img src="images/cap-corinthian.jpg" alt="雅典奧林匹亞宙斯神廟的柯林斯柱頭，整圈茛苕葉花籃" loading="lazy">
+        <figcaption>04 柯林斯<span class="en" lang="en">Corinthian</span><span class="credit">照片：George E. Koronaios／CC BY-SA 4.0，<a href="https://commons.wikimedia.org/wiki/File:Corinthian_capital_at_the_Temple_of_Zeus_(Athens)_on_March_16,_2022.jpg">Wikimedia Commons</a>・<a href="https://en.wikipedia.org/wiki/Corinthian_order">維基百科條目</a></span></figcaption></figure>
+      <figure><img src="images/cap-composite.jpg" alt="複合式壁柱柱頭，渦卷疊在茛苕葉飾之上" loading="lazy">
+        <figcaption>05 複合式<span class="en" lang="en">Composite</span><span class="credit">照片：Miyuki Meinaka／CC BY-SA 4.0，<a href="https://commons.wikimedia.org/wiki/File:Composite_order_by_SATO_Koichi,_Showakan,_TPG.jpg">Wikimedia Commons</a>・<a href="https://en.wikipedia.org/wiki/Composite_order">維基百科條目</a></span></figcaption></figure>
+    </div>
+    <p class="scroll-hint">先看柱頭認性格：圓盤、圓盤、渦卷、葉籃、渦卷＋葉籃。</p>
     <div class="table-scroll">
       <table id="cmpTable"><thead><tr><th scope="col">項目</th><th scope="col">01 托斯卡尼<span class="en" lang="en">Tuscan</span></th><th scope="col">02 多立克<span class="en" lang="en">Doric</span></th><th scope="col">03 愛奧尼克<span class="en" lang="en">Ionic</span></th><th scope="col">04 柯林斯<span class="en" lang="en">Corinthian</span></th><th scope="col">05 複合式<span class="en" lang="en">Composite</span></th></tr></thead><tbody><tr><th scope="row">起源</th><td>羅馬（伊特拉斯坎傳統）</td><td>希臘本土</td><td>小亞細亞愛奧尼亞</td><td>希臘晚期（柯林斯城）</td><td>羅馬帝國</td></tr><tr><th scope="row">年代</th><td>羅馬時期，維特魯威已記載</td><td>約西元前 7 世紀</td><td>約西元前 6 世紀</td><td>約西元前 5 世紀末</td><td>羅馬帝國時期，文藝復興正式命名定級</td></tr><tr><th scope="row">柱高比例</th><td>7 倍柱徑</td><td>8 倍柱徑</td><td>9 倍柱徑</td><td>10 倍柱徑</td><td>10 倍柱徑</td></tr><tr><th scope="row">柱頭</th><td>簡單圓盤＋方板</td><td>簡單圓盤＋方板</td><td>一對渦卷</td><td>茛苕葉花籃</td><td>愛奧尼克渦卷＋柯林斯葉飾</td></tr><tr><th scope="row">凹槽</th><td>無凹槽</td><td>20 條淺凹槽</td><td>24 條深凹槽</td><td>24 條凹槽</td><td>24 條凹槽</td></tr><tr><th scope="row">柱礎</th><td>有，簡單圓環＋方座</td><td>希臘式無柱礎，直接立於台基</td><td>有柱礎</td><td>有柱礎</td><td>有柱礎</td></tr><tr><th scope="row">性格</th><td>樸實、粗壯（農夫／士兵）</td><td>強健、莊重（阿波羅型男子）</td><td>優雅、纖細（長髮女子）</td><td>輕盈、華麗（頭頂花籃少女）</td><td>凱旋、集大成（凱旋將軍）</td></tr><tr><th scope="row">代表建築</th><td>羅馬競技場下層柱式、鄉村建築</td><td>帕德嫩神廟（雅典）</td><td>雅典娜勝利女神廟、伊瑞克提翁神廟</td><td>奧林匹亞宙斯神廟、羅馬萬神殿門廊</td><td>提圖斯凱旋門（羅馬）</td></tr><tr><th scope="row">適用類型</th><td>鄉村、軍事、建築基座層</td><td>神廟、莊重的公共建築</td><td>文化、教育、優雅的公共建築</td><td>華麗的公共與紀念建築</td><td>凱旋門、帝王級紀念建築</td></tr></tbody></table>
     </div>
@@ -146,13 +179,20 @@
     <p class="sec-lede">五柱式不是一天定案的：希臘人發明三式，羅馬人補上兩式，
       文藝復興的建築師再把它們排成一套可教、可畫、可複製的系統。</p>
     <ol class="timeline">
-      <li><span class="when">約西元前 7 世紀</span><p><b>多立克</b>在希臘本土成形：無柱礎、20 條凹槽、柱頭只有簡單圓盤與方板，像強健的男子站在台基上。</p></li>
-      <li><span class="when">約西元前 6 世紀</span><p><b>愛奧尼克</b>來自小亞細亞愛奧尼亞：柱頭一對渦卷、24 條深凹槽、有柱礎，比例拉長，氣質優雅。</p></li>
-      <li><span class="when">約西元前 5 世紀末</span><p><b>柯林斯</b>在希臘晚期出現：柱頭是茛苕葉花籃，傳說源自少女墓前花籃長出葉子的故事，最輕盈華麗。</p></li>
-      <li><span class="when">西元前 1 世紀</span><p>維特魯威《建築十書》記載四式並提出人體比例說：多立克如男子、愛奧尼克如貴婦、柯林斯如少女——本頁的人物性格教學法正源於此。</p></li>
-      <li><span class="when">羅馬時期</span><p>羅馬人在伊特拉斯坎傳統上發展出最樸素的<b>托斯卡尼</b>（無凹槽），又把愛奧尼克渦卷疊上柯林斯葉飾，成為集大成的<b>複合式</b>，用於凱旋門等紀念建築。</p></li>
-      <li><span class="when">1537 ／ 1562</span><p>塞利奧定下五式順序（托斯卡尼→複合式）；維尼奧拉《五柱式規範》給出 7、8、9、10、10 倍柱徑的標準比例，五柱式從此成為建築教育五百年的共同語言。</p></li>
-      <li><span class="when">今日</span><p>柱式仍出現在銀行、法院、校門與紀念建築上；在台灣街頭，也能練習辨認它們的柱頭與比例。</p></li>
+      <li><span class="when">約西元前 7 世紀</span><p><b>多立克</b>在希臘本土成形：無柱礎、20 條凹槽、柱頭只有簡單圓盤與方板，像強健的男子站在台基上。</p>
+        <figure class="photo"><img src="images/tl-parthenon.jpg" alt="雅典帕德嫩神廟，多立克柱列直接立於台基" loading="lazy"><figcaption>帕德嫩神廟（雅典） <span lang="en">The Parthenon, Athens</span>——多立克柱列無柱礎，莊重強健。<span class="credit">照片：Steve Swayne／CC BY 2.0，<a href="https://commons.wikimedia.org/wiki/File:The_Parthenon_in_Athens.jpg">Wikimedia Commons</a>・<a href="https://zh.wikipedia.org/wiki/%E5%B8%95%E5%BE%B7%E5%AB%A9%E7%A5%9E%E5%BB%9F">維基百科條目</a></span></figcaption></figure></li>
+      <li><span class="when">約西元前 6 世紀</span><p><b>愛奧尼克</b>來自小亞細亞愛奧尼亞：柱頭一對渦卷、24 條深凹槽、有柱礎，比例拉長，氣質優雅。</p>
+        <figure class="photo"><img src="images/tl-erechtheion.jpg" alt="雅典伊瑞克提翁神廟，愛奧尼克柱廊" loading="lazy"><figcaption>伊瑞克提翁神廟（雅典） <span lang="en">Erechtheion, Athens</span>——愛奧尼克柱廊，渦卷柱頭與纖細比例。<span class="credit">照片：Jebulon／CC0，<a href="https://commons.wikimedia.org/wiki/File:Erechtheum_Acropolis_Athens.jpg">Wikimedia Commons</a>・<a href="https://en.wikipedia.org/wiki/Erechtheion">維基百科條目</a></span></figcaption></figure></li>
+      <li><span class="when">約西元前 5 世紀末</span><p><b>柯林斯</b>在希臘晚期出現：柱頭是茛苕葉花籃，傳說源自少女墓前花籃長出葉子的故事，最輕盈華麗。</p>
+        <figure class="photo"><img src="images/tl-zeus.jpg" alt="雅典奧林匹亞宙斯神廟高聳的柯林斯柱列" loading="lazy"><figcaption>奧林匹亞宙斯神廟（雅典） <span lang="en">Temple of Olympian Zeus</span>——高聳的柯林斯柱列，葉籃柱頭。<span class="credit">照片：Jean-Pierre Dalbéra／CC BY 2.0，<a href="https://commons.wikimedia.org/wiki/File:L%27Olympieion_(Ath%C3%A8nes)_(30776483926).jpg">Wikimedia Commons</a>・<a href="https://en.wikipedia.org/wiki/Temple_of_Olympian_Zeus,_Athens">維基百科條目</a></span></figcaption></figure></li>
+      <li><span class="when">西元前 1 世紀</span><p>維特魯威《建築十書》記載四式並提出人體比例說：多立克如男子、愛奧尼克如貴婦、柯林斯如少女——本頁的人物性格教學法正源於此。</p>
+        <figure class="photo tall"><img src="images/tl-vitruvian.jpg" alt="達文西《維特魯威人》，人體比例與圓和正方形" loading="lazy"><figcaption>達文西《維特魯威人》 <span lang="en">Vitruvian Man</span>——人體比例說的經典圖像。<span class="credit">照片：Leonardo da Vinci／Public domain，<a href="https://commons.wikimedia.org/wiki/File:Da_Vinci_Vitruve_Luc_Viatour.jpg">Wikimedia Commons</a>・<a href="https://zh.wikipedia.org/wiki/%E7%BB%B4%E7%89%B9%E9%AD%AF%E5%A8%81%E4%BA%BA">維基百科條目</a></span></figcaption></figure></li>
+      <li><span class="when">羅馬時期</span><p>羅馬人在伊特拉斯坎傳統上發展出最樸素的<b>托斯卡尼</b>（無凹槽），又把愛奧尼克渦卷疊上柯林斯葉飾，成為集大成的<b>複合式</b>，用於凱旋門等紀念建築。</p>
+        <figure class="photo"><img src="images/tl-titus.jpg" alt="羅馬提圖斯凱旋門，複合式壁柱裝飾立面" loading="lazy"><figcaption>提圖斯凱旋門（羅馬） <span lang="en">Arch of Titus, Rome</span>——複合式壁柱用於凱旋紀念建築。<span class="credit">照片：Jebulon／CC0，<a href="https://commons.wikimedia.org/wiki/File:Arch_Titus,_Forum_Romanum,_Rome,_Italy.jpg">Wikimedia Commons</a>・<a href="https://zh.wikipedia.org/wiki/%E6%8F%90%E5%9B%BE%E6%96%AF%E5%87%AF%E6%97%8B%E9%97%A8">維基百科條目</a></span></figcaption></figure></li>
+      <li><span class="when">1537 ／ 1562</span><p>塞利奧定下五式順序（托斯卡尼→複合式）；維尼奧拉《五柱式規範》給出 7、8、9、10、10 倍柱徑的標準比例，五柱式從此成為建築教育五百年的共同語言。</p>
+        <figure class="photo"><img src="images/tl-five-orders.jpg" alt="五柱式對照圖，多立克、愛奧尼克、柯林斯、托斯卡尼、複合式並排" loading="lazy"><figcaption>五柱式對照圖 <span lang="en">The Five Orders</span>——希臘三式與羅馬兩式排成一套可教的系統。<span class="credit">照片：Paolo Villa／CC BY-SA 4.0，<a href="https://commons.wikimedia.org/wiki/File:ARCHITECTURE_ORDERS_Greeks_Etruscan_Roman_(Doric_Ionic_Corinthian_Tuscan_Composite)_by_Paolo_Villa_ENG_edition.pdf">Wikimedia Commons</a>・<a href="https://en.wikipedia.org/wiki/Classical_order">維基百科條目</a></span></figcaption></figure></li>
+      <li><span class="when">今日</span><p>柱式仍出現在銀行、法院、校門與紀念建築上；在台灣街頭，也能練習辨認它們的柱頭與比例。</p>
+        <figure class="photo"><img src="images/tl-landbank.jpg" alt="台北土地銀行舊廈柱廊，成列古典柱子形成的走廊" loading="lazy"><figcaption>土地銀行舊廈柱廊（台北） <span lang="en">Land Bank of Taiwan, Taipei</span>——今日台灣街頭的古典柱列。<span class="credit">照片：lienyuan lee／CC BY 3.0，<a href="https://commons.wikimedia.org/wiki/File:%E5%9C%9F%E9%8A%80%E8%88%8A%E5%BB%88_Old_Building_of_Land_Bank_-_panoramio.jpg">Wikimedia Commons</a>・<a href="https://zh.wikipedia.org/wiki/%E5%8B%B8%E6%A5%AD%E9%8A%80%E8%A1%8C%E8%88%8A%E5%BB%88">維基百科條目</a></span></figcaption></figure></li>
     </ol>
   </section>
 
@@ -163,16 +203,19 @@
       不宜把整棟建築直接歸為單一柱式；請看柱頭、凹槽與柱礎，逐根判斷。</p>
     <div class="cards">
       <article class="card">
+        <figure class="photo"><img src="images/tw-president.jpg" alt="台北總統府全景，紅白相間的辰野式建築與古典柱列" loading="lazy"><figcaption>總統府立面 <span lang="en">Presidential Office Building</span>——成列柱廊借用古典秩序感。<span class="credit">照片：CEphoto, Uwe Aranas／CC BY-SA 3.0，<a href="https://commons.wikimedia.org/wiki/File:Taipei_Taiwan_Presidential-Office-Building-01a.jpg">Wikimedia Commons</a>・<a href="https://zh.wikipedia.org/wiki/%E7%B8%BD%E7%B5%B1%E5%BA%9C_(%E8%87%BA%E7%81%A3)">維基百科條目</a></span></figcaption></figure>
         <h3>總統府（台北）<span class="en" lang="en">Presidential Office Building</span></h3>
         <p>日治時期辰野式建築，立面有成列的西洋古典柱列與柱廊元素，紅白相間、比例莊重。</p>
         <p class="look">辨認練習：看柱頭是簡單圓盤還是渦卷？柱身有無凹槽？它借用的是「古典秩序感」，而非原封不動複製某一式。</p>
       </article>
       <article class="card">
+        <figure class="photo"><img src="images/tw-ntu-gate.jpg" alt="國立臺灣大學校門，簡化的古典門柱與椰林大道" loading="lazy"><figcaption>台大校門 <span lang="en">NTU Main Gate</span>——簡化古典門柱，裝飾克制。<span class="credit">照片：Solomon203／CC BY-SA 4.0，<a href="https://commons.wikimedia.org/wiki/File:NTU_main_gate_20201212.jpg">Wikimedia Commons</a>・<a href="https://zh.wikipedia.org/wiki/%E5%9C%8B%E7%AB%8B%E8%87%BA%E7%81%A3%E5%A4%A7%E5%AD%B8%E6%A0%A1%E9%96%80">維基百科條目</a></span></figcaption></figure>
         <h3>台大校門（台北）<span class="en" lang="en">NTU Main Gate</span></h3>
         <p>椰林大道端點的校門以簡化的古典門柱意象迎人，裝飾克制、比例沉穩。</p>
         <p class="look">辨認練習：柱頭被簡化到什麼程度？和托斯卡尼、多立克的「簡單圓盤」相比，少了什麼、多保留了什麼？</p>
       </article>
       <article class="card">
+        <figure class="photo"><img src="images/tw-kangyo-bank.jpg" alt="台北勸業銀行舊廈轉角，古典柱列與厚重石牆" loading="lazy"><figcaption>勸業銀行舊廈（台北，今土地銀行） <span lang="en">Former Kangyo Bank, Taipei</span>——老銀行的古典柱列門面。<span class="credit">照片：Outlookxp／CC BY-SA 4.0，<a href="https://commons.wikimedia.org/wiki/File:%E5%8B%B8%E6%A5%AD%E9%8A%80%E8%A1%8C%E8%88%8A%E5%BB%88%E8%BD%89%E8%A7%92%E7%85%A7.jpg">Wikimedia Commons</a>・<a href="https://zh.wikipedia.org/wiki/%E5%8B%B8%E6%A5%AD%E9%8A%80%E8%A1%8C%E8%88%8A%E5%BB%88">維基百科條目</a></span></figcaption></figure>
         <h3>老銀行與西洋樓<span class="en" lang="en">Old Banks &amp; Western-style Houses</span></h3>
         <p>各地日治至戰後的老銀行、公會堂與廟宇西洋樓，常在門面用上帶渦卷或葉飾的柱頭裝飾，傳達信用與氣派。</p>
         <p class="look">辨認練習：渦卷像愛奧尼克、葉飾像柯林斯、兩者都有則近複合式——但工匠常自由混搭，判斷時請保留彈性。</p>
@@ -191,12 +234,15 @@
       <p>現代設計的祖先就在這裡：家具的模組尺寸、建築的柱距系統、介面設計的 8pt 間距格線，
         都是「先定一個單位，再用倍數長出全體」——五百年前的柱式，已經在做模組化設計。</p>
     </div>
+    <figure class="photo wide-photo"><img src="images/mod-colosseum.jpg" alt="羅馬競技場外牆，三層拱廊分別使用不同柱式" loading="lazy">
+      <figcaption>羅馬競技場 <span lang="en">Colosseum, Rome</span>——三層拱廊由下而上換柱式，同一模數系統長出整棟建築。
+      <span class="credit">照片：FeaturedPics／CC BY-SA 4.0，<a href="https://commons.wikimedia.org/wiki/File:Colosseo_2020.jpg">Wikimedia Commons</a>・<a href="https://en.wikipedia.org/wiki/Colosseum">維基百科條目</a></span></figcaption></figure>
     <div class="cards" style="margin-top:16px">
-      <article class="card"><h3>人體比例說<span class="en" lang="en">The Body as Measure</span></h3>
+      <article class="card"><figure class="photo"><img src="images/tl-vitruvian.jpg" alt="達文西《維特魯威人》" loading="lazy"><figcaption>《維特魯威人》 <span lang="en">Vitruvian Man</span>——身體感寫進比例。<span class="credit">照片：Leonardo da Vinci／Public domain，<a href="https://commons.wikimedia.org/wiki/File:Da_Vinci_Vitruve_Luc_Viatour.jpg">Wikimedia Commons</a>・<a href="https://zh.wikipedia.org/wiki/%E7%BB%B4%E7%89%B9%E9%AD%AF%E5%A8%81%E4%BA%BA">維基百科條目</a></span></figcaption></figure><h3>人體比例說<span class="en" lang="en">The Body as Measure</span></h3>
         <p>維特魯威把柱式比作人體：粗壯如男子、纖細如貴婦、輕盈如少女。比例不是數字遊戲，而是把人的身體感寫進建築。</p></article>
-      <article class="card"><h3>性格光譜<span class="en" lang="en">A Spectrum of Character</span></h3>
+      <article class="card"><figure class="photo"><img src="images/mod-baalbek.jpg" alt="巴勒貝克酒神廟華麗的柯林斯柱列" loading="lazy"><figcaption>巴勒貝克酒神廟 <span lang="en">Temple of Bacchus, Baalbek</span>——柯林斯的華麗語氣。<span class="credit">照片：Alexandre Mounayer／CC BY-SA 4.0，<a href="https://commons.wikimedia.org/wiki/File:Temple_of_Bacchus_at_Baalbek.jpg">Wikimedia Commons</a>・<a href="https://en.wikipedia.org/wiki/Corinthian_order">維基百科條目</a></span></figcaption></figure><h3>性格光譜<span class="en" lang="en">A Spectrum of Character</span></h3>
         <p>選柱式就是選語氣：鄉村建築用托斯卡尼的樸實，凱旋門用複合式的華麗。形式先說話，功能隨後。</p></article>
-      <article class="card"><h3>系統思維<span class="en" lang="en">Systems Thinking</span></h3>
+      <article class="card"><figure class="photo"><img src="images/mod-pantheon.jpg" alt="羅馬萬神殿門廊，柯林斯柱列與三角楣" loading="lazy"><figcaption>羅馬萬神殿門廊 <span lang="en">Pantheon, Rome</span>——柱、楣、三角楣互相配套的系統。<span class="credit">照片：NikonZ7II／CC BY-SA 4.0，<a href="https://commons.wikimedia.org/wiki/File:Pantheon_(Rome)_-_Right_side_and_front.jpg">Wikimedia Commons</a>・<a href="https://en.wikipedia.org/wiki/Pantheon,_Rome">維基百科條目</a></span></figcaption></figure><h3>系統思維<span class="en" lang="en">Systems Thinking</span></h3>
         <p>柱頭、凹槽、柱礎、楣樑互相配套，改一處就要全盤重算——這正是今日設計系統（Design System）的古典原型。</p></article>
     </div>
   </section>
@@ -205,6 +251,9 @@
   <section aria-labelledby="quiz-h">
     <h2 id="quiz-h">猜柱式小測驗<span class="en" lang="en">Quiz: Name That Order</span></h2>
     <p class="sec-lede">看柱頭與特徵描述，選出正確的柱式名稱，共 5 題。</p>
+    <figure class="photo wide-photo" style="margin:0 0 16px"><img src="images/quiz-five-models.jpg" alt="博物館收藏的五柱式模型，五根柱子並排" loading="lazy">
+      <figcaption>五柱式模型（V&amp;A 博物館） <span lang="en">Five Orders models, V&amp;A</span>——測驗前先看五根柱子排排站。
+      <span class="credit">照片：Opal_Art_Seekers_4／CC BY 2.5，<a href="https://commons.wikimedia.org/wiki/File:WLA_vanda_Five_Orders_of_Architecture_models.jpg">Wikimedia Commons</a></span></figcaption></figure>
     <div class="quiz" id="quiz">
       <div class="meta"><span id="quizProgress"></span><span id="quizScore"></span></div>
       <p class="q" id="quizQ">柱頭是一對渦卷，柱身 24 條深凹槽，有柱礎——這是哪一式？</p><noscript><p>（測驗互動需要 JavaScript；上方比較表、時間軸與台灣實例皆可直接閱讀。答案：愛奧尼克 Ionic。）</p></noscript>
@@ -215,9 +264,10 @@
   </section>
 
   <footer>
-    <a class="back" href="https://lihsunpeng.github.io/lihsun-studio/?v=21">← 回平台首頁 <span lang="en">Back to Platform</span></a>
+    <a class="back" href="https://lihsunpeng.github.io/lihsun-studio/?v=22">← 回平台首頁 <span lang="en">Back to Platform</span></a>
     <p>古典五柱式 The Five Classical Orders｜彭立勛博士 互動設計平台<br>
       比例依維尼奧拉（1562），順序依塞利奧（1537）；五柱五人物 3D 舞台為原作（greek-orders-3d），本頁僅作講義補充。
+      本頁照片取自維基百科條目與 Wikimedia Commons 自由授權圖檔，作者與授權標示於各圖下方。
       設計參考：葉忠宜「編號即骨架」、涂閔翔「一圖一故事」（學原則，不抄作品）。</p>
   </footer>
 </div>
