@@ -86,7 +86,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 <body>
 <div id="stage"></div>
 <header id="top">
- <a id="title" href="../?v=24"><span class="t1">圓頂演變 Duomo &amp; Cupola</span><span class="t2">The Evolution of the Dome · ←回平台</span></a>
+ <a id="title" href="../?v=25"><span class="t1">圓頂演變 Duomo &amp; Cupola</span><span class="t2">The Evolution of the Dome · ←回平台</span></a>
  <nav id="views" aria-label="視角 Views">
   <button data-view="all" class="on">全景<small>Overview</small></button>
   <button data-view="dome">舊聖器室<small>Sacristy</small></button>
@@ -110,8 +110,8 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
   <dl>
    <dt>建築師 Architect</dt><dd>菲利波・布魯內斯基 Filippo Brunelleschi</dd>
    <dt>比例校正 Proportions</dt>
-   <dd>舊聖器室本身是邊長約 <b>11 公尺</b>的立方體小禮拜堂，貼在聖羅倫佐教堂側翼，不是教堂中央的大圓頂。本模型依照片量體重塑：長形粗石立面、低側廊盲拱、高窗層、後方王子禮拜堂八角圓頂與細鐘塔，舊聖器室以金色標籤標出；Q 版僅微放大標示對象，主要高寬關係依真實比例。</dd>
-   <dd class="en">The Old Sacristy is an ~11 m cube chapel on the flank of San Lorenzo — not a great central dome. The model now follows the photo: long rough-stone basilica, blind-arcade aisles, clerestory, Princes' octagonal dome and slender campanile behind.</dd>
+   <dd>舊聖器室本身是邊長約 <b>11 公尺</b>的立方體小禮拜堂，貼在聖羅倫佐教堂側翼，不是教堂中央的大圓頂。本模型依照片量體重塑：長形粗石立面、低側廊盲拱、高窗層、後方王子禮拜堂八角圓頂與細鐘塔，舊聖器室以金色標籤標出；Q 版僅微放大標示對象，主要高寬關係依真實比例。立面山牆依正面照片量測：中殿山牆寬約立面總寬 63%、坡度約 18° 寬扁緩坡，側廊頂約總高 52%、以約 22° 斜升至中殿牆，不是全寬三角楣。兩階段建造：第一階段布魯內列斯基早期（1420 年代，舊聖器室 1421–1428）粗石未完工立面與側廊量體；第二階段後期續建上層高窗層與中殿山牆，立面金色橫線標出分界，米開朗基羅 1518 年立面設計未實現，故至今粗石未完工。</dd>
+   <dd class="en">The Old Sacristy is an ~11 m cube chapel on the flank of San Lorenzo — not a great central dome. The model now follows the photo: long rough-stone basilica, blind-arcade aisles, clerestory, Princes' octagonal dome and slender campanile behind. Facade gable measured from the front photo: nave gable ~63% of facade width at ~18° wide flat slope, aisle tops ~52% of peak height rising ~22° — not a full-width pediment. Built in two phases: Brunelleschi early phase (1420s; Old Sacristy 1421–1428) rough-stone facade and aisles, later phase clerestory and nave gable above — gold seam marks the divide; Michelangelo 1518 facade design was never built.</dd>
    <dt>下一座先定比例 Next: Santa Maria del Fiore</dt>
    <dd>聖母百花大教堂：長 153m、十字翼寬 90m、中殿寬 38m；圓頂內徑約 45.5m（八角基座約 42m）、外徑約 55m，含採光亭高 114.5m；喬托鐘塔高 84.7m。下一座模型先用這組比例定量體，再做細節。</dd>
   </dl>
@@ -236,21 +236,24 @@ const plaza=cyl(7.6,7.6,.16,M.pave,0,.08,.6,52);plaza.scale.z=.84;g.add(plaza);
 const church=new THREE.Group();church.position.set(-.7,0,0);g.add(church);
 church.add(box(5.6,2.5,11.6,M.smooth,0,1.25,-.5));                 // aisles
 church.add(box(3.7,1.9,11.2,M.smooth,0,3.4,-.5));                  // clerestory nave
-church.add(prism(4.15,.95,10.4,M.terra,0,4.32,-1.05));               // nave roof
-[-2.85,2.85].forEach(x=>{const r=box(1.15,.14,11.7,M.terraPlain,x*.92,2.62,-.5);r.rotation.z=x<0?.22:-.22;church.add(r);});
-/* unfinished rough-stone facade with gable, three doors, blind arch */
-church.add(box(5.9,4.35,.65,M.rough,0,2.17,5.35));
-church.add(prism(5.9,1.0,.65,M.rough,0,4.35,5.35));
-church.add(box(6.15,.3,.9,M.stone,0,4.42,5.35));
-church.add(archPanel(1.7,2.9,M.smooth,0,.55,5.7));
-church.add(archPanel(1.35,2.5,std({color:0xD8C39A,roughness:.95}),0,.55,5.76));
-[0,-1.95,1.95].forEach((x,i)=>{church.add(archPanel(i? .78:.95,i?1.65:1.95,M.dark,x,0,5.72));
- church.add(box(i?.95:1.15,.14,.22,M.stone,x,.07,5.8));});
-[-2.62,-1.05,1.05,2.62].forEach(x=>{church.add(box(.34,4.1,.16,M.stone,x,2.1,5.72));
- church.add(box(.52,.22,.22,M.marble,x,4.22,5.72));church.add(box(.52,.24,.22,M.marble,x,.14,5.72));});
-const rose=cyl(.5,.5,.14,M.glass,0,3.62,5.72);rose.rotation.x=Math.PI/2;church.add(rose);
-church.add(mesh(new THREE.TorusGeometry(.5,.075,10,36),M.marble,0,3.62,5.8));
-for(let i=0;i<8;i++){const a=i/8*Math.PI*2;const sp=box(.07,.92,.06,M.marble,0,3.62,5.81);sp.rotation.z=a;church.add(sp);}
+church.add(prism(3.9,.6,10.4,M.terra,0,4.35,-1.05));                // nave roof, ridge 4.95 = gable peak
+[-1,1].forEach(s=>{const r=box(1.32,.09,11.7,M.terraPlain,s*2.42,2.86,-.5);r.rotation.z=s<0?.49:-.49;church.add(r);}); // low aisle shed roofs ~28°
+/* Unfinished rough-stone facade — basilican profile measured from dome-01-front.jpg:
+   total W 5.9 · aisle tops 2.55 (~52% of 4.95 peak) · aisle slopes rise .45 over run 1.1 (~22°)
+   to nave walls at x=±1.85 (nave gable W 3.7 = 63% of facade, NOT full-width pediment)
+   nave eaves 4.35 · gable peak 4.95 (rise .6 over run 1.85, ~18° wide flat gentle slope) · no cornice/pilasters/rose glass */
+(function(){const s=new THREE.Shape();
+ s.moveTo(-2.95,0);s.lineTo(2.95,0);s.lineTo(2.95,2.55);s.lineTo(1.85,3.0);s.lineTo(1.85,4.35);
+ s.lineTo(0,4.95);s.lineTo(-1.85,4.35);s.lineTo(-1.85,3.0);s.lineTo(-2.95,2.55);s.closePath();
+ const geo=new THREE.ExtrudeGeometry(s,{depth:.65,bevelEnabled:true,bevelThickness:.03,bevelSize:.03,bevelSegments:1});
+ geo.translate(0,0,-.325);church.add(mesh(geo,M.rough,0,0,5.35));})();
+/* central blind arch recess (photo: pale infill, brick arch ring, no rose window) */
+church.add(archPanel(1.75,1.75,std({color:0xB98A63,roughness:.95}),0,2.85,5.7));
+church.add(archPanel(1.5,1.6,std({color:0xE4D3AC,roughness:.95}),0,2.85,5.76));
+church.add(archPanel(.28,.46,M.dark,0,4.42,5.72));                    // small opening under peak
+church.add(box(5.94,.07,.7,std({color:0xE3B34E,roughness:.5}),0,3.0,5.36)); // two-phase seam: rough facade/aisles below, clerestory above
+[0,-1.95,1.95].forEach((x,i)=>{church.add(box(i?.72:.88,i?1.5:1.72,.1,M.dark,x,(i?1.5:1.72)/2,5.72));
+ church.add(box(i?.9:1.05,.12,.2,M.stone,x,.06,5.8));});
 /* side blind arches + clerestory windows (photo rhythm) */
 for(let i=0;i<7;i++){const z=4.3-i*1.55;
  [2.88,-2.88].forEach(x=>{const fr=archPanel(1.2,2.16,M.stone,x-.03,.14,z,x>0?Math.PI/2:-Math.PI/2);church.add(fr);
@@ -261,7 +264,7 @@ for(let i=0;i<7;i++){const z=4.3-i*1.55;
   if(x<0)w.position.x=x-.09;church.add(w);});}
 /* transept */
 church.add(box(7.4,2.9,2.5,M.smooth,0,1.45,-3.7));
-church.add(prism(2.7,.8,7.6,M.terra,0,2.9,-3.7)).children;
+church.add(prism(2.7,.55,7.6,M.terra,0,2.9,-3.7)).children; // transept gable ~22°, same pitch as nave
 church.children[church.children.length-1].rotation.y=Math.PI/2;
 
 /* ===== Old Sacristy: 11m cube on flank, umbrella dome Ø = cube width ===== */
