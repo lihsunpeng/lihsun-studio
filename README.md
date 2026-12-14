@@ -2,7 +2,7 @@
 
 Dr. Lihsun PENG’s Interactive Design Platform
 
-公開網址：https://lihsunpeng.github.io/lihsun-studio/?v=20
+公開網址：https://lihsunpeng.github.io/lihsun-studio/?v=21
 
 這是包在既有專案外面的總入口。點卡片會用新分頁打開原本的網址，各專案的連結、倉庫都不會被改動。分類按鈕以各專案為題目，中英對照；已沒有「教學」分類。
 
@@ -11,7 +11,7 @@ Dr. Lihsun PENG’s Interactive Design Platform
 - 自我介紹影片：我是彭立勛：退休後把教室搬到世界（55 秒） https://lihsunpeng.github.io/lihsun-studio/intro/?v=2（2026-11-29 加入，放在本倉庫 `intro/`，網頁用 1280×720 H.264）
 - 台北建築島 https://lihsunpeng.github.io/taipei-arch-island/?v=53
 - 3D 辦公室 https://lihsunpeng.github.io/lixun-office-3d/index.html?v=20261206w1
-- 希臘五柱式 3D https://lihsunpeng.github.io/greek-orders-3d/?v=5
+- 希臘五柱式 3D https://lihsunpeng.github.io/greek-orders-3d/?v=8
 - 石板路上的足跡 3D https://lihsunpeng.github.io/europe-footsteps-3d/?v=13
 - 海報構圖｜20 世紀初經典海報黃金比例示範 https://lihsunpeng.github.io/lihsun-studio/posters/?v=3（放在本倉庫 `posters/` 資料夾）
 - 文藝復興作品｜黃金比例分割 https://lihsunpeng.github.io/lihsun-studio/renaissance/?v=1（2026-12-06 加入，放在本倉庫 `renaissance/`：15 件繪畫與雕塑、網格與螺旋可翻轉、逐部位「對得上」表格與局部放大圖、3D 導覽小人、色彩計劃［主架構布拉諾］、心智圖；底色與每週輪替沿用 `theme/rotate_theme.py`，新檔一律使用當週色票 hex）
