@@ -35,8 +35,8 @@ scrollbar-width:none;-webkit-overflow-scrolling:touch}
 #views button.phase.on{background:linear-gradient(180deg,#F4C98A,var(--p4));color:#fff;border-color:#fff}
 #views button.phase.on small{color:#fff}
 #picker{display:flex;gap:4px;align-items:center;background:#fff;border:2px solid var(--p1);border-radius:999px;padding:3px 5px;box-shadow:0 2px 0 var(--p2)}
-#picker button{border:2px solid var(--p1);background:#fff;border-radius:999px;width:34px;height:34px;font-weight:800}
-#picker select{font:inherit;font-size:13px;font-weight:700;color:var(--p3);border:2px solid var(--p1);border-radius:999px;padding:5px 6px;width:172px;max-width:44vw;background:#fff}
+#picker button{border:2px solid var(--p1);background:#fff;border-radius:999px;min-width:44px;height:40px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;font-size:11px;padding:2px 6px}#picker button small{font-size:9px;font-weight:600;color:#3E6E9E}
+#picker select{font:inherit;font-size:12.5px;font-weight:700;color:var(--p3);border:2px solid var(--p1);border-radius:999px;padding:5px 6px;width:196px;max-width:48vw;background:#fff}
 #phaseInfo{margin-top:8px;background:#FFF6E2;border:2px solid var(--p4);border-radius:14px;padding:7px 10px;font-size:13px}
 #phaseInfo b{color:var(--p3)}#phaseInfo .en{color:#2F4D6E;font-size:12px;margin-top:3px}
 #hint{background:#fff;border-radius:999px;padding:6px 10px;font-size:11px;border:2px solid #8DB8D8;white-space:nowrap;color:#3E6E9E}
@@ -62,6 +62,7 @@ scrollbar-width:none;-webkit-overflow-scrolling:touch}
 #body figure img{width:100%;height:auto;aspect-ratio:1.618;object-fit:cover;border-radius:11px;display:block}
 #body figcaption{font-size:11.5px;margin-top:4px;word-break:break-word}
 #body .figs{display:flex;gap:6px}#body .figs figure{flex:1;min-width:0}
+.info{background:#fff;border:2px solid #8DB8D8;border-radius:16px;padding:8px 12px;margin:8px 0}.info dl{margin:0}.info dt{margin-top:8px}.info dt:first-child{margin-top:2px}
 #body .note{background:#fff;border-radius:12px;padding:6px 10px;font-size:12.5px;border:2px dashed var(--p4)}
 .scale{margin:8px 0 2px}
 .scale .row{display:grid;grid-template-columns:108px 1fr 50px;gap:6px;align-items:center;font-size:11.5px;margin:4px 0}
@@ -71,9 +72,21 @@ scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .scale b{text-align:right;color:var(--p3)}
 #loading{grid-area:stage;position:relative;border-radius:22px;display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--p2);font-size:20px;background:#A7D3F2;z-index:20;transition:opacity .4s}
 #loading.done{opacity:0;pointer-events:none}
+
+#body .figs img{cursor:zoom-in}
+#lightbox{position:fixed;inset:0;z-index:60;background:rgba(10,28,48,.94);display:none;flex-direction:column}
+#lightbox.open{display:flex}
+#lbStage{flex:1;min-height:0;overflow:hidden;position:relative;touch-action:none;cursor:grab}
+#lbStage:active{cursor:grabbing}
+#lbImg{position:absolute;left:50%;top:50%;max-width:100%;max-height:100%;transform-origin:center;user-select:none;-webkit-user-drag:none;border-radius:8px}
+#lbBar{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px calc(8px + var(--sar)) calc(8px + var(--sab)) calc(8px + var(--sal));background:#0E2A47}
+#lbBar button{background:#fff;border:2px solid var(--p1);border-radius:999px;padding:4px 14px;font-weight:700;font-size:13px;display:flex;flex-direction:column;align-items:center;line-height:1.08;min-height:42px;justify-content:center;color:var(--ink)}
+#lbBar button small{font-size:10px;font-weight:600;color:#3E6E9E}
+#lbCap{color:#fff;font-weight:700;font-size:13px;text-align:center;padding:6px 12px 0}
+#lbCap small{display:block;font-weight:600;color:#BFD9F2;font-size:11px}
 @media (max-width:1600px){#hint{display:none}}
-@media (max-width:1500px){#title .t2{display:none}#picker select{width:148px}}
-@media (max-width:1280px){#title .t2{display:none}#views small{display:none}#views button,#views a{min-height:38px}}
+@media (max-width:1500px){#picker select{width:168px}}
+@media (max-width:1280px){#title .t2{font-size:9px}#views small{font-size:9px}#views button,#views a{min-height:40px;padding:3px 8px;font-size:12px}}
 @media (max-width:900px) and (orientation:portrait){
  body{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto;
  grid-template-areas:"stage" "panel" "dock";gap:6px;
@@ -97,8 +110,8 @@ scrollbar-width:none;-webkit-overflow-scrolling:touch}
 <body>
 <div id="stage"></div>
 <header id="top">
- <a id="title" href="../?v=33"><span class="t1">圓頂演變 Duomo &amp; Cupola</span><span class="t2">The Evolution of the Dome · ←回平台</span></a>
- <div id="picker"><button id="prevCh" aria-label="上一座">‹</button><select id="chSel" aria-label="選擇教堂 Church"></select><button id="nextCh" aria-label="下一座">›</button></div>
+ <a id="title" href="../?v=34"><span class="t1">圓頂演變 Duomo &amp; Cupola</span><span class="t2">The Evolution of the Dome · ←回平台</span></a>
+ <div id="picker"><button id="prevCh" aria-label="上一座 Previous">‹<small>上一座 Prev</small></button><select id="chSel" aria-label="選擇教堂 Church"></select><button id="nextCh" aria-label="下一座 Next">›<small>下一座 Next</small></button></div>
  <nav id="views" aria-label="階段與視角 Phases and views">
   <button class="phase" data-phase="1" aria-pressed="false">第一階段<small>Phase 1 · 1420s</small></button>
   <button class="phase on" data-phase="2" aria-pressed="true">第二階段<small>Phase 2 · Later</small></button>
@@ -117,12 +130,12 @@ scrollbar-width:none;-webkit-overflow-scrolling:touch}
 <div class="lbl" id="lbl-tower">鐘塔<small>Campanile</small></div>
 <div class="lbl hot" id="lbl-gen" hidden></div>
 <aside id="panel">
- <button id="fold" aria-label="收合／展開說明">▾</button>
+ <button id="fold" aria-label="收合／展開說明 Collapse / Expand" title="收合／展開說明 Collapse / Expand">▾</button>
  <div id="tabs"><span class="on" id="tabCur">01 舊聖器室</span><span id="tabEra">1421–1428</span></div>
  <div id="body"><div id="panelDyn" hidden></div><div id="panel01">
   <h2>舊聖器室<small>Old Sacristy, Florence</small></h2>
   <span class="badge">新建 1421 – 完工 1428</span>
-  <div id="phaseInfo" aria-live="polite"></div>
+  <div id="phaseInfo" aria-live="polite"></div><div id="info01"></div>
   <dl>
    <dt>建築師 Architect</dt><dd>菲利波・布魯內斯基 Filippo Brunelleschi</dd>
    <dt>比例校正 Proportions</dt>
@@ -151,13 +164,27 @@ scrollbar-width:none;-webkit-overflow-scrolling:touch}
   <p class="note">小知識：義大利文 <b>Duomo</b> 原指主教座堂（源自拉丁文 domus「家」），圓頂本身叫 <b>Cupola</b>。走進 Duomo，看它的 Cupola 如何演變。</p>
  </div>
 </div></aside>
+
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="照片全景 Photo viewer">
+ <div id="lbCap"></div>
+ <div id="lbStage"><img id="lbImg" alt=""></div>
+ <div id="lbBar">
+  <button id="lbPrev" aria-label="上一張 Previous">‹ 上一張<small>Previous</small></button>
+  <button id="lbZoomOut" aria-label="縮小 Zoom out">－ 縮小<small>Zoom out</small></button>
+  <button id="lbReset" aria-label="全景 Reset view">全景<small>Full view</small></button>
+  <button id="lbZoomIn" aria-label="放大 Zoom in">＋ 放大<small>Zoom in</small></button>
+  <button id="lbNext" aria-label="下一張 Next">下一張 ›<small>Next</small></button>
+  <button id="lbClose" aria-label="關閉 Close">✕ 關閉<small>Close</small></button>
+ </div>
+</div>
 <div id="loading">載入中… Loading</div>
 <script>if(matchMedia('(max-width:900px) and (orientation:portrait)').matches)document.getElementById('panel').classList.add('folded');</script>
 <script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/OrbitControls.js';
-import { makeBuilder } from './models.js?v=10';
-import { CHURCHES } from './data.js?v=10';
+import { makeBuilder } from './models.js?v=12';
+import { CHURCHES } from './data.js?v=12';
+import { INFO } from './info.js?v=12';
 
 const el=document.getElementById('stage');
 const renderer=new THREE.WebGLRenderer({antialias:true});
@@ -488,9 +515,10 @@ setPhase(2);applyPhase();
 const builder=makeBuilder(THREE,M,{mesh,box,cyl,prism,archPanel,std});
 const ENABLED=20;let cur=1,spec=null,genGroup=null,genPhase2=[];
 window.__cur=1;
+document.getElementById('info01').innerHTML=infoHTML(1);
 const sel=document.getElementById('chSel');
-sel.innerHTML='<option value="1">01 舊聖器室 1428</option>'+CHURCHES.filter(s=>s.n<=ENABLED).map(s=>
- `<option value="${s.n}">${String(s.n).padStart(2,'0')} ${s.zh} ${s.end}</option>`).join('');
+sel.innerHTML='<option value="1">01 舊聖器室 Old Sacristy · 1428</option>'+CHURCHES.filter(s=>s.n<=ENABLED).map(s=>
+ `<option value="${s.n}">${String(s.n).padStart(2,'0')} ${s.zh} ${s.en} · ${s.end}</option>`).join('');
 function frameSVG(s){const w=260,hgt=150,sc=Math.min(w/(s.W*1.25),hgt/(s.H*1.08));
  const bw=s.W*sc,bh=(s.wallH||s.H*.42)*sc,bx=(w-bw)/2,by=hgt-8;
  const dw=s.domeD*sc,dh=(s.domeH+s.drumH)*sc,dx=w/2;
@@ -500,10 +528,20 @@ function frameSVG(s){const w=260,hgt=150,sc=Math.min(w/(s.W*1.25),hgt/(s.H*1.08)
  <path d="M ${dx-dw/2} ${by-bh} L ${dx-dw/2} ${by-bh-dh*.45} Q ${dx} ${by-bh-dh*1.25} ${dx+dw/2} ${by-bh-dh*.45} L ${dx+dw/2} ${by-bh}" fill="none" stroke="#7D3C98" stroke-width="2.5"/>
  <line x1="${dx}" y1="${by-bh-dh}" x2="${dx}" y2="${by-bh-dh-14}" stroke="#B7950B" stroke-width="3"/>
  <text x="10" y="16" font-size="11" fill="#173A5E" font-weight="700">框線 Frame · W ${s.W}m × H ${s.H}m · 圓頂 Ø${s.domeD}m</text></svg>`;}
+function infoHTML(n){const i=INFO[n];if(!i)return '';
+ return `<div class="info"><dl>
+ <dt>新建年代 Years</dt><dd>${i.years}</dd><dd class="en">${i.yearsEn}</dd>
+ <dt>高度 Height</dt><dd>${i.height}</dd><dd class="en">${i.heightEn}</dd>
+ <dt>建築特色 Features</dt><dd>${i.feat}</dd><dd class="en">${i.featEn}</dd>
+ <dt>聯合國教科文組織 UNESCO</dt><dd>${i.unesco}</dd><dd class="en">${i.unescoEn}</dd>
+ <dt>門票 Tickets</dt><dd>${i.ticket}</dd><dd class="en">${i.ticketEn}</dd>
+ </dl><p class="note">門票查證日期 2026-12-14，官網為準，價格可能變動。Ticket prices checked 2026-12-14; official sites prevail.</p></div>`;}
 function panelHTML(s){const nn=String(s.n).padStart(2,'0');
  return `<h2>${nn} ${s.zh}<small>${s.en}</small></h2>
- <span class="badge">新建 ${s.start} – 完工 ${s.end} · ${s.city}</span>
- <div id="phaseInfoDyn"></div><dl>
+ <span class="badge">${INFO[s.n]?INFO[s.n].years:'新建 '+s.start+' – 完工 '+s.end} · ${s.city}</span>
+ <div id="phaseInfoDyn"></div>
+ ${infoHTML(s.n)}
+ <dl>
  <dt>建築師 Architect</dt><dd>${s.arch}</dd>
  <dt>框線比例 Frame lines</dt><dd>${s.frame}</dd><dd class="en">${s.frameEn}</dd></dl>
  ${frameSVG(s)}
@@ -638,6 +676,51 @@ const qc=+q.get('church');if(qc>=2&&qc<=ENABLED)selectChurch(qc,false);
 const qv=q.get('view');if(views[qv]){camera.position.copy(views[qv][0]);controls.target.copy(views[qv][1]);
  document.querySelectorAll('#views button[data-view]').forEach(x=>x.classList.toggle('on',x.dataset.view===qv));}
 </script>
-<script>setTimeout(function(){var l=document.getElementById('loading');if(l)l.classList.add('done');},4000);</script>
+<script>setTimeout(function(){var l=document.getElementById('loading');if(l)l.classList.add('done');},4000);
+/* ===== photo lightbox: tap exterior/interior photo -> fullscreen panorama ===== */
+(function(){
+ const lb=document.getElementById('lightbox'),img=document.getElementById('lbImg'),
+ stage=document.getElementById('lbStage'),cap=document.getElementById('lbCap');
+ let items=[],idx=0,scale=1,tx=0,ty=0;
+ const pointers=new Map();let pinchD=0,drag=null;
+ function apply(){img.style.transform=`translate(-50%,-50%) translate(${tx}px,${ty}px) scale(${scale})`;}
+ function reset(){scale=1;tx=0;ty=0;apply();}
+ function show(i){idx=(i+items.length)%items.length;const it=items[idx];
+  img.src=it.src;img.alt=it.alt;cap.innerHTML=it.cap;reset();}
+ function open(list,i){items=list;lb.classList.add('open');show(i);
+  if(lb.requestFullscreen)lb.requestFullscreen().catch(()=>{});}
+ function close(){lb.classList.remove('open');
+  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});}
+ document.getElementById('body').addEventListener('click',e=>{
+  const im=e.target.closest('.figs img');if(!im)return;
+  const figs=[...im.closest('.figs').querySelectorAll('figure')];
+  const list=figs.map(f=>({src:f.querySelector('img').src,alt:f.querySelector('img').alt,
+   cap:f.querySelector('figcaption').innerHTML}));
+  open(list,figs.findIndex(f=>f.contains(im)));});
+ document.getElementById('lbClose').onclick=close;
+ document.getElementById('lbPrev').onclick=()=>show(idx-1);
+ document.getElementById('lbNext').onclick=()=>show(idx+1);
+ document.getElementById('lbReset').onclick=reset;
+ const zoom=f=>{scale=Math.min(6,Math.max(1,scale*f));if(scale===1){tx=0;ty=0;}apply();};
+ document.getElementById('lbZoomIn').onclick=()=>zoom(1.4);
+ document.getElementById('lbZoomOut').onclick=()=>zoom(1/1.4);
+ stage.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?1.15:1/1.15);},{passive:false});
+ stage.addEventListener('dblclick',()=>{scale>1?reset():(scale=2.2,apply());});
+ stage.addEventListener('pointerdown',e=>{stage.setPointerCapture(e.pointerId);
+  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pointers.size===2){const p=[...pointers.values()];pinchD=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);}
+  drag={x:e.clientX,y:e.clientY,tx,ty};});
+ stage.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return;
+  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pointers.size===2){const p=[...pointers.values()],d=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);
+   if(pinchD)zoom(d/pinchD);pinchD=d;return;}
+  if(drag&&scale>1){tx=drag.tx+e.clientX-drag.x;ty=drag.ty+e.clientY-drag.y;apply();}});
+ const up=e=>{pointers.delete(e.pointerId);if(pointers.size<2)pinchD=0;if(!pointers.size)drag=null;};
+ stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
+ addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;
+  if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(idx-1);if(e.key==='ArrowRight')show(idx+1);});
+ window.__lbOpen=()=>lb.classList.contains('open');
+})();
+</script>
 </body>
 </html>
