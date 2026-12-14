@@ -28,6 +28,9 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 #views button.phase{border-color:var(--p4)}
 #views button.phase.on{background:linear-gradient(180deg,#F4C98A,var(--p4));color:#fff;border-color:#fff}
 #views button.phase.on small{color:#fff}
+#picker{display:flex;gap:6px;align-items:center;background:#fffffff2;border:3px solid var(--p1);border-radius:999px;padding:4px 8px;box-shadow:0 3px 0 var(--p2);backdrop-filter:blur(6px)}
+#picker button{border:2px solid var(--p1);background:#fff;border-radius:999px;width:38px;height:38px;font-weight:800}
+#picker select{font:inherit;font-weight:700;color:var(--p3);border:2px solid var(--p1);border-radius:999px;padding:6px 8px;max-width:46vw;background:#fff}
 #phaseInfo{margin-top:8px;background:#FFF6E2;border:2px solid var(--p4);border-radius:14px;padding:7px 10px;font-size:13px}
 #phaseInfo b{color:var(--p3)}#phaseInfo .en{color:#2F4D6E;font-size:12px;margin-top:3px}
 #hint{position:fixed;left:calc(12px + var(--sal));bottom:calc(12px + var(--sab));background:#ffffffd9;border-radius:14px;padding:4px 10px;font-size:12px;z-index:4;border:2px solid #8DB8D8;backdrop-filter:blur(6px)}
@@ -91,7 +94,8 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 <body>
 <div id="stage"></div>
 <header id="top">
- <a id="title" href="../?v=26"><span class="t1">圓頂演變 Duomo &amp; Cupola</span><span class="t2">The Evolution of the Dome · ←回平台</span></a>
+ <a id="title" href="../?v=27"><span class="t1">圓頂演變 Duomo &amp; Cupola</span><span class="t2">The Evolution of the Dome · ←回平台</span></a>
+ <div id="picker"><button id="prevCh" aria-label="上一座">‹</button><select id="chSel" aria-label="選擇教堂 Church"></select><button id="nextCh" aria-label="下一座">›</button></div>
  <nav id="views" aria-label="階段與視角 Phases and views">
   <button class="phase" data-phase="1" aria-pressed="false">第一階段<small>Phase 1 · 1420s</small></button>
   <button class="phase on" data-phase="2" aria-pressed="true">第二階段<small>Phase 2 · Later</small></button>
@@ -107,11 +111,12 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 <div class="lbl hot" id="lbl-sac">舊聖器室圓頂<small>Old Sacristy</small></div>
 <div class="lbl" id="lbl-princes">王子禮拜堂圓頂<small>Princes</small></div>
 <div class="lbl" id="lbl-tower">鐘塔<small>Campanile</small></div>
+<div class="lbl hot" id="lbl-gen" hidden></div>
 <div id="hint">拖曳旋轉・雙指／滾輪縮放<span> Drag to rotate · pinch / wheel to zoom</span></div>
 <aside id="panel">
  <button id="fold" aria-label="收合／展開說明">▾</button>
- <div id="tabs"><span class="on">01 舊聖器室</span><span>02 聖母百花（即將推出）</span></div>
- <div id="body">
+ <div id="tabs"><span class="on" id="tabCur">01 舊聖器室</span><span id="tabEra">1421–1428</span></div>
+ <div id="body"><div id="panelDyn" hidden></div><div id="panel01">
   <h2>舊聖器室<small>Old Sacristy, Florence</small></h2>
   <span class="badge">新建 1421 – 完工 1428</span>
   <div id="phaseInfo" aria-live="polite"></div>
@@ -142,11 +147,13 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
   </div>
   <p class="note">小知識：義大利文 <b>Duomo</b> 原指主教座堂（源自拉丁文 domus「家」），圓頂本身叫 <b>Cupola</b>。走進 Duomo，看它的 Cupola 如何演變。</p>
  </div>
-</aside>
+</div></aside>
 <div id="loading">載入中… Loading</div>
 <script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/OrbitControls.js';
+import { makeBuilder } from './models.js?v=5';
+import { CHURCHES } from './data.js?v=5';
 
 const el=document.getElementById('stage');
 const renderer=new THREE.WebGLRenderer({antialias:true});
@@ -468,15 +475,92 @@ const phaseInfo=document.getElementById('phaseInfo');
 function setPhase(n){phaseTarget=n===1?0:1;
  document.querySelectorAll('#views button[data-phase]').forEach(b=>{
   const on=+b.dataset.phase===n;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
- phaseInfo.innerHTML=phaseTexts[n];}
+ phaseInfo.innerHTML=(window.__cur>1&&window.__spec)?(n===1?(window.__spec.phase1||'第一階段｜主體先建，圓頂與塔樓尚未完成，鷹架示意施工中。'): (window.__spec.phase2||'第二階段｜圓頂、採光亭與塔樓完成，完整框線。')):phaseTexts[n];}
 document.querySelectorAll('#views button[data-phase]').forEach(b=>b.onclick=()=>setPhase(+b.dataset.phase));
 setPhase(2);applyPhase();
+
+
+/* ===== churches 02-20: parametric models from traced frame lines ===== */
+const builder=makeBuilder(THREE,M,{mesh,box,cyl,prism,archPanel,std});
+const ENABLED=6;let cur=1,spec=null,genGroup=null,genPhase2=[];
+window.__cur=1;
+const sel=document.getElementById('chSel');
+sel.innerHTML='<option value="1">01 舊聖器室 1428</option>'+CHURCHES.filter(s=>s.n<=ENABLED).map(s=>
+ `<option value="${s.n}">${String(s.n).padStart(2,'0')} ${s.zh} ${s.end}</option>`).join('');
+function frameSVG(s){const w=260,hgt=150,sc=Math.min(w/(s.W*1.25),hgt/(s.H*1.08));
+ const bw=s.W*sc,bh=(s.wallH||s.H*.42)*sc,bx=(w-bw)/2,by=hgt-8;
+ const dw=s.domeD*sc,dh=(s.domeH+s.drumH)*sc,dx=w/2;
+ return `<svg viewBox="0 0 ${w} ${hgt}" style="width:100%;background:#fff;border:2px solid #8DB8D8;border-radius:14px" role="img" aria-label="框線比例圖 Frame lines">
+ <line x1="8" y1="${by}" x2="${w-8}" y2="${by}" stroke="#1F6FA8" stroke-width="2"/>
+ <rect x="${bx}" y="${by-bh}" width="${bw}" height="${bh}" fill="none" stroke="#C0392B" stroke-width="2.5"/>
+ <path d="M ${dx-dw/2} ${by-bh} L ${dx-dw/2} ${by-bh-dh*.45} Q ${dx} ${by-bh-dh*1.25} ${dx+dw/2} ${by-bh-dh*.45} L ${dx+dw/2} ${by-bh}" fill="none" stroke="#7D3C98" stroke-width="2.5"/>
+ <line x1="${dx}" y1="${by-bh-dh}" x2="${dx}" y2="${by-bh-dh-14}" stroke="#B7950B" stroke-width="3"/>
+ <text x="10" y="16" font-size="11" fill="#173A5E" font-weight="700">框線 Frame · W ${s.W}m × H ${s.H}m · 圓頂 Ø${s.domeD}m</text></svg>`;}
+function panelHTML(s){const nn=String(s.n).padStart(2,'0');
+ return `<h2>${nn} ${s.zh}<small>${s.en}</small></h2>
+ <span class="badge">新建 ${s.start} – 完工 ${s.end} · ${s.city}</span>
+ <div id="phaseInfoDyn"></div><dl>
+ <dt>建築師 Architect</dt><dd>${s.arch}</dd>
+ <dt>框線比例 Frame lines</dt><dd>${s.frame}</dd><dd class="en">${s.frameEn}</dd></dl>
+ ${frameSVG(s)}
+ <div class="scale">
+  <div class="row"><span>長 Length</span><div class="bar" style="width:${s.L/Math.max(s.L,s.W,s.H)*100}%"></div><b>${s.L}m</b></div>
+  <div class="row"><span>寬 Width</span><div class="bar" style="width:${s.W/Math.max(s.L,s.W,s.H)*100}%"></div><b>${s.W}m</b></div>
+  <div class="row"><span>總高 Height</span><div class="bar terra" style="width:${s.H/Math.max(s.L,s.W,s.H)*100}%"></div><b>${s.H}m</b></div>
+  <div class="row"><span>圓頂 Ø Dome</span><div class="bar gold" style="width:${s.domeD/Math.max(s.L,s.W,s.H)*100}%"></div><b>${s.domeD}m</b></div>
+ </div><dl><dt>造型分析 Analysis</dt><dd>${s.analysis}</dd><dd class="en">${s.analysisEn}</dd></dl>
+ <div class="figs">
+  <figure><img src="images/dome-${nn}-front.jpg" alt="${s.zh}完整外觀"><figcaption><b>左：教堂完整外觀 Exterior</b><br>Wikimedia Commons 自由授權。</figcaption></figure>
+  <figure><img src="images/dome-${nn}-interior.jpg" alt="${s.zh}圓頂內部"><figcaption><b>右：圓頂內部 Interior</b><br>Wikimedia Commons 自由授權。</figcaption></figure>
+ </div>
+ <p class="note">依完工年排序 ${nn}/20 · 新建 ${s.start} – 完工 ${s.end}。模型依真實尺寸比例與正面照片框線建模，Q 版圓角風格。</p>`;}
+function applyGenericPhase(){if(!genGroup)return;
+ genPhase2.forEach((o,i)=>{let k=(phaseP-i*.04)/Math.max(.2,1-i*.04);k=Math.min(1,Math.max(0,k));
+  const e=k*k*(3-2*k);o.visible=e>.015;o.scale.y=Math.max(.001,e);});
+ scaffold.visible=phaseP<.985;
+ scaffold.userData.mats.forEach(m=>m.opacity=1-phaseP);}
+function selectChurch(n,fly=true){cur=n;window.__cur=n;sel.value=String(n);
+ const is1=n===1;
+ church.visible=is1;tempRoof.visible=is1&&phaseP<.985;
+ document.getElementById('panel01').hidden=!is1;
+ const dyn=document.getElementById('panelDyn');dyn.hidden=is1;
+ ['lbl-sac','lbl-princes','lbl-tower'].forEach(id=>document.getElementById(id).style.display=is1?'':'none');
+ const gl=document.getElementById('lbl-gen');gl.hidden=is1;
+ if(genGroup){g.remove(genGroup);genGroup=null;genPhase2=[];}
+ if(is1){dyn.innerHTML='';spec=null;window.__spec=null;
+  document.getElementById('tabCur').textContent='01 舊聖器室';
+  document.getElementById('tabEra').textContent='1421–1428';
+  scaffold.position.set(-.7,0,6.15);scaffold.scale.set(1,1,1);
+ }else{spec=CHURCHES.find(s=>s.n===n);window.__spec=spec;
+  genGroup=builder.build(spec);genGroup.position.set(0,.42,0);g.add(genGroup);
+  genPhase2=genGroup.userData.phase2||[];
+  dyn.innerHTML=panelHTML(spec);
+  const pi=document.getElementById('phaseInfoDyn');
+  if(pi){pi.id='phaseInfo';}
+  document.getElementById('tabCur').textContent=String(n).padStart(2,'0')+' '+spec.zh;
+  document.getElementById('tabEra').textContent=spec.start+'–'+spec.end;
+  gl.innerHTML=`${spec.zh}<small>${spec.end}</small>`;
+  const u=genGroup.userData.u;
+  scaffold.position.set(0,0,spec.L*u/2+.35);
+  scaffold.scale.set(Math.max(.6,spec.W*u/6.4),Math.max(.7,(spec.wallH||spec.H*.42)*u/4.6),1);
+  if(fly){const d=Math.max(spec.L,spec.W,spec.H)*u;
+   flyTo(new THREE.Vector3(d*.95,d*.52,d*1.25),new THREE.Vector3(0,spec.H*u*.32,0));}
+ }
+ setPhase(phaseTarget===0?1:2);applyPhase();applyGenericPhase();
+ const url=new URL(location);url.searchParams.set('church',n);history.replaceState(null,'',url);}
+sel.onchange=()=>selectChurch(+sel.value);
+document.getElementById('prevCh').onclick=()=>selectChurch(cur<=1?ENABLED:cur-1);
+document.getElementById('nextCh').onclick=()=>selectChurch(cur>=ENABLED?1:cur+1);
 
 /* floating labels projected from 3D anchors */
 const labels=[['lbl-sac',new THREE.Vector3(3.65,5.15,-4.1),1],
  ['lbl-princes',new THREE.Vector3(-.7,8.55,-7.9),0],
  ['lbl-tower',new THREE.Vector3(2.6,8.25,-6.3),0]];
 const v3=new THREE.Vector3();
+function placeGenLabel(){if(cur===1||!spec||!genGroup)return;const d=document.getElementById('lbl-gen');
+ const u=genGroup.userData.u;v3.set(0,spec.H*u*.92,(spec.domeZ||0)*u).project(camera);
+ d.style.opacity=(v3.z>1||v3.z<-1)?0:1;
+ d.style.transform=`translate(${(v3.x*.5+.5)*innerWidth}px,${(-v3.y*.5+.5)*innerHeight}px) translate(-50%,-130%)`;}
 function placeLabels(){labels.forEach(([id,p,always])=>{const d=document.getElementById(id);
  v3.copy(p).project(camera);
  const behind=v3.z>1||v3.z<-1;
@@ -497,11 +581,11 @@ requestAnimationFrame(()=>document.getElementById('loading').classList.add('done
   u.arms[0].rotation.x=sw;u.arms[1].rotation.x=-sw;u.legs[0].rotation.x=-sw;u.legs[1].rotation.x=sw;});
  halo.scale.setScalar(1+Math.sin(t*2.2)*.045);
  if(Math.abs(phaseTarget-phaseP)>.0005){phaseP+=(phaseTarget-phaseP)*Math.min(1,dt*2.4);
-  if(Math.abs(phaseTarget-phaseP)<=.0005)phaseP=phaseTarget;applyPhase();}
+  if(Math.abs(phaseTarget-phaseP)<=.0005)phaseP=phaseTarget;applyPhase();applyGenericPhase();}
  if(tween){tween.k=Math.min(1,(performance.now()-tween.start)/1350);const e=tween.k<.5?4*tween.k**3:1-Math.pow(-2*tween.k+2,3)/2;
   camera.position.lerpVectors(tween.p0,tween.p1,e);controls.target.lerpVectors(tween.t0,tween.t1,e);
   if(tween.k>=1)tween=null;}
- controls.update();renderer.render(scene,camera);placeLabels();})();
+ controls.update();renderer.render(scene,camera);placeLabels();placeGenLabel();})();
 
 function flyTo(pos,tgt){tween={p0:camera.position.clone(),t0:controls.target.clone(),p1:pos,t1:tgt,k:0,start:performance.now()};}
 const views={all:[new THREE.Vector3(12.5,6.4,16.5),new THREE.Vector3(.6,2.5,-.6)],
@@ -510,6 +594,11 @@ const views={all:[new THREE.Vector3(12.5,6.4,16.5),new THREE.Vector3(.6,2.5,-.6)
 if(innerWidth<innerHeight)Object.values(views).forEach(v=>v[0].multiplyScalar(1.16));
 document.querySelectorAll('#views button[data-view]').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('#views button[data-view]').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+ if(cur>1&&spec&&genGroup){const u=genGroup.userData.u,d=Math.max(spec.L,spec.W,spec.H)*u;
+  const gv={all:[new THREE.Vector3(d*.95,d*.52,d*1.25),new THREE.Vector3(0,spec.H*u*.32,0)],
+   dome:[new THREE.Vector3(d*.62,spec.H*u*.78,d*.72),new THREE.Vector3(0,spec.H*u*.62,(spec.domeZ||0)*u)],
+   front:[new THREE.Vector3(0,spec.H*u*.36,d*1.55),new THREE.Vector3(0,spec.H*u*.34,0)]};
+  const v=gv[b.dataset.view];flyTo(v[0],v[1]);return;}
  const v=views[b.dataset.view];flyTo(v[0],v[1]);});
 const spin=document.getElementById('spin');
 spin.onclick=()=>{controls.autoRotate=!controls.autoRotate;spin.setAttribute('aria-pressed',controls.autoRotate);};
@@ -539,6 +628,7 @@ document.getElementById('fold').onclick=()=>document.getElementById('panel').cla
 /* shareable / verification params: ?phase=1|2 &view=all|dome|front */
 const q=new URLSearchParams(location.search);
 if(q.get('phase')==='1'){setPhase(1);phaseP=0;applyPhase();}
+const qc=+q.get('church');if(qc>=2&&qc<=ENABLED)selectChurch(qc,false);
 const qv=q.get('view');if(views[qv]){camera.position.copy(views[qv][0]);controls.target.copy(views[qv][1]);
  document.querySelectorAll('#views button[data-view]').forEach(x=>x.classList.toggle('on',x.dataset.view===qv));}
 </script>
