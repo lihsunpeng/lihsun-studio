@@ -22,10 +22,10 @@ scrollbar-width:none;-webkit-overflow-scrolling:touch}
 #top::-webkit-scrollbar{display:none}
 #top>*{flex:0 0 auto}
 #title{background:#fff;border:2px solid var(--p1);border-radius:999px;padding:5px 12px;display:flex;flex-direction:column;line-height:1.12;text-decoration:none;color:inherit;white-space:nowrap}
-#title .t1{font-weight:800;color:var(--p2);font-size:15px;letter-spacing:.02em}#title .t2{font-size:10px;color:#3E6E9E}
+#title .t1{font-weight:800;color:var(--p2);font-size:15px;letter-spacing:.02em}#title .t2{font-size:11.5px;color:#3E6E9E}
 #views{display:flex;flex-wrap:nowrap;gap:5px;align-items:center}
-#views button,#views a{background:#fff;border:2px solid var(--p1);border-radius:999px;padding:4px 10px;font-weight:700;font-size:13px;box-shadow:0 2px 0 var(--p2);display:flex;flex-direction:column;align-items:center;line-height:1.08;min-height:42px;justify-content:center;transition:transform .12s,background .2s;text-decoration:none;color:inherit;white-space:nowrap}
-#views small{font-size:10px;font-weight:600;color:#3E6E9E}
+#views button,#views a{background:#fff;border:2px solid var(--p1);border-radius:999px;padding:4px 10px;font-weight:700;font-size:13.5px;box-shadow:0 2px 0 var(--p2);display:flex;flex-direction:column;align-items:center;line-height:1.12;min-height:46px;justify-content:center;transition:transform .12s,background .2s;text-decoration:none;color:inherit;white-space:nowrap}
+#views small{font-size:11.5px;font-weight:700;color:#3E6E9E}
 #views button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--p2)}
 #views button.on{background:linear-gradient(180deg,var(--p1),var(--p2));color:#fff;border-color:#fff}
 #views button.on small{color:#fff}
@@ -35,25 +35,25 @@ scrollbar-width:none;-webkit-overflow-scrolling:touch}
 #views button.phase.on{background:linear-gradient(180deg,#F4C98A,var(--p4));color:#fff;border-color:#fff}
 #views button.phase.on small{color:#fff}
 #picker{display:flex;gap:4px;align-items:center;background:#fff;border:2px solid var(--p1);border-radius:999px;padding:3px 5px;box-shadow:0 2px 0 var(--p2)}
-#picker button{border:2px solid var(--p1);background:#fff;border-radius:999px;min-width:44px;height:40px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;font-size:11px;padding:2px 6px}#picker button small{font-size:9px;font-weight:600;color:#3E6E9E}
-#picker select{font:inherit;font-size:12.5px;font-weight:700;color:var(--p3);border:2px solid var(--p1);border-radius:999px;padding:5px 6px;width:196px;max-width:48vw;background:#fff}
+#picker button{border:2px solid var(--p1);background:#fff;border-radius:999px;min-width:52px;height:44px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;font-size:12px;padding:2px 7px;white-space:nowrap}#picker button small{font-size:11px;font-weight:700;color:#3E6E9E}
+#picker select{font:inherit;font-size:13px;font-weight:700;color:var(--p3);border:2px solid var(--p1);border-radius:999px;padding:6px 8px;width:272px;max-width:none;background:#fff;text-overflow:clip}
 #phaseInfo,#phaseInfoDyn{margin-top:8px;background:#FFF6E2;border:2px solid var(--p4);border-radius:14px;padding:7px 10px;font-size:13px}
 #phaseInfo b{color:var(--p3)}#phaseInfo .en{color:#2F4D6E;font-size:12px;margin-top:3px}
-#hint{background:#fff;border-radius:999px;padding:6px 10px;font-size:11px;border:2px solid #8DB8D8;white-space:nowrap;color:#3E6E9E}
+#hint{background:#fff;border-radius:999px;padding:6px 10px;font-size:12px;border:2px solid #8DB8D8;white-space:nowrap;color:#3E6E9E}
 #hint span{color:#3E6E9E}
-.lbl{position:fixed;left:0;top:0;z-index:3;pointer-events:none;background:#ffffffe8;border:2px solid var(--p1);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;color:var(--p3);box-shadow:0 3px 0 #1f6fa855;transform:translate(-50%,-130%);white-space:nowrap;transition:opacity .2s}
-.lbl small{font-weight:600;color:#3E6E9E;margin-left:4px}
+.lbl{position:fixed;left:0;top:0;z-index:3;pointer-events:none;background:#ffffffe8;border:2px solid var(--p1);border-radius:999px;padding:3px 11px;font-size:13px;font-weight:800;color:var(--p3);box-shadow:0 3px 0 #1f6fa855;transform:translate(-50%,-130%);white-space:nowrap;transition:opacity .2s}
+.lbl small{font-weight:700;font-size:11.5px;color:#3E6E9E;margin-left:5px}
 .lbl.hot{border-color:var(--p4);background:#FFF6E2}
 #panel{grid-area:panel;position:relative;min-width:0;min-height:0;background:#EEF5FC;border:3px solid var(--p1);border-radius:22px;box-shadow:0 6px 0 var(--p2);display:flex;flex-direction:column;overflow:hidden}
-#fold{display:block;position:absolute;right:8px;top:7px;width:34px;height:34px;border-radius:50%;border:2px solid var(--p1);background:#fff;font-weight:800;z-index:2}
+#fold{display:block;position:absolute;right:8px;top:7px;height:36px;padding:0 12px;border-radius:999px;border:2px solid var(--p1);background:#fff;font-weight:800;font-size:12.5px;white-space:nowrap;z-index:2}#fold small{font-size:11px;color:#3E6E9E;font-weight:700}
 #panel.folded #body{display:none}
-#tabs{padding-right:48px!important}
+#tabs{padding-right:118px!important}
 #tabs{display:flex;gap:4px;padding:10px 10px 6px;flex-wrap:wrap}
-#tabs span{flex:1 1 auto;text-align:center;display:flex;align-items:center;justify-content:center;border:2px solid var(--p1);background:#fff;border-radius:14px;padding:6px 4px;font-weight:700;font-size:13px;min-height:36px}
+#tabs span{flex:1 1 auto;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid var(--p1);background:#fff;border-radius:14px;padding:5px 6px;font-weight:800;font-size:13.5px;line-height:1.15;min-height:44px;white-space:normal;overflow-wrap:anywhere}#tabs span small{font-size:11.5px;font-weight:700;color:#3E6E9E}#tabs span.on small{color:#DCEEFF}
 #tabs span.on{background:var(--p2);color:#fff;border-color:var(--p2)}
 #body{overflow-y:auto;overflow-x:hidden;padding:4px 14px 16px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;font-size:14px;line-height:1.62}
 #body h2{margin:6px 0 2px;color:var(--p3);font-size:21px;letter-spacing:.01em}
-#body h2 small{color:#3E6E9E;font-size:13px;margin-left:6px}
+#body h2 small{color:#3E6E9E;font-size:14px;margin-left:6px}
 #body .badge{display:inline-block;background:linear-gradient(90deg,var(--p1),var(--p4));color:#fff;border-radius:10px;padding:1px 10px;font-weight:700;font-size:13px;margin-top:6px}
 #body dt{display:inline-block;margin-top:12px;background:linear-gradient(90deg,var(--p1),var(--p4));color:#fff;border-radius:10px;padding:1px 10px;font-weight:700;font-size:13px}
 #body dd{margin:4px 0 0 2px}
@@ -62,7 +62,7 @@ scrollbar-width:none;-webkit-overflow-scrolling:touch}
 #body figure img{width:100%;height:auto;aspect-ratio:1.618;object-fit:cover;border-radius:11px;display:block}
 #body figcaption{font-size:11.5px;margin-top:4px;word-break:break-word}
 #body .figs{display:flex;gap:6px}#body .figs figure{flex:1;min-width:0}
-.swatches{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.sw{flex:1 1 62px;border:2px solid #8DB8D8;border-radius:12px;overflow:hidden;background:#fff;font-size:10.5px;text-align:center}.sw i{display:block;height:26px}.sw span{display:block;padding:2px 1px;font-weight:700;color:var(--p3)}
+.swatches{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.sw{flex:1 1 62px;border:2px solid #8DB8D8;border-radius:12px;overflow:hidden;background:#fff;font-size:11.5px;text-align:center}.sw i{display:block;height:26px}.sw span{display:block;padding:2px 1px;font-weight:700;color:var(--p3)}
 .info{background:#fff;border:2px solid #8DB8D8;border-radius:16px;padding:8px 12px;margin:8px 0}.info dl{margin:0}.info dt{margin-top:8px}.info dt:first-child{margin-top:2px}
 #body .note{background:#fff;border-radius:12px;padding:6px 10px;font-size:12.5px;border:2px dashed var(--p4)}
 .scale{margin:8px 0 2px}
@@ -81,13 +81,13 @@ scrollbar-width:none;-webkit-overflow-scrolling:touch}
 #lbStage:active{cursor:grabbing}
 #lbImg{position:absolute;left:50%;top:50%;max-width:100%;max-height:100%;transform-origin:center;user-select:none;-webkit-user-drag:none;border-radius:8px}
 #lbBar{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px calc(8px + var(--sar)) calc(8px + var(--sab)) calc(8px + var(--sal));background:#0E2A47}
-#lbBar button{background:#fff;border:2px solid var(--p1);border-radius:999px;padding:4px 14px;font-weight:700;font-size:13px;display:flex;flex-direction:column;align-items:center;line-height:1.08;min-height:42px;justify-content:center;color:var(--ink)}
-#lbBar button small{font-size:10px;font-weight:600;color:#3E6E9E}
+#lbBar button{background:#fff;border:2px solid var(--p1);border-radius:999px;padding:4px 14px;font-weight:700;font-size:13.5px;display:flex;flex-direction:column;align-items:center;line-height:1.12;min-height:46px;justify-content:center;color:var(--ink)}
+#lbBar button small{font-size:11.5px;font-weight:700;color:#3E6E9E}
 #lbCap{color:#fff;font-weight:700;font-size:13px;text-align:center;padding:6px 12px 0}
-#lbCap small{display:block;font-weight:600;color:#BFD9F2;font-size:11px}
+#lbCap small{display:block;font-weight:700;color:#BFD9F2;font-size:12px}
 @media (max-width:1600px){#hint{display:none}}
-@media (max-width:1500px){#picker select{width:168px}}
-@media (max-width:1280px){#title .t2{font-size:9px}#views small{font-size:9px}#views button,#views a{min-height:40px;padding:3px 8px;font-size:12px}}
+@media (max-width:1500px){#top{flex-wrap:wrap;overflow:visible;row-gap:5px}#views{flex:1 1 100%;flex-wrap:wrap}#views button,#views a{flex:1 1 auto}}
+@media (max-width:1280px){#views button,#views a{padding:3px 8px}}
 @media (max-width:900px) and (orientation:portrait){
  body{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto;
  grid-template-areas:"stage" "panel" "dock";gap:6px;
@@ -95,15 +95,15 @@ scrollbar-width:none;-webkit-overflow-scrolling:touch}
  #panel{height:34dvh;border-radius:20px}
  #panel.folded{height:auto}
  #title .t1{font-size:13px}
- #picker select{width:150px}
  #hint{display:none}
- .lbl{font-size:10.5px;padding:1px 7px}
+ .lbl{font-size:12px;padding:2px 8px}.lbl small{font-size:11px}
 }
 @media (max-width:760px){
  #top{flex-wrap:wrap;overflow:visible;row-gap:5px}
- #title{order:1}#picker{order:2;flex:1 1 auto}#picker select{flex:1;width:auto;min-width:0}
+ #title{order:1}#picker{order:2;flex:1 1 auto}#picker select{flex:1 1 0;width:0;min-width:0;font-size:12px;padding:6px 4px}#picker button{min-width:46px;padding:2px 4px}
  #views{order:3;flex:1 1 100%;flex-wrap:wrap}
- #views button,#views a{padding:3px 7px;font-size:11.5px;min-height:36px;flex:1 1 auto}
+ #views button,#views a{padding:3px 7px;font-size:12.5px;min-height:42px;flex:1 1 auto}
+ #picker{flex:1 1 100%!important;order:2}#title{order:1}
  #tabs span{font-size:12px;min-height:32px}
  .swatches{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0}
 }
@@ -114,7 +114,7 @@ scrollbar-width:none;-webkit-overflow-scrolling:touch}
 <body>
 <div id="stage"></div>
 <header id="top">
- <a id="title" href="../?v=35"><span class="t1">圓頂演變 Duomo &amp; Cupola</span><span class="t2">The Evolution of the Dome · ←回平台</span></a>
+ <a id="title" href="../?v=36"><span class="t1">圓頂演變 Duomo &amp; Cupola</span><span class="t2">The Evolution of the Dome · ←回平台 Back to platform</span></a>
  <div id="picker"><button id="prevCh" aria-label="上一座 Previous">‹<small>上一座 Prev</small></button><select id="chSel" aria-label="選擇教堂 Church"></select><button id="nextCh" aria-label="下一座 Next">›<small>下一座 Next</small></button></div>
  <nav id="views" aria-label="階段與視角 Phases and views">
   <button class="phase" data-phase="1" aria-pressed="false">第一階段<small>Phase 1 · 1420s</small></button>
@@ -130,23 +130,23 @@ scrollbar-width:none;-webkit-overflow-scrolling:touch}
  <div id="hint">拖曳旋轉・雙指／滾輪縮放<span> Drag to rotate · pinch / wheel to zoom</span></div>
 </header>
 <div class="lbl hot" id="lbl-sac">舊聖器室圓頂<small>Old Sacristy</small></div>
-<div class="lbl" id="lbl-princes">王子禮拜堂圓頂<small>Princes</small></div>
+<div class="lbl" id="lbl-princes">王子禮拜堂圓頂<small>Princes’ Chapel Dome</small></div>
 <div class="lbl" id="lbl-tower">鐘塔<small>Campanile</small></div>
 <div class="lbl hot" id="lbl-gen" hidden></div>
 <aside id="panel">
- <button id="fold" aria-label="收合／展開說明 Collapse / Expand" title="收合／展開說明 Collapse / Expand">▾</button>
- <div id="tabs"><span class="on" id="tabCur">01 舊聖器室</span><span id="tabEra">1421–1428</span></div>
+ <button id="fold" aria-label="收合／展開說明 Collapse / Expand" title="收合／展開說明 Collapse / Expand">收合 <small>Fold</small> ▾</button>
+ <div id="tabs"><span class="on" id="tabCur">01 舊聖器室<small>Old Sacristy</small></span><span id="tabEra">1421–1428<small>新建–完工 Built years</small></span></div>
  <div id="body"><div id="panelDyn" hidden></div><div id="panel01">
   <h2>舊聖器室<small>Old Sacristy, Florence</small></h2>
-  <span class="badge">新建 1421 – 完工 1428</span>
+  <span class="badge">新建 1421 – 完工 1428 · Built 1421–1428 · 佛羅倫斯 Florence</span>
   <div id="phaseInfo" aria-live="polite"></div><div id="info01"></div>
   <dt>照片取色色票 Photo palette</dt><dd>依正面照片滴管取色：粗石立面、紅瓦圓頂、灰石裝飾（Q 版模型套用）。</dd>
-  <div class="swatches"><div class="sw"><i style="background:#A9825C"></i><span>粗石牆 #A9825C</span></div><div class="sw"><i style="background:#B85C38"></i><span>紅瓦圓頂 #B85C38</span></div><div class="sw"><i style="background:#7E93A6"></i><span>灰石 #7E93A6</span></div><div class="sw"><i style="background:#C9B18C"></i><span>側廊 #C9B18C</span></div></div>
+  <div class="swatches"><div class="sw"><i style="background:#A9825C"></i><span>粗石牆 Rough wall #A9825C</span></div><div class="sw"><i style="background:#B85C38"></i><span>紅瓦圓頂 Red-tile dome #B85C38</span></div><div class="sw"><i style="background:#7E93A6"></i><span>灰石 Grey stone #7E93A6</span></div><div class="sw"><i style="background:#C9B18C"></i><span>側廊 Aisle #C9B18C</span></div></div>
   <dl>
    <dt>建築師 Architect</dt><dd>菲利波・布魯內列斯基 Filippo Brunelleschi</dd>
    <dt>比例校正 Proportions</dt>
-   <dd>舊聖器室本身是邊長約 <b>11 公尺</b>的立方體小禮拜堂，貼在聖羅倫佐教堂側翼，不是教堂中央的大圓頂。本模型依照片量體重塑：長形粗石立面、低側廊盲拱、兩段式屋頂（側廊低斜屋頂＋退縮高窗層＋中殿高山牆屋頂）、高窗層、後方王子禮拜堂八角圓頂與細鐘塔，舊聖器室以金色標籤標出；Q 版僅微放大標示對象，主要高寬關係依真實比例。立面山牆依正面照片量測：依參考照片截取框線重建：中殿山牆寬約立面總寬 56%、坡度約 20° 寬扁緩坡，兩階段分界約總高 59%，側廊七個盲拱節奏，不是全寬三角楣。兩階段建造：第一階段布魯內列斯基早期（1420 年代，舊聖器室 1421–1428）粗石未完工立面與側廊量體；第二階段後期續建上層高窗層與中殿山牆，立面金色橫線標出分界；下方工具列「第一階段／第二階段」按鈕可切換兩期量體動畫，米開朗基羅 1518 年立面設計未實現，故至今粗石未完工。</dd>
-   <dd class="en">The Old Sacristy is an ~11 m cube chapel on the flank of San Lorenzo — not a great central dome. The model now follows the photo: long rough-stone basilica, blind-arcade aisles, clerestory, Princes' octagonal dome and slender campanile behind. Facade gable measured from the front photo: rebuilt from traced frame lines of the reference photo: nave gable ~56% of facade width at ~20° wide flat slope, phase seam ~59% of peak height, seven blind arches along the aisle — not a full-width pediment. Built in two phases: Brunelleschi early phase (1420s; Old Sacristy 1421–1428) rough-stone facade and aisles, later phase clerestory and nave gable above — gold seam marks the divide; use the Phase 1 / Phase 2 buttons in the toolbar below to animate both stages; Michelangelo 1518 facade design was never built.</dd>
+   <dd>舊聖器室本身是邊長約 <b>11.7 公尺</b>的立方體小禮拜堂，貼在聖羅倫佐教堂側翼，不是教堂中央的大圓頂。本模型依照片量體重塑：長形粗石立面、低側廊盲拱、兩段式屋頂（側廊低斜屋頂＋退縮高窗層＋中殿高山牆屋頂）、高窗層、後方王子禮拜堂八角圓頂與細鐘塔，舊聖器室以金色標籤標出；Q 版僅微放大標示對象，主要高寬關係依真實比例。立面山牆依正面照片量測：依參考照片截取框線重建：中殿山牆寬約立面總寬 56%、坡度約 20° 寬扁緩坡，兩階段分界約總高 59%，側廊七個盲拱節奏，不是全寬三角楣。兩階段建造：第一階段布魯內列斯基早期（1420 年代，舊聖器室 1421–1428）粗石未完工立面與側廊量體；第二階段後期續建上層高窗層與中殿山牆，立面金色橫線標出分界；下方工具列「第一階段／第二階段」按鈕可切換兩期量體動畫，米開朗基羅 1518 年立面設計未實現，故至今粗石未完工。</dd>
+   <dd class="en">The Old Sacristy is an ~11.7 m cube chapel on the flank of San Lorenzo — not a great central dome. The model now follows the photo: long rough-stone basilica, blind-arcade aisles, clerestory, Princes' octagonal dome and slender campanile behind. Facade gable measured from the front photo: rebuilt from traced frame lines of the reference photo: nave gable ~56% of facade width at ~20° wide flat slope, phase seam ~59% of peak height, seven blind arches along the aisle — not a full-width pediment. Built in two phases: Brunelleschi early phase (1420s; Old Sacristy 1421–1428) rough-stone facade and aisles, later phase clerestory and nave gable above — gold seam marks the divide; use the Phase 1 / Phase 2 buttons in the toolbar below to animate both stages; Michelangelo 1518 facade design was never built.</dd>
   </dl>
   <dl>
    <dt>造型分析 Analysis</dt>
@@ -178,9 +178,9 @@ scrollbar-width:none;-webkit-overflow-scrolling:touch}
 <script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/OrbitControls.js';
-import { makeBuilder } from './models.js?v=13';
-import { CHURCHES } from './data.js?v=13';
-import { INFO } from './info.js?v=13';
+import { makeBuilder } from './models.js?v=14';
+import { CHURCHES } from './data.js?v=14';
+import { INFO } from './info.js?v=14';
 
 const el=document.getElementById('stage');
 const renderer=new THREE.WebGLRenderer({antialias:true});
@@ -211,17 +211,20 @@ function ctex(w,h,draw,rx=1,ry=1){const c=document.createElement('canvas');c.wid
  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);
  t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;}
 const rnd=(a,b)=>a+Math.random()*(b-a);
-const roughTex=ctex(512,512,(x,w,h)=>{x.fillStyle='#A9825C';x.fillRect(0,0,w,h);
- for(let r=0;r<16;r++){const y=r*32;x.fillStyle=`hsl(${rnd(28,38)},${rnd(18,30)}%,${rnd(40,54)}%)`;x.fillRect(0,y,w,30);
-  x.fillStyle='#8A7350';x.fillRect(0,y+30,w,2);
-  for(let i=0;i<70;i++){x.fillStyle=`hsla(${rnd(28,44)},35%,${rnd(38,78)}%,.5)`;x.fillRect(rnd(0,w),y+rnd(2,26),rnd(4,26),rnd(1,3));}
-  const off=(r%2)*90;for(let vx=-1;vx<4;vx++){x.fillStyle='#977F5C';x.fillRect(off+vx*180,y,3,30);}}},3,2);
+const roughTex=ctex(512,512,(x,w,h)=>{x.fillStyle='#9A8668';x.fillRect(0,0,w,h);
+ for(let r=0;r<8;r++){const y=r*64,off=(r%2)*85;
+  for(let bx=-1;bx<4;bx++){const px=off+bx*170;
+   x.fillStyle=`hsl(${rnd(30,42)},${rnd(13,22)}%,${rnd(46,58)}%)`;x.fillRect(px+3,y+3,164,58);
+   for(let i=0;i<260;i++){x.fillStyle=`hsla(${rnd(28,46)},${rnd(15,35)}%,${rnd(32,76)}%,.55)`;
+    x.fillRect(px+rnd(5,158),y+rnd(5,56),rnd(2,7),rnd(1,4));}}
+  x.fillStyle='#77664C';x.fillRect(0,y+61,w,3);}
+ for(let i=0;i<1600;i++){x.fillStyle=`hsla(36,20%,${rnd(30,80)}%,.4)`;x.fillRect(rnd(0,w),rnd(0,h),2,2);}},3,2);
 const smoothTex=ctex(512,512,(x,w,h)=>{x.fillStyle='#EFE3C8';x.fillRect(0,0,w,h);
  for(let r=0;r<8;r++){x.fillStyle=`hsl(42,42%,${rnd(84,90)}%)`;x.fillRect(0,r*64,w,62);x.fillStyle='#C9B995';x.fillRect(0,r*64+62,w,2);}
  for(let i=0;i<900;i++){x.fillStyle=`hsla(40,30%,${rnd(60,88)}%,.35)`;x.fillRect(rnd(0,w),rnd(0,h),2,2);}},2,2);
-const terraTex=ctex(512,512,(x,w,h)=>{x.fillStyle='#B85C38';x.fillRect(0,0,w,h);
+const terraTex=ctex(512,512,(x,w,h)=>{x.fillStyle='#9C5136';x.fillRect(0,0,w,h);
  for(let r=0;r<12;r++){const y=r*43;for(let cx=0;cx<10;cx++){const px=cx*52+((r%2)*26);
-  const gr=x.createLinearGradient(px,y,px+50,y);gr.addColorStop(0,'#9E4A2C');gr.addColorStop(.5,'#D67C4E');gr.addColorStop(1,'#9E4A2C');
+  const gr=x.createLinearGradient(px,y,px+50,y);gr.addColorStop(0,'#8F4630');gr.addColorStop(.5,'#B96A44');gr.addColorStop(1,'#8F4630');
   x.fillStyle=gr;x.beginPath();x.arc(px+25,y+44,25,Math.PI,0);x.fill();
   x.strokeStyle='#8A3E24';x.lineWidth=2;x.stroke();}}},6,3);
 const marbleTex=ctex(384,384,(x,w,h)=>{x.fillStyle='#F7F3E8';x.fillRect(0,0,w,h);
@@ -238,7 +241,7 @@ const paveTex=ctex(512,512,(x,w,h)=>{x.fillStyle='#E8D9B4';x.fillRect(0,0,w,h);
 
 const std=o=>new THREE.MeshStandardMaterial(o);
 const M={
- rough:std({map:roughTex,bumpMap:roughTex,bumpScale:.6,roughness:.95}),
+ rough:std({map:roughTex,bumpMap:roughTex,bumpScale:.22,roughness:.95}),
  smooth:std({map:smoothTex,bumpMap:smoothTex,bumpScale:.15,roughness:.88}),
  marble:std({map:marbleTex,roughness:.42,metalness:.05}),
  terra:std({map:terraTex,bumpMap:terraTex,bumpScale:.35,roughness:.86}),
@@ -293,8 +296,8 @@ const phase2=[];function reg2(o){phase2.push(o);return o;}
    - Princes dome + campanile (P2): rear octagonal terracotta dome
    ===================================================================== */
 const FZ=6.0;
-const aisleMat=std({map:roughTex,bumpMap:roughTex,bumpScale:.5,color:0xCBB490,roughness:.95});
-const aislePanel=std({map:roughTex,bumpMap:roughTex,bumpScale:.4,color:0xC4A878,roughness:.95});
+const aisleMat=std({map:roughTex,bumpMap:roughTex,bumpScale:.18,color:0xE8DCC4,roughness:.95});
+const aislePanel=std({map:roughTex,bumpMap:roughTex,bumpScale:.15,color:0xDFD0B2,roughness:.95});
 const trimMat=std({color:0xB99B6E,roughness:.92});
 
 /* ---- P1: aisle body + side blind-arcade walls ---- */
@@ -327,7 +330,7 @@ church.add(box(6.44,.07,.78,std({color:0xE3B34E,roughness:.5}),0,3.02,FZ-.35));
    Tier 2 (high): recessed clerestory wall with arched windows, then the
    nave gable roof (eaves y4.5, ridge y5.15) set back from aisle eaves.
    The step between tiers is the basilica section visible in the photo. */
-church.add(reg2(box(3.6,1.55,11.8,std({map:roughTex,bumpMap:roughTex,bumpScale:.45,color:0xD3BE9C,roughness:.95}),0,3.72,-.3)));
+church.add(reg2(box(3.6,1.55,11.8,std({map:roughTex,bumpMap:roughTex,bumpScale:.45,color:0xEDE0C6,roughness:.95}),0,3.72,-.3)));
 /* tier 2: nave gable roof with overhanging eaves + ridge */
 church.add(reg2(prism(4.15,.68,11.5,M.terra,0,4.48,-.55)));
 church.add(reg2(box(.26,.16,11.6,M.terraPlain,0,5.17,-.55)));
@@ -350,7 +353,7 @@ for(let i=0;i<7;i++){const z=4.9-i*1.62;
 /* ---- P2: upper facade gable block + blind arch + oculus ---- */
 church.add(reg2(facadePart([[-1.8,3.05],[1.8,3.05],[1.8,4.5],[0,5.15],[-1.8,4.5]],M.rough)));
 church.add(reg2(archPanel(1.86,1.72,std({color:0xB98A63,roughness:.95}),0,3.02,FZ-.04)));
-church.add(reg2(archPanel(1.62,1.58,std({map:roughTex,color:0xDCC49A,roughness:.95}),0,3.02,FZ+.01)));
+church.add(reg2(archPanel(1.62,1.58,std({map:roughTex,color:0xEFE3C8,roughness:.95}),0,3.02,FZ+.01)));
 church.add(reg2(mesh(new THREE.TorusGeometry(.17,.055,8,20),trimMat,-.42,4.78,FZ+.08)));
 const oc=cyl(.15,.15,.08,M.dark,-.42,4.78,FZ+.05,16);oc.rotation.x=Math.PI/2;church.add(reg2(oc));
 
@@ -509,7 +512,7 @@ function applyPhase(){phaseBase.forEach(b=>{let k=(phaseP-b.delay)/(1-b.delay);k
  scaffold.visible=phaseP<.985;tempRoof.visible=phaseP<.985;
  scaffold.userData.mats.forEach(m=>m.opacity=1-phaseP);}
 const phaseTexts={
- 1:`<b>第一階段｜1420 年代・布魯內列斯基早期</b><br>舊聖器室（1421–1428）11m 立方體與傘形圓頂、側廊盲拱、粗石立面下層先建；高窗層與中殿山牆尚未出現，木鷹架示意施工中。比例依參考照片左側量體：立面寬大於高、側廊頂約總高 52%。<div class="en">Phase 1 · 1420s Brunelleschi: Old Sacristy cube and umbrella dome, blind-arcade aisles and rough-stone facade base; clerestory and nave gable not yet built — timber scaffold marks work in progress.</div>`,
+ 1:`<b>第一階段｜1420 年代・布魯內列斯基早期</b><br>舊聖器室（1421–1428）11.7m 立方體與傘形圓頂、側廊盲拱、粗石立面下層先建；高窗層與中殿山牆尚未出現，木鷹架示意施工中。比例依參考照片左側量體：立面寬大於高、側廊頂約總高 52%。<div class="en">Phase 1 · 1420s Brunelleschi: Old Sacristy cube and umbrella dome, blind-arcade aisles and rough-stone facade base; clerestory and nave gable not yet built — timber scaffold marks work in progress.</div>`,
  2:`<b>第二階段｜後期續建完成</b><br>高窗層、中殿寬扁山牆（總寬 56%、約 20° 緩坡）、十字翼、後方王子禮拜堂八角圓頂與鐘塔陸續完成；粗石立面因米開朗基羅 1518 年設計未實現，至今未完工。<div class="en">Phase 2 · Later completion: clerestory, wide flat nave gable (56% of facade, ~20°), transept, Princes' octagonal dome and campanile added over time; rough facade remains unfinished.</div>`};
 const phaseInfo=document.getElementById('phaseInfo');
 function setPhase(n){phaseTarget=n===1?0:1;
@@ -526,8 +529,9 @@ const ENABLED=20;let cur=1,spec=null,genGroup=null,genPhase2=[];
 window.__cur=1;
 document.getElementById('info01').innerHTML=infoHTML(1);
 const sel=document.getElementById('chSel');
-sel.innerHTML='<option value="1">01 舊聖器室 Old Sacristy · 1428</option>'+CHURCHES.filter(s=>s.n<=ENABLED).map(s=>
- `<option value="${s.n}">${String(s.n).padStart(2,'0')} ${s.zh} ${s.en} · ${s.end}</option>`).join('');
+const SHORT={2:['聖母百花圓頂','Florence Dome'],3:['帕齊禮拜堂','Pazzi Chapel'],4:['卡爾切里聖母','Carceri'],5:['坦比哀多','Tempietto'],6:['斯泰卡塔聖母','Steccata'],7:['聖比亞焦','San Biagio'],8:['耶穌堂','Gesù'],9:['聖彼得圓頂',"St Peter's Dome"],10:['威尼斯救主堂','Il Redentore'],11:['慰藉聖母','Consolazione'],12:['聖卡羅四噴泉','San Carlino'],13:['卡蒂納里聖卡羅','Catinari'],14:['聖伊沃',"Sant'Ivo"],15:['奎里納萊聖安德烈',"Sant'Andrea"],16:['安康聖母','Salute'],17:['恩瓦立德','Les Invalides'],18:['聖保羅大教堂',"St Paul's"],19:['卡爾教堂','Karlskirche'],20:['德勒斯登聖母','Frauenkirche']};
+sel.innerHTML='<option value="1">01 舊聖器室 Old Sacristy</option>'+CHURCHES.filter(s=>s.n<=ENABLED).map(s=>
+ `<option value="${s.n}">${String(s.n).padStart(2,'0')} ${SHORT[s.n][0]} ${SHORT[s.n][1]} · ${s.end}</option>`).join('');
 function frameSVG(s){const w=260,hgt=150,sc=Math.min(w/(s.W*1.25),hgt/(s.H*1.08));
  const bw=s.W*sc,bh=(s.wallH||s.H*.42)*sc,bx=(w-bw)/2,by=hgt-8;
  const dw=s.domeD*sc,dh=(s.domeH+s.drumH)*sc,dx=w/2;
@@ -547,7 +551,7 @@ function infoHTML(n){const i=INFO[n];if(!i)return '';
  </dl><p class="note">門票查證日期 2026-12-14，官網為準，價格可能變動。Ticket prices checked 2026-12-14; official sites prevail.</p></div>`;}
 function panelHTML(s){const nn=String(s.n).padStart(2,'0');
  return `<h2>${nn} ${s.zh}<small>${s.en}</small></h2>
- <span class="badge">${INFO[s.n]?INFO[s.n].years:'新建 '+s.start+' – 完工 '+s.end} · ${s.city}</span>
+ <span class="badge">${INFO[s.n]?INFO[s.n].years+' · '+INFO[s.n].yearsEn:'新建 '+s.start+' – 完工 '+s.end} · ${s.city}</span>
  <div id="phaseInfoDyn"></div>
  ${infoHTML(s.n)}
  <dl>
@@ -581,16 +585,16 @@ function selectChurch(n,fly=true){cur=n;window.__cur=n;sel.value=String(n);
  const gl=document.getElementById('lbl-gen');gl.hidden=is1;
  if(genGroup){g.remove(genGroup);genGroup=null;genPhase2=[];}
  if(is1){dyn.innerHTML='';spec=null;window.__spec=null;
-  document.getElementById('tabCur').textContent='01 舊聖器室';
-  document.getElementById('tabEra').textContent='1421–1428';
+  document.getElementById('tabCur').innerHTML='01 舊聖器室<small>Old Sacristy</small>';
+  document.getElementById('tabEra').innerHTML='1421–1428<small>新建–完工 Built years</small>';
   scaffold.position.set(-.7,0,6.15);scaffold.scale.set(1,1,1);
  }else{spec=CHURCHES.find(s=>s.n===n);window.__spec=spec;
   genGroup=builder.build(spec);genGroup.position.set(0,.42,0);g.add(genGroup);
   genPhase2=genGroup.userData.phase2||[];
   dyn.innerHTML=panelHTML(spec);
-  document.getElementById('tabCur').textContent=String(n).padStart(2,'0')+' '+spec.zh;
-  document.getElementById('tabEra').textContent=spec.start+'–'+spec.end;
-  gl.innerHTML=`${spec.zh}<small>${spec.end}</small>`;
+  document.getElementById('tabCur').innerHTML=String(n).padStart(2,'0')+' '+spec.zh+'<small>'+spec.en+'</small>';
+  document.getElementById('tabEra').innerHTML=spec.start+'–'+spec.end+'<small>新建–完工 Built years</small>';
+  gl.innerHTML=`${spec.zh} ${spec.en}<small>${spec.end}</small>`;
   const u=genGroup.userData.u;
   scaffold.position.set(0,0,spec.L*u/2+.35);
   scaffold.scale.set(Math.max(.6,spec.W*u/6.4),Math.max(.7,(spec.wallH||spec.H*.42)*u/4.6),1);
@@ -617,12 +621,12 @@ const v3=new THREE.Vector3();
 function placeGenLabel(){if(cur===1||!spec||!genGroup)return;const d=document.getElementById('lbl-gen');
  const u=genGroup.userData.u;v3.set(0,spec.H*u*.92,(spec.domeZ||0)*u).project(camera);
  d.style.opacity=(v3.z>1||v3.z<-1)?0:1;
- d.style.transform=`translate(${(v3.x*.5+.5)*innerWidth}px,${(-v3.y*.5+.5)*innerHeight}px) translate(-50%,-130%)`;}
+ const r=el.getBoundingClientRect(),lx=Math.min(Math.max((v3.x*.5+.5)*innerWidth,r.left+95),r.right-95);d.style.transform=`translate(${lx}px,${(-v3.y*.5+.5)*innerHeight}px) translate(-50%,-130%)`;}
 function placeLabels(){labels.forEach(([id,p,always,dx=0,dy=0])=>{const d=document.getElementById(id);
  v3.copy(p).project(camera);
  const behind=v3.z>1||v3.z<-1;
  d.style.opacity=behind?0:(always?1:phaseP);
- d.style.transform=`translate(${(v3.x*.5+.5)*innerWidth+dx}px,${(-v3.y*.5+.5)*innerHeight+dy}px) translate(-50%,-130%)`;});}
+ const r=el.getBoundingClientRect(),lx=Math.min(Math.max((v3.x*.5+.5)*innerWidth+dx,r.left+95),r.right-95);d.style.transform=`translate(${lx}px,${(-v3.y*.5+.5)*innerHeight+dy}px) translate(-50%,-130%)`;});}
 
 let tween=null;const clock=new THREE.Clock();
 requestAnimationFrame(()=>document.getElementById('loading').classList.add('done'));
@@ -677,13 +681,13 @@ function applySky(){const p=palettes[palI];
  document.body.style.background='#'+scene.background.getHexString();}
 const dn=document.getElementById('daynight');
 dn.onclick=()=>{dusk=!dusk;dn.setAttribute('aria-pressed',dusk);
- dn.firstChild.textContent=dusk?'白天':'黃昏';applySky();};
+ dn.firstChild.textContent=dusk?'白天':'黃昏';dn.querySelector('small').textContent=dusk?'Day':'Dusk';applySky();};
 document.getElementById('palette').onclick=e=>{palI=(palI+1)%palettes.length;dusk=false;
- dn.setAttribute('aria-pressed',false);dn.firstChild.textContent='黃昏';
+ dn.setAttribute('aria-pressed',false);dn.firstChild.textContent='黃昏';dn.querySelector('small').textContent='Dusk';
  e.currentTarget.querySelector('small').textContent=palettes[palI].name;applySky();};
 const panelEl=document.getElementById('panel');
 if(matchMedia('(max-width:900px) and (orientation:portrait)').matches)panelEl.classList.add('folded');
-document.getElementById('fold').onclick=()=>{panelEl.classList.toggle('folded');requestAnimationFrame(resize);};
+document.getElementById('fold').onclick=e=>{panelEl.classList.toggle('folded');e.currentTarget.innerHTML=panelEl.classList.contains('folded')?'展開 <small>Expand</small> ▴':'收合 <small>Fold</small> ▾';requestAnimationFrame(resize);};
 /* shareable / verification params: ?phase=1|2 &view=all|dome|front */
 const q=new URLSearchParams(location.search);
 if(q.get('phase')==='1'){setPhase(1);phaseP=0;applyPhase();}
