@@ -34,6 +34,11 @@
       "labelEn": "Classical Orders"
     },
     {
+      "id": "domes",
+      "labelZh": "圓頂演變",
+      "labelEn": "Domes"
+    },
+    {
       "id": "office",
       "labelZh": "3D 辦公室",
       "labelEn": "3D Office"
@@ -124,6 +129,21 @@
       "subLabelZh": "講義補充",
       "subLabelEn": "Lecture",
       "subNoteZh": "比較表・時間軸・台灣實例・測驗"
+    },
+    {
+      "id": "domes-evolution",
+      "nameZh": "圓頂演變 Duomo & Cupola 3D",
+      "nameEn": "The Evolution of the Dome in 3D",
+      "summaryZh": "文藝復興到巴洛克的圓頂造型演變：第一座舊聖器室 3D 彩色模型可旋轉縮放，下方左外觀、右圓頂內部照片對照。",
+      "summaryEn": "From Renaissance to Baroque domes: the Old Sacristy as a rotatable 3D model with exterior and interior photos.",
+      "url": "https://lihsunpeng.github.io/lihsun-studio/domes/?v=1",
+      "thumb": "thumbs/domes.jpg?v=23",
+      "tags": [
+        "domes",
+        "renaissance"
+      ],
+      "status": "live",
+      "year": 2026
     },
     {
       "id": "europe-footsteps-3d",

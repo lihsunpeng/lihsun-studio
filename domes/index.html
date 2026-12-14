@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>圓頂演變 Duomo &amp; Cupola｜舊聖器室 Old Sacristy 1421–1428</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23A7D3F2'/%3E%3Cpath d='M14 44a18 18 0 0 1 36 0z' fill='%23C96F4A'/%3E%3Crect x='12' y='44' width='40' height='6' rx='3' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{--p1:#7FB8E6;--p2:#1F6FA8;--p3:#173A5E;--p4:#E0A85C;--ink:#23405E;--cream:#EEF5FC;
+--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;width:100%;overflow:hidden;background:#A7D3F2;color:var(--ink);
+font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","PingFang TC","Noto Sans CJK TC","Microsoft JhengHei",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+#stage{position:fixed;inset:0}#stage canvas{display:block;touch-action:none}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#top{position:fixed;top:calc(8px + var(--sat));left:calc(8px + var(--sal));right:calc(8px + var(--sar));display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;pointer-events:none;z-index:5}
+#top>*{pointer-events:auto}
+#title{background:#fff;border:3px solid var(--p1);border-radius:22px;padding:6px 14px;box-shadow:0 4px 0 var(--p2);display:flex;flex-direction:column;line-height:1.15;text-decoration:none;color:inherit}
+#title .t1{font-weight:800;color:var(--p2);font-size:18px}#title .t2{font-size:11px;color:#3E6E9E}
+#views{display:flex;flex-wrap:wrap;gap:6px;max-width:100%}
+#views button,#views a{background:#fff;border:3px solid var(--p1);border-radius:999px;padding:5px 12px;font-weight:700;font-size:14px;box-shadow:0 3px 0 var(--p2);display:flex;flex-direction:column;align-items:center;line-height:1.1;min-height:44px;justify-content:center;transition:transform .12s;text-decoration:none;color:inherit}
+#views small{font-size:10px;font-weight:600;color:#3E6E9E}
+#views button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--p2)}
+#views button.on{background:linear-gradient(180deg,var(--p1),var(--p2));color:#fff;border-color:#fff}
+#views button.on small{color:#fff}
+#spin[aria-pressed="true"]{background:linear-gradient(180deg,#F4C98A,var(--p4));color:#fff;border-color:#fff}
+#hint{position:fixed;left:calc(12px + var(--sal));bottom:calc(12px + var(--sab));background:#ffffffd9;border-radius:14px;padding:4px 10px;font-size:12px;z-index:4;border:2px solid #8DB8D8}
+#hint span{color:#3E6E9E}
+#panel{position:fixed;right:calc(12px + var(--sar));top:calc(12px + var(--sat));bottom:calc(12px + var(--sab));width:380px;background:#EEF5FCee;border:3px solid var(--p1);border-radius:26px;box-shadow:0 6px 0 var(--p2),0 10px 30px #7FB8E633;display:flex;flex-direction:column;z-index:6;overflow:hidden}
+#fold{display:none}
+#tabs{display:flex;gap:4px;padding:10px 10px 6px;flex-wrap:wrap}
+#tabs span,#tabs a{flex:1 1 auto;text-decoration:none;color:inherit;text-align:center;display:flex;align-items:center;justify-content:center;border:2px solid var(--p1);background:#fff;border-radius:14px;padding:6px 4px;font-weight:700;font-size:13px;min-height:36px}
+#tabs span.on{background:var(--p2);color:#fff;border-color:var(--p2)}
+#body{overflow-y:auto;overflow-x:hidden;padding:4px 14px 16px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;font-size:14px;line-height:1.6}
+#body h2{margin:6px 0 2px;color:var(--p3);font-size:20px}
+#body h2 small{color:#3E6E9E;font-size:13px;margin-left:6px}
+#body .badge{display:inline-block;background:linear-gradient(90deg,var(--p1),var(--p4));color:#fff;border-radius:10px;padding:1px 10px;font-weight:700;font-size:13px;margin-top:6px}
+#body dt{display:inline-block;margin-top:10px;background:linear-gradient(90deg,var(--p1),var(--p4));color:#fff;border-radius:10px;padding:1px 10px;font-weight:700;font-size:13px}
+#body dd{margin:4px 0 0 2px}
+#body .en{color:#2F4D6E;font-size:12.5px}
+#body figure{margin:8px 0;background:#fff;border:2px solid #8DB8D8;border-radius:16px;padding:6px;overflow:hidden}
+#body figure img{width:100%;height:auto;aspect-ratio:1.618;object-fit:cover;border-radius:11px;display:block}
+#body figcaption{font-size:11.5px;margin-top:4px;word-break:break-word}
+#body .figs{display:flex;gap:6px}#body .figs figure{flex:1;min-width:0}
+#body .note{background:#fff;border-radius:12px;padding:6px 10px;font-size:12.5px;border:2px dashed var(--p4)}
+#loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--p2);font-size:20px;background:#A7D3F2;z-index:20;transition:opacity .4s}
+#loading.done{opacity:0;pointer-events:none}
+@media (max-width:760px){
+ #top{gap:6px;top:calc(6px + var(--sat))}
+ #title{padding:4px 10px;border-width:2px;box-shadow:0 3px 0 var(--p2);flex-direction:row;align-items:baseline;gap:6px}
+ #title .t1{font-size:15px}#title .t2{font-size:10px}
+ #views{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;width:100%}
+ #views button,#views a{padding:3px 1px;font-size:11.5px;border-width:2px;min-height:44px;min-width:0}
+ #views small{font-size:9px}
+ #panel{left:calc(8px + var(--sal));right:calc(8px + var(--sar));width:auto;top:auto;bottom:calc(8px + var(--sab));height:40vh;height:40dvh;border-radius:22px}
+ #panel.folded{height:auto}#panel.folded #body{display:none}
+ #fold{display:block;position:absolute;right:8px;top:8px;width:36px;height:36px;border-radius:50%;border:2px solid var(--p1);background:#fff;font-weight:800;z-index:2}
+ #tabs{padding-right:50px}
+ #hint{bottom:auto;top:calc(150px + var(--sat));font-size:11px;padding:2px 8px}#hint span{display:none}
+}
+@media (max-width:760px) and (max-height:700px){#panel{height:36vh;height:36dvh}}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/"}}</script>
+</head>
+<body>
+<div id="stage"></div>
+<header id="top">
+ <a id="title" href="../?v=23"><span class="t1">圓頂演變 Duomo &amp; Cupola</span><span class="t2">The Evolution of the Dome · ←回平台</span></a>
+ <nav id="views" aria-label="視角 Views">
+  <button data-view="all" class="on">全景<small>Overview</small></button>
+  <button data-view="dome">圓頂特寫<small>Cupola</small></button>
+  <button data-view="front">正面<small>Facade</small></button>
+  <button id="spin" aria-pressed="false">自轉<small>Spin</small></button>
+  <a href="../greek/?v=5">五柱式<small>Orders</small></a>
+ </nav>
+</header>
+<div id="hint">拖曳旋轉・雙指／滾輪縮放<span> Drag to rotate · pinch / wheel to zoom</span></div>
+<aside id="panel">
+ <button id="fold" aria-label="收合／展開說明">▾</button>
+ <div id="tabs"><span class="on">01 舊聖器室</span><span>02 聖母百花（即將推出）</span></div>
+ <div id="body">
+  <h2>舊聖器室<small>Old Sacristy, Florence</small></h2>
+  <span class="badge">新建 1421 – 完工 1428</span>
+  <dl>
+   <dt>建築師 Architect</dt><dd>菲利波・布魯內斯基 Filippo Brunelleschi</dd>
+   <dt>造型分析 Analysis</dt>
+   <dd>文藝復興圓頂的起點：灰色石材肋架勾出傘形圓頂，立方體房間上承半球圓頂，數學秩序取代哥德式垂直敬畏。這座小圓頂先行試驗，隨後才有聖母百花巨型圓頂（1420–1436）。</dd>
+   <dd class="en">Where the Renaissance dome begins: grey-stone ribs draw an umbrella cupola over a perfect cube — mathematical order replacing Gothic verticality.</dd>
+  </dl>
+  <div class="figs">
+   <figure><img src="images/front.jpg" alt="聖羅倫佐教堂正面全景"><figcaption><b>左：教堂完整外觀 Exterior</b><br>正面大門方向全景，雙圓頂升起。Wikimedia Commons 自由授權。</figcaption></figure>
+   <figure><img src="images/interior.jpg" alt="舊聖器室內部圓頂"><figcaption><b>右：圓頂內部 Interior</b><br>傘形肋架、中央圓窗、藍色星空壁畫。Wikimedia Commons 自由授權。</figcaption></figure>
+  </div>
+  <p class="note">小知識：義大利文 <b>Duomo</b> 原指主教座堂（源自拉丁文 domus「家」），圓頂本身叫 <b>Cupola</b>。走進 Duomo，看它的 Cupola 如何演變。</p>
+ </div>
+</aside>
+<div id="loading">載入中… Loading</div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/OrbitControls.js';
+
+const el = document.getElementById('stage');
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+el.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xA7D3F2);
+scene.fog = new THREE.Fog(0xA7D3F2, 30, 70);
+
+const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 200);
+const CAM0 = new THREE.Vector3(11.5, 7.5, 13.5);
+camera.position.copy(CAM0);if(innerWidth<innerHeight)camera.position.multiplyScalar(1.45);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 2.6, 0);
+controls.enableDamping = true;
+controls.minDistance = 6; controls.maxDistance = 34;
+controls.maxPolarAngle = Math.PI * 0.52;
+controls.autoRotateSpeed = 1.6;
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8FBF7A, 1.05));
+const sun = new THREE.DirectionalLight(0xFFF2D8, 2.2);
+sun.position.set(10, 16, 8); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.camera.left=-14; sun.shadow.camera.right=14; sun.shadow.camera.top=14; sun.shadow.camera.bottom=-14;
+scene.add(sun);
+
+const M = {
+  cream: new THREE.MeshStandardMaterial({color:0xFFF3D6, roughness:.85}),
+  white: new THREE.MeshStandardMaterial({color:0xFFFFFF, roughness:.8}),
+  stone: new THREE.MeshStandardMaterial({color:0x7E93A6, roughness:.9}),
+  terra: new THREE.MeshStandardMaterial({color:0xC96F4A, roughness:.85}),
+  terraD:new THREE.MeshStandardMaterial({color:0xA8552F, roughness:.85}),
+  teal:  new THREE.MeshStandardMaterial({color:0x4E8D7C, roughness:.7}),
+  gold:  new THREE.MeshStandardMaterial({color:0xE3B34E, roughness:.35, metalness:.55}),
+  dark:  new THREE.MeshStandardMaterial({color:0x2E4A63, roughness:.6}),
+  glass: new THREE.MeshStandardMaterial({color:0x3E7CB1, roughness:.25, metalness:.2}),
+  grass: new THREE.MeshStandardMaterial({color:0xB5D99C, roughness:1}),
+  sand:  new THREE.MeshStandardMaterial({color:0xF2DFB8, roughness:1}),
+  leaf:  new THREE.MeshStandardMaterial({color:0x4F8F5B, roughness:.9}),
+  trunk: new THREE.MeshStandardMaterial({color:0x8A6242, roughness:.95}),
+};
+function mesh(geo, mat, x=0,y=0,z=0){const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;return m;}
+const box=(w,h,d,mat,x,y,z)=>mesh(new THREE.BoxGeometry(w,h,d),mat,x,y,z);
+const cyl=(rt,rb,h,mat,x,y,z,seg=28)=>mesh(new THREE.CylinderGeometry(rt,rb,h,seg),mat,x,y,z);
+
+const g = new THREE.Group(); scene.add(g);
+
+// island base (golden-ratio-ish ellipse plaza)
+const island = cyl(8.6, 9.4, 0.7, M.grass, 0, -0.35, 0, 48); island.scale.z = 0.82; g.add(island);
+const plaza = cyl(5.6, 5.6, 0.14, M.sand, 0, 0.07, 1.4, 44); plaza.scale.z = 0.8; g.add(plaza);
+
+// church body: nave + facade (San Lorenzo, rough unfinished facade simplified Q style)
+const church = new THREE.Group(); church.position.set(-0.6, 0, -0.7); g.add(church);
+church.add(box(6.4, 3.1, 7.6, M.cream, 0, 1.55, -0.6));                 // nave
+church.add(box(6.9, 3.7, 0.7, M.white, 0, 1.85, 3.35));                  // facade
+church.add(box(7.3, 0.35, 1.0, M.stone, 0, 3.85, 3.35));                 // cornice
+// pediment
+function prism(w,h,d,mat,x,y,z){const sh=new THREE.Shape();sh.moveTo(-w/2,0);sh.lineTo(w/2,0);sh.lineTo(0,h);sh.closePath();
+ const geo=new THREE.ExtrudeGeometry(sh,{depth:d,bevelEnabled:false});geo.translate(0,0,-d/2);
+ return mesh(geo,mat,x,y,z);}
+church.add(prism(6.9,1.05,0.7,M.white,0,4.02,3.35));
+// pitched roof
+church.add(prism(6.9,1.45,7.9,M.terra,0,3.08,-0.6));
+// door + round window + pilasters
+church.add(box(1.25, 2.15, 0.16, M.dark, 0, 1.08, 3.74));
+const arch = cyl(0.63, 0.63, 0.16, M.dark, 0, 2.15, 3.74); arch.rotation.x = Math.PI/2; church.add(arch);
+const rose = cyl(0.72, 0.72, 0.14, M.glass, 0, 3.0, 3.74); rose.rotation.x = Math.PI/2; church.add(rose);
+const roseRing = mesh(new THREE.TorusGeometry(0.72, 0.09, 10, 36), M.stone, 0, 3.0, 3.78); church.add(roseRing);
+[-2.7,-1.55,1.55,2.7].forEach(x=>church.add(box(0.42,3.5,0.18,M.stone,x,1.8,3.72)));
+// side arched windows
+[-2.6,-0.9,0.9].forEach(z=>{[-3.22,3.22].forEach(x=>{
+  const w=box(0.14,1.5,0.8,M.glass,x,1.9,z); church.add(w);
+  const a=cyl(0.4,0.4,0.14,M.glass,x,2.65,z); a.rotation.z=Math.PI/2; church.add(a);
+});});
+
+// --- the cupola (Old Sacristy dome) rising behind facade ---
+const domeG = new THREE.Group(); domeG.position.set(0.4, 3.1, -2.2); church.add(domeG);
+domeG.add(cyl(2.05, 2.2, 1.15, M.white, 0, 0.57, 0, 36));               // drum
+for(let i=0;i<12;i++){const a=i/12*Math.PI*2;                            // drum round windows
+  const w=cyl(0.21,0.21,0.12,M.glass,Math.sin(a)*2.08,0.62,Math.cos(a)*2.08);
+  w.rotation.x=Math.PI/2; w.rotation.y=a; domeG.add(w);
+  const rib=box(0.16,1.15,0.16,M.stone,Math.sin(a+Math.PI/12)*2.14,0.57,Math.cos(a+Math.PI/12)*2.14);
+  rib.rotation.y=a; domeG.add(rib);
+}
+domeG.add(cyl(2.3, 2.3, 0.28, M.stone, 0, 1.28, 0, 36));                 // cornice ring
+const dome = mesh(new THREE.SphereGeometry(2.12, 40, 24, 0, Math.PI*2, 0, Math.PI/2), M.terra, 0, 1.42, 0);
+dome.scale.y = 1.12; domeG.add(dome);
+for(let i=0;i<12;i++){const a=i/12*Math.PI*2;                            // umbrella ribs
+  const rib = mesh(new THREE.TorusGeometry(2.16, 0.055, 8, 24, Math.PI/2), M.white, 0, 1.42, 0);
+  rib.rotation.y = a; rib.scale.y = 1.12; domeG.add(rib);
+}
+domeG.add(cyl(0.52, 0.62, 0.55, M.white, 0, 3.95, 0, 20));              // lantern
+const cap = mesh(new THREE.ConeGeometry(0.72, 0.75, 20), M.teal, 0, 4.6, 0); domeG.add(cap);
+domeG.add(mesh(new THREE.SphereGeometry(0.17, 16, 12), M.gold, 0, 5.12, 0));
+// small apse half-dome
+const apse = mesh(new THREE.SphereGeometry(1.25, 28, 16, 0, Math.PI*2, 0, Math.PI/2), M.teal, -2.9, 2.2, -3.4);
+apse.scale.y=0.95; church.add(apse);
+church.add(cyl(1.25,1.3,2.2,M.cream,-2.9,1.1,-3.4,24));
+
+// cypress trees + Q people (pedestrian ~0.35 of door height scale)
+function cypress(x,z,s=1){const t=new THREE.Group();t.position.set(x,0,z);
+  t.add(cyl(0.09,0.13,0.7,M.trunk,0,0.35,0,8));
+  const c=mesh(new THREE.ConeGeometry(0.55,2.6,12),M.leaf,0,1.95,0);t.add(c);
+  const c2=mesh(new THREE.SphereGeometry(0.52,14,10),M.leaf,0,1.0,0);c2.scale.y=1.5;t.add(c2);
+  t.scale.setScalar(s);g.add(t);}
+cypress(-5.6,2.6,1.1);cypress(5.2,2.2,1);cypress(6.1,-1.6,1.25);cypress(-6.2,-2.2,0.95);
+function person(x,z,color,hat){const p=new THREE.Group();p.position.set(x,0.14,z);
+  const body=mesh(new THREE.CapsuleGeometry(0.17,0.34,6,12),new THREE.MeshStandardMaterial({color,roughness:.8}),0,0.42,0);p.add(body);
+  p.add(mesh(new THREE.SphereGeometry(0.2,16,12),new THREE.MeshStandardMaterial({color:0xFFD9B3,roughness:.7}),0,0.86,0));
+  if(hat){const h=cyl(0.3,0.32,0.07,M.gold,0,1.0,0,16);p.add(h);p.add(cyl(0.19,0.2,0.18,M.gold,0,1.1,0,16));}
+  p.rotation.y=Math.random()*6.28;g.add(p);}
+person(-1.6,4.6,0x1F6FA8,true);person(0.6,5.2,0xE3B34E,false);person(2.3,4.4,0x4E8D7C,false);person(-3.4,3.6,0xC96F4A,false);
+
+// soft clouds
+function cloud(x,y,z,s){const c=new THREE.Group();c.position.set(x,y,z);
+  [[0,0,0,1],[0.9,-0.12,0,0.72],[-0.9,-0.1,0,0.66]].forEach(([a,b,d,r])=>{
+    const m=mesh(new THREE.SphereGeometry(r,18,12),M.white,a,b,d);m.castShadow=false;c.add(m);});
+  c.scale.set(s,s*0.62,s);scene.add(c);return c;}
+const clouds=[cloud(-11,10.5,-9,1.5),cloud(10,12,-11,1.9),cloud(2,13.5,-14,1.3)];
+
+function resize(){const w=el.clientWidth,h=el.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.fov=camera.aspect<0.8?58:42;camera.updateProjectionMatrix();}
+addEventListener('resize',resize);resize();
+
+let tween=null;
+const clock=new THREE.Clock();requestAnimationFrame(()=>document.getElementById('loading').classList.add('done'));
+(function loop(){requestAnimationFrame(loop);const t=clock.getElapsedTime();
+  clouds.forEach((c,i)=>{c.position.x+=Math.sin(t*0.12+i)*0.0022;});
+  if(tween){tween.k=Math.min(1,tween.k+0.022);const e=1-Math.pow(1-tween.k,3);
+ camera.position.lerpVectors(tween.p0,tween.p1,e);controls.target.lerpVectors(tween.t0,tween.t1,e);
+ if(tween.k>=1)tween=null;}
+ controls.update();renderer.render(scene,camera);})();
+
+// camera views like Greek orders stage nav
+function flyTo(pos,tgt){tween={p0:camera.position.clone(),t0:controls.target.clone(),p1:pos,t1:tgt,k:0};}
+const views={all:[new THREE.Vector3(11.5,7.5,13.5),new THREE.Vector3(0,2.6,0)],
+ dome:[new THREE.Vector3(5.2,7.8,4.6),new THREE.Vector3(-0.2,5.6,-2.9)],
+ front:[new THREE.Vector3(0,3.4,16.5),new THREE.Vector3(-0.6,3.0,0)]};
+document.querySelectorAll('#views button[data-view]').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('#views button[data-view]').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+ const v=views[b.dataset.view];flyTo(v[0],v[1]);});
+const spin=document.getElementById('spin');
+spin.onclick=()=>{controls.autoRotate=!controls.autoRotate;spin.setAttribute('aria-pressed',controls.autoRotate);};
+document.getElementById('fold').onclick=()=>document.getElementById('panel').classList.toggle('folded');
+
+</script>
+<script>setTimeout(function(){var l=document.getElementById('loading');if(l)l.classList.add('done');},4000);</script>
+</body>
+</html>
