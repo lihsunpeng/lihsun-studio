@@ -9,16 +9,22 @@
 :root{--p1:#7FB8E6;--p2:#1F6FA8;--p3:#173A5E;--p4:#E0A85C;--ink:#23405E;
 --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;width:100%;overflow:hidden;background:#A7D3F2;color:var(--ink);
-font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","PingFang TC","Noto Sans CJK TC","Microsoft JhengHei",system-ui,sans-serif;-webkit-text-size-adjust:100%}
-#stage{position:fixed;inset:0}#stage canvas{display:block;touch-action:none}
+html,body{margin:0;height:100%;width:100%;overflow:hidden;background:#A7D3F2;color:var(--ink);}
+body{display:grid;height:100dvh;gap:8px;padding:calc(8px + var(--sat)) calc(8px + var(--sar)) calc(8px + var(--sab)) calc(8px + var(--sal));
+grid-template-columns:minmax(0,1fr) 384px;grid-template-rows:minmax(0,1fr) auto;
+grid-template-areas:"stage panel" "dock dock"}
+html,body{font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","PingFang TC","Noto Sans CJK TC","Microsoft JhengHei",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+#stage{grid-area:stage;position:relative;min-width:0;min-height:0;overflow:hidden;border:3px solid var(--p1);border-radius:22px;background:#A7D3F2;box-shadow:0 6px 0 var(--p2)}#stage canvas{display:block;touch-action:none}
 button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
-#top{position:fixed;top:calc(8px + var(--sat));left:calc(8px + var(--sal));right:calc(8px + var(--sar));display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;pointer-events:none;z-index:5}
-#top>*{pointer-events:auto}
-#title{background:#fffffff2;border:3px solid var(--p1);border-radius:22px;padding:6px 14px;box-shadow:0 4px 0 var(--p2),0 10px 24px #1f6fa82b;display:flex;flex-direction:column;line-height:1.15;text-decoration:none;color:inherit;backdrop-filter:blur(6px)}
-#title .t1{font-weight:800;color:var(--p2);font-size:18px;letter-spacing:.02em}#title .t2{font-size:11px;color:#3E6E9E}
-#views{display:flex;flex-wrap:wrap;gap:6px;max-width:100%}
-#views button,#views a{background:#fffffff2;border:3px solid var(--p1);border-radius:999px;padding:5px 12px;font-weight:700;font-size:14px;box-shadow:0 3px 0 var(--p2),0 6px 14px #1f6fa824;display:flex;flex-direction:column;align-items:center;line-height:1.1;min-height:44px;justify-content:center;transition:transform .12s,background .2s;text-decoration:none;color:inherit;backdrop-filter:blur(6px)}
+#top{grid-area:dock;display:flex;gap:6px;align-items:center;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;
+background:#EEF5FC;border:3px solid var(--p1);border-radius:20px;padding:6px;box-shadow:0 5px 0 var(--p2);
+scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#top::-webkit-scrollbar{display:none}
+#top>*{flex:0 0 auto}
+#title{background:#fff;border:2px solid var(--p1);border-radius:999px;padding:5px 12px;display:flex;flex-direction:column;line-height:1.12;text-decoration:none;color:inherit;white-space:nowrap}
+#title .t1{font-weight:800;color:var(--p2);font-size:15px;letter-spacing:.02em}#title .t2{font-size:10px;color:#3E6E9E}
+#views{display:flex;flex-wrap:nowrap;gap:5px;align-items:center}
+#views button,#views a{background:#fff;border:2px solid var(--p1);border-radius:999px;padding:4px 10px;font-weight:700;font-size:13px;box-shadow:0 2px 0 var(--p2);display:flex;flex-direction:column;align-items:center;line-height:1.08;min-height:42px;justify-content:center;transition:transform .12s,background .2s;text-decoration:none;color:inherit;white-space:nowrap}
 #views small{font-size:10px;font-weight:600;color:#3E6E9E}
 #views button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--p2)}
 #views button.on{background:linear-gradient(180deg,var(--p1),var(--p2));color:#fff;border-color:#fff}
@@ -28,18 +34,20 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 #views button.phase{border-color:var(--p4)}
 #views button.phase.on{background:linear-gradient(180deg,#F4C98A,var(--p4));color:#fff;border-color:#fff}
 #views button.phase.on small{color:#fff}
-#picker{display:flex;gap:6px;align-items:center;background:#fffffff2;border:3px solid var(--p1);border-radius:999px;padding:4px 8px;box-shadow:0 3px 0 var(--p2);backdrop-filter:blur(6px)}
-#picker button{border:2px solid var(--p1);background:#fff;border-radius:999px;width:38px;height:38px;font-weight:800}
-#picker select{font:inherit;font-weight:700;color:var(--p3);border:2px solid var(--p1);border-radius:999px;padding:6px 8px;max-width:46vw;background:#fff}
+#picker{display:flex;gap:4px;align-items:center;background:#fff;border:2px solid var(--p1);border-radius:999px;padding:3px 5px;box-shadow:0 2px 0 var(--p2)}
+#picker button{border:2px solid var(--p1);background:#fff;border-radius:999px;width:34px;height:34px;font-weight:800}
+#picker select{font:inherit;font-size:13px;font-weight:700;color:var(--p3);border:2px solid var(--p1);border-radius:999px;padding:5px 6px;width:172px;max-width:44vw;background:#fff}
 #phaseInfo{margin-top:8px;background:#FFF6E2;border:2px solid var(--p4);border-radius:14px;padding:7px 10px;font-size:13px}
 #phaseInfo b{color:var(--p3)}#phaseInfo .en{color:#2F4D6E;font-size:12px;margin-top:3px}
-#hint{position:fixed;left:calc(12px + var(--sal));bottom:calc(12px + var(--sab));background:#ffffffd9;border-radius:14px;padding:4px 10px;font-size:12px;z-index:4;border:2px solid #8DB8D8;backdrop-filter:blur(6px)}
+#hint{background:#fff;border-radius:999px;padding:6px 10px;font-size:11px;border:2px solid #8DB8D8;white-space:nowrap;color:#3E6E9E}
 #hint span{color:#3E6E9E}
 .lbl{position:fixed;left:0;top:0;z-index:3;pointer-events:none;background:#ffffffe8;border:2px solid var(--p1);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;color:var(--p3);box-shadow:0 3px 0 #1f6fa855;transform:translate(-50%,-130%);white-space:nowrap;transition:opacity .2s}
 .lbl small{font-weight:600;color:#3E6E9E;margin-left:4px}
 .lbl.hot{border-color:var(--p4);background:#FFF6E2}
-#panel{position:fixed;right:calc(12px + var(--sar));top:calc(12px + var(--sat));bottom:calc(12px + var(--sab));width:384px;background:#EEF5FCf0;border:3px solid var(--p1);border-radius:26px;box-shadow:0 6px 0 var(--p2),0 14px 36px #1f6fa838;display:flex;flex-direction:column;z-index:6;overflow:hidden;backdrop-filter:blur(10px)}
-#fold{display:none}
+#panel{grid-area:panel;position:relative;min-width:0;min-height:0;background:#EEF5FC;border:3px solid var(--p1);border-radius:22px;box-shadow:0 6px 0 var(--p2);display:flex;flex-direction:column;overflow:hidden}
+#fold{display:block;position:absolute;right:8px;top:7px;width:34px;height:34px;border-radius:50%;border:2px solid var(--p1);background:#fff;font-weight:800;z-index:2}
+#panel.folded #body{display:none}
+#tabs{padding-right:48px!important}
 #tabs{display:flex;gap:4px;padding:10px 10px 6px;flex-wrap:wrap}
 #tabs span{flex:1 1 auto;text-align:center;display:flex;align-items:center;justify-content:center;border:2px solid var(--p1);background:#fff;border-radius:14px;padding:6px 4px;font-weight:700;font-size:13px;min-height:36px}
 #tabs span.on{background:var(--p2);color:#fff;border-color:var(--p2)}
@@ -61,40 +69,35 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .scale .bar.gold{background:linear-gradient(90deg,#F4C98A,var(--p4))}
 .scale .bar.terra{background:linear-gradient(90deg,#DE9A6B,#C96F4A)}
 .scale b{text-align:right;color:var(--p3)}
-#loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--p2);font-size:20px;background:#A7D3F2;z-index:20;transition:opacity .4s}
+#loading{grid-area:stage;position:relative;border-radius:22px;display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--p2);font-size:20px;background:#A7D3F2;z-index:20;transition:opacity .4s}
 #loading.done{opacity:0;pointer-events:none}
-@media (max-width:760px){
- #top{gap:6px;top:calc(6px + var(--sat))}
- #title{padding:4px 10px;border-width:2px;box-shadow:0 3px 0 var(--p2);flex-direction:row;align-items:baseline;gap:6px}
- #title .t1{font-size:15px;white-space:nowrap}#title .t2{font-size:10px;white-space:nowrap}
- #views{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:100%}
- #views button,#views a{padding:3px 1px;font-size:11.5px;border-width:2px;min-height:44px;min-width:0}
- #views small{font-size:9px}
- #panel{left:calc(8px + var(--sal));right:calc(8px + var(--sar));width:auto;top:auto;bottom:calc(8px + var(--sab));height:40vh;height:40dvh;border-radius:22px}
- #panel.folded{height:auto}#panel.folded #body{display:none}
- #fold{display:block;position:absolute;right:8px;top:8px;width:36px;height:36px;border-radius:50%;border:2px solid var(--p1);background:#fff;font-weight:800;z-index:2}
- #tabs{padding-right:50px}
- #hint{bottom:auto;top:calc(248px + var(--sat));font-size:11px;padding:2px 8px}#hint span{display:none}
+@media (max-width:1600px){#hint{display:none}}
+@media (max-width:1500px){#title .t2{display:none}#picker select{width:148px}}
+@media (max-width:1280px){#title .t2{display:none}#views small{display:none}#views button,#views a{min-height:38px}}
+@media (max-width:900px) and (orientation:portrait){
+ body{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto;
+ grid-template-areas:"stage" "panel" "dock";gap:6px;
+ padding:calc(6px + var(--sat)) calc(6px + var(--sar)) calc(6px + var(--sab)) calc(6px + var(--sal))}
+ #panel{height:34dvh;border-radius:20px}
+ #panel.folded{height:auto}
+ #title .t1{font-size:13px}
+ #picker select{width:150px}
+ #hint{display:none}
  .lbl{font-size:10.5px;padding:1px 7px}
 }
-@media (max-width:900px) and (orientation:portrait){
- #top{flex-direction:column}
- #views{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;width:100%}
- #views button,#views a{padding:3px 1px;font-size:12px;border-width:2px;min-height:44px;min-width:0}
- #panel{left:calc(8px + var(--sal));right:calc(8px + var(--sar));width:auto;top:auto;bottom:calc(8px + var(--sab));height:42vh;height:42dvh;border-radius:22px}
- #panel.folded{height:auto}#panel.folded #body{display:none}
- #fold{display:block;position:absolute;right:8px;top:8px;width:36px;height:36px;border-radius:50%;border:2px solid var(--p1);background:#fff;font-weight:800;z-index:2}
- #tabs{padding-right:50px}
- #hint{bottom:auto;top:calc(196px + var(--sat))}
+@media (max-width:760px){
+ #views button,#views a{padding:3px 8px;font-size:12px;min-height:38px}
+ #picker select{width:138px;font-size:12px}
+ #tabs span{font-size:12px;min-height:32px}
 }
-@media (max-width:760px) and (max-height:700px){#panel{height:36vh;height:36dvh}#hint{top:calc(240px + var(--sat))}}
+@media (max-width:760px) and (max-height:700px){#panel{height:30dvh}#panel.folded{height:auto}}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/"}}</script>
 </head>
 <body>
 <div id="stage"></div>
 <header id="top">
- <a id="title" href="../?v=32"><span class="t1">圓頂演變 Duomo &amp; Cupola</span><span class="t2">The Evolution of the Dome · ←回平台</span></a>
+ <a id="title" href="../?v=33"><span class="t1">圓頂演變 Duomo &amp; Cupola</span><span class="t2">The Evolution of the Dome · ←回平台</span></a>
  <div id="picker"><button id="prevCh" aria-label="上一座">‹</button><select id="chSel" aria-label="選擇教堂 Church"></select><button id="nextCh" aria-label="下一座">›</button></div>
  <nav id="views" aria-label="階段與視角 Phases and views">
   <button class="phase" data-phase="1" aria-pressed="false">第一階段<small>Phase 1 · 1420s</small></button>
@@ -107,12 +110,12 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
   <button id="palette">色彩計劃<small>Palette</small></button>
   <a href="../greek/?v=5">五柱式<small>Orders</small></a>
  </nav>
+ <div id="hint">拖曳旋轉・雙指／滾輪縮放<span> Drag to rotate · pinch / wheel to zoom</span></div>
 </header>
 <div class="lbl hot" id="lbl-sac">舊聖器室圓頂<small>Old Sacristy</small></div>
 <div class="lbl" id="lbl-princes">王子禮拜堂圓頂<small>Princes</small></div>
 <div class="lbl" id="lbl-tower">鐘塔<small>Campanile</small></div>
 <div class="lbl hot" id="lbl-gen" hidden></div>
-<div id="hint">拖曳旋轉・雙指／滾輪縮放<span> Drag to rotate · pinch / wheel to zoom</span></div>
 <aside id="panel">
  <button id="fold" aria-label="收合／展開說明">▾</button>
  <div id="tabs"><span class="on" id="tabCur">01 舊聖器室</span><span id="tabEra">1421–1428</span></div>
@@ -123,8 +126,8 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
   <dl>
    <dt>建築師 Architect</dt><dd>菲利波・布魯內斯基 Filippo Brunelleschi</dd>
    <dt>比例校正 Proportions</dt>
-   <dd>舊聖器室本身是邊長約 <b>11 公尺</b>的立方體小禮拜堂，貼在聖羅倫佐教堂側翼，不是教堂中央的大圓頂。本模型依照片量體重塑：長形粗石立面、低側廊盲拱、高窗層、後方王子禮拜堂八角圓頂與細鐘塔，舊聖器室以金色標籤標出；Q 版僅微放大標示對象，主要高寬關係依真實比例。立面山牆依正面照片量測：依參考照片截取框線重建：中殿山牆寬約立面總寬 56%、坡度約 20° 寬扁緩坡，兩階段分界約總高 59%，側廊七個盲拱節奏，不是全寬三角楣。兩階段建造：第一階段布魯內列斯基早期（1420 年代，舊聖器室 1421–1428）粗石未完工立面與側廊量體；第二階段後期續建上層高窗層與中殿山牆，立面金色橫線標出分界；上方「第一階段／第二階段」按鈕可切換兩期量體動畫，米開朗基羅 1518 年立面設計未實現，故至今粗石未完工。</dd>
-   <dd class="en">The Old Sacristy is an ~11 m cube chapel on the flank of San Lorenzo — not a great central dome. The model now follows the photo: long rough-stone basilica, blind-arcade aisles, clerestory, Princes' octagonal dome and slender campanile behind. Facade gable measured from the front photo: rebuilt from traced frame lines of the reference photo: nave gable ~56% of facade width at ~20° wide flat slope, phase seam ~59% of peak height, seven blind arches along the aisle — not a full-width pediment. Built in two phases: Brunelleschi early phase (1420s; Old Sacristy 1421–1428) rough-stone facade and aisles, later phase clerestory and nave gable above — gold seam marks the divide; use the Phase 1 / Phase 2 buttons above to animate both stages; Michelangelo 1518 facade design was never built.</dd>
+   <dd>舊聖器室本身是邊長約 <b>11 公尺</b>的立方體小禮拜堂，貼在聖羅倫佐教堂側翼，不是教堂中央的大圓頂。本模型依照片量體重塑：長形粗石立面、低側廊盲拱、高窗層、後方王子禮拜堂八角圓頂與細鐘塔，舊聖器室以金色標籤標出；Q 版僅微放大標示對象，主要高寬關係依真實比例。立面山牆依正面照片量測：依參考照片截取框線重建：中殿山牆寬約立面總寬 56%、坡度約 20° 寬扁緩坡，兩階段分界約總高 59%，側廊七個盲拱節奏，不是全寬三角楣。兩階段建造：第一階段布魯內列斯基早期（1420 年代，舊聖器室 1421–1428）粗石未完工立面與側廊量體；第二階段後期續建上層高窗層與中殿山牆，立面金色橫線標出分界；下方工具列「第一階段／第二階段」按鈕可切換兩期量體動畫，米開朗基羅 1518 年立面設計未實現，故至今粗石未完工。</dd>
+   <dd class="en">The Old Sacristy is an ~11 m cube chapel on the flank of San Lorenzo — not a great central dome. The model now follows the photo: long rough-stone basilica, blind-arcade aisles, clerestory, Princes' octagonal dome and slender campanile behind. Facade gable measured from the front photo: rebuilt from traced frame lines of the reference photo: nave gable ~56% of facade width at ~20° wide flat slope, phase seam ~59% of peak height, seven blind arches along the aisle — not a full-width pediment. Built in two phases: Brunelleschi early phase (1420s; Old Sacristy 1421–1428) rough-stone facade and aisles, later phase clerestory and nave gable above — gold seam marks the divide; use the Phase 1 / Phase 2 buttons in the toolbar below to animate both stages; Michelangelo 1518 facade design was never built.</dd>
    <dt>下一座先定比例 Next: Santa Maria del Fiore</dt>
    <dd>聖母百花大教堂：長 153m、十字翼寬 90m、中殿寬 38m；圓頂內徑約 45.5m（八角基座約 42m）、外徑約 55m，含採光亭高 114.5m；喬托鐘塔高 84.7m。下一座模型先用這組比例定量體，再做細節。</dd>
   </dl>
@@ -149,6 +152,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
  </div>
 </div></aside>
 <div id="loading">載入中… Loading</div>
+<script>if(matchMedia('(max-width:900px) and (orientation:portrait)').matches)document.getElementById('panel').classList.add('folded');</script>
 <script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/OrbitControls.js';
@@ -167,7 +171,7 @@ const scene=new THREE.Scene();
 scene.background=new THREE.Color(0xA7D3F2);
 scene.fog=new THREE.Fog(0xA7D3F2,34,78);
 const camera=new THREE.PerspectiveCamera(42,1,.1,220);
-camera.position.set(12.5,6.4,16.5);if(innerWidth<innerHeight)camera.position.multiplyScalar(1.26);
+camera.position.set(12.5,6.4,16.5);if(el.clientWidth<el.clientHeight)camera.position.multiplyScalar(1.26);
 const controls=new OrbitControls(camera,renderer.domElement);
 controls.target.set(1.15,2.7,-.6);controls.enableDamping=true;controls.dampingFactor=.06;
 controls.minDistance=5;controls.maxDistance=42;controls.maxPolarAngle=Math.PI*.52;controls.autoRotateSpeed=1.4;
@@ -457,7 +461,7 @@ const clouds=[cloud(-13,11.5,-10,1.6),cloud(11,13,-12,2),cloud(2,14.5,-16,1.4),c
 
 function resize(){const w=el.clientWidth,h=el.clientHeight;renderer.setSize(w,h);
  camera.aspect=w/h;camera.fov=camera.aspect<.8?58:42;camera.updateProjectionMatrix();}
-addEventListener('resize',resize);resize();
+addEventListener('resize',resize);new ResizeObserver(resize).observe(el);resize();
 
 /* ===== two-phase toggle: P1 1420s early massing <-> P2 later completion ===== */
 let phaseP=1,phaseTarget=1;
@@ -591,7 +595,7 @@ function flyTo(pos,tgt){tween={p0:camera.position.clone(),t0:controls.target.clo
 const views={all:[new THREE.Vector3(12.5,6.4,16.5),new THREE.Vector3(.6,2.5,-.6)],
  dome:[new THREE.Vector3(10.4,5.6,1.8),new THREE.Vector3(4.9,2.9,-3.7)],
  front:[new THREE.Vector3(.4,3.6,18.5),new THREE.Vector3(.4,3.2,-1)]};
-if(innerWidth<innerHeight)Object.values(views).forEach(v=>v[0].multiplyScalar(1.16));
+if(el.clientWidth<el.clientHeight)Object.values(views).forEach(v=>v[0].multiplyScalar(1.16));
 document.querySelectorAll('#views button[data-view]').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('#views button[data-view]').forEach(x=>x.classList.remove('on'));b.classList.add('on');
  if(cur>1&&spec&&genGroup){const u=genGroup.userData.u,d=Math.max(spec.L,spec.W,spec.H)*u;
@@ -624,7 +628,9 @@ dn.onclick=()=>{dusk=!dusk;dn.setAttribute('aria-pressed',dusk);
 document.getElementById('palette').onclick=e=>{palI=(palI+1)%palettes.length;dusk=false;
  dn.setAttribute('aria-pressed',false);dn.firstChild.textContent='黃昏';
  e.currentTarget.querySelector('small').textContent=palettes[palI].name;applySky();};
-document.getElementById('fold').onclick=()=>document.getElementById('panel').classList.toggle('folded');
+const panelEl=document.getElementById('panel');
+if(matchMedia('(max-width:900px) and (orientation:portrait)').matches)panelEl.classList.add('folded');
+document.getElementById('fold').onclick=()=>{panelEl.classList.toggle('folded');requestAnimationFrame(resize);};
 /* shareable / verification params: ?phase=1|2 &view=all|dome|front */
 const q=new URLSearchParams(location.search);
 if(q.get('phase')==='1'){setPhase(1);phaseP=0;applyPhase();}
