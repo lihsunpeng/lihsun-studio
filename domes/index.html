@@ -32,6 +32,9 @@ scrollbar-width:none;-webkit-overflow-scrolling:touch}
 #views button[aria-pressed="true"]{background:linear-gradient(180deg,#F4C98A,var(--p4));color:#fff;border-color:#fff}
 #views button[aria-pressed="true"] small{color:#fff}
 #views button.phase{border-color:var(--p4)}
+#views button.photos{border-color:var(--p4);background:linear-gradient(180deg,#FFF6E2,#F7E3A1)}
+.photoHead{margin:10px 0 2px;font-weight:800;color:var(--p3);font-size:15px}
+.photoHead small{display:block;font-size:11.5px;font-weight:700;color:#3E6E9E}
 #views button.phase.on{background:linear-gradient(180deg,#F4C98A,var(--p4));color:#fff;border-color:#fff}
 #views button.phase.on small{color:#fff}
 #picker{display:flex;gap:4px;align-items:center;background:#fff;border:2px solid var(--p1);border-radius:999px;padding:3px 5px;box-shadow:0 2px 0 var(--p2)}
@@ -47,7 +50,7 @@ scrollbar-width:none;-webkit-overflow-scrolling:touch}
 #panel{grid-area:panel;position:relative;min-width:0;min-height:0;background:#EEF5FC;border:3px solid var(--p1);border-radius:22px;box-shadow:0 6px 0 var(--p2);display:flex;flex-direction:column;overflow:hidden}
 #fold{display:block;position:absolute;right:8px;top:7px;height:36px;padding:0 12px;border-radius:999px;border:2px solid var(--p1);background:#fff;font-weight:800;font-size:12.5px;white-space:nowrap;z-index:2}#fold small{font-size:11px;color:#3E6E9E;font-weight:700}
 #panel.folded #body{display:none}
-#tabs{padding-right:118px!important}
+#tabs{padding-right:150px!important}
 #tabs{display:flex;gap:4px;padding:10px 10px 6px;flex-wrap:wrap}
 #tabs span{flex:1 1 auto;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid var(--p1);background:#fff;border-radius:14px;padding:5px 6px;font-weight:800;font-size:13.5px;line-height:1.15;min-height:44px;white-space:normal;overflow-wrap:anywhere}#tabs span small{font-size:11.5px;font-weight:700;color:#3E6E9E}#tabs span.on small{color:#DCEEFF}
 #tabs span.on{background:var(--p2);color:#fff;border-color:var(--p2)}
@@ -99,6 +102,7 @@ scrollbar-width:none;-webkit-overflow-scrolling:touch}
  .lbl{font-size:12px;padding:2px 8px}.lbl small{font-size:11px}
 }
 @media (max-width:760px){
+ #fold{font-size:11.5px;padding:0 9px}#tabs{padding-right:158px!important}
  #top{flex-wrap:wrap;overflow:visible;row-gap:5px}
  #title{order:1}#picker{order:2;flex:1 1 auto}#picker select{flex:1 1 0;width:0;min-width:0;font-size:12px;padding:6px 4px}#picker button{min-width:46px;padding:2px 4px}
  #views{order:3;flex:1 1 100%;flex-wrap:wrap}
@@ -114,7 +118,7 @@ scrollbar-width:none;-webkit-overflow-scrolling:touch}
 <body>
 <div id="stage"></div>
 <header id="top">
- <a id="title" href="../?v=36"><span class="t1">圓頂演變 Duomo &amp; Cupola</span><span class="t2">The Evolution of the Dome · ←回平台 Back to platform</span></a>
+ <a id="title" href="../?v=37"><span class="t1">圓頂演變 Duomo &amp; Cupola</span><span class="t2">The Evolution of the Dome · ←回平台 Back to platform</span></a>
  <div id="picker"><button id="prevCh" aria-label="上一座 Previous">‹<small>上一座 Prev</small></button><select id="chSel" aria-label="選擇教堂 Church"></select><button id="nextCh" aria-label="下一座 Next">›<small>下一座 Next</small></button></div>
  <nav id="views" aria-label="階段與視角 Phases and views">
   <button class="phase" data-phase="1" aria-pressed="false">第一階段<small>Phase 1 · 1420s</small></button>
@@ -122,10 +126,10 @@ scrollbar-width:none;-webkit-overflow-scrolling:touch}
   <button data-view="all" class="on">全景<small>Overview</small></button>
   <button data-view="dome">舊聖器室<small>Sacristy</small></button>
   <button data-view="front">正面<small>Facade</small></button>
+  <button id="photosBtn" class="photos" aria-label="正面照與內部圓頂照片 Photos: front and interior dome" title="正面照與內部圓頂照片 Photos: front and interior dome">照片<small>Photos</small></button>
   <button id="spin" aria-pressed="false">自轉<small>Spin</small></button>
   <button id="daynight" aria-pressed="false">黃昏<small>Dusk</small></button>
   <button id="palette">色彩計劃<small>Palette</small></button>
-  <a href="../greek/?v=5">五柱式<small>Orders</small></a>
  </nav>
  <div id="hint">拖曳旋轉・雙指／滾輪縮放<span> Drag to rotate · pinch / wheel to zoom</span></div>
 </header>
@@ -137,6 +141,11 @@ scrollbar-width:none;-webkit-overflow-scrolling:touch}
  <button id="fold" aria-label="收合／展開說明 Collapse / Expand" title="收合／展開說明 Collapse / Expand">收合 <small>Fold</small> ▾</button>
  <div id="tabs"><span class="on" id="tabCur">01 舊聖器室<small>Old Sacristy</small></span><span id="tabEra">1421–1428<small>新建–完工 Built years</small></span></div>
  <div id="body"><div id="panelDyn" hidden></div><div id="panel01">
+  <div class="photoHead">正面照＋內部圓頂照片<small>Front &amp; Interior Dome Photos · 點按放大 Tap to enlarge</small></div>
+  <div class="figs">
+   <figure><img src="images/front.jpg" alt="聖羅倫佐教堂正面與側面全景"><figcaption><b>左：教堂完整外觀 Exterior</b><br>粗石立面、側廊盲拱、後方大圓頂與鐘塔。Wikimedia Commons 自由授權。</figcaption></figure>
+   <figure><img src="images/interior.jpg" alt="舊聖器室內部圓頂"><figcaption><b>右：圓頂內部 Interior</b><br>傘形肋架、中央圓窗、藍色星空壁畫。Wikimedia Commons 自由授權。</figcaption></figure>
+  </div>
   <h2>舊聖器室<small>Old Sacristy, Florence</small></h2>
   <span class="badge">新建 1421 – 完工 1428 · Built 1421–1428 · 佛羅倫斯 Florence</span>
   <div id="phaseInfo" aria-live="polite"></div><div id="info01"></div>
@@ -153,10 +162,6 @@ scrollbar-width:none;-webkit-overflow-scrolling:touch}
    <dd>文藝復興圓頂的起點：灰色石材肋架勾出傘形圓頂，立方體房間上承半球圓頂，數學秩序取代哥德式垂直敬畏。這座小圓頂先行試驗，隨後才有聖母百花巨型圓頂（1420–1436）。</dd>
    <dd class="en">Where the Renaissance dome begins: grey-stone ribs draw an umbrella cupola over a perfect cube — mathematical order replacing Gothic verticality.</dd>
   </dl>
-  <div class="figs">
-   <figure><img src="images/front.jpg" alt="聖羅倫佐教堂正面與側面全景"><figcaption><b>左：教堂完整外觀 Exterior</b><br>粗石立面、側廊盲拱、後方大圓頂與鐘塔。Wikimedia Commons 自由授權。</figcaption></figure>
-   <figure><img src="images/interior.jpg" alt="舊聖器室內部圓頂"><figcaption><b>右：圓頂內部 Interior</b><br>傘形肋架、中央圓窗、藍色星空壁畫。Wikimedia Commons 自由授權。</figcaption></figure>
-  </div>
   <p class="note">小知識：義大利文 <b>Duomo</b> 原指主教座堂（源自拉丁文 domus「家」），圓頂本身叫 <b>Cupola</b>。走進 Duomo，看它的 Cupola 如何演變。</p>
  </div>
 </div></aside>
@@ -174,13 +179,13 @@ scrollbar-width:none;-webkit-overflow-scrolling:touch}
  </div>
 </div>
 <div id="loading">載入中… Loading</div>
-<script>if(matchMedia('(max-width:900px) and (orientation:portrait)').matches)document.getElementById('panel').classList.add('folded');</script>
+<script>if(matchMedia('(max-width:900px) and (orientation:portrait)').matches){document.getElementById('panel').classList.add('folded');document.getElementById('fold').innerHTML='展開照片 <small>Expand Photos</small> ▴';}</script>
 <script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/OrbitControls.js';
-import { makeBuilder } from './models.js?v=14';
-import { CHURCHES } from './data.js?v=14';
-import { INFO } from './info.js?v=14';
+import { makeBuilder } from './models.js?v=15';
+import { CHURCHES } from './data.js?v=15';
+import { INFO } from './info.js?v=15';
 
 const el=document.getElementById('stage');
 const renderer=new THREE.WebGLRenderer({antialias:true});
@@ -550,7 +555,12 @@ function infoHTML(n){const i=INFO[n];if(!i)return '';
  <dt>門票 Tickets</dt><dd>${i.ticket}</dd><dd class="en">${i.ticketEn}</dd>
  </dl><p class="note">門票查證日期 2026-12-14，官網為準，價格可能變動。Ticket prices checked 2026-12-14; official sites prevail.</p></div>`;}
 function panelHTML(s){const nn=String(s.n).padStart(2,'0');
- return `<h2>${nn} ${s.zh}<small>${s.en}</small></h2>
+ return ` <div class="photoHead">正面照＋內部圓頂照片<small>Front &amp; Interior Dome Photos · 點按放大 Tap to enlarge</small></div>
+ <div class="figs">
+  <figure><img src="images/dome-${nn}-front.jpg" alt="${s.zh}完整外觀"><figcaption><b>左：教堂完整外觀 Exterior</b><br>${s.capF||s.zh+'完整外觀'}。Wikimedia Commons 自由授權。</figcaption></figure>
+  <figure><img src="images/dome-${nn}-interior.jpg" alt="${s.zh}圓頂內部"><figcaption><b>右：圓頂內部 Interior</b><br>${s.capI||s.zh+'圓頂內部'}。Wikimedia Commons 自由授權。</figcaption></figure>
+ </div>
+<h2>${nn} ${s.zh}<small>${s.en}</small></h2>
  <span class="badge">${INFO[s.n]?INFO[s.n].years+' · '+INFO[s.n].yearsEn:'新建 '+s.start+' – 完工 '+s.end} · ${s.city}</span>
  <div id="phaseInfoDyn"></div>
  ${infoHTML(s.n)}
@@ -566,10 +576,6 @@ function panelHTML(s){const nn=String(s.n).padStart(2,'0');
   <div class="row"><span>總高 Height*</span><div class="bar terra" style="width:${s.H/Math.max(s.L,s.W,s.H)*100}%"></div><b>${s.H}m</b></div>
   <div class="row"><span>圓頂 Ø Dome</span><div class="bar gold" style="width:${s.domeD/Math.max(s.L,s.W,s.H)*100}%"></div><b>${s.domeD}m</b></div>
  </div><dl><dt>造型分析 Analysis</dt><dd>${s.analysis}</dd><dd class="en">${s.analysisEn}</dd></dl>
- <div class="figs">
-  <figure><img src="images/dome-${nn}-front.jpg" alt="${s.zh}完整外觀"><figcaption><b>左：教堂完整外觀 Exterior</b><br>${s.capF||s.zh+'完整外觀'}。Wikimedia Commons 自由授權。</figcaption></figure>
-  <figure><img src="images/dome-${nn}-interior.jpg" alt="${s.zh}圓頂內部"><figcaption><b>右：圓頂內部 Interior</b><br>${s.capI||s.zh+'圓頂內部'}。Wikimedia Commons 自由授權。</figcaption></figure>
- </div>
  <p class="note">依完工年排序 ${nn}/20 · 新建 ${s.start} – 完工 ${s.end}。模型依真實尺寸比例與正面照片框線建模，Q 版圓角風格。*總高與上方「高度」欄同一量測口徑；查不到權威總高者為模型比例推算。</p>`;}
 function applyGenericPhase(){if(!genGroup)return;
  genPhase2.forEach((o,i)=>{let k=(phaseP-i*.04)/Math.max(.2,1-i*.04);k=Math.min(1,Math.max(0,k));
@@ -686,8 +692,8 @@ document.getElementById('palette').onclick=e=>{palI=(palI+1)%palettes.length;dus
  dn.setAttribute('aria-pressed',false);dn.firstChild.textContent='黃昏';dn.querySelector('small').textContent='Dusk';
  e.currentTarget.querySelector('small').textContent=palettes[palI].name;applySky();};
 const panelEl=document.getElementById('panel');
-if(matchMedia('(max-width:900px) and (orientation:portrait)').matches)panelEl.classList.add('folded');
-document.getElementById('fold').onclick=e=>{panelEl.classList.toggle('folded');e.currentTarget.innerHTML=panelEl.classList.contains('folded')?'展開 <small>Expand</small> ▴':'收合 <small>Fold</small> ▾';requestAnimationFrame(resize);};
+if(matchMedia('(max-width:900px) and (orientation:portrait)').matches){panelEl.classList.add('folded');document.getElementById('fold').innerHTML='展開照片 <small>Expand Photos</small> ▴';}
+document.getElementById('fold').onclick=e=>{panelEl.classList.toggle('folded');e.currentTarget.innerHTML=panelEl.classList.contains('folded')?'展開照片 <small>Expand Photos</small> ▴':'收合 <small>Fold</small> ▾';requestAnimationFrame(resize);};
 /* shareable / verification params: ?phase=1|2 &view=all|dome|front */
 const q=new URLSearchParams(location.search);
 if(q.get('phase')==='1'){setPhase(1);phaseP=0;applyPhase();}
@@ -710,12 +716,17 @@ const qv=q.get('view');if(views[qv]){camera.position.copy(views[qv][0]);controls
   if(lb.requestFullscreen)lb.requestFullscreen().catch(()=>{});}
  function close(){lb.classList.remove('open');
   if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});}
- document.getElementById('body').addEventListener('click',e=>{
-  const im=e.target.closest('.figs img');if(!im)return;
-  const figs=[...im.closest('.figs').querySelectorAll('figure')];
+ function openFigs(box,i){const figs=[...box.querySelectorAll('figure')];
   const list=figs.map(f=>({src:f.querySelector('img').src,alt:f.querySelector('img').alt,
    cap:f.querySelector('figcaption').innerHTML}));
-  open(list,figs.findIndex(f=>f.contains(im)));});
+  open(list,i);}
+ document.getElementById('body').addEventListener('click',e=>{
+  const im=e.target.closest('.figs img');if(!im)return;
+  const box=im.closest('.figs');
+  openFigs(box,[...box.querySelectorAll('figure')].findIndex(f=>f.contains(im)));});
+ document.getElementById('photosBtn').onclick=()=>{
+  const box=document.querySelector(window.__cur>1?'#panelDyn .figs':'#panel01 .figs');
+  if(box)openFigs(box,0);};
  document.getElementById('lbClose').onclick=close;
  document.getElementById('lbPrev').onclick=()=>show(idx-1);
  document.getElementById('lbNext').onclick=()=>show(idx+1);
