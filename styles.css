@@ -4,7 +4,7 @@
   --pink-3: #175A8A;
   --orange: #F6925A;
   --ink: #17304A;
-  --muted: #27496B;
+  --muted: #17304A;
   --bg: #A7D3F2;
   --card: #ffffff;
   --cream: #EAF4FC;
@@ -106,7 +106,7 @@ h1 .en, .tagline .en {
   padding: 0 4px;
 }
 .tagline { margin: 14px auto 0; max-width: 36em; }
-.tagline .zh { display: block; font-size: clamp(14px, 2.6vw, 17px); line-height: 1.7; }
+.tagline .zh { display: block; font-size: clamp(14px, 2.6vw, 17px); line-height: 1.7; color: var(--ink); font-weight: 600; }
 
 .toolbar {
   margin: 28px 0 16px;

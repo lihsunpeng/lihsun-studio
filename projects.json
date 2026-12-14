@@ -30,8 +30,8 @@
     },
     {
       "id": "greek",
-      "labelZh": "希臘三柱式",
-      "labelEn": "Greek Orders"
+      "labelZh": "古典五柱式",
+      "labelEn": "Classical Orders"
     },
     {
       "id": "office",
@@ -69,7 +69,7 @@
       "id": "intro-55s",
       "nameZh": "我是彭立勛：退休後把教室搬到世界（55 秒）",
       "nameEn": "Li-Hsun Peng: Moving My Classroom into the World (55 sec)",
-      "summaryZh": "創設系退休老師彭立勛的 55 秒自我介紹，帶你走進石板路上的足跡、台北建築島、希臘三柱式與 3D 辦公室。",
+      "summaryZh": "創設系退休老師彭立勛的 55 秒自我介紹，帶你走進石板路上的足跡、台北建築島、古典五柱式與 3D 辦公室。",
       "summaryEn": "A 55-second introduction by retired teacher Li-Hsun Peng, walking you through his interactive works.",
       "url": "https://lihsunpeng.github.io/lihsun-studio/intro/?v=2",
       "thumb": "thumbs/intro.jpg",
@@ -109,11 +109,11 @@
     },
     {
       "id": "greek-orders-3d",
-      "nameZh": "希臘三柱式 3D",
-      "nameEn": "The Three Greek Orders",
-      "summaryZh": "多立克、愛奧尼克、柯林斯三根柱式，搭配彩色 3D 人物與講義比較表。",
-      "summaryEn": "Doric, Ionic and Corinthian orders, with colour 3D figures and a comparative handout.",
-      "url": "https://lihsunpeng.github.io/greek-orders-3d/?v=5",
+      "nameZh": "古典五柱式 3D",
+      "nameEn": "The Five Classical Orders",
+      "summaryZh": "托斯卡尼、多立克、愛奧尼克、柯林斯、複合式——由粗壯到華麗的五種性格，搭配彩色人物與講義比較表，看懂比例如何成為秩序。",
+      "summaryEn": "Tuscan, Doric, Ionic, Corinthian and Composite — five personalities from sturdy to ornate, with colour figures and a comparative handout: see how proportion becomes order.",
+      "url": "https://lihsunpeng.github.io/lihsun-studio/greek/?v=1",
       "thumb": "thumbs/greek.jpg",
       "tags": [
         "greek"
@@ -127,7 +127,7 @@
       "nameEn": "Footprints on Cobblestones 3D",
       "summaryZh": "雲科大演講「用設計人的眼睛看歐洲」：從 3D 地球飛到希臘、土耳其、義大利、波蘭 25 站，再走進石板路一站一站看照片。",
       "summaryEn": "From a 3D globe to 25 stops in Greece, Türkiye, Italy and Poland, then a cobblestone walk through each stop's photos.",
-      "url": "https://lihsunpeng.github.io/europe-footsteps-3d/?v=5",
+      "url": "https://lihsunpeng.github.io/europe-footsteps-3d/?v=13",
       "thumb": "thumbs/europe.jpg",
       "tags": [
         "footsteps"
@@ -183,7 +183,7 @@
       "nameEn": "Daily Nine Moves",
       "summaryZh": "黃黑電影感跟練頁：9 個徒手動作串成一套流程，點開燈箱放大影片，中英對照說明。抬膝、深蹲、登山者與體前彎、嬰兒式等伸展，能夠促進腸道蠕動。",
       "summaryEn": "A cinematic yellow-and-black follow-along: nine bodyweight moves as one flow, with a lightbox for enlarged video and bilingual notes. High knees, squats, mountain climbers, and stretches such as the forward fold and child’s pose can help promote intestinal motility.",
-      "url": "https://lihsunpeng.github.io/lihsun-studio/daily9/?v=1",
+      "url": "https://lihsunpeng.github.io/lihsun-studio/daily9/?v=2",
       "thumb": "thumbs/daily9.jpg",
       "tags": [
         "daily9"

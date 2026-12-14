@@ -2,7 +2,7 @@ const TAG_LABEL = {
   intro: '自我介紹影片',
   footsteps: '石板路上的足跡',
   taipei: '台北建築島',
-  greek: '希臘三柱式',
+  greek: '古典五柱式',
   office: '3D 辦公室',
   poster: '海報構圖',
   renaissance: '文藝復興作品',

@@ -1,4 +1,4 @@
-/* Daily Nine — lightbox, flow start, keyboard. */
+/* Daily Nine v2 — muted autoplay card previews (IntersectionObserver), lightbox, flow start, keyboard. */
 (function () {
   const D = window.DAILY9;
   if (!D) return;
@@ -25,43 +25,135 @@
     return String(n).padStart(2, "0");
   }
 
+  const ZH_NUM = ["一", "二", "三", "四", "五", "六", "七", "八", "九"];
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let previews = [];
+  let previewObserver = null;
+
+  function flowLabel(i) {
+    return { zh: `流程${ZH_NUM[i] || i + 1}`, en: `Flow ${i + 1}` };
+  }
+
+  function moveLabel(m) {
+    return { zh: `動作${pad(m.no)}`, en: `Move ${pad(m.no)}` };
+  }
+
+  function labelHtml(label) {
+    return `<span class="no"><span class="no-zh">${label.zh}</span><span class="no-en" lang="en">${label.en}</span></span>`;
+  }
+
+  function previewHtml(item) {
+    return `<video class="preview-video" autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="${item.poster}" src="${item.video}" tabindex="-1" aria-hidden="true" disablepictureinpicture></video>`;
+  }
+
+  function canAutoplay() {
+    return !reduceMotion.matches && !document.hidden && !lb.classList.contains("open");
+  }
+
+  function syncPreview(video) {
+    if (canAutoplay() && video.dataset.visible === "1") {
+      video.muted = true;
+      const playP = video.play();
+      if (playP && playP.catch) playP.catch(() => {});
+    } else {
+      video.pause();
+    }
+  }
+
+  function pauseAllPreviews() {
+    previews.forEach((video) => video.pause());
+  }
+
+  function resumeVisiblePreviews() {
+    previews.forEach(syncPreview);
+  }
+
+  function setupPreviews() {
+    previews = $$(".preview-video");
+    previews.forEach((video) => {
+      video.muted = true;
+      video.playsInline = true;
+      video.dataset.visible = "0";
+      // The autoplay attribute is a hint only; playback is driven below.
+      video.pause();
+      const card = video.closest(".card");
+      video.addEventListener("play", () => card && card.classList.add("is-playing"));
+      video.addEventListener("pause", () => card && card.classList.remove("is-playing"));
+    });
+
+    if ("IntersectionObserver" in window) {
+      previewObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            entry.target.dataset.visible =
+              entry.isIntersecting && entry.intersectionRatio >= 0.4 ? "1" : "0";
+            syncPreview(entry.target);
+          });
+        },
+        { threshold: [0, 0.4] }
+      );
+      previews.forEach((video) => previewObserver.observe(video));
+    } else {
+      // No IntersectionObserver: treat previews as visible; reduced-motion,
+      // hidden-tab and lightbox checks in canAutoplay() still apply.
+      previews.forEach((video) => {
+        video.dataset.visible = "1";
+      });
+      resumeVisiblePreviews();
+    }
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) pauseAllPreviews();
+    else resumeVisiblePreviews();
+  });
+
+  if (reduceMotion.addEventListener) {
+    reduceMotion.addEventListener("change", () => {
+      if (reduceMotion.matches) pauseAllPreviews();
+      else resumeVisiblePreviews();
+    });
+  }
+
   function renderFlows() {
     flowsEl.innerHTML = D.flows
-      .map(
-        (f, i) => `
-      <button class="card flow-card" type="button" data-kind="flow" data-index="${i}" aria-label="${f.nameZh} ${f.nameEn}">
+      .map((f, i) => {
+        const label = flowLabel(i);
+        return `
+      <button class="card flow-card" type="button" data-kind="flow" data-index="${i}" aria-label="${label.zh} ${label.en}：${f.nameZh} ${f.nameEn}">
         <span class="thumb">
-          <img src="${f.poster}" alt="" width="720" height="900">
+          ${previewHtml(f)}
           <span class="play" aria-hidden="true">▶</span>
         </span>
         <span class="card-meta">
-          <span class="no">${pad(i + 1)}</span>
+          ${labelHtml(label)}
           <h3>${f.nameZh}</h3>
           <p class="en-name" lang="en">${f.nameEn}</p>
           <p class="reps">${f.metaZh}<br><span lang="en">${f.metaEn}</span></p>
         </span>
-      </button>`
-      )
+      </button>`;
+      })
       .join("");
   }
 
   function renderMoves() {
     movesEl.innerHTML = D.moves
-      .map(
-        (m, i) => `
-      <button class="card move-card" type="button" data-kind="move" data-index="${i}" aria-label="${m.no}. ${m.nameZh} ${m.nameEn}">
+      .map((m, i) => {
+        const label = moveLabel(m);
+        return `
+      <button class="card move-card" type="button" data-kind="move" data-index="${i}" aria-label="${label.zh} ${label.en}：${m.nameZh} ${m.nameEn}">
         <span class="thumb">
-          <img src="${m.poster}" alt="" width="720" height="960">
+          ${previewHtml(m)}
           <span class="play" aria-hidden="true">▶</span>
         </span>
         <span class="card-meta">
-          <span class="no">${pad(m.no)}</span>
+          ${labelHtml(label)}
           <h3>${m.nameZh}</h3>
           <p class="en-name" lang="en">${m.nameEn}</p>
           <p class="reps">${m.repsZh} · <span lang="en">${m.repsEn}</span></p>
         </span>
-      </button>`
-      )
+      </button>`;
+      })
       .join("");
   }
 
@@ -124,6 +216,7 @@
     lb.classList.add("open");
     lb.setAttribute("aria-hidden", "false");
     document.body.classList.add("lb-open");
+    pauseAllPreviews();
     showItem();
   }
 
@@ -132,6 +225,7 @@
     lb.classList.remove("open");
     lb.setAttribute("aria-hidden", "true");
     document.body.classList.remove("lb-open");
+    resumeVisiblePreviews();
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
@@ -142,6 +236,7 @@
 
   renderFlows();
   renderMoves();
+  setupPreviews();
 
   flowsEl.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-kind=flow]");

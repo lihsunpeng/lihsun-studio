@@ -1,6 +1,6 @@
 /* Daily Nine Moves — bilingual content. No mention of hemorrhoids. */
 window.DAILY9 = {
-  version: "1",
+  version: "2",
   titleZh: "每日 9 個健身動作",
   titleEn: "Daily Nine Moves",
   kickerZh: "彭立勛博士 互動設計平台",
