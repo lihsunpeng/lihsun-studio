@@ -11,7 +11,7 @@ const TAG_LABEL = {
   soon: '即將推出'
 };
 
-const VERSION = '13w1';
+const VERSION = '15';
 let data = null;
 let active = 'all';
 
@@ -63,6 +63,9 @@ function cardHtml(p) {
   const action = soon || !p.url
     ? `<div class="soon-label">即將推出 <span lang="en">Coming Soon</span></div>`
     : `<a class="open" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">開啟作品 Open <span aria-hidden="true">↗</span></a>`;
+  const sub = (!soon && p.subUrl)
+    ? `<a class="sub-link" href="${escapeHtml(p.subUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.subLabelZh || '補充頁面')}${p.subLabelEn ? ` <span lang="en">${escapeHtml(p.subLabelEn)}</span>` : ''} →</a>`
+    : '';
   return `<article class="card${soon ? ' soon' : ''}">
     <div class="thumb">${thumb}${year}</div>
     <div class="body">
@@ -71,6 +74,7 @@ function cardHtml(p) {
       <p class="name-en">${escapeHtml(p.nameEn || '')}</p>
       <p class="summary">${escapeHtml(p.summaryZh)}</p>
       ${action}
+      ${sub}
     </div>
   </article>`;
 }

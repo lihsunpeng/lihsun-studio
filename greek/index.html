@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>古典五柱式 3D｜The Five Classical Orders</title>
-<meta name="description" content="托斯卡尼、多立克、愛奧尼克、柯林斯、複合式——希臘原創三式＋羅馬新增兩式，由粗壯到華麗的五種性格，搭配人物剪影與講義比較表，看懂比例如何成為秩序。">
-<meta name="theme-color" content="#f7c8d8">
+<title>古典五柱式講義補充｜The Five Classical Orders — Handout</title>
+<meta name="description" content="托斯卡尼、多立克、愛奧尼克、柯林斯、複合式——希臘原創三式＋羅馬新增兩式，由粗壯到華麗的五種性格，搭配講義比較表，看懂比例如何成為秩序。">
+<meta name="theme-color" content="#A7D3F2">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <style>
   :root{
-    --ink:#3d1f2b; --muted:#7c5566; --accent:#8e2f4f; --accent2:#5d7a52;
-    --pink:#f7c8d8; --pink-soft:#fdeef3; --cream:#fffaf4; --card:#ffffff;
-    --line:#ecc9d6; --stone:#f3e7d7; --stone-d:#cbb694;
+    --ink:#17304A; --muted:#4a6a86; --accent:#1F6FA8; --accent2:#5d7a52;
+    --pink:#A7D3F2; --pink-soft:#EAF4FC; --cream:#fffaf4; --card:#ffffff;
+    --line:#bcd9ef; --stone:#f3e7d7; --stone-d:#cbb694;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -28,7 +28,7 @@
   h1 .en{display:block;font-size:clamp(1rem,3vw,1.5rem);font-weight:600;color:var(--muted);letter-spacing:.06em;margin-top:.25em}
   .lede{max-width:760px;margin:14px auto 0;font-size:1.05rem}
   .lede .en{display:block;color:var(--muted);font-size:.92rem;margin-top:6px}
-  .origin-note{display:inline-block;margin-top:14px;background:var(--ink);color:#ffe9f1;
+  .origin-note{display:inline-block;margin-top:14px;background:var(--ink);color:#eaf4fc;
     border-radius:999px;padding:7px 18px;font-weight:700;font-size:.95rem}
   .origin-note b{color:#ffd166}
   h2{font-size:clamp(1.4rem,4vw,2rem);margin:0 0 4px}
@@ -36,71 +36,13 @@
   section{margin-top:44px}
   .sec-lede{color:var(--muted);max-width:820px;margin:4px 0 16px}
 
-  /* ---------- 粉紅舞台 ---------- */
-  .stage{background:linear-gradient(180deg,#fbd9e5 0%,var(--pink) 62%,#f2a9c4 100%);
-    border:2px solid #e58fb2;border-radius:26px;padding:22px 10px 14px;
-    box-shadow:0 14px 34px rgba(142,47,79,.18);margin-top:26px}
-  .stage-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:0 12px 8px}
-  .stage-top p{margin:0;font-weight:700}
-  .stage-top p span{color:var(--muted);font-weight:600;font-size:.88rem}
-  .slider-box{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.75);
-    border:1px solid #e58fb2;border-radius:999px;padding:6px 14px;font-size:.9rem;font-weight:700}
-  .slider-box input{width:130px;accent-color:var(--accent)}
-  .slider-box output{min-width:3.2em;text-align:right;font-variant-numeric:tabular-nums}
-  .orders{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;align-items:end}
-  .order{background:none;border:0;cursor:pointer;font:inherit;color:inherit;padding:6px 2px 0;
-    border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
-  .order:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-  .order .num{font-size:clamp(1.3rem,4vw,2.1rem);font-weight:800;color:rgba(61,31,43,.28);line-height:1;margin-bottom:auto;padding-bottom:8px}
-  .order .scene{display:flex;align-items:flex-end;justify-content:center;gap:2px;width:100%}
-  .order .col-svg{width:min(64px,58%);height:auto;display:block}
-  .order .person-svg{width:min(46px,38%);height:auto;display:block}
-  .order .plinth{width:92%;height:10px;background:radial-gradient(ellipse at center,#fff6ec 0%,#e9d3b8 70%,#d8bd97 100%);
-    border-radius:50%;margin-top:2px}
-  .plate{margin-top:8px;background:var(--cream);border:1px solid var(--stone-d);border-radius:10px;
-    padding:6px 4px;width:100%;text-align:center;transition:transform .15s,box-shadow .15s}
-  .plate .zh{font-weight:800;font-size:clamp(.82rem,2.6vw,1.05rem);display:block;line-height:1.3}
-  .plate .en{font-size:clamp(.62rem,2vw,.78rem);color:var(--muted);display:block;letter-spacing:.04em}
-  .plate .who{font-size:clamp(.66rem,2.1vw,.82rem);color:var(--accent);font-weight:700;display:block}
-  .plate .ratio{font-size:clamp(.62rem,2vw,.78rem);color:var(--muted);display:block;font-variant-numeric:tabular-nums}
-  .order:hover .plate{transform:translateY(-3px)}
-  .order.is-on .plate{background:var(--ink);color:#ffe9f1;box-shadow:0 8px 18px rgba(61,31,43,.3)}
-  .order.is-on .plate .en,.order.is-on .plate .ratio{color:#f3c6d6}
-  .order.is-on .plate .who{color:#ffd166}
-  .order.is-on .num{color:var(--accent)}
-  .spectrum{display:flex;justify-content:space-between;padding:10px 14px 2px;font-weight:800;color:var(--accent);font-size:.92rem}
-  .stage-note{text-align:center;color:#6d3a4e;font-size:.88rem;margin:6px 10px 4px}
-
-  /* ---------- 詳情卡 ---------- */
-  .detail{background:var(--card);border:1px solid var(--line);border-radius:22px;
-    padding:22px;display:grid;grid-template-columns:230px 1fr;gap:24px;margin-top:20px;
-    box-shadow:0 10px 26px rgba(142,47,79,.1)}
-  .detail .visuals{display:flex;flex-direction:column;align-items:center;gap:10px}
-  .detail .cap-svg{width:200px;max-width:100%;height:auto;background:var(--pink-soft);border-radius:16px}
-  .detail .cross{display:flex;align-items:center;gap:12px}
-  .detail .cross svg{width:86px;height:86px}
-  .detail .cross p{margin:0;font-size:.88rem;color:var(--muted);max-width:110px}
-  .detail h3{margin:0;font-size:1.7rem}
-  .detail h3 .en{font-size:1rem;color:var(--muted);font-weight:600;margin-left:8px}
-  .detail .tagline{color:var(--accent);font-weight:800;margin:2px 0 10px}
-  .detail dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 18px;margin:0}
-  .detail dt{font-size:.8rem;color:var(--muted);font-weight:700;letter-spacing:.08em}
-  .detail dd{margin:0;font-weight:600}
-  .ruler{margin-top:16px}
-  .ruler p{margin:0 0 6px;font-size:.9rem;font-weight:700}
-  .ruler .bar{display:flex;gap:3px}
-  .ruler .seg{flex:1;height:26px;background:repeating-linear-gradient(45deg,#f2a9c4,#f2a9c4 6px,#f7c8d8 6px,#f7c8d8 12px);
-    border:1px solid #e58fb2;border-radius:5px;display:flex;align-items:center;justify-content:center;
-    font-size:.72rem;font-weight:800;color:var(--accent)}
-  .ruler .cap{font-size:.85rem;color:var(--muted);margin-top:6px;font-weight:400}
-
   /* ---------- 比較表 ---------- */
   .table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:18px;background:#fff;
     -webkit-overflow-scrolling:touch}
   table{border-collapse:collapse;min-width:780px;width:100%;font-size:.95rem}
-  th,td{padding:11px 13px;border-bottom:1px solid #f3dde6;text-align:left;vertical-align:top}
-  thead th{background:var(--ink);color:#ffe9f1;font-size:1rem}
-  thead th .en{display:block;font-size:.75rem;color:#f3c6d6;font-weight:600}
+  th,td{padding:11px 13px;border-bottom:1px solid #d6eaf8;text-align:left;vertical-align:top}
+  thead th{background:var(--ink);color:#eaf4fc;font-size:1rem}
+  thead th .en{display:block;font-size:.75rem;color:#bcd9ef;font-weight:600}
   tbody th{background:var(--pink-soft);white-space:nowrap;color:var(--accent)}
   tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
   .scroll-hint{font-size:.85rem;color:var(--muted);margin:8px 2px 0}
@@ -120,9 +62,9 @@
   .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
   .card h3{margin:0 0 6px;font-size:1.12rem}
   .card h3 .en{display:block;font-size:.82rem;color:var(--muted);font-weight:600}
-  .card p{margin:0;color:#5c3a48}
+  .card p{margin:0;color:#33506b}
   .card .look{margin-top:10px;font-size:.9rem;background:var(--pink-soft);border-radius:10px;padding:8px 11px}
-  .formula{background:var(--ink);color:#ffe9f1;border-radius:18px;padding:20px 22px;margin-top:16px}
+  .formula{background:var(--ink);color:#eaf4fc;border-radius:18px;padding:20px 22px;margin-top:16px}
   .formula b{color:#ffd166}
   .formula p{margin:6px 0}
 
@@ -135,29 +77,27 @@
     border:2px solid var(--line);border-radius:12px;padding:11px 8px}
   .quiz .opt:hover:not(:disabled){border-color:var(--accent)}
   .quiz .opt.right{background:#e4f0dd;border-color:var(--accent2);color:#35502c}
-  .quiz .opt.wrong{background:#fbe3e3;border-color:#c0392b;color:#7c241a}
+  .quiz .opt.wrong{background:#f3e2d3;border-color:#b06a2c;color:#7c4a1a}
   .quiz .opt:disabled{cursor:default;opacity:.92}
   .quiz .feedback{min-height:1.6em;margin:14px 0 0;font-weight:700}
   .quiz .next{font:inherit;font-weight:800;cursor:pointer;background:var(--accent);color:#fff;
     border:0;border-radius:999px;padding:10px 26px;margin-top:10px}
   .quiz .next[hidden]{display:none}
 
+  .hero-fig{margin:28px 0 0;background:#fff;border:1px solid var(--line);border-radius:22px;
+    padding:14px;box-shadow:0 14px 34px rgba(31,111,168,.16)}
+  .hero-fig img{width:100%;height:auto;display:block;border-radius:14px}
+  .hero-fig figcaption{color:var(--muted);font-size:.92rem;text-align:center;margin-top:12px}
+  .cta-row{text-align:center;margin:22px 0 0}
+  .cta-3d{display:inline-block;background:var(--accent);color:#fff;font-weight:800;font-size:1.08rem;
+    text-decoration:none;border-radius:999px;padding:14px 34px;box-shadow:0 10px 24px rgba(31,111,168,.32)}
+  .cta-3d:hover{background:#175A8A}
   footer{margin-top:52px;text-align:center;color:var(--muted);font-size:.9rem}
   footer .back{margin-bottom:10px}
   @media (max-width:640px){
-    .detail{grid-template-columns:1fr;padding:18px}
-    .detail .visuals{flex-direction:row;flex-wrap:wrap;justify-content:center}
-    .slider-box input{width:96px}
-    .stage{padding:16px 4px 12px;border-radius:20px}
-    .orders{gap:3px}
-    .plate .zh{font-size:.8rem;white-space:nowrap}
-    .plate .who{font-size:.6rem;white-space:nowrap}
-    .plate .ratio{font-size:.58rem}
-    .plate .en{font-size:.6rem}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
-    .plate{transition:none}
   }
 </style>
 </head>
@@ -167,30 +107,27 @@
 
   <header class="hero">
     <p class="kicker">LIHSUN STUDIO ・ 設計史</p>
-    <h1>古典五柱式<span class="en" lang="en">The Five Classical Orders</span></h1>
+    <h1>古典五柱式講義補充<span class="en" lang="en">The Five Classical Orders — Handout Supplement</span></h1>
     <p class="lede">托斯卡尼、多立克、愛奧尼克、柯林斯、複合式——由粗壯到華麗的五種性格，
-      搭配人物剪影與講義比較表，看懂比例如何成為秩序。
+      搭配講義比較表，看懂比例如何成為秩序。
       <span class="en" lang="en">Five personalities, from sturdy to ornate — see how proportion becomes order.</span></p>
     <p class="origin-note">希臘原創 <b>三式</b>（多立克・愛奧尼克・柯林斯）＋ 羅馬新增 <b>兩式</b>（托斯卡尼・複合式）</p>
   </header>
 
-  <!-- 粉紅舞台 -->
-  <div class="stage" aria-label="五柱式舞台">
-    <div class="stage-top">
-      <p>五位角色出場 <span lang="en">Meet the five orders — tap a column</span></p>
-      <label class="slider-box">纖細度滑桿
-        <input type="range" id="slim" min="75" max="125" value="100" step="1" aria-label="調整柱高纖細度">
-        <output id="slimOut" for="slim">×1.00</output>
-      </label>
-    </div>
-    <div class="orders" id="orders"></div>
-    <div class="spectrum"><span>← 粗壯樸素 Sturdy</span><span>華麗纖細 Ornate →</span></div>
-    <p class="stage-note">五柱同一柱徑，柱高依維尼奧拉比例 7 : 8 : 9 : 10 : 10 繪製；點任一柱看詳情。
-      人物為示意剪影，非 3D 人物。拖動滑桿可同時拉高或壓低五柱，比較纖細感。</p>
-  </div>
-
-  <!-- 詳情卡 -->
-  <article class="detail" id="detail" aria-live="polite"></article>
+  <!-- 原作 3D 舞台入口（五柱五人物，可旋轉縮放） -->
+  <figure class="hero-fig">
+    <a href="https://lihsunpeng.github.io/greek-orders-3d/?v=5" target="_blank" rel="noopener noreferrer">
+      <img src="lineup_five.jpg" alt="五柱式擬人化對照：多立克阿波羅型男子、愛奧尼克長髮女子、托斯卡納營造官、柯林斯頭頂花籃少女、複合柱凱旋掌儀官，五柱與五人物依頭身刻度並排" width="3000" height="1556">
+    </a>
+    <figcaption>五柱五人物對照（原作講義圖）：多立克・愛奧尼克・托斯卡納・柯林斯・複合柱。
+      點圖或下方按鈕，進入原本的 3D 舞台拖曳旋轉、放大縮小、看柱頭特寫。</figcaption>
+  </figure>
+  <p class="cta-row">
+    <a class="cta-3d" href="https://lihsunpeng.github.io/greek-orders-3d/?v=5" target="_blank" rel="noopener noreferrer">
+      進入希臘五柱式 3D 舞台 <span lang="en">Open the 3D Stage</span> ↗</a>
+  </p>
+  <p class="sec-lede" style="text-align:center;margin-left:auto;margin-right:auto">
+    本頁只是講義補充（比較表・時間軸・台灣實例・測驗），不取代原作 3D 體驗。</p>
 
   <!-- 比較表 -->
   <section aria-labelledby="cmp-h">
@@ -280,7 +217,7 @@
   <footer>
     <a class="back" href="../">← 回平台首頁 <span lang="en">Back to Platform</span></a>
     <p>古典五柱式 The Five Classical Orders｜彭立勛博士 互動設計平台<br>
-      比例依維尼奧拉（1562），順序依塞利奧（1537）；柱體與人物為 SVG 示意剪影，非 3D 模型。
+      比例依維尼奧拉（1562），順序依塞利奧（1537）；五柱五人物 3D 舞台為原作（greek-orders-3d），本頁僅作講義補充。
       設計參考：葉忠宜「編號即骨架」、涂閔翔「一圖一故事」（學原則，不抄作品）。</p>
   </footer>
 </div>
@@ -331,193 +268,6 @@ const ORDERS = [
     desc:"羅馬人的集大成：把愛奧尼克的渦卷放在柯林斯的葉籃之上，華麗到頂點。維特魯威未記載，文藝復興才正式命名為第五式，專用於凱旋與帝王的場面。" }
 ];
 
-/* ============ SVG：柱頭（cx=50，寬約 56，高 34） ============ */
-function capitalSVG(id){
-  const s = 'fill="#f3e7d7" stroke="#a98c5f" stroke-width="1.6"';
-  const d = 'fill="#e4d2b2" stroke="#a98c5f" stroke-width="1.6"';
-  if(id==="tuscan") return `
-    <rect x="24" y="2" width="52" height="7" ${s}/>
-    <path d="M28 9 L72 9 L66 20 L34 20 Z" ${d}/>
-    <rect x="32" y="20" width="36" height="5" ${s}/>
-    <rect x="34" y="25" width="32" height="9" ${d}/>`;
-  if(id==="doric") return `
-    <rect x="20" y="2" width="60" height="7" ${s}/>
-    <path d="M22 9 Q50 26 78 9 L74 20 L26 20 Z" ${d}/>
-    <rect x="30" y="20" width="40" height="4" ${s}/>
-    <rect x="33" y="24" width="34" height="10" ${d}/>`;
-  if(id==="ionic") return `
-    <rect x="22" y="2" width="56" height="6" ${s}/>
-    <circle cx="30" cy="17" r="9" ${d}/><circle cx="30" cy="17" r="5" fill="none" stroke="#a98c5f" stroke-width="1.6"/>
-    <circle cx="30" cy="17" r="1.8" fill="#a98c5f"/>
-    <circle cx="70" cy="17" r="9" ${d}/><circle cx="70" cy="17" r="5" fill="none" stroke="#a98c5f" stroke-width="1.6"/>
-    <circle cx="70" cy="17" r="1.8" fill="#a98c5f"/>
-    <path d="M39 12 Q50 20 61 12 L61 24 L39 24 Z" ${s}/>
-    <rect x="34" y="24" width="32" height="10" ${d}/>`;
-  if(id==="corinthian") return `
-    <path d="M20 2 Q50 10 80 2 L78 9 Q50 15 22 9 Z" ${s}/>
-    <path d="M30 34 L36 12 L64 12 L70 34 Z" ${d}/>
-    <ellipse cx="38" cy="24" rx="4.5" ry="10" transform="rotate(-18 38 24)" fill="#b9cfa4" stroke="#5d7a52" stroke-width="1.3"/>
-    <ellipse cx="50" cy="22" rx="4.5" ry="11" fill="#cfe0bd" stroke="#5d7a52" stroke-width="1.3"/>
-    <ellipse cx="62" cy="24" rx="4.5" ry="10" transform="rotate(18 62 24)" fill="#b9cfa4" stroke="#5d7a52" stroke-width="1.3"/>
-    <circle cx="31" cy="13" r="3.4" ${s}/><circle cx="69" cy="13" r="3.4" ${s}/>`;
-  /* composite：渦卷＋葉飾 */
-  return `
-    <rect x="22" y="1" width="56" height="5" ${s}/>
-    <circle cx="31" cy="13" r="7.5" ${d}/><circle cx="31" cy="13" r="3.6" fill="none" stroke="#a98c5f" stroke-width="1.5"/>
-    <circle cx="69" cy="13" r="7.5" ${d}/><circle cx="69" cy="13" r="3.6" fill="none" stroke="#a98c5f" stroke-width="1.5"/>
-    <path d="M39 8 Q50 15 61 8 L60 18 L40 18 Z" ${s}/>
-    <path d="M33 34 L38 18 L62 18 L67 34 Z" ${d}/>
-    <ellipse cx="42" cy="27" rx="3.8" ry="7.5" transform="rotate(-14 42 27)" fill="#b9cfa4" stroke="#5d7a52" stroke-width="1.2"/>
-    <ellipse cx="50" cy="26" rx="3.8" ry="8" fill="#cfe0bd" stroke="#5d7a52" stroke-width="1.2"/>
-    <ellipse cx="58" cy="27" rx="3.8" ry="7.5" transform="rotate(14 58 27)" fill="#b9cfa4" stroke="#5d7a52" stroke-width="1.2"/>`;
-}
-
-/* ============ SVG：整柱（同柱徑，柱高 = ratio × 單位） ============ */
-function columnSVG(o, scale){
-  const capH = 34, baseH = o.base ? 18 : 14;
-  const shaftH = Math.round(o.ratio * 34 * scale); /* 柱徑=34單位，柱身高=ratio×柱徑 */
-  const H = capH + shaftH + baseH;
-  const topY = capH, botY = capH + shaftH;
-  /* 凹槽示意線：托斯卡尼 0、多立克較疏、其餘較密（數字標於標籤與詳情） */
-  const lines = o.flutes === 0 ? 0 : (o.flutes === 20 ? 7 : 9);
-  let flutes = "";
-  for(let i = 0; i < lines; i++){
-    const x = 38 + i * (24 / (lines - 1));
-    flutes += `<line x1="${x.toFixed(1)}" y1="${topY + 3}" x2="${(x + (x - 50) * 0.12).toFixed(1)}" y2="${botY - 3}" stroke="#c9ab7c" stroke-width="1.4"/>`;
-  }
-  const base = o.base
-    ? `<rect x="31" y="${botY}" width="38" height="6" rx="3" fill="#e4d2b2" stroke="#a98c5f" stroke-width="1.5"/>
-       <rect x="27" y="${botY + 6}" width="46" height="7" fill="#f3e7d7" stroke="#a98c5f" stroke-width="1.5"/>
-       <rect x="23" y="${botY + 13}" width="54" height="5" fill="#e4d2b2" stroke="#a98c5f" stroke-width="1.5"/>`
-    : `<rect x="24" y="${botY}" width="52" height="6" fill="#e4d2b2" stroke="#a98c5f" stroke-width="1.5"/>
-       <rect x="18" y="${botY + 6}" width="64" height="8" fill="#f3e7d7" stroke="#a98c5f" stroke-width="1.5"/>`;
-  return `<svg class="col-svg" viewBox="0 0 100 ${H}" role="img"
-      aria-label="${o.zh}柱：柱高 ${o.ratio} 倍柱徑，${o.fluteText}，${o.base ? "有柱礎" : "無柱礎"}">
-    ${capitalSVG(o.id)}
-    <path d="M35 ${topY} L65 ${topY} L67 ${botY} L33 ${botY} Z" fill="#f8efdd" stroke="#a98c5f" stroke-width="1.6"/>
-    ${flutes}${base}</svg>`;
-}
-
-/* ============ SVG：人物剪影（示意，非 3D） ============ */
-function personSVG(id){
-  const skin = "#e8b48c";
-  const head = `<circle cx="30" cy="26" r="10" fill="${skin}"/>`;
-  const legs = (c) => `<path d="M24 78 L22 106 L28 106 L30 84 L32 106 L38 106 L36 78 Z" fill="${c}"/>`;
-  let body = "";
-  if(id === "tuscan"){ /* 農夫／士兵：斗笠＋粗布 */
-    body = `<ellipse cx="30" cy="17" rx="17" ry="5" fill="#c9a45c"/>
-      <path d="M20 15 Q30 4 40 15 Z" fill="#dcbc7a"/>${head}
-      <path d="M19 40 Q30 34 41 40 L43 78 L17 78 Z" fill="#8a6d3b"/>
-      <rect x="17" y="60" width="26" height="5" fill="#6d5527"/>${legs("#6d5a3a")}`;
-  } else if(id === "doric"){ /* 阿波羅型男子：桂冠＋披布 */
-    body = `${head}
-      <path d="M19 22 Q30 8 41 22 Q36 13 30 14 Q24 13 19 22Z" fill="#5d7a52"/>
-      <path d="M18 42 Q30 35 42 42 L40 76 L20 76 Z" fill="#c96f4a"/>
-      <path d="M18 42 L42 66 L40 76 L20 54 Z" fill="#a8542f"/>${legs("#8a4a2b")}`;
-  } else if(id === "ionic"){ /* 長髮女子 */
-    body = `<path d="M18 20 Q30 6 42 20 L44 58 Q30 50 16 58 Z" fill="#4a3226"/>${head}
-      <path d="M21 40 Q30 35 39 40 L46 104 L14 104 Z" fill="#7a5fa0"/>
-      <path d="M21 40 Q30 48 39 40 L41 56 Q30 62 19 56 Z" fill="#9378b8"/>`;
-  } else if(id === "corinthian"){ /* 頭頂花籃少女 */
-    body = `<path d="M16 14 L44 14 L40 4 L20 4 Z" fill="#b07a3f"/>
-      <circle cx="23" cy="5" r="4" fill="#e58fb2"/><circle cx="31" cy="2" r="4.4" fill="#f2a9c4"/>
-      <circle cx="38" cy="5" r="4" fill="#b9cfa4"/>${head}
-      <path d="M21 40 Q30 35 39 40 L45 104 L15 104 Z" fill="#d98cb3"/>
-      <path d="M21 40 Q30 48 39 40 L40 54 Q30 60 20 54 Z" fill="#eda9c8"/>`;
-  } else { /* 複合式凱旋將軍：桂冠＋披風＋盔甲 */
-    body = `${head}
-      <path d="M18 24 Q30 6 42 24 L38 15 Q30 10 22 15 Z" fill="#c9a45c"/>
-      <path d="M14 40 Q30 32 46 40 L50 104 L36 104 L34 52 L26 52 L24 104 L10 104 Z" fill="#8e2f3c"/>
-      <path d="M21 40 Q30 35 39 40 L38 74 L22 74 Z" fill="#c9a45c"/>
-      <rect x="22" y="52" width="16" height="4" fill="#a98c3f"/>${legs("#5c3a2a")}`;
-  }
-  return `<svg class="person-svg" viewBox="0 0 60 110" role="img" aria-label="人物示意剪影">${body}</svg>`;
-}
-
-/* ============ 舞台渲染 ============ */
-const ordersEl = document.getElementById("orders");
-let current = 1; /* 預設選多立克（希臘原創之首） */
-let slimScale = 1;
-
-function renderStage(){
-  ordersEl.innerHTML = ORDERS.map((o, i) => `
-    <button type="button" class="order${i === current ? " is-on" : ""}" data-i="${i}"
-        aria-pressed="${i === current}" aria-label="${o.num} ${o.zh} ${o.en}，點看詳情">
-      <span class="num">${o.num}</span>
-      <span class="scene">${columnSVG(o, slimScale)}${personSVG(o.id)}</span>
-      <span class="plinth" aria-hidden="true"></span>
-      <span class="plate">
-        <span class="zh">${o.zh}</span>
-        <span class="en" lang="en">${o.en}</span>
-        <span class="who">${o.person}</span>
-        <span class="ratio">柱高 ${o.ratio}D・${o.fluteText}</span>
-      </span>
-    </button>`).join("");
-  ordersEl.querySelectorAll(".order").forEach(btn => {
-    btn.addEventListener("click", () => selectOrder(Number(btn.dataset.i), true));
-  });
-}
-
-/* 剖面示意：圓周刻痕數 = 實際凹槽數 */
-function crossSVG(o){
-  let ticks = "";
-  for(let i = 0; i < o.flutes; i++){
-    const a = (i / o.flutes) * Math.PI * 2;
-    const x1 = 50 + Math.cos(a) * 40, y1 = 50 + Math.sin(a) * 40;
-    const x2 = 50 + Math.cos(a) * 33, y2 = 50 + Math.sin(a) * 33;
-    ticks += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#8e2f4f" stroke-width="2"/>`;
-  }
-  return `<svg viewBox="0 0 100 100" role="img" aria-label="${o.zh}柱身剖面示意，${o.fluteText}">
-    <circle cx="50" cy="50" r="41" fill="#f8efdd" stroke="#a98c5f" stroke-width="2"/>${ticks}
-    <text x="50" y="55" text-anchor="middle" font-size="15" font-weight="800" fill="#8e2f4f">${o.flutes === 0 ? "光滑" : o.flutes}</text></svg>`;
-}
-
-function renderDetail(){
-  const o = ORDERS[current];
-  const segs = Array.from({length: o.ratio}, () => `<span class="seg">D</span>`).join("");
-  document.getElementById("detail").innerHTML = `
-    <div class="visuals">
-      <svg class="cap-svg" viewBox="12 -2 76 40" role="img" aria-label="${o.zh}柱頭放大示意：${o.capital}">${capitalSVG(o.id)}</svg>
-      <div class="cross">${crossSVG(o)}
-        <p>柱身剖面示意<br>${o.fluteText}${o.flutes ? "（刻痕為實際條數）" : "（柱面光滑）"}</p></div>
-    </div>
-    <div>
-      <h3>${o.num} ${o.zh}<span class="en" lang="en">${o.en}</span></h3>
-      <p class="tagline">${o.tagline}</p>
-      <dl>
-        <div><dt>起源 Origin</dt><dd>${o.origin}</dd></div>
-        <div><dt>年代 Era</dt><dd>${o.era}</dd></div>
-        <div><dt>柱高比例 Proportion</dt><dd>${o.ratio} 倍柱徑（${o.ratio}D）</dd></div>
-        <div><dt>柱頭 Capital</dt><dd>${o.capital}</dd></div>
-        <div><dt>凹槽 Flutes</dt><dd>${o.fluteText}</dd></div>
-        <div><dt>柱礎 Base</dt><dd>${o.baseText}</dd></div>
-        <div><dt>性格 Character</dt><dd>${o.character}・${o.person}</dd></div>
-        <div><dt>代表建築 Example</dt><dd>${o.building}</dd></div>
-        <div><dt>適用類型 Use</dt><dd>${o.use}</dd></div>
-      </dl>
-      <p>${o.desc}</p>
-      <div class="ruler">
-        <p>比例尺示意：柱高 = ${o.ratio} × 柱徑 D</p>
-        <div class="bar" aria-hidden="true">${segs}</div>
-        <p class="cap">每一格是一個柱徑 D。五式共用同一個 D，格數越多、柱子越纖細。</p>
-      </div>
-    </div>`;
-}
-
-function selectOrder(i, scroll){
-  current = i;
-  renderStage();
-  renderDetail();
-  if(scroll) document.getElementById("detail").scrollIntoView({behavior:"smooth", block:"nearest"});
-}
-
-const slim = document.getElementById("slim");
-slim.addEventListener("input", () => {
-  slimScale = Number(slim.value) / 100;
-  document.getElementById("slimOut").textContent = "×" + slimScale.toFixed(2);
-  renderStage();
-});
-
 /* ============ 比較表 ============ */
 (function renderTable(){
   const rows = [
@@ -559,7 +309,7 @@ function renderQuiz(){
     document.getElementById("quizQ").textContent =
       qScore === QUIZ.length ? "全對！五種性格你都認得出來了。" :
       qScore >= 3 ? "不錯！再看一次舞台上的柱頭，就能全對。" :
-                    "沒關係，回到粉紅舞台點一點五根柱子，再來挑戰。";
+                    "沒關係，回到 3D 舞台轉一轉五根柱子，再來挑戰。";
     document.getElementById("quizOpts").innerHTML = "";
     document.getElementById("quizFeedback").textContent = "";
     nextBtn.textContent = "再玩一次 ↻";
@@ -601,8 +351,6 @@ document.getElementById("quizNext").addEventListener("click", () => {
 });
 
 /* ============ 啟動 ============ */
-renderStage();
-renderDetail();
 renderQuiz();
 </script>
 </body>

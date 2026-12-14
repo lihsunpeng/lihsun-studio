@@ -109,17 +109,20 @@
     },
     {
       "id": "greek-orders-3d",
-      "nameZh": "古典五柱式 3D",
-      "nameEn": "The Five Classical Orders",
-      "summaryZh": "托斯卡尼、多立克、愛奧尼克、柯林斯、複合式——由粗壯到華麗的五種性格，搭配彩色人物與講義比較表，看懂比例如何成為秩序。",
-      "summaryEn": "Tuscan, Doric, Ionic, Corinthian and Composite — five personalities from sturdy to ornate, with colour figures and a comparative handout: see how proportion becomes order.",
-      "url": "https://lihsunpeng.github.io/lihsun-studio/greek/?v=1",
+      "nameZh": "希臘五柱式 3D",
+      "nameEn": "The Five Greek Orders in 3D",
+      "summaryZh": "原本的 3D 舞台：托斯卡納、多立克、愛奧尼克、柯林斯、複合式五柱與五位彩色人物，拖曳旋轉、放大縮小、柱頭特寫、講義對照圖，走進舞台看比例。",
+      "summaryEn": "The original 3D stage: five orders with five colour figures — drag to rotate, pinch to zoom, close-ups of capitals, and a proportion handout.",
+      "url": "https://lihsunpeng.github.io/greek-orders-3d/?v=5",
       "thumb": "thumbs/greek.jpg",
       "tags": [
         "greek"
       ],
       "status": "live",
-      "year": 2026
+      "year": 2026,
+      "subUrl": "https://lihsunpeng.github.io/lihsun-studio/greek/?v=2",
+      "subLabelZh": "講義補充：比較表・時間軸・台灣實例・測驗",
+      "subLabelEn": "Handout supplement"
     },
     {
       "id": "europe-footsteps-3d",
