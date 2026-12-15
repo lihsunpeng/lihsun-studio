@@ -1,128 +1,555 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>每日 9 個健身動作｜Daily Nine Moves｜彭立勛博士 互動設計平台</title>
-  <meta name="description" content="每日 9 個徒手健身動作：色塊背景與 3D 彩色人物的跟練頁，點開燈箱放大影片，中英對照說明。抬膝、深蹲、登山者與體前彎、嬰兒式等伸展，能夠促進腸道蠕動。">
-  <meta name="theme-color" content="#0A2428">
-  <meta property="og:title" content="每日 9 個健身動作｜Daily Nine Moves">
-  <meta property="og:description" content="一套約 6 分鐘的徒手跟練。點開燈箱放大影片，中英對照說明。">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="img/og.jpg">
-  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="daily9.css?v=2">
-</head>
-<body>
-  <a class="skip" href="#flow">跳到今日流程 Skip to today’s flow</a>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>每日15動作像素健身｜Daily 15 Pixel Fitness</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC",system-ui,sans-serif;color:#fff7e6;background:linear-gradient(#8fd3e8 0 220px,#69b96f 220px);background-attachment:fixed}
+body:before{content:"";position:fixed;inset:220px 0 0;background:repeating-conic-gradient(#5cab63 0 25%,#77c47d 0 50%) 0 0/64px 64px;opacity:.55;pointer-events:none}
+header,main,footer{position:relative;max-width:1020px;margin:auto;padding:16px}
+header{text-align:center}h1{margin:0;font-size:clamp(26px,6vw,44px);text-shadow:3px 3px 0 #000}h1 span{display:block;font-size:.5em;color:#173b2a;text-shadow:none;letter-spacing:1px}
+.hud{display:flex;gap:8px;justify-content:space-between;font-weight:800;font-size:13px;margin:12px 0}.hud div{background:#000c;border:3px solid #fff;padding:6px 9px}.bar{height:10px;background:#333;margin-top:3px;min-width:90px}.bar i{display:block;height:100%;background:#ff5a5a}.bar.exp i{background:#ffd75e}
+.panel{background:#10222bee;border:5px solid #000;box-shadow:0 0 0 3px #ffd75e;padding:16px;margin:16px 0}.panel h2{margin:0 0 8px}.panel h2 span{color:#ffd75e;font-size:.65em}
+.hero{padding:10px}.hero-video{display:block;width:100%;max-width:520px;margin:auto;max-height:70vh;aspect-ratio:3/4;object-fit:contain;background:#000;border:5px solid #000;box-shadow:0 0 0 3px #ffd75e}.hero-cap{margin:10px 2px 2px;font-weight:900;color:#9ef0c1}.hero-cap span{color:#ffd75e;font-size:14px}
+.intro{line-height:1.7}.intro .en{color:#cfe6dc}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px}.flow-grid{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{min-width:0;background:#1b3a45;border:4px solid #000;padding:0;cursor:pointer;text-align:left;color:#fff7e6;box-shadow:0 5px 0 #000;font:inherit;overflow:hidden}.card:active{transform:translateY(3px)}
+.thumb{position:relative;display:block;aspect-ratio:3/4;background:#173b2a}.thumb video,.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.play{position:absolute;right:8px;bottom:8px;background:#000c;border:3px solid #ffd75e;color:#ffd75e;padding:2px 8px;font-weight:800}
+.meta{display:block;padding:10px}.no{font-weight:800;color:#9ef0c1}.no-en{color:#ffd75e;margin-left:6px;font-size:13px}.meta h3{margin:5px 0 2px;font-size:19px}.en-name{margin:0;color:#ffd75e;font-size:14px}.reps{margin:6px 0 0;color:#bfe8d8;font-weight:700;line-height:1.5}
+.new{color:#10222b;background:#9ef0c1;padding:1px 7px;font-weight:800;font-size:13px}
+.cta{z-index:5;display:block;text-align:center;background:#ffd75e;color:#231a00;border:4px solid #000;box-shadow:0 5px 0 #000;padding:13px;font-weight:900;text-decoration:none}.cta span{display:block;font-size:13px}
+footer{background:#10222bee;border-top:5px solid #000;line-height:1.7;color:#cfe6dc}footer a{color:#ffd75e}
+.lightbox{position:fixed;inset:0;z-index:20;background:#07151add;display:none;flex-direction:column}.lightbox.open{display:flex}
+.lb-bar{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#10222b;border-bottom:4px solid #ffd75e}.lb-title{margin:0;flex:1;font-size:clamp(20px,4vw,30px)}.lb-title .en{display:block;color:#ffd75e;font-size:.6em}
+button{font:inherit;font-weight:800;border:4px solid #000;background:#ffd75e;color:#231a00;padding:10px 12px;cursor:pointer;box-shadow:0 4px 0 #000}button:disabled{opacity:.4;cursor:default}button small{display:block;font-size:12px}
+.lb-stage{flex:1;overflow:auto;display:grid;grid-template-columns:minmax(280px,520px) 1fr;gap:16px;padding:16px;max-width:1180px;width:100%;margin:auto}
+.lb-video-wrap{align-self:start;background:#000;border:6px solid #000;box-shadow:0 0 0 4px #ffd75e}.lb-video-wrap video{width:100%;display:block;aspect-ratio:3/4;object-fit:cover;background:#000}
+.timer{background:#173b2a;border:4px solid #ffd75e;padding:12px;margin-top:12px;text-align:center}.timer .time{font-size:44px;font-weight:900;letter-spacing:2px}.timer .sets{color:#9ef0c1;font-weight:800}.timer .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+.lb-body{background:#10222b;border:4px solid #000;padding:16px;line-height:1.7;align-self:start}.lb-reps{font-size:20px;color:#9ef0c1;font-weight:900}.lb-motility{background:#173b2a;border-left:6px solid #9ef0c1;padding:8px 12px}
+.block h4{margin:18px 0 4px;color:#ffd75e}.block p{margin:4px 0}.block .en{color:#cfe6dc}
+.lb-nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 16px;background:#10222b;border-top:4px solid #ffd75e}
+@media(max-width:760px){header{padding-top:72px}.grid{grid-template-columns:1fr 1fr}.flow-grid{grid-template-columns:1fr}.lb-stage{grid-template-columns:1fr}.hud{font-size:11px}.bar{min-width:56px}}
+.back{position:fixed;left:10px;top:10px;z-index:15;background:#000c;color:#ffd75e;border:3px solid #ffd75e;padding:7px 10px;font-weight:900;text-decoration:none;font-size:14px}.back small{display:block;font-size:11px;color:#fff7e6}
+</style></head><body>
+<a class="back" href="../?v=40">← 回平台<small>Platform</small></a>
+<header><h1>每日 15 動作像素健身<span>DAILY 15 PIXEL FITNESS</span></h1>
+<div class="hud"><div>HP 體力<div class="bar"><i style="width:86%"></i></div></div><div>QUEST 15 關卡</div><div>EXP 經驗<div class="bar exp"><i style="width:60%"></i></div></div></div></header>
+<main>
+<section class="panel hero" aria-label="帥哥跟練自動循環播放 Follow-along auto-playing on loop">
+<img id="hero-video" class="hero-video" src="anim/hero.webp" alt="帥哥跟練自動循環播放">
+<p class="hero-cap">帥哥跟練，自動循環播放中 <span lang="en">Follow-along — auto-playing on loop, no tap needed</span></p>
+</section>
+<section class="panel"><h2>今日流程 <span>Today’s Flow</span></h2>
+<p class="intro" id="intro-zh"></p><p class="intro en" id="intro-en" lang="en"></p>
+<p class="intro">新增動作 10–15 接在原 9 動作之後做，次數與秒數照卡片建議量。 <span lang="en">New moves 10–15 follow the original nine; use the reps and seconds shown on each card.</span></p>
+<div class="grid flow-grid" id="flows"></div></section>
+<section class="panel"><h2>十五個動作 <span>Fifteen Moves</span></h2>
+<div class="grid" id="moves"></div></section>
+<a class="cta" href="#" data-start-flow>開始今日流程<span>START TODAY’S FLOW</span></a>
+</main>
+<footer><p id="general-zh"></p><p id="general-en" lang="en"></p>
+<p>動作說明由 Wendy 醫師整理。動作 1–5 跟練影片取自 BetterMe 公開短片（<a href="https://youtube.com/shorts/az7r3kBVvb8" rel="noopener noreferrer" target="_blank">youtube.com/shorts/az7r3kBVvb8</a>）；動作 6–9 取自 Ping Feng Hsieh 公開短片（<a href="https://www.facebook.com/reel/983499314520794" rel="noopener noreferrer" target="_blank">facebook.com/reel/983499314520794</a>）。畫面著作權屬原頻道所有，僅供個人對照練習。本頁不能取代醫師或物理治療師的個別評估。</p>
+<p lang="en">Coaching notes compiled by Dr Wendy. Follow-along clips for moves 1–5 are taken from a public BetterMe short; moves 6–9 from a public short by Ping Feng Hsieh. Copyright remains with the original channels; for personal practice only. This page does not replace individual medical or physiotherapy advice.</p>
+<p>新增動作查證來源（2026-12-15）：NHS 長者肌力與平衡運動（椅子坐站、提踵、側抬腿、單腳站、腳跟接腳尖走）、NHS 物理治療臀橋。新增 6 動作示範動畫為 AI 生成帥哥示範圖製作，僅供對照姿勢。 <span lang="en">Demo animations for the six new moves were made from AI-generated instructor images, for pose reference.</span></p></footer>
 
-  <header class="nav">
-    <a class="brand" href="#top">daily<span>nine</span></a>
-    <nav class="links" aria-label="頁面導覽 Page navigation">
-      <a href="../?v=39">← 回平台 <span lang="en">Platform</span></a>
-      <a href="#flow">FLOW</a>
-      <a href="#moves-sec">MOVES</a>
-    </nav>
-  </header>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lb-title">
+<div class="lb-bar"><h3 class="lb-title" id="lb-title"></h3><button type="button" id="lb-close" aria-label="關閉 Close">×</button></div>
+<div class="lb-stage"><div>
+<div class="lb-video-wrap"><img id="lb-anim" alt="" style="width:100%;display:none;aspect-ratio:1/1;object-fit:contain;background:#000"><video id="lb-video" controls playsinline webkit-playsinline preload="metadata" controlslist="nodownload"><source id="lb-source" src="" type="video/mp4"></video></div>
+<div class="timer" id="timer"><div class="sets" id="timer-label"></div><div class="time" id="timer-time">--:--</div>
+<div class="row"><button type="button" id="timer-start">開始計時<small>Start Timer</small></button><button type="button" id="timer-pause">暫停<small>Pause</small></button><button type="button" id="timer-reset">重設<small>Reset</small></button></div></div>
+</div><div class="lb-body" id="lb-body"></div></div>
+<div class="lb-nav"><button type="button" id="lb-prev">← 上一個<small>Prev</small></button><button type="button" id="lb-next">下一個 →<small>Next</small></button></div>
+</div>
 
-  <section class="hero" id="top">
-    <div class="blob-bg" aria-hidden="true"></div>
-    <div class="hero-grid">
-    <div class="hero-copy">
-      <p class="hero-kicker">彭立勛博士 互動設計平台 · Dr. Lihsun PENG</p>
-      <h1>
-        <span class="zh">每日 9 個健身動作</span>
-        <span class="en" lang="en">Daily Nine</span>
-      </h1>
-      <div class="hero-intro">
-        <p class="zh">一套約 6 分鐘的徒手跟練：先做動作 1 到 5，再做動作 6 到 9。次數都是建議量，不是原片課表。這套動作裡，抬膝、深蹲、登山者，以及體前彎、嬰兒式等伸展，能夠促進腸道蠕動。有尖銳疼痛、頭暈或胸痛，請立刻停止。</p>
-        <p class="en" lang="en">A bodyweight follow-along of about six minutes: moves 1–5, then moves 6–9. Reps are suggested amounts, not the original videos’ programmes. High knees, squats, mountain climbers, and stretches such as the forward fold and child’s pose can help promote intestinal motility. Stop at once if you feel sharp pain, dizziness or chest pain.</p>
-      </div>
-    </div>
-    <div class="hero-media">
-      <div class="hero-frame">
-        <video
-          id="hero-video"
-          autoplay
-          muted
-          loop
-          playsinline
-          webkit-playsinline
-          preload="metadata"
-          poster="img/hero.jpg"
-          title="">
-          <source src="video/hero-loop.mp4" type="video/mp4">
-        </video>
-      </div>
-    </div>
-    </div>
-  </section>
+<script>
+/* Daily Nine Moves — bilingual content. No mention of hemorrhoids. */
+window.DAILY9 = {
+  version: "2",
+  titleZh: "每日 15 個健身動作",
+  titleEn: "Daily Fifteen Moves",
+  kickerZh: "彭立勛博士 互動設計平台",
+  kickerEn: "Dr. Lihsun PENG’s Interactive Design Platform",
+  introZh: "一套徒手跟練：先做動作 1 到 5，再做動作 6 到 9，最後做新增動作 10 到 15。次數都是建議量，不是原片課表。這套動作裡，抬膝、深蹲、登山者，以及體前彎、嬰兒式等伸展，能夠促進腸道蠕動。有尖銳疼痛、頭暈或胸痛，請立刻停止。",
+  introEn: "A bodyweight follow-along: moves 1–5, then moves 6–9, then the new moves 10–15. Reps are suggested amounts, not the original videos’ programmes. High knees, squats, mountain climbers, and stretches such as the forward fold and child’s pose can help promote intestinal motility. Stop at once if you feel sharp pain, dizziness or chest pain.",
+  ctaZh: "開始今日流程",
+  ctaEn: "START TODAY’S FLOW",
+  flowTitleZh: "今日流程",
+  flowTitleEn: "Today’s Flow",
+  movesTitleZh: "十五個動作",
+  movesTitleEn: "Fifteen Moves",
+  howZh: "做法", howEn: "How to",
+  pointsZh: "要點", pointsEn: "Key points",
+  musclesZh: "主要肌群", musclesEn: "Main muscles",
+  benefitsZh: "好處", benefitsEn: "Benefits",
+  mistakesZh: "常見錯誤", mistakesEn: "Common mistakes",
+  safetyZh: "安全提醒", safetyEn: "Safety",
+  motilityZh: "能夠促進腸道蠕動",
+  motilityEn: "Can help promote intestinal motility",
+  closeZh: "關閉", closeEn: "Close",
+  prevZh: "上一個", prevEn: "Previous",
+  nextZh: "下一個", nextEn: "Next",
+  playZh: "播放影片", playEn: "Play video",
+  creditZh: "動作說明由 Wendy 醫師整理。動作 1–5 跟練影片取自 BetterMe 公開短片；動作 6–9 取自 Ping Feng Hsieh 公開短片。畫面著作權屬原頻道所有，僅供個人對照練習。本頁不能取代醫師或物理治療師的個別評估。",
+  creditEn: "Coaching notes compiled by Dr Wendy. Follow-along clips for moves 1–5 are taken from a public BetterMe short; moves 6–9 from a public short by Ping Feng Hsieh. Copyright remains with the original channels; for personal practice only. This page does not replace individual medical or physiotherapy advice.",
+  generalZh: "這是徒手短練習，不是復健處方。有心血管疾病、未控制的高血壓、近期手術或長期關節問題，開始前最好先問過自己的醫師。全程保持呼吸，不要憋氣。飯後不要立刻做比較費力的動作。建議每週做 4 到 5 天；熟練且隔天沒有明顯不適後，再考慮加量。",
+  generalEn: "This is a short bodyweight practice, not a rehabilitation prescription. If you have cardiovascular disease, uncontrolled high blood pressure, a recent operation or long-term joint problems, ask your doctor before you start. Keep breathing throughout; do not hold your breath. Avoid the more demanding moves straight after a meal. Aim for four to five days a week; add volume only when the next day feels comfortable.",
+  paletteNoteZh: "本頁採用深青底、柔焦色塊與 3D 彩色人物的固定視覺，不隨平台每週底色輪替。",
+  paletteNoteEn: "This page uses a fixed deep-teal, soft colour-field and 3D figure look, and is not part of the weekly studio colour rotation.",
+  flows: [
+    {
+      id: "flow15",
+      nameZh: "流程一：動作 1–5",
+      nameEn: "Flow 1: Moves 1–5",
+      metaZh: "約 3 分 51 秒　站姿體前彎到嬰兒式",
+      metaEn: "About 3 min 51 sec · forward fold to child’s pose",
+      video: "video/flow15.mp4",
+      poster: "img/flow15.jpg"
+    },
+    {
+      id: "flow69",
+      nameZh: "流程二：動作 6–9",
+      nameEn: "Flow 2: Moves 6–9",
+      metaZh: "約 2 分 17 秒　開合跳到前臂平板支撐",
+      metaEn: "About 2 min 17 sec · jumping jacks to forearm plank",
+      video: "video/flow69.mp4",
+      poster: "img/flow69.jpg"
+    }
+  ],
+  moves: [
+    {
+      id: "m01",
+      no: 1,
+      nameZh: "站姿體前彎",
+      nameEn: "Standing Forward Fold",
+      repsZh: "10 次",
+      repsEn: "10 reps",
+      video: "video/m01.mp4",
+      poster: "img/m01.jpg",
+      motilityZh: "這個輕壓腹部的伸展，能夠促進腸道蠕動。",
+      motilityEn: "This gentle stretch, which lightly presses the abdomen, can help promote intestinal motility.",
+      howZh: "站穩，從髖部向前折疊，雙手沿腿前向下。下彎到大腿後側有拉感即可，不必強求手碰到地。膝蓋可以微彎。起身時同樣從髖部帶回，不要猛然甩腰。",
+      howEn: "Stand tall, then fold forward from the hips, letting your hands slide down the front of the legs. Stop when you feel a stretch in the backs of the thighs; you do not need to touch the floor. A soft bend in the knees is fine. Return by unfolding from the hips; do not whip the waist up.",
+      pointsZh: "動作慢、不要彈振、不要憋氣。",
+      pointsEn: "Move slowly, do not bounce, and do not hold your breath.",
+      musclesZh: "大腿後側（膕繩肌）、臀部、髖關節；也會用到下背的控制。",
+      musclesEn: "Hamstrings, glutes and hips, with control from the lower back.",
+      benefitsZh: "可增加髖鉸鏈的熟悉度，對日常彎腰撿東西有幫助，也常能讓久坐後緊繃的大腿後側比較鬆。",
+      benefitsEn: "Builds familiarity with the hip hinge, helps with everyday bending, and often eases tight hamstrings after sitting.",
+      mistakesZh: "為了摸地而過度彎腰、膝蓋完全鎖死還用力彈、憋氣。",
+      mistakesEn: "Rounding hard just to reach the floor, locking and bouncing the knees, or holding the breath.",
+      safetyZh: "全程保持呼吸，不要憋氣。下背若有尖銳疼痛，請縮小幅度或先跳過；彎腰若出現向下延伸的麻痛，請停止。膝蓋可微彎，不要鎖死彈振。此動作手腕幾乎不承重。",
+      safetyEn: "Keep breathing; do not hold your breath. If you feel sharp pain in the lower back, reduce the range or skip the move. Stop if pain or numbness travels down the legs. Soften the knees; do not lock or bounce them. This move places almost no load on the wrists."
+    },
+    {
+      id: "m02",
+      no: 2,
+      nameZh: "雙手抱頭高抬膝",
+      nameEn: "High Knees, Hands Behind Head",
+      repsZh: "20 下（左、右各算 1 下）",
+      repsEn: "20 steps (left and right each count as 1)",
+      video: "video/m02.mp4",
+      poster: "img/m02.jpg",
+      motilityZh: "這個抬腿、屈髖的動作，能夠促進腸道蠕動。",
+      motilityEn: "This knee-raise and hip-flexion move can help promote intestinal motility.",
+      howZh: "雙手輕輕放在頭後，交替把膝蓋向上抬，盡量接近髖的高度，再輕柔落地。跟做時先集中做完高抬膝，比較好數次數、也比较穩。",
+      howEn: "Rest your hands lightly behind your head. Raise one knee at a time, aiming towards hip height, then land softly. Do the high knees as a block so the count stays clear and the rhythm stays steady.",
+      pointsZh: "身體不要大幅後仰，落地要輕。",
+      pointsEn: "Do not lean far back, and land lightly.",
+      musclesZh: "髖屈肌、股四頭肌、小腿，以及維持平衡的核心；雙手抱頭會多一點上背的姿勢要求。",
+      musclesEn: "Hip flexors, quadriceps, calves and the core for balance. Hands behind the head also ask a little more of the upper back.",
+      benefitsZh: "能把心跳稍微提起來，當作熱身或短時間的有氧刺激，也練習單腳短暫承重。不必追求很快的速度。",
+      benefitsEn: "Gently raises the heart rate as a warm-up or short cardio stimulus, and practises brief single-leg support. Speed is not the goal.",
+      mistakesZh: "用雙手把頭往下壓、聳肩、腳踩得很重、身體後仰或左右晃。",
+      mistakesEn: "Pushing the head down with the hands, shrugging, landing heavily, or leaning and swaying.",
+      safetyZh: "全程保持呼吸，不要憋氣。膝蓋不適就抬低一點、放慢；落地要輕。下背不要大幅後仰。平衡較差的人請靠近牆壁或椅背。有頸部問題時，把手放在耳側或自然擺臂即可。此動作手腕不承重。",
+      safetyEn: "Keep breathing; do not hold your breath. If the knees complain, lift lower and slow down, and land lightly. Do not lean far back, so the lower back stays comfortable. Stand near a wall if your balance is uncertain. With neck issues, rest the hands by the ears or let the arms swing. This move does not load the wrists."
+    },
+    {
+      id: "m03",
+      no: 3,
+      nameZh: "雙手抱頭深蹲",
+      nameEn: "Squat, Hands Behind Head",
+      repsZh: "12 次",
+      repsEn: "12 reps",
+      video: "video/m03.mp4",
+      poster: "img/m03.jpg",
+      motilityZh: "這個髖部屈伸的深蹲，能夠促進腸道蠕動。",
+      motilityEn: "This squat, which flexes and extends the hips, can help promote intestinal motility.",
+      howZh: "雙腳約與肩同寬，腳尖微向外，雙手輕放頭後。臀部往後坐、膝蓋朝腳尖方向彎曲，再回到站姿。下蹲深度以膝蓋、髖部舒適為準，不必強求蹲很低。",
+      howEn: "Stand about shoulder-width apart, toes slightly out, hands resting lightly behind the head. Sit the hips back, let the knees track over the toes, then stand up. Depth should feel comfortable at the knees and hips; you need not go very low.",
+      pointsZh: "腳跟不要離地，膝蓋不要往內夾。",
+      pointsEn: "Keep the heels down and the knees from caving in.",
+      musclesZh: "股四頭肌、臀部、內收肌群，以及核心；雙手抱頭會增加一點胸椎伸直的要求。",
+      musclesEn: "Quadriceps, glutes, adductors and the core. Hands behind the head also ask a little more thoracic extension.",
+      benefitsZh: "深蹲模式對下肢力量和日常「從椅子站起來」很有幫助。重點是動作穩定，不是蹲得越深越好。",
+      benefitsEn: "The squat pattern supports leg strength and everyday sit-to-stand. Stability matters more than depth.",
+      mistakesZh: "膝蓋內夾、腳跟抬起、上半身過度前傾垮掉、雙手用力壓頭、下蹲超過自己能控制的幅度。",
+      mistakesEn: "Knees caving in, heels lifting, the torso collapsing forward, pressing on the head, or descending farther than you can control.",
+      safetyZh: "全程保持呼吸，不要憋氣。膝蓋朝腳尖方向，不要內夾；腳跟不要離地。下背保持自然挺直，不要過度前傾垮掉。急性膝傷或平衡不佳時，可改做「從椅子坐到站」。有頸部問題就不要抱頭，改交叉抱肩或自然垂手。此動作手腕不承重。",
+      safetyEn: "Keep breathing; do not hold your breath. Track the knees over the toes and keep the heels down. Keep the lower back in a natural, tall shape; do not collapse forward. After a knee flare-up or if balance is poor, use a sit-to-stand from a chair. With neck issues, cross the arms or let them hang instead of placing the hands behind the head. This move does not load the wrists."
+    },
+    {
+      id: "m04",
+      no: 4,
+      nameZh: "毛毛蟲行走",
+      nameEn: "Inchworm",
+      repsZh: "6 次",
+      repsEn: "6 reps",
+      video: "video/m04.mp4",
+      poster: "img/m04.jpg",
+      motilityZh: "",
+      motilityEn: "",
+      howZh: "從彎腰、雙手撐地開始，雙手一步步向前走到平板支撐（身體盡量成一條線），再把手走回雙腳。過程中會經過臀部抬高、類似下犬式的姿勢。",
+      howEn: "Start folded forward with the hands on the floor. Walk the hands out to a plank, aiming for a straight line from head to heels, then walk the hands back to the feet. You will pass through a hips-high, downward-dog-like shape.",
+      pointsZh: "走到平板時腰不要塌，手腕不舒服可改用拳面或縮短距離。",
+      pointsEn: "Do not let the lower back sag in the plank. If the wrists complain, use fists or shorten the walk-out.",
+      musclesZh: "大腿後側、小腿、核心（抗伸展）、肩帶與手臂，手腕也會承重。",
+      musclesEn: "Hamstrings, calves, the core (anti-extension), the shoulder girdle and arms; the wrists also bear weight.",
+      benefitsZh: "把髖鉸鏈和移動中的平板支撐結合在一起，是不錯的全身熱身，也練到柔軟度、肩膀與核心。",
+      benefitsEn: "Combines the hip hinge with a moving plank — a useful whole-body warm-up for mobility, shoulders and core.",
+      mistakesZh: "平板時腰部塌下去、用手甩而不是一步步走、肩膀過度聳起、憋氣。",
+      mistakesEn: "Sagging in the plank, throwing the hands instead of walking them, hiking the shoulders, or holding the breath.",
+      safetyZh: "全程保持呼吸，不要憋氣。走到平板時腰不要塌，以保護下背。手腕不舒服可改用拳面，或對牆壁、桌子做較短的走手。膝蓋在此動作較少承重，但起身時不要把膝蓋鎖死彈振。肩關節不適或急性下背痛者請減量或跳過。",
+      safetyEn: "Keep breathing; do not hold your breath. Do not let the lower back sag in the plank. If the wrists complain, make fists or walk the hands a shorter distance against a wall or table. The knees carry little load here, but do not lock or bounce them as you stand. Reduce or skip the move if the shoulders hurt or the lower back is acutely sore."
+    },
+    {
+      id: "m05",
+      no: 5,
+      nameZh: "跪姿伸展（嬰兒式）",
+      nameEn: "Kneeling Stretch (Child’s Pose)",
+      repsZh: "20 秒 × 2 次",
+      repsEn: "20 seconds × 2",
+      video: "video/m05.mp4",
+      poster: "img/m05.jpg",
+      motilityZh: "這個輕壓腹部的伸展，能夠促進腸道蠕動。",
+      motilityEn: "This gentle stretch, which lightly presses the abdomen, can help promote intestinal motility.",
+      howZh: "膝蓋稍分開，臀部朝腳跟坐，雙手向前伸，額頭可輕放墊上或保持懸空，肩頸放鬆，自然呼吸。這是停留，不是反覆快速上下。",
+      howEn: "Kneel with the knees slightly apart, sit the hips back towards the heels, and reach the arms forward. The forehead may rest on the mat or hover. Relax the neck and shoulders and breathe naturally. This is a hold, not a quick bounce.",
+      pointsZh: "不要憋氣，也不要用力彈。20 秒 × 2 次是建議量。",
+      pointsEn: "Do not hold your breath or bounce. Two holds of 20 seconds are the suggested amount.",
+      musclesZh: "輕輕屈曲脊柱，伸展背闊肌與肩部，髖部也在屈曲位置；同時有緩和、休息的作用。",
+      musclesEn: "Gently flexes the spine, stretches the lats and shoulders, and keeps the hips in flexion — a settling, recovery position.",
+      benefitsZh: "常用作緩和姿勢，部分人會覺得腰背與側身比較鬆。若彎腰反而更不舒服，請停止或改較小的幅度。",
+      benefitsEn: "Often used as a cool-down. Some people feel ease in the back and sides; if flexion makes you worse, stop or use a smaller range.",
+      mistakesZh: "膝蓋疼痛還硬把臀部坐到腳跟、肩膀聳向耳朵、憋氣。",
+      mistakesEn: "Forcing the hips to the heels despite knee pain, shrugging the shoulders to the ears, or holding the breath.",
+      safetyZh: "自然呼吸，不要憋氣。膝蓋不適可在膝蓋或小腿與臀部之間墊毛巾，或改成坐在椅子上、上身趴向大腿。手腕或肩膀前伸會痛時，把手放在身體兩側即可。若彎腰讓疼痛往腳延伸，請停止，以保護下背。",
+      safetyEn: "Breathe naturally; do not hold your breath. If the knees complain, pad them or the space between calves and hips, or sit on a chair and fold the torso towards the thighs. If reaching the arms forward bothers the wrists or shoulders, rest the hands beside the body. Stop if pain travels down the legs, to protect the lower back."
+    },
+    {
+      id: "m06",
+      no: 6,
+      nameZh: "開合跳（建議側踏版）",
+      nameEn: "Jumping Jacks (side-step version suggested)",
+      repsZh: "15 次",
+      repsEn: "15 reps",
+      video: "video/m06.mp4",
+      poster: "img/m06.jpg",
+      motilityZh: "",
+      motilityEn: "",
+      howZh: "原片示範是跳躍版：雙腳併攏站好，跳起來時雙腳打開、雙手從身側劃到頭上，再跳回併攏。建議先做「側踏版」：左腳向側邊踏一步、同時雙手舉過頭，再收回；換右腳。熟了、膝蓋沒問題才改成小跳。",
+      howEn: "The source clip shows the jumping version: jump the feet out as the arms sweep overhead, then jump back in. Start with a side-step version: step the left foot out as the arms rise, step back in, then switch to the right. Use a small jump only when the knees feel comfortable.",
+      pointsZh: "落地輕、膝蓋微彎、腳尖朝前或略朝外；手臂不要聳肩；喘到講不出完整句子就放慢。",
+      pointsEn: "Land lightly with soft knees, toes forward or slightly out. Do not shrug the arms. Slow down if you cannot speak a full sentence.",
+      musclesZh: "小腿、股四頭肌、臀部、髖外展肌，肩膀和上背也會跟著動。",
+      musclesEn: "Calves, quadriceps, glutes and the hip abductors, with the shoulders and upper back also working.",
+      benefitsZh: "屬於簡單的全身有氧動作，適合把心跳慢慢提起來，當成後段練習的開頭。",
+      benefitsEn: "Simple whole-body cardio that gradually raises the heart rate, and a useful start to the second half of the routine.",
+      mistakesZh: "落地很重、膝蓋內夾、腳尖落地不放腳跟、聳肩甩手、憋氣。",
+      mistakesEn: "Landing heavily, knees caving in, staying on the toes, slinging the arms with shrugged shoulders, or holding the breath.",
+      safetyZh: "全程保持呼吸，不要憋氣；喘到講不出完整句子就放慢。建議先做側踏版，對膝蓋與下背比較友善。有膝關節不適、下背痛或平衡不佳，請直接做踏步版，不要跳。此動作手腕不承重。",
+      safetyEn: "Keep breathing; do not hold your breath. Slow down if you cannot speak a full sentence. The side-step version is kinder to the knees and lower back. If your knees, lower back or balance are unhappy, stay with the step and do not jump. This move does not load the wrists."
+    },
+    {
+      id: "m07",
+      no: 7,
+      nameZh: "伏地挺身（可降階）",
+      nameEn: "Push-up (regressions welcome)",
+      repsZh: "8 次",
+      repsEn: "8 reps",
+      video: "video/m07.mp4",
+      poster: "img/m07.jpg",
+      motilityZh: "",
+      motilityEn: "",
+      howZh: "雙手略寬於肩、在肩膀正下方，身體從頭到腳成一直線，手肘彎曲讓胸口靠近地面，再推回去。建議從降階版開始：雙膝著地，或雙手扶牆、扶桌面。",
+      howEn: "Place the hands slightly wider than the shoulders, under the shoulders, and keep a straight line from head to heels. Bend the elbows to lower the chest, then press back up. Start with a regression: knees down, or hands on a wall or table.",
+      pointsZh: "往下時吸氣，推起來時吐氣，不要憋氣；手肘朝斜後方約 45 度，不要大大張開；骨盆不要塌。",
+      pointsEn: "Inhale as you lower, exhale as you press; do not hold your breath. Keep the elbows about 45 degrees back, not flared wide, and do not let the pelvis sag.",
+      musclesZh: "胸大肌、三角肌前束、肱三頭肌；核心與臀部負責把身體撐成一直線。",
+      musclesEn: "Pectorals, the front deltoids and the triceps, with the core and glutes holding a straight line.",
+      benefitsZh: "訓練上半身推的力量，也能維持日常「推」的動作。降階版同樣有練到。",
+      benefitsEn: "Builds pressing strength for everyday pushing. The easier versions still count.",
+      mistakesZh: "腰塌或臀部翹高、頭往前探、手肘張太開、只下去一點點、用力時憋氣。",
+      mistakesEn: "A sagging or pike-high hips, a poking head, flared elbows, barely lowering, or holding the breath on the effort.",
+      safetyZh: "往下吸氣、推起吐氣，不要憋氣。腰不要塌，以保護下背；做不到一直線，請改扶桌面（手撐高、身體斜）。雙膝著地版請在膝下墊軟墊或毛巾。手腕或肩膀不適，請改為扶牆，或握拳面撐地。",
+      safetyEn: "Inhale down, exhale up; do not hold your breath. Do not let the lower back sag; if you cannot hold a straight line, place the hands on a table so the body is on an incline. Pad the knees if you drop them to the floor. If the wrists or shoulders hurt, use a wall or make fists on the floor."
+    },
+    {
+      id: "m08",
+      no: 8,
+      nameZh: "登山者（慢速版）",
+      nameEn: "Mountain Climbers (slow)",
+      repsZh: "10 回（左右共 20 下）",
+      repsEn: "10 rounds (20 steps)",
+      video: "video/m08.mp4",
+      poster: "img/m08.jpg",
+      motilityZh: "這個收髖、交替抬腿的動作，能夠促進腸道蠕動。",
+      motilityEn: "This hip-tuck and alternating knee-drive can help promote intestinal motility.",
+      howZh: "雙手撐地成伏地挺身預備姿勢，雙膝輪流往胸口方向帶，像在原地慢慢爬山。請放慢做；一左一右算 1 回。要更輕鬆，可以雙手扶在穩固的桌面或椅面上做。",
+      howEn: "Start in a plank. Draw one knee at a time towards the chest, as if climbing slowly in place. Keep it slow; left plus right counts as one round. For an easier version, place the hands on a sturdy table or chair.",
+      pointsZh: "肩膀在手腕正上方、身體一直線；膝蓋輪流往前帶時腰不要塌、臀部不要翹太高；全程自然呼吸。",
+      pointsEn: "Shoulders over the wrists, body in a line. As the knees travel, do not sag or pike the hips. Breathe naturally throughout.",
+      musclesZh: "腹肌、髖屈肌、股四頭肌；肩膀、胸和手臂負責撐住上半身。",
+      musclesEn: "The abdominals, hip flexors and quadriceps, with the shoulders, chest and arms supporting the upper body.",
+      benefitsZh: "兼顧核心與心肺。速度放慢可以降低風險，也比較能控制姿勢。",
+      benefitsEn: "Trains the core and the heart together. Slowing down lowers the risk and improves control.",
+      mistakesZh: "速度太快而彈跳、腰塌、臀部翹得很高、肩膀往後縮、憋氣。",
+      mistakesEn: "Bouncing too fast, a sagging lower back, hips piked high, shoulders drifting back, or holding the breath.",
+      safetyZh: "全程自然呼吸，不要憋氣。請放慢做。腰不要塌，以保護下背；下背不適時改手扶桌面、縮小幅度。手腕不適請改握拳，或雙手扶穩固桌面。",
+      safetyEn: "Breathe naturally throughout; do not hold your breath. Keep the pace slow. Do not let the lower back sag; if it complains, place the hands on a table and shorten the range. If the wrists complain, make fists or use a sturdy table."
+    },
+    {
+      id: "m09",
+      no: 9,
+      nameZh: "前臂平板支撐",
+      nameEn: "Forearm Plank",
+      repsZh: "20 秒 × 2 次",
+      repsEn: "20 seconds × 2",
+      video: "video/m09.mp4",
+      poster: "img/m09.jpg",
+      motilityZh: "",
+      motilityEn: "",
+      howZh: "趴下，用前臂和腳尖撐起身體，手肘在肩膀正下方，從頭到腳成一直線，維持姿勢。建議從 20 秒開始；做不到可以改膝蓋著地，或用雙手扶桌面、縮短時間。",
+      howEn: "Lie face down, then lift onto the forearms and toes, elbows under the shoulders, in a straight line from head to heels. Start with 20 seconds. If that is too much, drop the knees or place the hands on a table and shorten the hold.",
+      pointsZh: "眼睛看地面、脖子放鬆；腹部輕收、臀部不要翹或塌；邊停留邊用嘴巴慢慢吐氣、持續呼吸。",
+      pointsEn: "Look at the floor and relax the neck. Gently brace the abdomen; do not pike or sag the hips. Keep exhaling slowly through the mouth and do not hold your breath.",
+      musclesZh: "腹橫肌、腹直肌、腹斜肌與豎脊肌，臀部和肩胛周圍肌群也會一起出力。",
+      musclesEn: "The transversus, rectus and obliques, the erector spinae, plus the glutes and the muscles around the shoulder blades.",
+      benefitsZh: "訓練核心耐力，幫助維持姿勢穩定。時間不必追求長，姿勢標準比撐久重要。",
+      benefitsEn: "Builds core endurance and postural stability. A clean shape matters more than a long hold.",
+      mistakesZh: "腰塌、臀部抬太高、聳肩、頭往下掉、憋氣、撐到發抖還硬撐。",
+      mistakesEn: "A sagging lower back, hips too high, shrugged shoulders, a dropped head, holding the breath, or grinding through a shake.",
+      safetyZh: "邊停留邊用嘴巴慢慢吐氣，持續呼吸，不可憋氣。腰塌或腰痠就要放下，以保護下背。膝蓋著地的降階版請墊軟墊。前臂支撐可減輕手腕壓力；若前臂或肩不適，可改雙手扶桌面並縮短時間。",
+      safetyEn: "Keep exhaling slowly through the mouth; never hold your breath. Come down if the lower back sags or aches. Pad the knees if you use the easier version. The forearm stance eases the wrists; if the forearms or shoulders complain, place the hands on a table and shorten the hold."
+    }
+  ]
+};
 
-  <main>
-    <section class="section" id="flow" aria-labelledby="flow-title">
-      <div class="section-head">
-        <span class="zh">今日流程</span>
-        <h2 id="flow-title">Today’s flow</h2>
-      </div>
-      <div class="flow-grid" id="flows"></div>
-    </section>
+</script>
+<script>
+/* 完全移植原 daily9：data.js 原 9 動作描述/次數/秒數 + daily9.js 自動播放邏輯（滑入播放、滑走暫停、靜音循環、編號、燈箱），換像素背景表皮，擴充 10–15。 */
+const D=window.DAILY9;
+const NEW=[
+{no:10,nameZh:"椅子坐站",nameEn:"Chair Sit-to-Stand",repsZh:"8 次",repsEn:"8 reps",poster:"img/hero.jpg",isNew:true,
+howZh:"坐在穩固椅子前緣，雙腳踩平、約與髖同寬，身體微微前傾，用雙腿的力量站起來，再慢慢坐回椅子，臀部輕碰椅面即可。",howEn:"Sit at the front edge of a sturdy chair, feet flat about hip-width apart. Lean slightly forward, stand up using your legs, then sit back down slowly until you lightly touch the seat.",
+pointsZh:"站起時吐氣、坐下時吸氣；膝蓋朝腳尖方向，不要內夾。",pointsEn:"Exhale as you stand, inhale as you sit; keep the knees tracking over the toes.",
+musclesZh:"股四頭肌、臀部與小腿，也用到核心穩定。",musclesEn:"Quadriceps, glutes and calves, with core stability.",
+benefitsZh:"直接練習日常從椅子站起來的力量，對下肢肌力與獨立活動很有幫助。",benefitsEn:"Practises the exact strength needed to rise from a chair, supporting leg strength and independence.",
+mistakesZh:"用手猛推大腿借力、坐下時直接跌坐、膝蓋內夾、憋氣。",mistakesEn:"Pushing hard off the thighs, dropping into the seat, knees caving in, or holding the breath.",
+safetyZh:"椅子靠牆放穩防滑；需要時可扶扶手。膝蓋尖銳疼痛就減少次數或先跳過。全程保持呼吸。",safetyEn:"Place the chair against a wall so it cannot slide; use armrests if needed. Reduce reps or skip if the knees hurt sharply. Keep breathing."},
+{no:11,nameZh:"扶椅提踵",nameEn:"Heel Raises",repsZh:"10 次",repsEn:"10 reps",poster:"img/hero.jpg",isNew:true,
+howZh:"雙手扶穩固椅背站好，慢慢踮起腳尖，停留 1 秒，再慢慢把腳跟放回地面。",howEn:"Hold a sturdy chair back, rise slowly onto your toes, pause for 1 second, then lower the heels slowly to the floor.",
+pointsZh:"身體保持直立，不要前傾或晃動；上升與下降都要慢。",pointsEn:"Stay tall without leaning or swaying; rise and lower slowly.",
+musclesZh:"小腿（腓腸肌、比目魚肌）與足踝穩定肌群。",musclesEn:"The calves and the muscles that stabilise the ankles.",
+benefitsZh:"增強小腿與足踝力量，幫助走路推進與平衡。",benefitsEn:"Strengthens the calves and ankles, helping walking push-off and balance.",
+mistakesZh:"彈跳式快速上下、身體前傾靠椅子、腳踝向外翻。",mistakesEn:"Bouncing up and down, leaning into the chair, or letting the ankles roll out.",
+safetyZh:"全程扶穩椅子；足踝或小腿疼痛就縮小幅度。全程保持呼吸。",safetyEn:"Hold the chair throughout; reduce the range if the ankles or calves hurt. Keep breathing."},
+{no:12,nameZh:"側抬腿",nameEn:"Side Leg Lift",repsZh:"左右各 8 次",repsEn:"8 reps each side",poster:"img/hero.jpg",isNew:true,
+howZh:"扶椅站好，一腿向側邊慢慢抬起約一腳寬，身體保持直立不傾斜，再慢慢放下；做完一邊換另一邊。",howEn:"Hold a chair and slowly lift one leg sideways about a foot's width, keeping the trunk upright, then lower slowly. Finish one side, then switch.",
+pointsZh:"腳尖朝前，動作慢，不要甩腿；站立腿膝蓋微彎。",pointsEn:"Toes point forward, move slowly without swinging; keep a soft bend in the standing knee.",
+musclesZh:"髖外展肌（臀中肌）與站立腿的穩定肌群。",musclesEn:"The hip abductors (gluteus medius) and the stabilisers of the standing leg.",
+benefitsZh:"強化髖部側邊力量，幫助走路與單腳承重時的骨盆穩定。",benefitsEn:"Strengthens the outer hip, helping pelvic stability in walking and single-leg support.",
+mistakesZh:"身體向反側傾斜借力、腳尖轉向外、甩腿求高。",mistakesEn:"Leaning away to cheat, turning the toes out, or swinging the leg for height.",
+safetyZh:"全程扶穩；髖部疼痛就抬低一點。全程保持呼吸，不要憋氣。",safetyEn:"Hold support throughout; lift lower if the hip hurts. Keep breathing."},
+{no:13,nameZh:"扶椅單腳站",nameEn:"Single-Leg Stand",repsZh:"左右各 10 秒",repsEn:"10 seconds each side",timerSec:10,timerSets:2,poster:"img/hero.jpg",isNew:true,
+howZh:"扶椅或牆站好，抬起一腳離地，髖部保持水平，停留 10 秒，再換另一腳同樣停留 10 秒。可用下方計時器。",howEn:"Hold a chair or wall, lift one foot off the floor with the hips level, and hold for 10 seconds. Repeat on the other side. Use the timer below.",
+pointsZh:"眼睛看前方固定點；站立腿膝蓋微彎，不要鎖死。",pointsEn:"Fix your eyes on a point ahead; keep a soft bend in the standing knee.",
+musclesZh:"足踝、臀中肌與核心的平衡控制。",musclesEn:"Balance control from the ankle, gluteus medius and core.",
+benefitsZh:"練習平衡與單腳承重，對預防跌倒有幫助。",benefitsEn:"Practises balance and single-leg support, helping fall prevention.",
+mistakesZh:"身體大幅傾斜、憋氣、離扶手太遠硬撐。",mistakesEn:"Leaning heavily, holding the breath, or struggling far from support.",
+safetyZh:"一定要扶穩固椅子或牆；站不穩時腳尖輕點地即可。頭暈就立刻放下腳坐下休息。",safetyEn:"Always hold a sturdy chair or wall; tap the toes down if unsteady. Put the foot down and sit if you feel dizzy."},
+{no:14,nameZh:"腳跟接腳尖走",nameEn:"Heel-to-Toe Walk",repsZh:"10 步",repsEn:"10 steps",poster:"img/hero.jpg",isNew:true,
+howZh:"沿著牆邊或桌邊，前腳的腳跟接著後腳的腳尖，沿直線慢慢走 10 步，眼睛看前方。",howEn:"Beside a wall or counter, walk slowly in a straight line placing the heel of the front foot against the toes of the back foot, for 10 steps, eyes ahead.",
+pointsZh:"步伐慢而穩，身體直立；需要時手輕扶牆面。",pointsEn:"Slow, steady steps with an upright trunk; lightly touch the wall if needed.",
+musclesZh:"足踝、髖部與核心的動態平衡控制。",musclesEn:"Dynamic balance control from the ankles, hips and core.",
+benefitsZh:"練習窄底座下的動態平衡，對日常行走穩定有幫助。",benefitsEn:"Practises dynamic balance on a narrow base, supporting steadier everyday walking.",
+mistakesZh:"低頭看腳走太快、身體左右大幅搖晃、離可扶物太遠。",mistakesEn:"Looking down and rushing, swaying widely, or walking far from support.",
+safetyZh:"旁邊一定要有可扶的牆或桌；頭暈或不穩立刻停下扶穩。全程保持呼吸。",safetyEn:"Keep a wall or counter within reach; stop and hold on if dizzy or unsteady. Keep breathing."},
+{no:15,nameZh:"臀橋",nameEn:"Glute Bridge",repsZh:"10 次",repsEn:"10 reps",poster:"img/hero.jpg",isNew:true,
+howZh:"仰躺屈膝、雙腳踩平約與髖同寬，夾緊臀部把髖抬起，直到肩、髖、膝成一直線，停留 2 秒，再慢慢放下。",howEn:"Lie on your back with knees bent and feet flat about hip-width apart. Squeeze the glutes and lift the hips until shoulders, hips and knees form a straight line, pause 2 seconds, then lower slowly.",
+pointsZh:"抬起時吐氣；用臀部出力，不要用腰拱。",pointsEn:"Exhale as you lift; drive with the glutes, not by arching the back.",
+musclesZh:"臀大肌、膕繩肌與核心。",musclesEn:"Gluteus maximus, hamstrings and core.",
+benefitsZh:"強化臀部與髖伸展力量，對站起、走路與下背穩定有幫助。",benefitsEn:"Strengthens the glutes and hip extension, helping standing, walking and lower-back stability.",
+mistakesZh:"腰拱得太高、膝蓋向外張開或內夾、放下時直接掉落。",mistakesEn:"Arching the back too high, knees splaying or caving, or dropping down.",
+safetyZh:"下背疼痛就縮小抬起幅度；脖子放鬆不要用力。全程保持呼吸，不要憋氣。",safetyEn:"Lift less if the lower back hurts; keep the neck relaxed. Keep breathing."}];
+/* 秒數移植：原流程與停留動作的秒數照原版，計時器照此倒數 */
+D.flows[0].timerSec=231;D.flows[0].timerSets=1; /* 約3分51秒 */
+D.flows[1].timerSec=137;D.flows[1].timerSets=1; /* 約2分17秒 */
+D.moves.forEach(m=>{if(m.id==="m05"||m.id==="m09"){m.timerSec=20;m.timerSets=2}}); /* 20秒×2 */
+const MOVES=D.moves.concat(NEW);
 
-    <section class="section" id="moves-sec" aria-labelledby="moves-title">
-      <div class="section-head">
-        <span class="zh">九個動作　點卡片放大影片</span>
-        <h2 id="moves-title">Nine moves</h2>
-      </div>
-      <div class="move-grid" id="moves"></div>
-    </section>
+const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>Array.from((r||document).querySelectorAll(s));
+const movesEl=$("#moves"),flowsEl=$("#flows"),lb=$("#lightbox"),lbTitle=$("#lb-title"),lbVideo=$("#lb-video"),lbSource=$("#lb-source"),lbBody=$("#lb-body"),lbPrev=$("#lb-prev"),lbNext=$("#lb-next"),lbClose=$("#lb-close");
+$("#intro-zh").textContent=D.introZh;$("#intro-en").textContent=D.introEn;
+$("#general-zh").textContent=D.generalZh;$("#general-en").textContent=D.generalEn;
+let queue=[],index=0,lastFocus=null;
+const pad=n=>String(n).padStart(2,"0");
+const ZH_NUM=["一","二","三","四","五","六","七","八","九"];
+const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)");
+let previews=[],previewObserver=null;
+const flowLabel=i=>({zh:`流程${ZH_NUM[i]||i+1}`,en:`Flow ${i+1}`});
+const moveLabel=m=>({zh:`動作${pad(m.no)}`,en:`Move ${pad(m.no)}`});
+const labelHtml=l=>`<span class="no"><span class="no-zh">${l.zh}</span><span class="no-en" lang="en">${l.en}</span></span>`;
+const PREV={"hero":"anim/hero.webp","flow15":"anim/flow15.webp","flow69":"anim/flow69.webp","m01":"anim/m01.webp","m02":"anim/m02.webp","m03":"anim/m03.webp","m04":"anim/m04.webp","m05":"anim/m05.webp","m06":"anim/m06.webp","m07":"anim/m07.webp","m08":"anim/m08.webp","m09":"anim/m09.webp","m10":"anim/m10.webp","m11":"anim/m11.webp","m12":"anim/m12.webp","m13":"anim/m13.webp","m14":"anim/m14.webp","m15":"anim/m15.webp"};
+function previewHtml(item){
+  const key=item.id||"";
+  if(PREV[key])return `<img class="preview-anim" src="${PREV[key]}" alt="" aria-hidden="true">`;
+  return `<img src="img/hero.jpg" alt="" aria-hidden="true">`;
+}
+function canAutoplay(){return !document.hidden&&!lb.classList.contains("open")}
+function syncPreview(v){
+  if(canAutoplay()&&v.dataset.visible==="1"){v.muted=true;const p=v.play();if(p&&p.catch)p.catch(()=>{})}
+  else v.pause();
+}
+function pauseAllPreviews(){previews.forEach(v=>v.pause())}
+function resumeVisiblePreviews(){previews.forEach(syncPreview)}
+function setupPreviews(){
+  previews=$$(".preview-video");
+  previews.forEach(v=>{
+    v.muted=true;v.defaultMuted=true;v.setAttribute("muted","");v.playsInline=true;v.dataset.visible="1";
+    const card=v.closest(".card");
+    v.addEventListener("play",()=>card&&card.classList.add("is-playing"));
+    v.addEventListener("pause",()=>card&&card.classList.remove("is-playing"));
+    v.addEventListener("loadeddata",()=>syncPreview(v));
+    v.addEventListener("canplay",()=>syncPreview(v));
+  });
+  resumeVisiblePreviews();
+  if("IntersectionObserver" in window){
+    previewObserver=new IntersectionObserver(es=>{
+      es.forEach(e=>{e.target.dataset.visible=e.isIntersecting&&e.intersectionRatio>=0.1?"1":"0";syncPreview(e.target)});
+    },{threshold:[0,0.1]});
+    previews.forEach(v=>previewObserver.observe(v));
+  }
+}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)pauseAllPreviews();else resumeVisiblePreviews()});
+if(reduceMotion.addEventListener)reduceMotion.addEventListener("change",()=>{if(reduceMotion.matches)pauseAllPreviews();else resumeVisiblePreviews()});
+function renderFlows(){
+  flowsEl.innerHTML=D.flows.map((f,i)=>{const l=flowLabel(i);return `
+  <button class="card flow-card" type="button" data-kind="flow" data-index="${i}" aria-label="${l.zh} ${l.en}：${f.nameZh} ${f.nameEn}">
+    <span class="thumb">${previewHtml(f)}</span>
+    <span class="meta">${labelHtml(l)}<h3>${f.nameZh}</h3><p class="en-name" lang="en">${f.nameEn}</p>
+    <p class="reps">${f.metaZh}<br><span lang="en">${f.metaEn}</span></p></span></button>`}).join("");
+}
+function renderMoves(){
+  movesEl.innerHTML=MOVES.map((m,i)=>{const l=moveLabel(m);return `
+  <button class="card move-card" type="button" data-kind="move" data-index="${i}" aria-label="${l.zh} ${l.en}：${m.nameZh} ${m.nameEn}">
+    <span class="thumb">${previewHtml(m)}</span>
+    <span class="meta">${labelHtml(l)}${m.isNew?' <span class="new">NEW 新增</span>':""}<h3>${m.nameZh}</h3><p class="en-name" lang="en">${m.nameEn}</p>
+    <p class="reps">${m.repsZh} · <span lang="en">${m.repsEn}</span></p></span></button>`}).join("");
+}
+function block(tZh,tEn,zh,en){
+  if(!zh&&!en)return "";
+  return `<section class="block"><h4>${tZh} <span lang="en">/ ${tEn}</span></h4>${zh?`<p class="zh">${zh}</p>`:""}${en?`<p class="en" lang="en">${en}</p>`:""}</section>`;
+}
+function fillBody(item){
+  const motility=item.motilityZh?`<div class="lb-motility"><p class="zh">${item.motilityZh}</p><p class="en" lang="en">${item.motilityEn}</p></div>`:"";
+  const reps=item.repsZh?`<p class="lb-reps">${item.repsZh} · <span lang="en">${item.repsEn}</span></p>`
+    :item.metaZh?`<p class="lb-reps">${item.metaZh} · <span lang="en">${item.metaEn}</span></p>`:"";
+    lbBody.innerHTML=reps+motility
+    +block(D.howZh,D.howEn,item.howZh,item.howEn)
+    +block(D.pointsZh,D.pointsEn,item.pointsZh,item.pointsEn)
+    +block(D.musclesZh,D.musclesEn,item.musclesZh,item.musclesEn)
+    +block(D.benefitsZh,D.benefitsEn,item.benefitsZh,item.benefitsEn)
+    +block(D.mistakesZh,D.mistakesEn,item.mistakesZh,item.mistakesEn)
+    +block(D.safetyZh,D.safetyEn,item.safetyZh,item.safetyEn);
+}
+/* 計時器：照原秒數倒數（流程3:51/2:17、停留20秒×2、單腳站10秒×2） */
+let timerId=null,timerLeft=0,timerSet=1,timerItem=null;
+const fmt=s=>`${Math.floor(s/60)}:${pad(s%60)}`;
+function timerDraw(){
+  $("#timer-time").textContent=timerItem&&timerItem.timerSec?fmt(timerLeft):"--:--";
+  $("#timer-label").textContent=timerItem&&timerItem.timerSec
+    ?`計時 Timer · 第 ${timerSet} / ${timerItem.timerSets} 組 Set ${timerSet} of ${timerItem.timerSets} · 每組 ${timerItem.timerSec} 秒 ${timerItem.timerSec}s`
+    :"此動作照次數做，無停留秒數 Reps only — no timed hold";
+  $("#timer-start").disabled=!(timerItem&&timerItem.timerSec);
+  $("#timer-pause").disabled=!(timerItem&&timerItem.timerSec);
+  $("#timer-reset").disabled=!(timerItem&&timerItem.timerSec);
+}
+function timerStop(){if(timerId){clearInterval(timerId);timerId=null}}
+function timerReset(item){timerStop();timerItem=item;timerSet=1;timerLeft=item&&item.timerSec?item.timerSec:0;timerDraw()}
+$("#timer-start").addEventListener("click",()=>{
+  if(!timerItem||!timerItem.timerSec||timerId)return;
+  if(timerLeft<=0){timerLeft=timerItem.timerSec}
+  timerId=setInterval(()=>{
+    timerLeft-=1;
+    if(timerLeft<=0){
+      if(timerSet<timerItem.timerSets){timerSet+=1;timerLeft=timerItem.timerSec}
+      else{timerLeft=0;timerStop()}
+    }
+    timerDraw();
+  },1000);
+});
+$("#timer-pause").addEventListener("click",timerStop);
+$("#timer-reset").addEventListener("click",()=>timerReset(timerItem));
 
-    <section class="section notes" aria-labelledby="notes-title">
-      <div class="section-head">
-        <span class="zh">使用說明與來源</span>
-        <h2 id="notes-title">Notes &amp; Sources</h2>
-      </div>
-      <p class="zh">這是徒手短練習，不是復健處方。有心血管疾病、未控制的高血壓、近期手術或長期關節問題，開始前最好先問過自己的醫師。全程保持呼吸，不要憋氣。飯後不要立刻做比較費力的動作。建議每週做 4 到 5 天；熟練且隔天沒有明顯不適後，再考慮加量。</p>
-      <p class="en" lang="en">This is a short bodyweight practice, not a rehabilitation prescription. If you have cardiovascular disease, uncontrolled high blood pressure, a recent operation or long-term joint problems, ask your doctor before you start. Keep breathing throughout; do not hold your breath. Avoid the more demanding moves straight after a meal. Aim for four to five days a week; add volume only when the next day feels comfortable.</p>
-      <p class="zh sources">動作說明由 Wendy 醫師整理。動作 1–5 跟練影片取自 BetterMe 公開短片（<a href="https://youtube.com/shorts/az7r3kBVvb8" rel="noopener noreferrer" target="_blank">youtube.com/shorts/az7r3kBVvb8</a>）；動作 6–9 取自 Ping Feng Hsieh 公開短片（<a href="https://www.facebook.com/reel/983499314520794" rel="noopener noreferrer" target="_blank">facebook.com/reel/983499314520794</a>）。畫面著作權屬原頻道所有，僅供個人對照練習。本頁不能取代醫師或物理治療師的個別評估。</p>
-      <p class="en sources" lang="en">Coaching notes compiled by Dr Wendy. Follow-along clips for moves 1–5 are taken from a public BetterMe short; moves 6–9 from a public short by Ping Feng Hsieh. Copyright remains with the original channels; for personal practice only. This page does not replace individual medical or physiotherapy advice.</p>
-    </section>
-  </main>
-
-  <footer class="page-foot">
-    <p>彭立勛博士 互動設計平台 ／ 每日 9 個健身動作 v2</p>
-    <p lang="en">Dr. Lihsun PENG’s Interactive Design Platform · Daily Nine Moves v2</p>
-    <p>本頁採用深青底、柔焦色塊與 3D 彩色人物的固定視覺，不隨平台每週底色輪替。<span lang="en">This page uses a fixed deep-teal, soft colour-field and 3D figure look, and is not part of the weekly studio colour rotation.</span></p>
-  </footer>
-
-  <div class="cta-bar" role="navigation" aria-label="開始今日流程 Start today’s flow">
-    <a class="btn" href="#flow" data-start-flow>
-      <span class="zh">開始今日流程</span>
-      <span lang="en">START TODAY’S FLOW</span>
-    </a>
-  </div>
-
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lb-title">
-    <div class="lb-bar">
-      <h3 class="lb-title" id="lb-title"></h3>
-      <button type="button" class="lb-close" id="lb-close" aria-label="關閉 Close">×</button>
-    </div>
-    <div class="lb-stage">
-      <div class="lb-video-wrap">
-        <video id="lb-video" controls playsinline webkit-playsinline preload="metadata" controlslist="nodownload">
-          <source id="lb-source" src="" type="video/mp4">
-        </video>
-      </div>
-      <div class="lb-body" id="lb-body"></div>
-    </div>
-    <div class="lb-nav">
-      <button type="button" id="lb-prev">← 上一個 <span lang="en">Prev</span></button>
-      <button type="button" id="lb-next">下一個 <span lang="en">Next</span> →</button>
-    </div>
-  </div>
-
-  <script src="data.js?v=2"></script>
-  <script src="daily9.js?v=2"></script>
-</body>
-</html>
+function showItem(){
+  const item=queue[index];if(!item)return;
+  lbTitle.innerHTML=`${item.nameZh}<span class="en" lang="en">${item.nameEn}</span>`;
+  fillBody(item);lbBody.scrollTop=0;timerReset(item);
+  if(item.video){
+    const la=document.querySelector("#lb-anim");if(la)la.style.display="none";
+    lbVideo.style.display="";
+    if(lbSource.getAttribute("src")!==item.video){
+      lbSource.setAttribute("src",item.video);lbVideo.setAttribute("poster",item.poster||"");lbVideo.load();
+    }
+    const p=lbVideo.play();if(p&&p.catch)p.catch(()=>{});
+  }else{
+    lbVideo.pause();lbVideo.style.display="none";
+    const la=document.querySelector("#lb-anim");
+    if(la&&item.id){la.src="anim/"+item.id+".webp";la.alt=item.nameZh+" "+item.nameEn;la.style.display="block";}
+  }
+  lbPrev.disabled=index<=0;lbNext.disabled=index>=queue.length-1;lbClose.focus();
+}
+function openQueue(items,start){
+  lastFocus=document.activeElement;queue=items;index=start||0;
+  lb.classList.add("open");lb.setAttribute("aria-hidden","false");document.body.classList.add("lb-open");
+  pauseAllPreviews();showItem();
+}
+function closeLb(){
+  lbVideo.pause();timerStop();lb.classList.remove("open");lb.setAttribute("aria-hidden","true");
+  document.body.classList.remove("lb-open");resumeVisiblePreviews();
+  if(lastFocus&&lastFocus.focus)lastFocus.focus();
+}
+function startFlow(){openQueue(D.flows,0)}
+renderFlows();renderMoves();setupPreviews();
+/* 首屏帥哥影片：一進入立即自動循環，不用按 play */
+(function(){
+  const hero=$("#hero-video");if(!hero||hero.tagName!=="VIDEO")return;
+  hero.muted=true;hero.defaultMuted=true;hero.setAttribute("muted","");hero.playsInline=true;
+  const kick=()=>{if(!document.hidden){const p=hero.play();if(p&&p.catch)p.catch(()=>{})}};
+  hero.addEventListener("loadeddata",kick);hero.addEventListener("canplay",kick);
+  kick();requestAnimationFrame(kick);
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)hero.pause();else kick()});
+})();
+flowsEl.addEventListener("click",e=>{const b=e.target.closest("[data-kind=flow]");if(b)openQueue(D.flows,Number(b.dataset.index))});
+movesEl.addEventListener("click",e=>{const b=e.target.closest("[data-kind=move]");if(b)openQueue(MOVES,Number(b.dataset.index))});
+lbClose.addEventListener("click",closeLb);
+lb.addEventListener("click",e=>{if(e.target===lb)closeLb()});
+lbPrev.addEventListener("click",()=>{if(index>0){index-=1;showItem()}});
+lbNext.addEventListener("click",()=>{if(index<queue.length-1){index+=1;showItem()}});
+document.addEventListener("keydown",e=>{
+  if(!lb.classList.contains("open"))return;
+  if(e.key==="Escape")closeLb();
+  if(e.key==="ArrowLeft")lbPrev.click();
+  if(e.key==="ArrowRight")lbNext.click();
+});
+$$("[data-start-flow]").forEach(el=>el.addEventListener("click",e=>{e.preventDefault();startFlow()}));
+lb.addEventListener("keydown",e=>{
+  if(e.key!=="Tab")return;
+  const f=$$("button, [href], video, [tabindex]:not([tabindex='-1'])",lb).filter(n=>!n.disabled&&n.offsetParent!==null);
+  if(!f.length)return;
+  const first=f[0],last=f[f.length-1];
+  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+});
+</script></body></html>
