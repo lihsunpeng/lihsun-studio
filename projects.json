@@ -162,11 +162,11 @@
     },
     {
       "id": "poster-golden-ratio",
-      "nameZh": "20 世紀初經典海報｜黃金比例構圖示範",
-      "nameEn": "Early-20th-Century Posters — Golden Ratio Analysis",
-      "summaryZh": "慕夏、霍爾魏因、弗拉格、利西茨基、卡桑德爾、羅欽可六張海報，疊上黃金分割網格與螺旋，標出重點元素，並依同一準則重新排版示範。",
-      "summaryEn": "Six classic posters overlaid with a golden-ratio grid and spiral, key elements marked, then re-laid out by the same rule.",
-      "url": "https://lihsunpeng.github.io/lihsun-studio/posters/?v=3",
+      "nameZh": "海報與名作 50 件｜兩種黃金分割分析",
+      "nameEn": "50 Posters & Masterpieces — Straight & Curved Golden Section",
+      "summaryZh": "立勛精選 50 件海報與名作，每件直線 38.2/61.8 與曲線黃金螺線兩種分析疊圖，下方放原作比較。",
+      "summaryEn": "50 selected posters and masterpieces, each with straight and curved golden-section overlays and the original below for comparison.",
+      "url": "https://lihsunpeng.github.io/lihsun-studio/posters/?v=4",
       "thumb": "thumbs/poster.jpg",
       "tags": [
         "poster"

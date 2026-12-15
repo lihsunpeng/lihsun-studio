@@ -1,78 +1,339 @@
-<!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>20 世紀初經典海報｜黃金比例構圖示範 Golden Ratio Poster Analysis</title>
-<meta name="description" content="六張 20 世紀初經典海報（慕夏、霍爾魏因、弗拉格、利西茨基、卡桑德爾、羅欽可）的黃金比例構圖分析與示範。Golden-ratio composition analysis of six early-20th-century posters.">
-<meta name="theme-color" content="#7DB8E8">
-<link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="poster.css?v=2w1w1">
-<link rel="stylesheet" href="extras/extras.css?v=1w1">
-<link rel="stylesheet" href="extras/page.css?v=2w1">
-</head>
-<body>
-<div class="wrap">
-  <div class="top">
-    <a class="back" href="../?v=8">← 回平台 <span class="en" lang="en">Platform</span></a>
-    <span class="badge">彭立勛博士 互動設計平台 ／ 海報構圖 Poster Composition</span>
-  </div>
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>海報與名作 50 件｜兩種黃金分割分析 Golden Ratio</title><style>
+:root{--bg:#A7D3F2;--ink:#17304A;--muted:#27496B;--blue:#1F6FA8;--line:#86B6DA}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC",sans-serif;line-height:1.65;padding:16px 16px 90px}
+.wrap{max-width:1100px;margin:auto}h1{color:var(--blue);text-align:center;font-size:clamp(24px,5vw,40px)}h1 .en,.en{color:var(--muted);font-size:.62em;display:block;font-weight:500}
+.method,.poster{background:#fff;border:2px solid var(--line);border-radius:22px;padding:16px;margin:16px 0;box-shadow:0 10px 28px rgba(31,111,168,.16)}
+.poster h2{margin:0;font-size:clamp(19px,3.5vw,27px)}.meta,.grp{color:var(--muted);font-size:14px;margin:2px 0}.grp{font-weight:800;color:var(--blue)}
+.stage{position:relative;max-width:560px;margin:14px auto;background:#EAF4FC;border-radius:16px;overflow:hidden}
+.stage img{width:100%;display:block}.stage svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.src{font-size:12.5px;color:var(--muted);word-break:break-all}.pick{display:block;font-weight:800;margin:8px 0}.pick .en{display:inline;font-size:13px}
+/* 緊湊收合工具：右下小圓鈕，預設收起不遮作品 Compact collapsible tools */
+#toolwrap{position:fixed;right:calc(12px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));z-index:9;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+#toggle{width:58px;height:58px;border-radius:50%;border:2px solid var(--line);background:var(--blue);color:#fff;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.25);line-height:1.15}
+#toggle .en{color:#D6EAF8;font-size:10px}
+#panel{display:none;background:rgba(255,255,255,.97);border:2px solid var(--line);border-radius:18px;padding:8px;box-shadow:0 10px 28px rgba(0,0,0,.2);width:196px}
+#panel.open{display:block}
+#panel .btn{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:8px 10px;min-height:42px;font-weight:800;cursor:pointer;font-size:14px;color:var(--ink);margin:5px 0}
+#panel .btn .en{display:inline;font-size:11.5px;margin-left:5px}#panel .btn[aria-pressed=true]{background:var(--blue);color:#fff}#panel .btn[aria-pressed=true] .en{color:#D6EAF8}
+#count{font-weight:800;font-size:13px;padding:4px 2px;text-align:center}
+.cap{font-weight:800;color:var(--blue);margin:12px 0 4px;text-align:center}.cap .en{display:inline;font-size:12px}.orig{margin:18px 0 6px}.orig figcaption{font-weight:800;color:var(--blue);text-align:center}.orig figcaption .en{display:inline;font-size:12px;margin-left:6px}.origstage{margin-top:6px}
+</style></head><body><div class="wrap">
+<h1>海報與名作 50 件｜兩種黃金分割分析<span class="en">50 Posters &amp; Masterpieces — Straight &amp; Curved Golden Section</span></h1>
+<section class="method"><h2>方法 Method</h2>
+<p>立勛精選 50 件：先前精選 17 件＋本輪勾選 33 件（含原網站 6 張、孟克《吶喊》、蒙德里安《百老匯爵士樂》）。每件上方為分析疊圖，下方放原作無疊圖比較。</p>
+<p><b>一、直線分割 Straight：</b>紅線 38.2%／61.8% 垂直水平黃金分割。 <b>二、曲線分割 Curve：</b>藍線黃金螺線，最大方塊＝第一眼主視覺，收斂點藍圈＝視線終點，可翻轉四方向對照。</p>
+<p>右下「工具 Tools」小圓鈕點開才展開按鈕，收起不遮作品。</p>
+<p class="en">50 selected works. Analysis overlay above, original artwork below for comparison. Tap the small Tools button at bottom-right; it stays collapsed so artworks stay unobstructed.</p></section><article class="poster" data-group="精選海報 Selected Posters"><p class="grp">精選海報 Selected Posters</p><h2>02 大使館—阿里斯蒂德·布呂昂<span class="en">Ambassadeurs: Aristide Bruant · 1892</span></h2><p class="meta">羅特列克 Henri de Toulouse-Lautrec｜彩色石版 Colour lithograph</p>
+<p class="cap">分析 Analysis（兩種黃金分割疊圖）<span class="en">Straight &amp; curved golden section overlay</span></p><div class="stage"><img src="images/sel-02.jpg" alt="02 大使館—阿里斯蒂德·布呂昂Ambassadeurs: Aristide Bruant · 1892" loading="lazy"><svg class="ov" preserveAspectRatio="none"></svg></div>
+<ul><li>黑紅強對比，人物圖標化：寬邊帽與紅圍巾佔上半大區塊，臉在上方38.2%線附近。</li><li>人物中軸略偏左，右側留白讓標題呼吸；下半小區塊演出資訊，層級清楚。</li><li>誠實註：圖標式置中，黃金螺旋收斂不明顯，靠色塊對比取勝。</li></ul>
+<ul><li>直線分割 Straight：紅線38.2%／61.8%交點對照主視覺。</li><li>曲線分割 Curve：藍線黃金螺線收斂點（藍圈）對照視線終點，可翻轉四方向比較。</li></ul><figure class="orig"><figcaption>原作 Original（無疊圖，下方比較）<span class="en">Original artwork below for comparison</span></figcaption><div class="stage origstage"><img src="images/sel-02.jpg" alt="02 大使館—阿里斯蒂德·布呂昂Ambassadeurs: Aristide Bruant · 1892 原作 Original" loading="lazy"></div></figure><p class="src">出處 Source: <a href="https://commons.wikimedia.org/wiki/File%3ALautrec_ambassadeurs%2C_aristide_bruant_%28poster%29_1892.jpg">https://commons.wikimedia.org/wiki/File%3ALautrec_ambassadeurs%2C_aristide_bruant_%28poster%29_1892.jpg</a>｜Public domain</p></article>
+<article class="poster" data-group="精選海報 Selected Posters"><p class="grp">精選海報 Selected Posters</p><h2>03 日本沙龍<span class="en">Divan Japonais · 1893</span></h2><p class="meta">羅特列克 Henri de Toulouse-Lautrec｜彩色石版 Colour lithograph</p>
+<p class="cap">分析 Analysis（兩種黃金分割疊圖）<span class="en">Straight &amp; curved golden section overlay</span></p><div class="stage"><img src="images/sel-03.jpg" alt="03 日本沙龍Divan Japonais · 1893" loading="lazy"><svg class="ov" preserveAspectRatio="none"></svg></div>
+<ul><li>裁切構圖：前景觀眾背影佔下半大區塊，舞台在上方小區塊，視線由近到遠。</li><li>前景女子臉與帽在61.8%交點附近，是視線停留點。</li><li>欄杆斜切對角線，走向呼應黃金螺旋弧線。</li></ul>
+<ul><li>直線分割 Straight：紅線38.2%／61.8%交點對照主視覺。</li><li>曲線分割 Curve：藍線黃金螺線收斂點（藍圈）對照視線終點，可翻轉四方向比較。</li></ul><figure class="orig"><figcaption>原作 Original（無疊圖，下方比較）<span class="en">Original artwork below for comparison</span></figcaption><div class="stage origstage"><img src="images/sel-03.jpg" alt="03 日本沙龍Divan Japonais · 1893 原作 Original" loading="lazy"></div></figure><p class="src">出處 Source: <a href="https://commons.wikimedia.org/wiki/Special:Search?search=Divan+Japonais">https://commons.wikimedia.org/wiki/Special:Search?search=Divan+Japonais</a>｜Public domain</p></article>
+<article class="poster" data-group="精選海報 Selected Posters"><p class="grp">精選海報 Selected Posters</p><h2>06 黑貓巡演<span class="en">Tournée du Chat Noir · 1896</span></h2><p class="meta">施泰因倫 Théophile Steinlen｜彩色石版 Colour lithograph</p>
+<p class="cap">分析 Analysis（兩種黃金分割疊圖）<span class="en">Straight &amp; curved golden section overlay</span></p><div class="stage"><img src="images/sel-06.jpg" alt="06 黑貓巡演Tournée du Chat Noir · 1896" loading="lazy"><svg class="ov" preserveAspectRatio="none"></svg></div>
+<ul><li>黑貓剪影置中佔最大區塊，紅黃黑三色，遠看只記得貓。</li><li>貓眼在上方38.2%線附近；下方文字帶小區塊不搶主視覺。</li><li>誠實註：對稱置中為主，黃金分割只在眼位與文字帶大致吻合。</li></ul>
+<ul><li>直線分割 Straight：紅線38.2%／61.8%交點對照主視覺。</li><li>曲線分割 Curve：藍線黃金螺線收斂點（藍圈）對照視線終點，可翻轉四方向比較。</li></ul><figure class="orig"><figcaption>原作 Original（無疊圖，下方比較）<span class="en">Original artwork below for comparison</span></figcaption><div class="stage origstage"><img src="images/sel-06.jpg" alt="06 黑貓巡演Tournée du Chat Noir · 1896 原作 Original" loading="lazy"></div></figure><p class="src">出處 Source: <a href="https://commons.wikimedia.org/wiki/File%3ATh%C3%A9ophile-Alexandre_Steinlen_-_Tourn%C3%A9e_du_Chat_Noir_de_Rodolphe_Salis_%28Tour_of_Rodolphe_Salis%27_Chat_Noir%29_-_Google_Art_Project.jpg">https://commons.wikimedia.org/wiki/File%3ATh%C3%A9ophile-Alexandre_Steinlen_-_Tourn%C3%A9e_du_Chat_Noir_de_Rodolphe_Salis_%28Tour_of_Rodolphe_Salis%27_Chat_Noir%29_-_Google_Art_Project.jpg</a>｜Public domain</p></article>
+<article class="poster" data-group="精選海報 Selected Posters"><p class="grp">精選海報 Selected Posters</p><h2>08 Job 捲煙紙<span class="en">Job Cigarette Papers · 1896</span></h2><p class="meta">慕夏 Alphonse Mucha｜彩色石版 Colour lithograph</p>
+<p class="cap">分析 Analysis（兩種黃金分割疊圖）<span class="en">Straight &amp; curved golden section overlay</span></p><div class="stage"><img src="images/sel-08.jpg" alt="08 Job 捲煙紙Job Cigarette Papers · 1896" loading="lazy"><svg class="ov" preserveAspectRatio="none"></svg></div>
+<ul><li>頭髮阿拉貝斯克包住人物，臉在上方38.2%交點附近，煙霧曲線向上收。</li><li>品牌字與產品資訊分居小區塊，人物是大區塊唯一主角。</li><li>髮絲弧線呼應黃金螺旋，七件中最接近螺旋構圖。</li></ul>
+<ul><li>直線分割 Straight：紅線38.2%／61.8%交點對照主視覺。</li><li>曲線分割 Curve：藍線黃金螺線收斂點（藍圈）對照視線終點，可翻轉四方向比較。</li></ul><figure class="orig"><figcaption>原作 Original（無疊圖，下方比較）<span class="en">Original artwork below for comparison</span></figcaption><div class="stage origstage"><img src="images/sel-08.jpg" alt="08 Job 捲煙紙Job Cigarette Papers · 1896 原作 Original" loading="lazy"></div></figure><p class="src">出處 Source: <a href="https://commons.wikimedia.org/wiki/File:Alphonse_Mucha_-_Advertisment_for_Job_cigarettes,_1896.jpg">https://commons.wikimedia.org/wiki/File:Alphonse_Mucha_-_Advertisment_for_Job_cigarettes,_1896.jpg</a>｜Public domain</p></article>
+<article class="poster" data-group="精選海報 Selected Posters"><p class="grp">精選海報 Selected Posters</p><h2>12 茶花女—莎拉·伯恩哈特<span class="en">La Dame aux Camélias — Sarah Bernhardt · 1896</span></h2><p class="meta">慕夏 Alphonse Mucha｜彩色石版 Colour lithograph</p>
+<p class="cap">分析 Analysis（兩種黃金分割疊圖）<span class="en">Straight &amp; curved golden section overlay</span></p><div class="stage"><img src="images/sel-12.jpg" alt="12 茶花女—莎拉·伯恩哈特La Dame aux Camélias — Sarah Bernhardt · 1896" loading="lazy"><svg class="ov" preserveAspectRatio="none"></svg></div>
+<ul><li>修長直式版面寬高比約0.375，人物全身佔滿大區塊，明星海報原型。</li><li>臉在上方約15%，不在38.2%線上；視線靠光環與手勢往下帶。</li><li>誠實註：靠修長比例與裝飾邊框，黃金分割吻合度低。</li></ul>
+<ul><li>直線分割 Straight：紅線38.2%／61.8%交點對照主視覺。</li><li>曲線分割 Curve：藍線黃金螺線收斂點（藍圈）對照視線終點，可翻轉四方向比較。</li></ul><figure class="orig"><figcaption>原作 Original（無疊圖，下方比較）<span class="en">Original artwork below for comparison</span></figcaption><div class="stage origstage"><img src="images/sel-12.jpg" alt="12 茶花女—莎拉·伯恩哈特La Dame aux Camélias — Sarah Bernhardt · 1896 原作 Original" loading="lazy"></div></figure><p class="src">出處 Source: <a href="https://commons.wikimedia.org/wiki/File%3AAlfons_Mucha_-_1896_-_La_Dame_aux_Cam%C3%A9lias_-_Sarah_Bernhardt.jpg">https://commons.wikimedia.org/wiki/File%3AAlfons_Mucha_-_1896_-_La_Dame_aux_Cam%C3%A9lias_-_Sarah_Bernhardt.jpg</a>｜Public domain</p></article>
+<article class="poster" data-group="精選海報 Selected Posters"><p class="grp">精選海報 Selected Posters</p><h2>15 基奇納勳爵需要你<span class="en">Lord Kitchener Wants You · 1914</span></h2><p class="meta">利特 Alfred Leete｜彩色石版 Colour lithograph</p>
+<p class="cap">分析 Analysis（兩種黃金分割疊圖）<span class="en">Straight &amp; curved golden section overlay</span></p><div class="stage"><img src="images/sel-15.jpg" alt="15 基奇納勳爵需要你Lord Kitchener Wants You · 1914" loading="lazy"><svg class="ov" preserveAspectRatio="none"></svg></div>
+<ul><li>指人構圖原型：臉與手指佔上半大區塊，手指指向觀者。</li><li>眼睛在38.2%線附近；下方大字標語第二層級。</li><li>弗拉格1917山姆大叔沿用此構圖，影響深遠。</li></ul>
+<ul><li>直線分割 Straight：紅線38.2%／61.8%交點對照主視覺。</li><li>曲線分割 Curve：藍線黃金螺線收斂點（藍圈）對照視線終點，可翻轉四方向比較。</li></ul><figure class="orig"><figcaption>原作 Original（無疊圖，下方比較）<span class="en">Original artwork below for comparison</span></figcaption><div class="stage origstage"><img src="images/sel-15.jpg" alt="15 基奇納勳爵需要你Lord Kitchener Wants You · 1914 原作 Original" loading="lazy"></div></figure><p class="src">出處 Source: <a href="https://commons.wikimedia.org/wiki/Special:Search?search=Lord+Kitchener+Wants+You">https://commons.wikimedia.org/wiki/Special:Search?search=Lord+Kitchener+Wants+You</a>｜Public domain</p></article>
+<article class="poster" data-group="精選海報 Selected Posters"><p class="grp">精選海報 Selected Posters</p><h2>17 破壞這瘋狂野獸<span class="en">Destroy This Mad Brute — Enlist · 1917</span></h2><p class="meta">霍普斯 Harry R. Hopps｜彩色石版 Colour lithograph</p>
+<p class="cap">分析 Analysis（兩種黃金分割疊圖）<span class="en">Straight &amp; curved golden section overlay</span></p><div class="stage"><img src="images/sel-17.jpg" alt="17 破壞這瘋狂野獸Destroy This Mad Brute — Enlist · 1917" loading="lazy"><svg class="ov" preserveAspectRatio="none"></svg></div>
+<ul><li>怪物隱喻：猩猩佔最大區塊，腳下廢墟女子下半小區塊對比。</li><li>猩猩臉與棍棒在上方38.2%線附近，恐懼集中。</li><li>標題紅字壓頂、徵兵字在底，上下夾住怪物。</li></ul>
+<ul><li>直線分割 Straight：紅線38.2%／61.8%交點對照主視覺。</li><li>曲線分割 Curve：藍線黃金螺線收斂點（藍圈）對照視線終點，可翻轉四方向比較。</li></ul><figure class="orig"><figcaption>原作 Original（無疊圖，下方比較）<span class="en">Original artwork below for comparison</span></figcaption><div class="stage origstage"><img src="images/sel-17.jpg" alt="17 破壞這瘋狂野獸Destroy This Mad Brute — Enlist · 1917 原作 Original" loading="lazy"></div></figure><p class="src">出處 Source: <a href="https://commons.wikimedia.org/wiki/File%3AHarry_R._Hopps%2C_Destroy_this_mad_brute_Enlist_-_U.S._Army%2C_03216u_edit.jpg">https://commons.wikimedia.org/wiki/File%3AHarry_R._Hopps%2C_Destroy_this_mad_brute_Enlist_-_U.S._Army%2C_03216u_edit.jpg</a>｜Public domain</p></article>
+<article class="poster" data-group="新印象派"><p class="grp">新印象派 Neo-Impressionism</p><h2>neo-1 馬戲團 The Circus (Le Cirque)</h2><p class="meta">喬治·秀拉｜1890–1891</p>
+<p class="cap">分析 Analysis（兩種黃金分割疊圖）<span class="en">Straight &amp; curved golden section overlay</span></p><div class="stage"><img src="images/sel-neo-1.jpg" alt="neo-1 馬戲團 The Circus (Le Cirque)" loading="lazy"><svg class="ov" preserveAspectRatio="none"></svg></div>
+<ul><li>直線分割 Straight: 騎士、馬與小丑壓成強剪影，弧線與放射構圖帶宣傳海報般的張力。</li><li>曲線分割 Curve: 螺線由最大方塊捲向收斂點，對照畫面主動線與視線終點；貼合處與偏差照圖面判斷，不硬套。</li></ul>
+<ul><li>直線分割 Straight：紅線38.2%／61.8%交點對照主視覺。</li><li>曲線分割 Curve：藍線黃金螺線收斂點（藍圈）對照視線終點，可翻轉四方向比較。</li></ul><figure class="orig"><figcaption>原作 Original（無疊圖，下方比較）<span class="en">Original artwork below for comparison</span></figcaption><div class="stage origstage"><img src="images/sel-neo-1.jpg" alt="neo-1 馬戲團 The Circus (Le Cirque) 原作 Original" loading="lazy"></div></figure><p class="src">出處 Source: Public domain https://commons.wikimedia.org/wiki/File:Georges_Seurat,_1891,_Le_Cirque_(The_Circus),_oil_on_canvas,_185_x_152_cm,_Mus%C3%A9e_d%27Orsay.jpg</p></article>
+<article class="poster" data-group="新印象派"><p class="grp">新印象派 Neo-Impressionism</p><h2>neo-2 費利克斯·費內翁肖像 Portrait of Félix Fénéon</h2><p class="meta">保羅·西涅克｜1890</p>
+<p class="cap">分析 Analysis（兩種黃金分割疊圖）<span class="en">Straight &amp; curved golden section overlay</span></p><div class="stage"><img src="images/sel-neo-2.jpg" alt="neo-2 費利克斯·費內翁肖像 Portrait of Félix Fénéon" loading="lazy"><svg class="ov" preserveAspectRatio="none"></svg></div>
+<ul><li>直線分割 Straight: 側面剪影對上漩渦狀裝飾背景，平面圖案與強對比極適合構圖分析。</li><li>曲線分割 Curve: 螺線由最大方塊捲向收斂點，對照畫面主動線與視線終點；貼合處與偏差照圖面判斷，不硬套。</li></ul>
+<ul><li>直線分割 Straight：紅線38.2%／61.8%交點對照主視覺。</li><li>曲線分割 Curve：藍線黃金螺線收斂點（藍圈）對照視線終點，可翻轉四方向比較。</li></ul><figure class="orig"><figcaption>原作 Original（無疊圖，下方比較）<span class="en">Original artwork below for comparison</span></figcaption><div class="stage origstage"><img src="images/sel-neo-2.jpg" alt="neo-2 費利克斯·費內翁肖像 Portrait of Félix Fénéon 原作 Original" loading="lazy"></div></figure><p class="src">出處 Source: Public domain https://commons.wikimedia.org/wiki/File:Signac_-_Portrait_de_F%C3%A9lix_F%C3%A9n%C3%A9on.jpg</p></article>
+<article class="poster" data-group="新印象派"><p class="grp">新印象派 Neo-Impressionism</p><h2>neo-5 聖米歇爾碼頭與巴黎聖母院 The Quai Saint-Michel and Notre-Dame</h2><p class="meta">馬克西米連·呂斯｜1901</p>
+<p class="cap">分析 Analysis（兩種黃金分割疊圖）<span class="en">Straight &amp; curved golden section overlay</span></p><div class="stage"><img src="images/sel-neo-5.jpg" alt="neo-5 聖米歇爾碼頭與巴黎聖母院 The Quai Saint-Michel and Notre-Dame" loading="lazy"><svg class="ov" preserveAspectRatio="none"></svg></div>
+<ul><li>直線分割 Straight: 聖母院暖色立面與前景暗影碼頭強烈對照，城市剪影層次分明。</li><li>曲線分割 Curve: 螺線由最大方塊捲向收斂點，對照畫面主動線與視線終點；貼合處與偏差照圖面判斷，不硬套。</li></ul>
+<ul><li>直線分割 Straight：紅線38.2%／61.8%交點對照主視覺。</li><li>曲線分割 Curve：藍線黃金螺線收斂點（藍圈）對照視線終點，可翻轉四方向比較。</li></ul><figure class="orig"><figcaption>原作 Original（無疊圖，下方比較）<span class="en">Original artwork below for comparison</span></figcaption><div class="stage origstage"><img src="images/sel-neo-5.jpg" alt="neo-5 聖米歇爾碼頭與巴黎聖母院 The Quai Saint-Michel and Notre-Dame 原作 Original" loading="lazy"></div></figure><p class="src">出處 Source: Public domain https://commons.wikimedia.org/wiki/File:Maximilien_Luce_-_The_Quai_Saint-Michel_and_Notre-Dame_-_Google_Art_Project.jpg</p></article>
+<article class="poster" data-group="野獸派"><p class="grp">野獸派 Fauvism</p><h2>fauve-1 戴帽子的女人 Woman with a Hat</h2><p class="meta">亨利·馬諦斯｜1905</p>
+<p class="cap">分析 Analysis（兩種黃金分割疊圖）<span class="en">Straight &amp; curved golden section overlay</span></p><div class="stage"><img src="images/sel-fauve-1.jpg" alt="fauve-1 戴帽子的女人 Woman with a Hat" loading="lazy"><svg class="ov" preserveAspectRatio="none"></svg></div>
+<ul><li>直線分割 Straight: 臉部綠、紫、橙色塊直接對撞，帽簷大曲線把肖像推向海報式宣言。</li><li>曲線分割 Curve: 螺線由最大方塊捲向收斂點，對照畫面主動線與視線終點；貼合處與偏差照圖面判斷，不硬套。</li></ul>
+<ul><li>直線分割 Straight：紅線38.2%／61.8%交點對照主視覺。</li><li>曲線分割 Curve：藍線黃金螺線收斂點（藍圈）對照視線終點，可翻轉四方向比較。</li></ul><figure class="orig"><figcaption>原作 Original（無疊圖，下方比較）<span class="en">Original artwork below for comparison</span></figcaption><div class="stage origstage"><img src="images/sel-fauve-1.jpg" alt="fauve-1 戴帽子的女人 Woman with a Hat 原作 Original" loading="lazy"></div></figure><p class="src">出處 Source: Public domain https://commons.wikimedia.org/wiki/File:Matisse-Woman-with-a-Hat.jpg</p></article>
+<article class="poster" data-group="野獸派"><p class="grp">野獸派 Fauvism</p><h2>fauve-4 埃斯塔克的轉彎道路 The Turning Road, L&#x27;Estaque</h2><p class="meta">安德烈·德蘭｜1906</p>
+<p class="cap">分析 Analysis（兩種黃金分割疊圖）<span class="en">Straight &amp; curved golden section overlay</span></p><div class="stage"><img src="images/sel-fauve-4.jpg" alt="fauve-4 埃斯塔克的轉彎道路 The Turning Road, L&#x27;Estaque" loading="lazy"><svg class="ov" preserveAspectRatio="none"></svg></div>
+<ul><li>直線分割 Straight: 道路的 S 曲線帶動紅樹幹與藍綠色塊，風景被壓成高張力平面圖案。</li><li>曲線分割 Curve: 螺線由最大方塊捲向收斂點，對照畫面主動線與視線終點；貼合處與偏差照圖面判斷，不硬套。</li></ul>
+<ul><li>直線分割 Straight：紅線38.2%／61.8%交點對照主視覺。</li><li>曲線分割 Curve：藍線黃金螺線收斂點（藍圈）對照視線終點，可翻轉四方向比較。</li></ul><figure class="orig"><figcaption>原作 Original（無疊圖，下方比較）<span class="en">Original artwork below for comparison</span></figcaption><div class="stage origstage"><img src="images/sel-fauve-4.jpg" alt="fauve-4 埃斯塔克的轉彎道路 The Turning Road, L&#x27;Estaque 原作 Original" loading="lazy"></div></figure><p class="src">出處 Source: Public domain https://commons.wikimedia.org/wiki/File:The_Turning_Road,_L%C2%B4Estaque.jpg</p></article>
+<article class="poster" data-group="野獸派"><p class="grp">野獸派 Fauvism</p><h2>fauve-5 特魯維爾的海報 Posters at Trouville</h2><p class="meta">拉烏爾·杜飛｜1906</p>
+<p class="cap">分析 Analysis（兩種黃金分割疊圖）<span class="en">Straight &amp; curved golden section overlay</span></p><div class="stage"><img src="images/sel-fauve-5.jpg" alt="fauve-5 特魯維爾的海報 Posters at Trouville" loading="lazy"><svg class="ov" preserveAspectRatio="none"></svg></div>
+<ul><li>直線分割 Straight: 題材本身就是廣告海報牆，鮮明色塊與人群剪影最貼近宣傳畫語言。</li><li>曲線分割 Curve: 螺線由最大方塊捲向收斂點，對照畫面主動線與視線終點；貼合處與偏差照圖面判斷，不硬套。</li></ul>
+<ul><li>直線分割 Straight：紅線38.2%／61.8%交點對照主視覺。</li><li>曲線分割 Curve：藍線黃金螺線收斂點（藍圈）對照視線終點，可翻轉四方向比較。</li></ul><figure class="orig"><figcaption>原作 Original（無疊圖，下方比較）<span class="en">Original artwork below for comparison</span></figcaption><div class="stage origstage"><img src="images/sel-fauve-5.jpg" alt="fauve-5 特魯維爾的海報 Posters at Trouville 原作 Original" loading="lazy"></div></figure><p class="src">出處 Source: Public domain https://commons.wikimedia.org/wiki/File:Les_Affiches_%C3%A0_Trouville.jpg</p></article>
+<article class="poster" data-group="野獸派"><p class="grp">野獸派 Fauvism</p><h2>fauve-6 敞開的窗，科利烏爾 Open Window, Collioure</h2><p class="meta">亨利·馬諦斯｜1905</p>
+<p class="cap">分析 Analysis（兩種黃金分割疊圖）<span class="en">Straight &amp; curved golden section overlay</span></p><div class="stage"><img src="images/sel-fauve-6.jpg" alt="fauve-6 敞開的窗，科利烏爾 Open Window, Collioure" loading="lazy"><svg class="ov" preserveAspectRatio="none"></svg></div>
+<ul><li>直線分割 Straight: 窗框把畫面切成對稱色塊舞台，粉紅、綠與紅的平面對比一目了然。</li><li>曲線分割 Curve: 螺線由最大方塊捲向收斂點，對照畫面主動線與視線終點；貼合處與偏差照圖面判斷，不硬套。</li></ul>
+<ul><li>直線分割 Straight：紅線38.2%／61.8%交點對照主視覺。</li><li>曲線分割 Curve：藍線黃金螺線收斂點（藍圈）對照視線終點，可翻轉四方向比較。</li></ul><figure class="orig"><figcaption>原作 Original（無疊圖，下方比較）<span class="en">Original artwork below for comparison</span></figcaption><div class="stage origstage"><img src="images/sel-fauve-6.jpg" alt="fauve-6 敞開的窗，科利烏爾 Open Window, Collioure 原作 Original" loading="lazy"></div></figure><p class="src">出處 Source: Public domain https://commons.wikimedia.org/wiki/File:Matisse-Open-Window.jpg</p></article>
+<article class="poster" data-group="表現主義"><p class="grp">表現主義 Expressionism</p><h2>expr-4 家庭（蹲踞的一對） The Family (Squatting Couple)</h2><p class="meta">埃貢·席勒｜1918</p>
+<p class="cap">分析 Analysis（兩種黃金分割疊圖）<span class="en">Straight &amp; curved golden section overlay</span></p><div class="stage"><img src="images/sel-expr-4.jpg" alt="expr-4 家庭（蹲踞的一對） The Family (Squatting Couple)" loading="lazy"><svg class="ov" preserveAspectRatio="none"></svg></div>
+<ul><li>直線分割 Straight: 金字塔式剪影中三人目光各自錯開，瘦骨輪廓與暗背景形成強烈海報式對峙。</li><li>曲線分割 Curve: 螺線由最大方塊捲向收斂點，對照畫面主動線與視線終點；貼合處與偏差照圖面判斷，不硬套。</li></ul>
+<ul><li>直線分割 Straight：紅線38.2%／61.8%交點對照主視覺。</li><li>曲線分割 Curve：藍線黃金螺線收斂點（藍圈）對照視線終點，可翻轉四方向比較。</li></ul><figure class="orig"><figcaption>原作 Original（無疊圖，下方比較）<span class="en">Original artwork below for comparison</span></figcaption><div class="stage origstage"><img src="images/sel-expr-4.jpg" alt="expr-4 家庭（蹲踞的一對） The Family (Squatting Couple) 原作 Original" loading="lazy"></div></figure><p class="src">出處 Source: Public domain (PD-Art; artist died 1918) </p></article>
+<article class="poster" data-group="立體派"><p class="grp">立體派 Cubism</p><h2>cub-5 征服天空 The Conquest of the Air</h2><p class="meta">羅傑·德拉弗雷奈｜1913</p>
+<p class="cap">分析 Analysis（兩種黃金分割疊圖）<span class="en">Straight &amp; curved golden section overlay</span></p><div class="stage"><img src="images/sel-cub-5.jpg" alt="cub-5 征服天空 The Conquest of the Air" loading="lazy"><svg class="ov" preserveAspectRatio="none"></svg></div>
+<ul><li>直線分割 Straight: 三色旗、氣球與雲朵的平面剪影帶宣傳海報張力，立體切面卻保持明亮可讀。</li><li>曲線分割 Curve: 螺線由最大方塊捲向收斂點，對照畫面主動線與視線終點；貼合處與偏差照圖面判斷，不硬套。</li></ul>
+<ul><li>直線分割 Straight：紅線38.2%／61.8%交點對照主視覺。</li><li>曲線分割 Curve：藍線黃金螺線收斂點（藍圈）對照視線終點，可翻轉四方向比較。</li></ul><figure class="orig"><figcaption>原作 Original（無疊圖，下方比較）<span class="en">Original artwork below for comparison</span></figcaption><div class="stage origstage"><img src="images/sel-cub-5.jpg" alt="cub-5 征服天空 The Conquest of the Air 原作 Original" loading="lazy"></div></figure><p class="src">出處 Source: Public domain (PD-old; artist died 1925) </p></article>
+<article class="poster" data-group="風格派"><p class="grp">風格派 De Stijl</p><h2>destijl-6 構成 A（黑、紅、灰、黃、藍構成） Composition A (Composition with Black, Red, Gray, Yellow, and Blue)</h2><p class="meta">皮特·蒙德里安｜1920</p>
+<p class="cap">分析 Analysis（兩種黃金分割疊圖）<span class="en">Straight &amp; curved golden section overlay</span></p><div class="stage"><img src="images/sel-destijl-6.jpg" alt="destijl-6 構成 A（黑、紅、灰、黃、藍構成） Composition A (Composition with Black, Red, Gray, Yellow, and Blue)" loading="lazy"><svg class="ov" preserveAspectRatio="none"></svg></div>
+<ul><li>直線分割 Straight: 紅黃藍三原色加黑白灰的大色塊強對比，格網已成形，是風格派海報化構圖的成熟範例。</li><li>曲線分割 Curve: 螺線由最大方塊捲向收斂點，對照畫面主動線與視線終點；貼合處與偏差照圖面判斷，不硬套。</li></ul>
+<ul><li>直線分割 Straight：紅線38.2%／61.8%交點對照主視覺。</li><li>曲線分割 Curve：藍線黃金螺線收斂點（藍圈）對照視線終點，可翻轉四方向比較。</li></ul><figure class="orig"><figcaption>原作 Original（無疊圖，下方比較）<span class="en">Original artwork below for comparison</span></figcaption><div class="stage origstage"><img src="images/sel-destijl-6.jpg" alt="destijl-6 構成 A（黑、紅、灰、黃、藍構成） Composition A (Composition with Black, Red, Gray, Yellow, and Blue) 原作 Original" loading="lazy"></div></figure><p class="src">出處 Source: Public domain https://commons.wikimedia.org/wiki/File:Composition_A_by_Piet_Mondrian_Galleria_Nazionale_d%27Arte_Moderna_e_Contemporanea.jpg</p></article>
+<article class="poster"><p class="grp">原網站海報 Original Posters</p><h2>orig-1 黃道帶 Zodiac</h2><p class="meta">慕夏 Alphonse Mucha｜1896設計／1897年曆</p>
+<p class="cap">分析 Analysis（兩種黃金分割疊圖）<span class="en">Straight &amp; curved golden section overlay</span></p><div class="stage"><img src="images/orig-1.jpg" alt="orig-1 黃道帶 Zodiac" loading="lazy"><svg class="ov" preserveAspectRatio="none"></svg></div>
+<ul><li>直線分割 Straight：側臉與十二星座光環，中軸對稱圓拱，臉近38.2%交點。紅線38.2%／61.8%交點對照主視覺與視線停留點，偏差照圖面看不硬套。</li>
+<li>曲線分割 Curve：藍線黃金螺線由最大方塊捲向收斂點（藍圈），對照畫面主動線與視線終點；可用工具翻轉四方向比較哪個最貼合。</li></ul>
 
-  <header class="hero">
-    <h1>20 世紀初經典海報｜黃金比例構圖示範
-      <span class="en" lang="en">Early-20th-Century Posters — Golden Ratio Composition Analysis</span></h1>
-    <p>把六張經典海報疊上黃金分割網格與螺旋，標出重點元素落在哪條線、哪個收斂點，再依同一準則重新排版做示範。不符合的地方也照實寫出來，不硬套。</p>
-    <p class="en" lang="en">Six classic posters overlaid with a golden-ratio grid and spiral; we mark where key elements fall, then re-lay each out by the same rule. Where a poster does not fit, we say so.</p>
-  </header>
+<figure class="orig"><figcaption>原作 Original（無疊圖，下方比較）<span class="en">Original artwork below for comparison</span></figcaption><div class="stage origstage"><img src="images/orig-1.jpg" alt="orig-1 黃道帶 Zodiac 原作 Original" loading="lazy"></div></figure><p class="src">出處 Source：<a href="https://commons.wikimedia.org/wiki/File:Alfons_Mucha_-_La_Plume,_1896-97.jpg">https://commons.wikimedia.org/wiki/File:Alfons_Mucha_-_La_Plume,_1896-97.jpg</a>｜公有領域（作者1939逝世）；原站 posters 頁圖片</p></article>
+<article class="poster"><p class="grp">原網站海報 Original Posters</p><h2>orig-2 Hermann Scherrer</h2><p class="meta">霍爾魏因 Ludwig Hohlwein｜1911（MoMA）／1907（LoC）</p>
+<p class="cap">分析 Analysis（兩種黃金分割疊圖）<span class="en">Straight &amp; curved golden section overlay</span></p><div class="stage"><img src="images/orig-2.jpg" alt="orig-2 Hermann Scherrer" loading="lazy"><svg class="ov" preserveAspectRatio="none"></svg></div>
+<ul><li>直線分割 Straight：平面色塊剪影與大字標題，德國海報式強對比。紅線38.2%／61.8%交點對照主視覺與視線停留點，偏差照圖面看不硬套。</li>
+<li>曲線分割 Curve：藍線黃金螺線由最大方塊捲向收斂點（藍圈），對照畫面主動線與視線終點；可用工具翻轉四方向比較哪個最貼合。</li></ul>
 
-  <section class="method" aria-labelledby="mh">
-    <h2 id="mh">方法 <span class="en" lang="en">Method（SOP：黃金比例構圖法）</span></h2>
-    <ol>
-      <li>網格縮放貼齊版面四邊（不裁切），可左右、上下翻轉；預設是「平均偏差最小」的方向。<span class="en-line en" lang="en"> Grid scaled to the sheet edges, flippable; default is the lowest mean deviation.</span></li>
-      <li>最大方塊＝第一眼的主視覺；螺旋收斂處＝視線終點。<span class="en-line en" lang="en"> Largest block = first look; spiral end = where the eye rests.</span></li>
-      <li>偏差 ≤2.5% 視為貼齊（SOP 容許 2–3%）。<span class="en-line en" lang="en"> ≤2.5% counts as aligned.</span></li>
-    </ol>
-    <div class="legend"><span><i class="lg-line"></i>黃金矩形分割線 Grid</span><span><i class="lg-spiral"></i>螺旋 Spiral</span><span><i class="lg-eye"></i>收斂點 Spiral eye</span><span><i class="lg-mark"></i>重點元素標示 Marked elements</span></div>
-  </section>
+<figure class="orig"><figcaption>原作 Original（無疊圖，下方比較）<span class="en">Original artwork below for comparison</span></figcaption><div class="stage origstage"><img src="images/orig-2.jpg" alt="orig-2 Hermann Scherrer 原作 Original" loading="lazy"></div></figure><p class="src">出處 Source：<a href="https://www.loc.gov/pictures/item/2004665863/">https://www.loc.gov/pictures/item/2004665863/</a>｜公有領域（作者1949逝世）；美國國會圖書館 LC-USZC4-2983</p></article>
+<article class="poster"><p class="grp">原網站海報 Original Posters</p><h2>orig-3 I Want YOU for U.S. Army</h2><p class="meta">弗拉格 James Montgomery Flagg｜1917</p>
+<p class="cap">分析 Analysis（兩種黃金分割疊圖）<span class="en">Straight &amp; curved golden section overlay</span></p><div class="stage"><img src="images/orig-3.jpg" alt="orig-3 I Want YOU for U.S. Army" loading="lazy"><svg class="ov" preserveAspectRatio="none"></svg></div>
+<ul><li>直線分割 Straight：山姆大叔指人構圖，臉與手指佔大區塊。紅線38.2%／61.8%交點對照主視覺與視線停留點，偏差照圖面看不硬套。</li>
+<li>曲線分割 Curve：藍線黃金螺線由最大方塊捲向收斂點（藍圈），對照畫面主動線與視線終點；可用工具翻轉四方向比較哪個最貼合。</li></ul>
 
-  <nav class="pnav" id="pnav" aria-label="海報導覽 Poster navigation"></nav>
-  <main id="list"></main>
+<figure class="orig"><figcaption>原作 Original（無疊圖，下方比較）<span class="en">Original artwork below for comparison</span></figcaption><div class="stage origstage"><img src="images/orig-3.jpg" alt="orig-3 I Want YOU for U.S. Army 原作 Original" loading="lazy"></div></figure><p class="src">出處 Source：<a href="https://commons.wikimedia.org/wiki/File:Uncle_Sam_(pointing_finger).jpg">https://commons.wikimedia.org/wiki/File:Uncle_Sam_(pointing_finger).jpg</a>｜公有領域；Wikimedia Commons／LoC ppmsca.50554</p></article>
+<article class="poster"><p class="grp">原網站海報 Original Posters</p><h2>orig-4 以紅楔攻打白軍 Beat the Whites with the Red Wedge</h2><p class="meta">利西茨基 El Lissitzky｜1919</p>
+<p class="cap">分析 Analysis（兩種黃金分割疊圖）<span class="en">Straight &amp; curved golden section overlay</span></p><div class="stage"><img src="images/orig-4.jpg" alt="orig-4 以紅楔攻打白軍 Beat the Whites with the Red Wedge" loading="lazy"><svg class="ov" preserveAspectRatio="none"></svg></div>
+<ul><li>直線分割 Straight：紅三角楔入白圓，幾何剪影宣傳張力。紅線38.2%／61.8%交點對照主視覺與視線停留點，偏差照圖面看不硬套。</li>
+<li>曲線分割 Curve：藍線黃金螺線由最大方塊捲向收斂點（藍圈），對照畫面主動線與視線終點；可用工具翻轉四方向比較哪個最貼合。</li></ul>
 
-  <footer class="foot">
-    <p>海報構圖 Poster Composition v3　·　圖片來源與授權見各張底部。</p>
-    <p class="en" lang="en">Image sources and licences are listed under each poster. Analysis coordinates are eyeballed (±1–2%).</p>
-  </footer>
-</div>
+<figure class="orig"><figcaption>原作 Original（無疊圖，下方比較）<span class="en">Original artwork below for comparison</span></figcaption><div class="stage origstage"><img src="images/orig-4.jpg" alt="orig-4 以紅楔攻打白軍 Beat the Whites with the Red Wedge 原作 Original" loading="lazy"></div></figure><p class="src">出處 Source：<a href="https://commons.wikimedia.org/wiki/File:Beat_the_Whites_with_the_Red_Wedge.jpg">https://commons.wikimedia.org/wiki/File:Beat_the_Whites_with_the_Red_Wedge.jpg</a>｜公有領域（作者1941逝世）；Wikimedia Commons</p></article>
+<article class="poster"><p class="grp">原網站海報 Original Posters</p><h2>orig-5 北方快車 Nord Express（構圖示意 Schematic）</h2><p class="meta">卡桑德爾 A. M. Cassandre｜1927</p>
+<p class="cap">分析 Analysis（兩種黃金分割疊圖）<span class="en">Straight &amp; curved golden section overlay</span></p><div class="stage"><img src="images/orig-5.jpg" alt="orig-5 北方快車 Nord Express（構圖示意 Schematic）" loading="lazy"><svg class="ov" preserveAspectRatio="none"></svg></div>
+<ul><li>直線分割 Straight：機車斜切大區塊、標題壓頂、站名帶壓底；原作版權未屆滿（歐盟至2038年底），不放原圖，沿用原站自繪構圖示意。紅線38.2%／61.8%交點對照主視覺與視線停留點，偏差照圖面看不硬套。</li>
+<li>曲線分割 Curve：藍線黃金螺線由最大方塊捲向收斂點（藍圈），對照畫面主動線與視線終點；可用工具翻轉四方向比較哪個最貼合。</li></ul>
 
-<div class="fbar" role="toolbar" aria-label="工具列 Toolbar">
-  <button class="btn" id="gGrid" aria-pressed="true">網格 <span class="lbl-en en" lang="en">Grid</span></button>
-  <button class="btn" id="gMarks" aria-pressed="true">標示 <span class="lbl-en en" lang="en">Marks</span></button>
-  <button class="btn ico" id="gTop" aria-label="回到頂端 Back to top">↑</button>
-  <a class="btn ico" href="../?v=8" aria-label="回平台 Platform">⌂</a>
-</div>
+<figure class="orig"><figcaption>構圖示意 Schematic（自繪，非原作；版權未屆滿不放原圖）<span class="en">Self-drawn schematic below — not the original; original still in copyright</span></figcaption><div class="stage origstage"><img src="images/orig-5.jpg" alt="orig-5 北方快車 Nord Express（構圖示意 Schematic） 原作 Original" loading="lazy"></div></figure><p class="src">出處 Source：<a href="https://lihsunpeng.github.io/lihsun-studio/posters/?v=3">https://lihsunpeng.github.io/lihsun-studio/posters/?v=3</a>｜自繪示意線稿（原站 posters 頁）；卡桑德爾 1968 逝世，歐盟版權至 2038 年底；下方為自繪構圖示意並已清楚標示，非原作</p></article>
+<article class="poster"><p class="grp">原網站海報 Original Posters</p><h2>orig-6 書 Books（Книги）</h2><p class="meta">羅欽可 Alexander Rodchenko｜1924</p>
+<p class="cap">分析 Analysis（兩種黃金分割疊圖）<span class="en">Straight &amp; curved golden section overlay</span></p><div class="stage"><img src="images/orig-6.jpg" alt="orig-6 書 Books（Книги）" loading="lazy"><svg class="ov" preserveAspectRatio="none"></svg></div>
+<ul><li>直線分割 Straight：女子呼喊剪影與幾何字塊，構成主義宣傳海報。紅線38.2%／61.8%交點對照主視覺與視線停留點，偏差照圖面看不硬套。</li>
+<li>曲線分割 Curve：藍線黃金螺線由最大方塊捲向收斂點（藍圈），對照畫面主動線與視線終點；可用工具翻轉四方向比較哪個最貼合。</li></ul>
 
-<div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="放大檢視 Zoom view">
-  <div class="zbar"><div class="t" id="ztitle"></div>
-    <div class="zbtns">
-      <button class="btn" id="zminus" aria-label="縮小">－</button><span class="btn" id="zlvl" style="cursor:default">100%</span><button class="btn" id="zplus" aria-label="放大">＋</button>
-      <button class="btn" id="zfit">適合</button>
-      <button class="btn" id="zgrid" aria-pressed="true">網格</button>
-      <button class="btn" id="zmarks" aria-pressed="true">標示</button>
-      <button class="btn" id="zclose">關閉 ✕</button>
-    </div>
-  </div>
-  <div class="zscroll" id="zscroll"></div>
-</div>
+<figure class="orig"><figcaption>原作 Original（無疊圖，下方比較）<span class="en">Original artwork below for comparison</span></figcaption><div class="stage origstage"><img src="images/orig-6.jpg" alt="orig-6 書 Books（Книги） 原作 Original" loading="lazy"></div></figure><p class="src">出處 Source：<a href="https://lihsunpeng.github.io/lihsun-studio/posters/?v=3">https://lihsunpeng.github.io/lihsun-studio/posters/?v=3</a>｜美國公有領域（2020-01-01起）、台灣已屆滿；歐盟2027-01-01起、俄羅斯可能至2031仍受保護（原站標註）</p></article>
+<article class="poster"><p class="grp">新印象派 Neo-Impressionism</p><h2>sup-neo-1 大碗島的星期日下午 A Sunday Afternoon on the Island of La Grande Jatte</h2><p class="meta">喬治·秀拉 Georges Seurat｜1884–1886</p>
+<p class="cap">分析 Analysis（兩種黃金分割疊圖）<span class="en">Straight &amp; curved golden section overlay</span></p><div class="stage"><img src="images/sup-neo-1.jpg" alt="sup-neo-1 大碗島的星期日下午 A Sunday Afternoon on the Island of La Grande Jatte" loading="lazy"><svg class="ov" preserveAspectRatio="none"></svg></div>
+<ul><li>直線分割 Straight：剪影式人物沿草地水平帶與樹蔭斜線層層排布，點彩把場景壓成海報式平面色塊。紅線38.2%／61.8%交點對照主視覺與視線停留點，偏差照圖面看不硬套。</li>
+<li>曲線分割 Curve：藍線黃金螺線由最大方塊捲向收斂點（藍圈），對照畫面主動線與視線終點；可用工具翻轉四方向比較哪個最貼合。</li></ul>
 
-<script src="golden.js?v=2"></script>
-<script src="elements.js?v=2"></script>
-<script src="data.js?v=2"></script>
-<script src="poster.js?v=2"></script>
-<script src="extras/refs.js?v=1w1" defer></script>
-<script src="extras/project.js?v=1w1" defer></script>
-<script src="extras/extras.js?v=2w1" defer></script>
-</body>
-</html>
+<figure class="orig"><figcaption>原作 Original（無疊圖，下方比較）<span class="en">Original artwork below for comparison</span></figcaption><div class="stage origstage"><img src="images/sup-neo-1.jpg" alt="sup-neo-1 大碗島的星期日下午 A Sunday Afternoon on the Island of La Grande Jatte 原作 Original" loading="lazy"></div></figure><p class="src">出處 Source：<a href="https://commons.wikimedia.org/wiki/File:A_Sunday_on_La_Grande_Jatte,_Georges_Seurat,_1884.jpg">https://commons.wikimedia.org/wiki/File:A_Sunday_on_La_Grande_Jatte,_Georges_Seurat,_1884.jpg</a>｜Public domain</p></article>
+<article class="poster"><p class="grp">新印象派 Neo-Impressionism</p><h2>sup-neo-2 阿尼埃爾浴場 Bathers at Asnières</h2><p class="meta">喬治·秀拉 Georges Seurat｜1884</p>
+<p class="cap">分析 Analysis（兩種黃金分割疊圖）<span class="en">Straight &amp; curved golden section overlay</span></p><div class="stage"><img src="images/sup-neo-2.jpg" alt="sup-neo-2 阿尼埃爾浴場 Bathers at Asnières" loading="lazy"><svg class="ov" preserveAspectRatio="none"></svg></div>
+<ul><li>直線分割 Straight：河岸斜線與橫臥、端坐的人物剪影形成強烈水平節奏，分析黃金分割與視線引導極佳。紅線38.2%／61.8%交點對照主視覺與視線停留點，偏差照圖面看不硬套。</li>
+<li>曲線分割 Curve：藍線黃金螺線由最大方塊捲向收斂點（藍圈），對照畫面主動線與視線終點；可用工具翻轉四方向比較哪個最貼合。</li></ul>
+
+<figure class="orig"><figcaption>原作 Original（無疊圖，下方比較）<span class="en">Original artwork below for comparison</span></figcaption><div class="stage origstage"><img src="images/sup-neo-2.jpg" alt="sup-neo-2 阿尼埃爾浴場 Bathers at Asnières 原作 Original" loading="lazy"></div></figure><p class="src">出處 Source：<a href="https://commons.wikimedia.org/wiki/File:Baigneurs_a_Asnieres.jpg">https://commons.wikimedia.org/wiki/File:Baigneurs_a_Asnieres.jpg</a>｜Public domain</p></article>
+<article class="poster"><p class="grp">新印象派 Neo-Impressionism</p><h2>sup-neo-3 井邊婦人 Women at the Well</h2><p class="meta">保羅·西涅克 Paul Signac｜1892</p>
+<p class="cap">分析 Analysis（兩種黃金分割疊圖）<span class="en">Straight &amp; curved golden section overlay</span></p><div class="stage"><img src="images/sup-neo-3.jpg" alt="sup-neo-3 井邊婦人 Women at the Well" loading="lazy"><svg class="ov" preserveAspectRatio="none"></svg></div>
+<ul><li>直線分割 Straight：直式構圖以金黃坡地大色塊對撞湛藍海面，兩名婦人剪影與井架曲線具宣傳海報張力。紅線38.2%／61.8%交點對照主視覺與視線停留點，偏差照圖面看不硬套。</li>
+<li>曲線分割 Curve：藍線黃金螺線由最大方塊捲向收斂點（藍圈），對照畫面主動線與視線終點；可用工具翻轉四方向比較哪個最貼合。</li></ul>
+
+<figure class="orig"><figcaption>原作 Original（無疊圖，下方比較）<span class="en">Original artwork below for comparison</span></figcaption><div class="stage origstage"><img src="images/sup-neo-3.jpg" alt="sup-neo-3 井邊婦人 Women at the Well 原作 Original" loading="lazy"></div></figure><p class="src">出處 Source：<a href="https://commons.wikimedia.org/wiki/File:Paul_Signac_Femmes_au_puits_1892.jpg">https://commons.wikimedia.org/wiki/File:Paul_Signac_Femmes_au_puits_1892.jpg</a>｜Public domain</p></article>
+<article class="poster"><p class="grp">新印象派 Neo-Impressionism</p><h2>sup-neo-4 模特兒們 Models (Les Poseuses)</h2><p class="meta">喬治·秀拉 Georges Seurat｜1886</p>
+<p class="cap">分析 Analysis（兩種黃金分割疊圖）<span class="en">Straight &amp; curved golden section overlay</span></p><div class="stage"><img src="images/sup-neo-4.jpg" alt="sup-neo-4 模特兒們 Models (Les Poseuses)" loading="lazy"><svg class="ov" preserveAspectRatio="none"></svg></div>
+<ul><li>直線分割 Straight：三名模特兒以站、坐、背對的剪影對位，畫中畫與室內垂直分區可拆解構圖比例。紅線38.2%／61.8%交點對照主視覺與視線停留點，偏差照圖面看不硬套。</li>
+<li>曲線分割 Curve：藍線黃金螺線由最大方塊捲向收斂點（藍圈），對照畫面主動線與視線終點；可用工具翻轉四方向比較哪個最貼合。</li></ul>
+
+<figure class="orig"><figcaption>原作 Original（無疊圖，下方比較）<span class="en">Original artwork below for comparison</span></figcaption><div class="stage origstage"><img src="images/sup-neo-4.jpg" alt="sup-neo-4 模特兒們 Models (Les Poseuses) 原作 Original" loading="lazy"></div></figure><p class="src">出處 Source：<a href="https://commons.wikimedia.org/wiki/File:Georges_Seurat_-_Models_(Poseuses)_-_BF811_-_Barnes_Foundation.jpg">https://commons.wikimedia.org/wiki/File:Georges_Seurat_-_Models_(Poseuses)_-_BF811_-_Barnes_Foundation.jpg</a>｜Public domain</p></article>
+<article class="poster"><p class="grp">新印象派 Neo-Impressionism</p><h2>sup-neo-5 和諧時代 In the Time of Harmony</h2><p class="meta">保羅·西涅克 Paul Signac｜1893–1895</p>
+<p class="cap">分析 Analysis（兩種黃金分割疊圖）<span class="en">Straight &amp; curved golden section overlay</span></p><div class="stage"><img src="images/sup-neo-5.jpg" alt="sup-neo-5 和諧時代 In the Time of Harmony" loading="lazy"><svg class="ov" preserveAspectRatio="none"></svg></div>
+<ul><li>直線分割 Straight：海岸大弧線串起勞作與休憩人物，裝飾性曲線與分色色塊兼具壁畫式海報秩序。紅線38.2%／61.8%交點對照主視覺與視線停留點，偏差照圖面看不硬套。</li>
+<li>曲線分割 Curve：藍線黃金螺線由最大方塊捲向收斂點（藍圈），對照畫面主動線與視線終點；可用工具翻轉四方向比較哪個最貼合。</li></ul>
+
+<figure class="orig"><figcaption>原作 Original（無疊圖，下方比較）<span class="en">Original artwork below for comparison</span></figcaption><div class="stage origstage"><img src="images/sup-neo-5.jpg" alt="sup-neo-5 和諧時代 In the Time of Harmony 原作 Original" loading="lazy"></div></figure><p class="src">出處 Source：<a href="https://commons.wikimedia.org/wiki/File:Paul_Signac,_1893-95,_Au_temps_d%E2%80%99harmonie,_oil_on_canvas,_310_x_410_cm.jpg">https://commons.wikimedia.org/wiki/File:Paul_Signac,_1893-95,_Au_temps_d%E2%80%99harmonie,_oil_on_canvas,_310_x_410_cm.jpg</a>｜Public domain</p></article>
+<article class="poster"><p class="grp">新印象派 Neo-Impressionism</p><h2>sup-neo-6 奢華、寧靜與歡愉 Luxe, Calme et Volupté</h2><p class="meta">亨利·馬諦斯 Henri Matisse｜1904</p>
+<p class="cap">分析 Analysis（兩種黃金分割疊圖）<span class="en">Straight &amp; curved golden section overlay</span></p><div class="stage"><img src="images/sup-neo-6.jpg" alt="sup-neo-6 奢華、寧靜與歡愉 Luxe, Calme et Volupté" loading="lazy"><svg class="ov" preserveAspectRatio="none"></svg></div>
+<ul><li>直線分割 Straight：分割主義點塊已鬆動成大片對比色，斜躺人物與松樹垂直線預告野獸派平面化。紅線38.2%／61.8%交點對照主視覺與視線停留點，偏差照圖面看不硬套。</li>
+<li>曲線分割 Curve：藍線黃金螺線由最大方塊捲向收斂點（藍圈），對照畫面主動線與視線終點；可用工具翻轉四方向比較哪個最貼合。</li></ul>
+
+<figure class="orig"><figcaption>原作 Original（無疊圖，下方比較）<span class="en">Original artwork below for comparison</span></figcaption><div class="stage origstage"><img src="images/sup-neo-6.jpg" alt="sup-neo-6 奢華、寧靜與歡愉 Luxe, Calme et Volupté 原作 Original" loading="lazy"></div></figure><p class="src">出處 Source：<a href="https://commons.wikimedia.org/wiki/File:Luxe,_calme_et_volupt%C3%A9,_par_Henri_Matisse.jpg">https://commons.wikimedia.org/wiki/File:Luxe,_calme_et_volupt%C3%A9,_par_Henri_Matisse.jpg</a>｜Public domain</p></article>
+<article class="poster"><p class="grp">野獸派 Fauvism</p><h2>sup-fauve-1 紅色房間（紅色和諧）Harmony in Red (The Red Room)</h2><p class="meta">亨利·馬諦斯 Henri Matisse｜1908</p>
+<p class="cap">分析 Analysis（兩種黃金分割疊圖）<span class="en">Straight &amp; curved golden section overlay</span></p><div class="stage"><img src="images/sup-fauve-1.jpg" alt="sup-fauve-1 紅色房間（紅色和諧）Harmony in Red (The Red Room)" loading="lazy"><svg class="ov" preserveAspectRatio="none"></svg></div>
+<ul><li>直線分割 Straight：牆面與桌布熔成一整片紅色平面，藍色裝飾曲線滿布其上，是色塊海報化的極致。紅線38.2%／61.8%交點對照主視覺與視線停留點，偏差照圖面看不硬套。</li>
+<li>曲線分割 Curve：藍線黃金螺線由最大方塊捲向收斂點（藍圈），對照畫面主動線與視線終點；可用工具翻轉四方向比較哪個最貼合。</li></ul>
+
+<figure class="orig"><figcaption>原作 Original（無疊圖，下方比較）<span class="en">Original artwork below for comparison</span></figcaption><div class="stage origstage"><img src="images/sup-fauve-1.jpg" alt="sup-fauve-1 紅色房間（紅色和諧）Harmony in Red (The Red Room) 原作 Original" loading="lazy"></div></figure><p class="src">出處 Source：<a href="https://commons.wikimedia.org/wiki/File:Henri_Matisse_-_The_Dessert,_Harmony_in_Red_(The_Red_Room)_1908.jpg">https://commons.wikimedia.org/wiki/File:Henri_Matisse_-_The_Dessert,_Harmony_in_Red_(The_Red_Room)_1908.jpg</a>｜Public domain</p></article>
+<article class="poster"><p class="grp">野獸派 Fauvism</p><h2>sup-fauve-2 舞蹈（第二版）Dance II</h2><p class="meta">亨利·馬諦斯 Henri Matisse｜1910</p>
+<p class="cap">分析 Analysis（兩種黃金分割疊圖）<span class="en">Straight &amp; curved golden section overlay</span></p><div class="stage"><img src="images/sup-fauve-2.jpg" alt="sup-fauve-2 舞蹈（第二版）Dance II" loading="lazy"><svg class="ov" preserveAspectRatio="none"></svg></div>
+<ul><li>直線分割 Straight：五名紅色裸體剪影手牽手成巨大圓環，藍綠兩大色塊對撞，曲線張力無可取代。紅線38.2%／61.8%交點對照主視覺與視線停留點，偏差照圖面看不硬套。</li>
+<li>曲線分割 Curve：藍線黃金螺線由最大方塊捲向收斂點（藍圈），對照畫面主動線與視線終點；可用工具翻轉四方向比較哪個最貼合。</li></ul>
+
+<figure class="orig"><figcaption>原作 Original（無疊圖，下方比較）<span class="en">Original artwork below for comparison</span></figcaption><div class="stage origstage"><img src="images/sup-fauve-2.jpg" alt="sup-fauve-2 舞蹈（第二版）Dance II 原作 Original" loading="lazy"></div></figure><p class="src">出處 Source：<a href="https://commons.wikimedia.org/wiki/File:La_Danse_II,_par_Henri_Matisse.jpg">https://commons.wikimedia.org/wiki/File:La_Danse_II,_par_Henri_Matisse.jpg</a>｜Public domain</p></article>
+<article class="poster"><p class="grp">野獸派 Fauvism</p><h2>sup-fauve-6 漢堡港 The Port of Hamburg</h2><p class="meta">阿爾貝·馬爾凱 Albert Marquet｜1909</p>
+<p class="cap">分析 Analysis（兩種黃金分割疊圖）<span class="en">Straight &amp; curved golden section overlay</span></p><div class="stage"><img src="images/sup-fauve-6.jpg" alt="sup-fauve-6 漢堡港 The Port of Hamburg" loading="lazy"><svg class="ov" preserveAspectRatio="none"></svg></div>
+<ul><li>直線分割 Straight：拖船黑紅剪影壓在赭黃水面中央，簡化色塊與水平分層如極簡海報。紅線38.2%／61.8%交點對照主視覺與視線停留點，偏差照圖面看不硬套。</li>
+<li>曲線分割 Curve：藍線黃金螺線由最大方塊捲向收斂點（藍圈），對照畫面主動線與視線終點；可用工具翻轉四方向比較哪個最貼合。</li></ul>
+
+<figure class="orig"><figcaption>原作 Original（無疊圖，下方比較）<span class="en">Original artwork below for comparison</span></figcaption><div class="stage origstage"><img src="images/sup-fauve-6.jpg" alt="sup-fauve-6 漢堡港 The Port of Hamburg 原作 Original" loading="lazy"></div></figure><p class="src">出處 Source：<a href="https://commons.wikimedia.org/wiki/File:The_Port_of_Hamburg_Albert_Marquet_(1909).jpg">https://commons.wikimedia.org/wiki/File:The_Port_of_Hamburg_Albert_Marquet_(1909).jpg</a>｜Public domain</p></article>
+<article class="poster"><p class="grp">表現主義 Expressionism</p><h2>sup-expr-1 吶喊 The Scream</h2><p class="meta">孟克 Edvard Munch｜1893</p>
+<p class="cap">分析 Analysis（兩種黃金分割疊圖）<span class="en">Straight &amp; curved golden section overlay</span></p><div class="stage"><img src="images/sup-expr-1.jpg" alt="sup-expr-1 吶喊 The Scream" loading="lazy"><svg class="ov" preserveAspectRatio="none"></svg></div>
+<ul><li>直線分割 Straight：血紅波浪曲線壓過斜橋，前景骷髏般剪影與遠景小人形成強烈海報式對比。紅線38.2%／61.8%交點對照主視覺與視線停留點，偏差照圖面看不硬套。</li>
+<li>曲線分割 Curve：藍線黃金螺線由最大方塊捲向收斂點（藍圈），對照畫面主動線與視線終點；可用工具翻轉四方向比較哪個最貼合。</li></ul>
+
+<figure class="orig"><figcaption>原作 Original（無疊圖，下方比較）<span class="en">Original artwork below for comparison</span></figcaption><div class="stage origstage"><img src="images/sup-expr-1.jpg" alt="sup-expr-1 吶喊 The Scream 原作 Original" loading="lazy"></div></figure><p class="src">出處 Source：<a href="https://commons.wikimedia.org/wiki/File:Edvard_Munch,_1893,_The_Scream,_oil,_tempera_and_pastel_on_cardboard,_91_x_73_cm,_National_Gallery_of_Norway.jpg">https://commons.wikimedia.org/wiki/File:Edvard_Munch,_1893,_The_Scream,_oil,_tempera_and_pastel_on_cardboard,_91_x_73_cm,_National_Gallery_of_Norway.jpg</a>｜Public domain（Commons標示，PD-Art忠實複製；作者1944年逝世，life+70地區已屆滿）</p></article>
+<article class="poster"><p class="grp">表現主義 Expressionism</p><h2>sup-expr-2 聖母 Madonna</h2><p class="meta">孟克 Edvard Munch｜1894–95</p>
+<p class="cap">分析 Analysis（兩種黃金分割疊圖）<span class="en">Straight &amp; curved golden section overlay</span></p><div class="stage"><img src="images/sup-expr-2.jpg" alt="sup-expr-2 聖母 Madonna" loading="lazy"><svg class="ov" preserveAspectRatio="none"></svg></div>
+<ul><li>直線分割 Straight：蛇形裝飾曲線框住平面化裸體剪影，紅綠對比與波浪髮絲極具宣傳畫張力。紅線38.2%／61.8%交點對照主視覺與視線停留點，偏差照圖面看不硬套。</li>
+<li>曲線分割 Curve：藍線黃金螺線由最大方塊捲向收斂點（藍圈），對照畫面主動線與視線終點；可用工具翻轉四方向比較哪個最貼合。</li></ul>
+
+<figure class="orig"><figcaption>原作 Original（無疊圖，下方比較）<span class="en">Original artwork below for comparison</span></figcaption><div class="stage origstage"><img src="images/sup-expr-2.jpg" alt="sup-expr-2 聖母 Madonna 原作 Original" loading="lazy"></div></figure><p class="src">出處 Source：<a href="https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_Madonna_(1894-1895).jpg">https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_Madonna_(1894-1895).jpg</a>｜Public domain（Commons標示，PD-Art忠實複製；作者1944年逝世，life+70地區已屆滿）</p></article>
+<article class="poster"><p class="grp">表現主義 Expressionism</p><h2>sup-expr-3 波茨坦廣場 Potsdamer Platz</h2><p class="meta">基希納 Ernst Ludwig Kirchner｜1914</p>
+<p class="cap">分析 Analysis（兩種黃金分割疊圖）<span class="en">Straight &amp; curved golden section overlay</span></p><div class="stage"><img src="images/sup-expr-3.jpg" alt="sup-expr-3 波茨坦廣場 Potsdamer Platz" loading="lazy"><svg class="ov" preserveAspectRatio="none"></svg></div>
+<ul><li>直線分割 Straight：尖銳斜線切割街景，兩名女子如平面剪影立於楔形色塊交鋒處。紅線38.2%／61.8%交點對照主視覺與視線停留點，偏差照圖面看不硬套。</li>
+<li>曲線分割 Curve：藍線黃金螺線由最大方塊捲向收斂點（藍圈），對照畫面主動線與視線終點；可用工具翻轉四方向比較哪個最貼合。</li></ul>
+
+<figure class="orig"><figcaption>原作 Original（無疊圖，下方比較）<span class="en">Original artwork below for comparison</span></figcaption><div class="stage origstage"><img src="images/sup-expr-3.jpg" alt="sup-expr-3 波茨坦廣場 Potsdamer Platz 原作 Original" loading="lazy"></div></figure><p class="src">出處 Source：<a href="https://commons.wikimedia.org/wiki/File:Ernst_Ludwig_Kirchner_-_Potsdamer_Platz_(1914).jpg">https://commons.wikimedia.org/wiki/File:Ernst_Ludwig_Kirchner_-_Potsdamer_Platz_(1914).jpg</a>｜Public domain（Commons標示，PD-Art忠實複製；作者1938年逝世，life+70地區已屆滿）</p></article>
+<article class="poster"><p class="grp">表現主義 Expressionism</p><h2>sup-expr-5 與酸漿果的自畫像 Self-Portrait with Physalis</h2><p class="meta">席勒 Egon Schiele｜1912</p>
+<p class="cap">分析 Analysis（兩種黃金分割疊圖）<span class="en">Straight &amp; curved golden section overlay</span></p><div class="stage"><img src="images/sup-expr-5.jpg" alt="sup-expr-5 與酸漿果的自畫像 Self-Portrait with Physalis" loading="lazy"><svg class="ov" preserveAspectRatio="none"></svg></div>
+<ul><li>直線分割 Straight：留白底上黑色平面剪影與橙紅酸漿果小色塊對峙，輪廓線如海報剪紙。紅線38.2%／61.8%交點對照主視覺與視線停留點，偏差照圖面看不硬套。</li>
+<li>曲線分割 Curve：藍線黃金螺線由最大方塊捲向收斂點（藍圈），對照畫面主動線與視線終點；可用工具翻轉四方向比較哪個最貼合。</li></ul>
+
+<figure class="orig"><figcaption>原作 Original（無疊圖，下方比較）<span class="en">Original artwork below for comparison</span></figcaption><div class="stage origstage"><img src="images/sup-expr-5.jpg" alt="sup-expr-5 與酸漿果的自畫像 Self-Portrait with Physalis 原作 Original" loading="lazy"></div></figure><p class="src">出處 Source：<a href="https://commons.wikimedia.org/wiki/File:Egon_Schiele_-_Self-Portrait_with_Physalis_-_Google_Art_Project.jpg">https://commons.wikimedia.org/wiki/File:Egon_Schiele_-_Self-Portrait_with_Physalis_-_Google_Art_Project.jpg</a>｜Public domain（Commons標示，PD-Art忠實複製；作者1918年逝世，life+70地區已屆滿）</p></article>
+<article class="poster"><p class="grp">表現主義 Expressionism</p><h2>sup-expr-6 黃紅藍 Yellow-Red-Blue</h2><p class="meta">康丁斯基 Wassily Kandinsky｜1925</p>
+<p class="cap">分析 Analysis（兩種黃金分割疊圖）<span class="en">Straight &amp; curved golden section overlay</span></p><div class="stage"><img src="images/sup-expr-6.jpg" alt="sup-expr-6 黃紅藍 Yellow-Red-Blue" loading="lazy"><svg class="ov" preserveAspectRatio="none"></svg></div>
+<ul><li>直線分割 Straight：左明右暗的平面色塊與圓弧曲線對衡，三原色分區最適合黃金分割構圖分析。紅線38.2%／61.8%交點對照主視覺與視線停留點，偏差照圖面看不硬套。</li>
+<li>曲線分割 Curve：藍線黃金螺線由最大方塊捲向收斂點（藍圈），對照畫面主動線與視線終點；可用工具翻轉四方向比較哪個最貼合。</li></ul>
+
+<figure class="orig"><figcaption>原作 Original（無疊圖，下方比較）<span class="en">Original artwork below for comparison</span></figcaption><div class="stage origstage"><img src="images/sup-expr-6.jpg" alt="sup-expr-6 黃紅藍 Yellow-Red-Blue 原作 Original" loading="lazy"></div></figure><p class="src">出處 Source：<a href="https://commons.wikimedia.org/wiki/File:Gelb-Rot-Blau,_by_Wassily_Kandinsky.jpg">https://commons.wikimedia.org/wiki/File:Gelb-Rot-Blau,_by_Wassily_Kandinsky.jpg</a>｜Public domain（Commons標示，PD-Art忠實複製；作者1944年逝世，life+70地區已屆滿）</p></article>
+<article class="poster"><p class="grp">風格派 De Stijl</p><h2>sup-destijl-1 百老匯爵士樂 Broadway Boogie Woogie</h2><p class="meta">蒙德里安 Piet Mondrian｜1942–43</p>
+<p class="cap">分析 Analysis（兩種黃金分割疊圖）<span class="en">Straight &amp; curved golden section overlay</span></p><div class="stage"><img src="images/sup-destijl-1.jpg" alt="sup-destijl-1 百老匯爵士樂 Broadway Boogie Woogie" loading="lazy"><svg class="ov" preserveAspectRatio="none"></svg></div>
+<ul><li>直線分割 Straight：黑線消失，黃色條帶鑲紅藍小方塊如城市格網與爵士節奏的平面色塊譜。紅線38.2%／61.8%交點對照主視覺與視線停留點，偏差照圖面看不硬套。</li>
+<li>曲線分割 Curve：藍線黃金螺線由最大方塊捲向收斂點（藍圈），對照畫面主動線與視線終點；可用工具翻轉四方向比較哪個最貼合。</li></ul>
+
+<figure class="orig"><figcaption>原作 Original（無疊圖，下方比較）<span class="en">Original artwork below for comparison</span></figcaption><div class="stage origstage"><img src="images/sup-destijl-1.jpg" alt="sup-destijl-1 百老匯爵士樂 Broadway Boogie Woogie 原作 Original" loading="lazy"></div></figure><p class="src">出處 Source：<a href="https://commons.wikimedia.org/wiki/File:Piet_Mondrian,_1942_-_Broadway_Boogie_Woogie.jpg">https://commons.wikimedia.org/wiki/File:Piet_Mondrian,_1942_-_Broadway_Boogie_Woogie.jpg</a>｜Public domain（Commons標示，PD-Art忠實複製；作者1944年逝世，life+70及life+80地區已屆滿，美國另以1931–1977年無版權標示出版為公有領域）</p></article>
+<article class="poster"><p class="grp">風格派 De Stijl</p><h2>sup-destijl-2 紅藍黃構成第二號 Composition II in Red, Blue, and Yellow</h2><p class="meta">蒙德里安 Piet Mondrian｜1930</p>
+<p class="cap">分析 Analysis（兩種黃金分割疊圖）<span class="en">Straight &amp; curved golden section overlay</span></p><div class="stage"><img src="images/sup-destijl-2.jpg" alt="sup-destijl-2 紅藍黃構成第二號 Composition II in Red, Blue, and Yellow" loading="lazy"><svg class="ov" preserveAspectRatio="none"></svg></div>
+<ul><li>直線分割 Straight：粗黑格線劃分大小懸殊的紅藍黃平面與大片留白，非對稱平衡的經典範本。紅線38.2%／61.8%交點對照主視覺與視線停留點，偏差照圖面看不硬套。</li>
+<li>曲線分割 Curve：藍線黃金螺線由最大方塊捲向收斂點（藍圈），對照畫面主動線與視線終點；可用工具翻轉四方向比較哪個最貼合。</li></ul>
+
+<figure class="orig"><figcaption>原作 Original（無疊圖，下方比較）<span class="en">Original artwork below for comparison</span></figcaption><div class="stage origstage"><img src="images/sup-destijl-2.jpg" alt="sup-destijl-2 紅藍黃構成第二號 Composition II in Red, Blue, and Yellow 原作 Original" loading="lazy"></div></figure><p class="src">出處 Source：<a href="https://commons.wikimedia.org/wiki/File:Piet_Mondriaan,_1930_-_Mondrian_Composition_II_in_Red,_Blue,_and_Yellow.jpg">https://commons.wikimedia.org/wiki/File:Piet_Mondriaan,_1930_-_Mondrian_Composition_II_in_Red,_Blue,_and_Yellow.jpg</a>｜Public domain（Commons標示，PD-Art忠實複製；作者1944年逝世，life+70地區已屆滿，美國1931年前出版）</p></article>
+<article class="poster"><p class="grp">風格派 De Stijl</p><h2>sup-destijl-3 勝利爵士樂 Victory Boogie Woogie</h2><p class="meta">蒙德里安 Piet Mondrian｜1942–44</p>
+<p class="cap">分析 Analysis（兩種黃金分割疊圖）<span class="en">Straight &amp; curved golden section overlay</span></p><div class="stage"><img src="images/sup-destijl-3.jpg" alt="sup-destijl-3 勝利爵士樂 Victory Boogie Woogie" loading="lazy"><svg class="ov" preserveAspectRatio="none"></svg></div>
+<ul><li>直線分割 Straight：菱形畫布上彩色小方塊沿對角節奏跳動，無黑線的平面色塊構成未完成絕筆。紅線38.2%／61.8%交點對照主視覺與視線停留點，偏差照圖面看不硬套。</li>
+<li>曲線分割 Curve：藍線黃金螺線由最大方塊捲向收斂點（藍圈），對照畫面主動線與視線終點；可用工具翻轉四方向比較哪個最貼合。</li></ul>
+
+<figure class="orig"><figcaption>原作 Original（無疊圖，下方比較）<span class="en">Original artwork below for comparison</span></figcaption><div class="stage origstage"><img src="images/sup-destijl-3.jpg" alt="sup-destijl-3 勝利爵士樂 Victory Boogie Woogie 原作 Original" loading="lazy"></div></figure><p class="src">出處 Source：<a href="https://commons.wikimedia.org/wiki/File:Piet_Mondriaan_Victory_Boogie_Woogie.jpg">https://commons.wikimedia.org/wiki/File:Piet_Mondriaan_Victory_Boogie_Woogie.jpg</a>｜Public domain（Commons標示，PD-Art忠實複製；作者1944年逝世，life+70地區已屆滿）</p></article>
+<article class="poster"><p class="grp">立體派 Cubism</p><h2>sup-cub-1 拿福祿考花的女子 Woman with Phlox (La Femme aux Phlox)</h2><p class="meta">阿爾貝・格萊茲 Albert Gleizes｜1910</p>
+<p class="cap">分析 Analysis（兩種黃金分割疊圖）<span class="en">Straight &amp; curved golden section overlay</span></p><div class="stage"><img src="images/sup-cub-1.jpg" alt="sup-cub-1 拿福祿考花的女子 Woman with Phlox (La Femme aux Phlox)" loading="lazy"><svg class="ov" preserveAspectRatio="none"></svg></div>
+<ul><li>直線分割 Straight：早期立體派以灰色稜面切碎坐姿人體，對角動勢與38.2/61.8分割線的交點分析價值高。紅線38.2%／61.8%交點對照主視覺與視線停留點，偏差照圖面看不硬套。</li>
+<li>曲線分割 Curve：藍線黃金螺線由最大方塊捲向收斂點（藍圈），對照畫面主動線與視線終點；可用工具翻轉四方向比較哪個最貼合。</li></ul>
+
+<figure class="orig"><figcaption>原作 Original（無疊圖，下方比較）<span class="en">Original artwork below for comparison</span></figcaption><div class="stage origstage"><img src="images/sup-cub-1.jpg" alt="sup-cub-1 拿福祿考花的女子 Woman with Phlox (La Femme aux Phlox) 原作 Original" loading="lazy"></div></figure><p class="src">出處 Source：<a href="https://commons.wikimedia.org/wiki/File:Albert_Gleizes,_1910,_Femme_aux_Phlox,_oil_on_canvas,_81_x_100_cm,_exhibited_Armory_Show,_New_York,_1913,_The_Museum_of_Fine_Arts,_Houston..jpg">https://commons.wikimedia.org/wiki/File:Albert_Gleizes,_1910,_Femme_aux_Phlox,_oil_on_canvas,_81_x_100_cm,_exhibited_Armory_Show,_New_York,_1913,_The_Museum_of_Fine_Arts,_Houston..jpg</a>｜Public domain</p></article>
+<article class="poster"><p class="grp">立體派 Cubism</p><h2>sup-cub-2 戰神廣場：紅塔 Champs de Mars: The Red Tower</h2><p class="meta">羅伯・德洛內 Robert Delaunay｜1911</p>
+<p class="cap">分析 Analysis（兩種黃金分割疊圖）<span class="en">Straight &amp; curved golden section overlay</span></p><div class="stage"><img src="images/sup-cub-2.jpg" alt="sup-cub-2 戰神廣場：紅塔 Champs de Mars: The Red Tower" loading="lazy"><svg class="ov" preserveAspectRatio="none"></svg></div>
+<ul><li>直線分割 Straight：紅色艾菲爾鐵塔居中聳立、兩側建築平面色塊夾擠，垂直黃金分割與放射構圖俱佳。紅線38.2%／61.8%交點對照主視覺與視線停留點，偏差照圖面看不硬套。</li>
+<li>曲線分割 Curve：藍線黃金螺線由最大方塊捲向收斂點（藍圈），對照畫面主動線與視線終點；可用工具翻轉四方向比較哪個最貼合。</li></ul>
+
+<figure class="orig"><figcaption>原作 Original（無疊圖，下方比較）<span class="en">Original artwork below for comparison</span></figcaption><div class="stage origstage"><img src="images/sup-cub-2.jpg" alt="sup-cub-2 戰神廣場：紅塔 Champs de Mars: The Red Tower 原作 Original" loading="lazy"></div></figure><p class="src">出處 Source：<a href="https://commons.wikimedia.org/wiki/File:Delaunay_-_Tour_Eiffel.jpeg">https://commons.wikimedia.org/wiki/File:Delaunay_-_Tour_Eiffel.jpeg</a>｜Public domain</p></article>
+<article class="poster"><p class="grp">立體派 Cubism</p><h2>sup-cub-3 磨刀匠（閃爍原理） The Knife Grinder (Principle of Glittering)</h2><p class="meta">卡濟米爾・馬列維奇 Kazimir Malevich｜1912–1913</p>
+<p class="cap">分析 Analysis（兩種黃金分割疊圖）<span class="en">Straight &amp; curved golden section overlay</span></p><div class="stage"><img src="images/sup-cub-3.jpg" alt="sup-cub-3 磨刀匠（閃爍原理） The Knife Grinder (Principle of Glittering)" loading="lazy"><svg class="ov" preserveAspectRatio="none"></svg></div>
+<ul><li>直線分割 Straight：立體未來主義以金屬稜面與強對比色塊拼出旋轉動勢，近正方畫幅利於黃金螺線套疊。紅線38.2%／61.8%交點對照主視覺與視線停留點，偏差照圖面看不硬套。</li>
+<li>曲線分割 Curve：藍線黃金螺線由最大方塊捲向收斂點（藍圈），對照畫面主動線與視線終點；可用工具翻轉四方向比較哪個最貼合。</li></ul>
+
+<figure class="orig"><figcaption>原作 Original（無疊圖，下方比較）<span class="en">Original artwork below for comparison</span></figcaption><div class="stage origstage"><img src="images/sup-cub-3.jpg" alt="sup-cub-3 磨刀匠（閃爍原理） The Knife Grinder (Principle of Glittering) 原作 Original" loading="lazy"></div></figure><p class="src">出處 Source：<a href="https://commons.wikimedia.org/wiki/File:The_Knife_Grinder_Principle_of_Glittering_by_Kazimir_Malevich.jpeg">https://commons.wikimedia.org/wiki/File:The_Knife_Grinder_Principle_of_Glittering_by_Kazimir_Malevich.jpeg</a>｜Public domain</p></article>
+<article class="poster"><p class="grp">立體派 Cubism</p><h2>sup-cub-4 烏德妮（美國少女，舞蹈） Udnie (Young American Girl, The Dance)</h2><p class="meta">法蘭西斯・畢卡比亞 Francis Picabia｜1913</p>
+<p class="cap">分析 Analysis（兩種黃金分割疊圖）<span class="en">Straight &amp; curved golden section overlay</span></p><div class="stage"><img src="images/sup-cub-4.jpg" alt="sup-cub-4 烏德妮（美國少女，舞蹈） Udnie (Young American Girl, The Dance)" loading="lazy"><svg class="ov" preserveAspectRatio="none"></svg></div>
+<ul><li>直線分割 Straight：大面積黑白綠藍平面色塊與曲線剪影交錯，宣傳海報式張力與螺線動線兼具。紅線38.2%／61.8%交點對照主視覺與視線停留點，偏差照圖面看不硬套。</li>
+<li>曲線分割 Curve：藍線黃金螺線由最大方塊捲向收斂點（藍圈），對照畫面主動線與視線終點；可用工具翻轉四方向比較哪個最貼合。</li></ul>
+
+<figure class="orig"><figcaption>原作 Original（無疊圖，下方比較）<span class="en">Original artwork below for comparison</span></figcaption><div class="stage origstage"><img src="images/sup-cub-4.jpg" alt="sup-cub-4 烏德妮（美國少女，舞蹈） Udnie (Young American Girl, The Dance) 原作 Original" loading="lazy"></div></figure><p class="src">出處 Source：<a href="https://commons.wikimedia.org/wiki/File:Francis_Picabia,_1913,_Udnie_(Young_American_Girl,_The_Dance),_oil_on_canvas,_290_x_300_cm,_Mus%C3%A9e_National_d%E2%80%99Art_Moderne,_Centre_Georges_Pompidou,_Paris..jpg">https://commons.wikimedia.org/wiki/File:Francis_Picabia,_1913,_Udnie_(Young_American_Girl,_The_Dance),_oil_on_canvas,_290_x_300_cm,_Mus%C3%A9e_National_d%E2%80%99Art_Moderne,_Centre_Georges_Pompidou,_Paris..jpg</a>｜Public domain</p></article>
+<article class="poster"><p class="grp">立體派 Cubism</p><h2>sup-cub-6 城市 The City (La Ville)</h2><p class="meta">費爾南・雷捷 Fernand Léger｜1919</p>
+<p class="cap">分析 Analysis（兩種黃金分割疊圖）<span class="en">Straight &amp; curved golden section overlay</span></p><div class="stage"><img src="images/sup-cub-6.jpg" alt="sup-cub-6 城市 The City (La Ville)" loading="lazy"><svg class="ov" preserveAspectRatio="none"></svg></div>
+<ul><li>直線分割 Straight：招牌字體、圓柱與紅黃藍黑平面色塊如海報拼貼，橫幅節奏適合水平黃金分割分析。紅線38.2%／61.8%交點對照主視覺與視線停留點，偏差照圖面看不硬套。</li>
+<li>曲線分割 Curve：藍線黃金螺線由最大方塊捲向收斂點（藍圈），對照畫面主動線與視線終點；可用工具翻轉四方向比較哪個最貼合。</li></ul>
+
+<figure class="orig"><figcaption>原作 Original（無疊圖，下方比較）<span class="en">Original artwork below for comparison</span></figcaption><div class="stage origstage"><img src="images/sup-cub-6.jpg" alt="sup-cub-6 城市 The City (La Ville) 原作 Original" loading="lazy"></div></figure><p class="src">出處 Source：<a href="https://commons.wikimedia.org/wiki/File:La_Ville,_1919_-_Fernand_L%C3%A9ger.jpg">https://commons.wikimedia.org/wiki/File:La_Ville,_1919_-_Fernand_L%C3%A9ger.jpg</a>｜Public domain</p></article>
+<article class="poster"><p class="grp">海報藝術 Poster Art</p><h2>sup-poster-1 紅磨坊：貪食女 Moulin Rouge: La Goulue</h2><p class="meta">亨利・德・羅特列克 Henri de Toulouse-Lautrec｜1891</p>
+<p class="cap">分析 Analysis（兩種黃金分割疊圖）<span class="en">Straight &amp; curved golden section overlay</span></p><div class="stage"><img src="images/sup-poster-1.jpg" alt="sup-poster-1 紅磨坊：貪食女 Moulin Rouge: La Goulue" loading="lazy"><svg class="ov" preserveAspectRatio="none"></svg></div>
+<ul><li>直線分割 Straight：黃色燈光剪影、舞者白裙與前景黑影強對比，現代宣傳海報的開山之作。紅線38.2%／61.8%交點對照主視覺與視線停留點，偏差照圖面看不硬套。</li>
+<li>曲線分割 Curve：藍線黃金螺線由最大方塊捲向收斂點（藍圈），對照畫面主動線與視線終點；可用工具翻轉四方向比較哪個最貼合。</li></ul>
+
+<figure class="orig"><figcaption>原作 Original（無疊圖，下方比較）<span class="en">Original artwork below for comparison</span></figcaption><div class="stage origstage"><img src="images/sup-poster-1.jpg" alt="sup-poster-1 紅磨坊：貪食女 Moulin Rouge: La Goulue 原作 Original" loading="lazy"></div></figure><p class="src">出處 Source：<a href="https://commons.wikimedia.org/wiki/File:Moulin_Rouge-_La_Goulue_MET_DT11780.jpg">https://commons.wikimedia.org/wiki/File:Moulin_Rouge-_La_Goulue_MET_DT11780.jpg</a>｜CC0</p></article>
+<article class="poster"><p class="grp">新藝術 Art Nouveau</p><h2>sup-poster-2 孔雀裙 The Peacock Skirt</h2><p class="meta">奧伯利・比亞茲萊 Aubrey Beardsley｜1894</p>
+<p class="cap">分析 Analysis（兩種黃金分割疊圖）<span class="en">Straight &amp; curved golden section overlay</span></p><div class="stage"><img src="images/sup-poster-2.jpg" alt="sup-poster-2 孔雀裙 The Peacock Skirt" loading="lazy"><svg class="ov" preserveAspectRatio="none"></svg></div>
+<ul><li>直線分割 Straight：《莎樂美》插圖以純黑白剪影與孔雀羽紋裝飾曲線構成極致平面張力。紅線38.2%／61.8%交點對照主視覺與視線停留點，偏差照圖面看不硬套。</li>
+<li>曲線分割 Curve：藍線黃金螺線由最大方塊捲向收斂點（藍圈），對照畫面主動線與視線終點；可用工具翻轉四方向比較哪個最貼合。</li></ul>
+
+<figure class="orig"><figcaption>原作 Original（無疊圖，下方比較）<span class="en">Original artwork below for comparison</span></figcaption><div class="stage origstage"><img src="images/sup-poster-2.jpg" alt="sup-poster-2 孔雀裙 The Peacock Skirt 原作 Original" loading="lazy"></div></figure><p class="src">出處 Source：<a href="https://commons.wikimedia.org/wiki/File:Beardsley-peacockskirt.PNG">https://commons.wikimedia.org/wiki/File:Beardsley-peacockskirt.PNG</a>｜Public domain</p></article>
+<article class="poster"><p class="grp">新藝術 Art Nouveau</p><h2>sup-poster-3 四季 The Four Seasons</h2><p class="meta">阿爾豐斯・慕夏 Alphonse Mucha｜1896</p>
+<p class="cap">分析 Analysis（兩種黃金分割疊圖）<span class="en">Straight &amp; curved golden section overlay</span></p><div class="stage"><img src="images/sup-poster-3.jpg" alt="sup-poster-3 四季 The Four Seasons" loading="lazy"><svg class="ov" preserveAspectRatio="none"></svg></div>
+<ul><li>直線分割 Straight：四聯屏裝飾面板以拱形框、流動髮絲曲線與季節色票形成連續節奏分割。紅線38.2%／61.8%交點對照主視覺與視線停留點，偏差照圖面看不硬套。</li>
+<li>曲線分割 Curve：藍線黃金螺線由最大方塊捲向收斂點（藍圈），對照畫面主動線與視線終點；可用工具翻轉四方向比較哪個最貼合。</li></ul>
+
+<figure class="orig"><figcaption>原作 Original（無疊圖，下方比較）<span class="en">Original artwork below for comparison</span></figcaption><div class="stage origstage"><img src="images/sup-poster-3.jpg" alt="sup-poster-3 四季 The Four Seasons 原作 Original" loading="lazy"></div></figure><p class="src">出處 Source：<a href="https://commons.wikimedia.org/wiki/File:Alfons_Mucha_-_The_Seasons,_1896.jpg">https://commons.wikimedia.org/wiki/File:Alfons_Mucha_-_The_Seasons,_1896.jpg</a>｜Public domain</p></article>
+<article class="poster"><p class="grp">維也納分離派 Vienna Secession</p><h2>sup-poster-5 朱迪斯一世 Judith I</h2><p class="meta">古斯塔夫・克林姆 Gustav Klimt｜1901</p>
+<p class="cap">分析 Analysis（兩種黃金分割疊圖）<span class="en">Straight &amp; curved golden section overlay</span></p><div class="stage"><img src="images/sup-poster-5.jpg" alt="sup-poster-5 朱迪斯一世 Judith I" loading="lazy"><svg class="ov" preserveAspectRatio="none"></svg></div>
+<ul><li>直線分割 Straight：狹長畫幅中金色裝飾平面與人物剪影緊貼畫面，垂直分割張力強烈。紅線38.2%／61.8%交點對照主視覺與視線停留點，偏差照圖面看不硬套。</li>
+<li>曲線分割 Curve：藍線黃金螺線由最大方塊捲向收斂點（藍圈），對照畫面主動線與視線終點；可用工具翻轉四方向比較哪個最貼合。</li></ul>
+
+<figure class="orig"><figcaption>原作 Original（無疊圖，下方比較）<span class="en">Original artwork below for comparison</span></figcaption><div class="stage origstage"><img src="images/sup-poster-5.jpg" alt="sup-poster-5 朱迪斯一世 Judith I 原作 Original" loading="lazy"></div></figure><p class="src">出處 Source：<a href="https://commons.wikimedia.org/wiki/File:Gustav_Klimt_039.jpg">https://commons.wikimedia.org/wiki/File:Gustav_Klimt_039.jpg</a>｜Public domain</p></article>
+<article class="poster"><p class="grp">維也納分離派 Vienna Secession</p><h2>sup-poster-6 吻 The Kiss</h2><p class="meta">古斯塔夫・克林姆 Gustav Klimt｜1907–1908</p>
+<p class="cap">分析 Analysis（兩種黃金分割疊圖）<span class="en">Straight &amp; curved golden section overlay</span></p><div class="stage"><img src="images/sup-poster-6.jpg" alt="sup-poster-6 吻 The Kiss" loading="lazy"><svg class="ov" preserveAspectRatio="none"></svg></div>
+<ul><li>直線分割 Straight：近正方畫幅以金色色塊包裹相擁剪影，幾何紋樣與花毯形成上下黃金分割。紅線38.2%／61.8%交點對照主視覺與視線停留點，偏差照圖面看不硬套。</li>
+<li>曲線分割 Curve：藍線黃金螺線由最大方塊捲向收斂點（藍圈），對照畫面主動線與視線終點；可用工具翻轉四方向比較哪個最貼合。</li></ul>
+
+<figure class="orig"><figcaption>原作 Original（無疊圖，下方比較）<span class="en">Original artwork below for comparison</span></figcaption><div class="stage origstage"><img src="images/sup-poster-6.jpg" alt="sup-poster-6 吻 The Kiss 原作 Original" loading="lazy"></div></figure><p class="src">出處 Source：<a href="https://commons.wikimedia.org/wiki/File:Klimt_-_The_Kiss.jpg">https://commons.wikimedia.org/wiki/File:Klimt_-_The_Kiss.jpg</a>｜Public domain</p></article><div id="toolwrap"><nav id="panel" aria-label="分割法切換 Overlay switch">
+<button class="btn" data-mode="straight">直線分割<span class="en">Straight</span></button>
+<button class="btn" data-mode="curve">曲線分割<span class="en">Curve</span></button>
+<button class="btn" data-mode="both" aria-pressed="true">兩種一起<span class="en">Both</span></button>
+<button class="btn" data-mode="none">隱藏<span class="en">Hide</span></button>
+<button class="btn" id="flip">翻轉曲線<span class="en">Flip Curve</span></button>
+
+</nav>
+<button id="toggle" aria-expanded="false">工具<span class="en">Tools</span></button></div>
+<script>
+var PHI=(1+Math.sqrt(5))/2, flip=0, mode='both';
+function build(portrait,fx,fy){var W=1,H=PHI,x=0,y=0,w=W,h=H,cuts=['top','right','bottom','left'],sq=[],arcs=[],Apt=[0,0],eye=null;
+for(var i=0;i<12;i++){var c=cuts[i%4],s=Math.min(w,h),r;
+if(c==='top'){r=[x,y,s];y+=s;h-=s}else if(c==='right'){r=[x+w-s,y,s];w-=s}else if(c==='bottom'){r=[x,y+h-s,s];h-=s}else{r=[x,y,s];x+=s;w-=s}
+var sx=r[0],sy=r[1],ss=r[2],corners=[[sx,sy],[sx+ss,sy],[sx+ss,sy+ss],[sx,sy+ss]],k=0,best=1e9;
+for(var j=0;j<4;j++){var d=Math.hypot(corners[j][0]-Apt[0],corners[j][1]-Apt[1]);if(d<best){best=d;k=j}}
+var B=corners[(k+2)%4],cands=[corners[(k+1)%4],corners[(k+3)%4]],C=null;
+for(var q=0;q<2;q++){var cc=cands[q],cr=(Apt[0]-cc[0])*(B[1]-cc[1])-(Apt[1]-cc[1])*(B[0]-cc[0]);if(cr>0){C=cc;break}}
+if(!C)C=cands[0];var a0=Math.atan2(Apt[1]-C[1],Apt[0]-C[0]),a1=Math.atan2(B[1]-C[1],B[0]-C[0]);
+var dd=((a1-a0+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI,pts=[];
+for(var t=0;t<=60;t++){var a=a0+dd*t/60;pts.push([C[0]+ss*Math.cos(a),C[1]+ss*Math.sin(a)])}
+arcs.push(pts);sq.push({x:sx,y:sy,w:ss,h:ss});Apt=B;eye=B}
+var S=sq.map(function(s){return{x:s.x/W,y:s.y/H,w:s.w/W,h:s.h/H}});
+var A=arcs.map(function(a){return a.map(function(p){return[p[0]/W,p[1]/H]})});
+var E=[eye[0]/W,eye[1]/H];
+if(!portrait){S=S.map(function(s){return{x:s.y,y:s.x,w:s.h,h:s.w}});A=A.map(function(a){return a.map(function(p){return[p[1],p[0]]})});E=[E[1],E[0]]}
+if(fx){S=S.map(function(s){return{x:1-s.x-s.w,y:s.y,w:s.w,h:s.h}});A=A.map(function(a){return a.map(function(p){return[1-p[0],p[1]]})});E=[1-E[0],E[1]]}
+if(fy){S=S.map(function(s){return{x:s.x,y:1-s.y-s.h,w:s.w,h:s.h}});A=A.map(function(a){return a.map(function(p){return[p[0],1-p[1]]})});E=[E[0],1-E[1]]}
+return{squares:S,arcs:A,eye:E}}
+function draw(){document.querySelectorAll('.stage').forEach(function(st){var img=st.querySelector('img'),svg=st.querySelector('svg');if(!svg)return;
+var W=img.naturalWidth||800,H=img.naturalHeight||1000;svg.setAttribute('viewBox','0 0 '+W+' '+H);
+var g=build(H>=W,flip%2,Math.floor(flip/2)%2),s='';
+if(mode==='straight'||mode==='both'){[0.382,0.618].forEach(function(v){s+='<line x1="'+v*W+'" y1="0" x2="'+v*W+'" y2="'+H+'" stroke="#e60026" stroke-width="'+Math.max(2,W*0.004)+'"/>';
+s+='<line x1="0" y1="'+v*H+'" x2="'+W+'" y2="'+v*H+'" stroke="#e60026" stroke-width="'+Math.max(2,W*0.004)+'"/>'});
+[0.382,0.618].forEach(function(a){[0.382,0.618].forEach(function(b){s+='<circle cx="'+a*W+'" cy="'+b*H+'" r="'+W*0.012+'" fill="#e60026"/>'})})}
+if(mode==='curve'||mode==='both'){g.squares.forEach(function(q){s+='<rect x="'+q.x*W+'" y="'+q.y*H+'" width="'+q.w*W+'" height="'+q.h*H+'" fill="none" stroke="#1F6FA8" stroke-opacity="0.45" stroke-width="'+Math.max(1.5,W*0.003)+'"/>'});
+g.arcs.forEach(function(a){s+='<polyline fill="none" stroke="#0057D9" stroke-width="'+Math.max(2.5,W*0.006)+'" points="'+a.map(function(p){return(p[0]*W)+','+(p[1]*H)}).join(' ')+'"/>'});
+s+='<circle cx="'+g.eye[0]*W+'" cy="'+g.eye[1]*H+'" r="'+W*0.02+'" fill="none" stroke="#0057D9" stroke-width="'+Math.max(3,W*0.007)+'"/>'}
+svg.innerHTML=s})}
+document.querySelectorAll('[data-mode]').forEach(function(b){b.onclick=function(){mode=b.dataset.mode;
+document.querySelectorAll('[data-mode]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});draw()}});
+document.getElementById('flip').onclick=function(){flip=(flip+1)%4;draw()};
+document.querySelectorAll('.stage img').forEach(function(img){if(!img.complete)img.addEventListener('load',draw)});
+window.addEventListener('load',draw);draw();
+
+var tg=document.getElementById('toggle'),pn=document.getElementById('panel');
+tg.onclick=function(){var o=pn.classList.toggle('open');tg.setAttribute('aria-expanded',o)};
+</script></body></html>
