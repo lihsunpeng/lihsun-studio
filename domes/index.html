@@ -37,9 +37,9 @@ scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .photoHead small{display:block;font-size:12.5px;font-weight:700;color:#3E6E9E}
 #views button.phase.on{background:linear-gradient(180deg,#F4C98A,var(--p4));color:#fff;border-color:#fff}
 #views button.phase.on small{color:#fff}
-#picker{display:flex;gap:4px;align-items:center;background:#fff;border:2px solid var(--p1);border-radius:999px;padding:3px 5px;box-shadow:0 2px 0 var(--p2)}
-#picker button{border:2px solid var(--p1);background:#fff;border-radius:999px;min-width:52px;height:44px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;font-size:12px;padding:2px 7px;white-space:nowrap}#picker button small{font-size:12.5px;font-weight:700;color:#3E6E9E}
-#picker select{font:inherit;font-size:13px;font-weight:700;color:var(--p3);border:2px solid var(--p1);border-radius:999px;padding:6px 8px;width:272px;max-width:none;background:#fff;text-overflow:clip}
+#picker{display:grid;grid-template-columns:auto minmax(0,272px) auto;gap:4px;align-items:center;background:#fff;border:2px solid var(--p1);border-radius:999px;padding:3px 5px;box-shadow:0 2px 0 var(--p2);min-width:0;max-width:100%}
+#picker button{border:2px solid var(--p1);background:#fff;border-radius:999px;min-width:64px;height:46px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;font-size:13px;padding:2px 6px;white-space:nowrap}#picker button small{font-size:12.5px;font-weight:700;color:#3E6E9E}
+#picker select{font:inherit;font-size:13px;font-weight:700;color:var(--p3);border:2px solid var(--p1);border-radius:999px;padding:6px 8px;width:100%;min-width:0;max-width:100%;height:46px;background:#fff;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
 #phaseInfo,#phaseInfoDyn{margin-top:8px;background:#FFF6E2;border:2px solid var(--p4);border-radius:14px;padding:7px 10px;font-size:13px}
 #phaseInfo b{color:var(--p3)}#phaseInfo .en{color:#2F4D6E;font-size:12px;margin-top:3px}
 #hint{background:#fff;border-radius:999px;padding:6px 10px;font-size:12px;border:2px solid #8DB8D8;white-space:nowrap;color:#3E6E9E}
@@ -48,11 +48,10 @@ scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .lbl small{font-weight:700;font-size:12.5px;color:#3E6E9E;margin-left:5px}
 .lbl.hot{border-color:var(--p4);background:#FFF6E2}
 #panel{grid-area:panel;position:relative;min-width:0;min-height:0;background:#EEF5FC;border:3px solid var(--p1);border-radius:22px;box-shadow:0 6px 0 var(--p2);display:flex;flex-direction:column;overflow:hidden}
-#fold{display:block;position:absolute;right:8px;top:7px;height:36px;padding:0 12px;border-radius:999px;border:2px solid var(--p1);background:#fff;font-weight:800;font-size:12.5px;white-space:nowrap;z-index:2}#fold small{font-size:12.5px;color:#3E6E9E;font-weight:700}
+#fold{display:block;align-self:flex-end;margin:8px 8px 0;min-height:40px;padding:4px 14px;border-radius:999px;border:2px solid var(--p1);background:#fff;font-weight:800;font-size:12.5px;white-space:nowrap;max-width:calc(100% - 16px)}#fold small{font-size:12.5px;color:#3E6E9E;font-weight:700}
 #panel.folded #body{display:none}
-#tabs{padding-right:150px!important}
-#tabs{display:flex;gap:4px;padding:10px 10px 6px;flex-wrap:wrap}
-#tabs span{flex:1 1 auto;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid var(--p1);background:#fff;border-radius:14px;padding:5px 6px;font-weight:800;font-size:13.5px;line-height:1.15;min-height:44px;white-space:normal;overflow-wrap:anywhere}#tabs span small{font-size:12.5px;font-weight:700;color:#3E6E9E}#tabs span.on small{color:#DCEEFF}
+#tabs{display:flex;gap:4px;padding:8px 10px 6px;flex-wrap:wrap}
+#tabs span{flex:1 1 0;min-width:0;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid var(--p1);background:#fff;border-radius:14px;padding:5px 6px;font-weight:800;font-size:13.5px;line-height:1.15;min-height:44px;white-space:normal;overflow-wrap:anywhere}#tabs span small{font-size:12.5px;font-weight:700;color:#3E6E9E}#tabs span.on small{color:#DCEEFF}
 #tabs span.on{background:var(--p2);color:#fff;border-color:var(--p2)}
 #body{overflow-y:auto;overflow-x:hidden;padding:4px 14px 16px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;font-size:14px;line-height:1.62}
 #body h2{margin:6px 0 2px;color:var(--p3);font-size:21px;letter-spacing:.01em}
@@ -84,7 +83,7 @@ scrollbar-width:none;-webkit-overflow-scrolling:touch}
 #lbStage:active{cursor:grabbing}
 #lbImg{position:absolute;left:50%;top:50%;max-width:100%;max-height:100%;transform-origin:center;user-select:none;-webkit-user-drag:none;border-radius:8px}
 #lbBar{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px calc(8px + var(--sar)) calc(8px + var(--sab)) calc(8px + var(--sal));background:#0E2A47}
-#lbBar button{background:#fff;border:2px solid var(--p1);border-radius:999px;padding:4px 14px;font-weight:700;font-size:13.5px;display:flex;flex-direction:column;align-items:center;line-height:1.12;min-height:46px;justify-content:center;color:var(--ink)}
+#lbBar button{min-width:0;max-width:100%;background:#fff;border:2px solid var(--p1);border-radius:999px;padding:4px 14px;font-weight:700;font-size:13.5px;display:flex;flex-direction:column;align-items:center;line-height:1.12;min-height:46px;justify-content:center;color:var(--ink)}
 #lbBar button small{font-size:12.5px;font-weight:700;color:#3E6E9E}
 #lbCap{color:#fff;font-weight:700;font-size:13px;text-align:center;padding:6px 12px 0}
 #lbCap small{display:block;font-weight:700;color:#BFD9F2;font-size:12px}
@@ -102,9 +101,9 @@ scrollbar-width:none;-webkit-overflow-scrolling:touch}
  .lbl{font-size:12px;padding:2px 8px}.lbl small{font-size:12.5px}
 }
 @media (max-width:760px){
- #fold{font-size:12.5px;padding:0 9px}#tabs{padding-right:158px!important}
+ #fold{font-size:12.5px;padding:4px 12px}
  #top{flex-wrap:wrap;overflow:visible;row-gap:5px}
- #title{order:1}#picker{order:2;flex:1 1 auto}#picker select{flex:1 1 0;width:0;min-width:0;font-size:12px;padding:6px 4px}#picker button{min-width:46px;padding:2px 4px}
+ #title{order:1;max-width:100%}#picker{order:2;width:100%;grid-template-columns:66px minmax(0,1fr) 66px}#picker select{font-size:12.5px;padding:6px 4px}#picker button{min-width:0;width:66px;padding:2px 2px}
  #views{order:3;flex:1 1 100%;flex-wrap:wrap}
  #views button,#views a{padding:3px 7px;font-size:12.5px;min-height:42px;flex:1 1 auto}
  #picker{flex:1 1 100%!important;order:2}#title{order:1}
@@ -118,8 +117,8 @@ scrollbar-width:none;-webkit-overflow-scrolling:touch}
 <body>
 <div id="stage"></div>
 <header id="top">
- <a id="title" href="../?v=37"><span class="t1">圓頂演變 Duomo &amp; Cupola</span><span class="t2">The Evolution of the Dome · ←回平台 Back to platform</span></a>
- <div id="picker"><button id="prevCh" aria-label="上一座 Previous">‹<small>上一座 Prev</small></button><select id="chSel" aria-label="選擇教堂 Church"></select><button id="nextCh" aria-label="下一座 Next">›<small>下一座 Next</small></button></div>
+ <a id="title" href="../?v=39"><span class="t1">圓頂演變 Duomo &amp; Cupola</span><span class="t2">The Evolution of the Dome · ←回平台 Back to platform</span></a>
+ <div id="picker"><button id="prevCh" aria-label="上一座 Previous">‹ 上一座<small>Prev</small></button><select id="chSel" aria-label="選擇教堂 Church"></select><button id="nextCh" aria-label="下一座 Next">下一座 ›<small>Next</small></button></div>
  <nav id="views" aria-label="階段與視角 Phases and views">
   <button class="phase" data-phase="1" aria-pressed="false">第一階段<small>Phase 1 · 1420s</small></button>
   <button class="phase on" data-phase="2" aria-pressed="true">第二階段<small>Phase 2 · Later</small></button>

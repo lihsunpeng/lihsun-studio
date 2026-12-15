@@ -44,6 +44,8 @@ body.xov-open #xdock{display:none}
 .xsrc{font-size:12px;color:#1E3F5E;line-height:1.6;word-break:break-word}
 .xsrc a{color:var(--x2)}
 .xbtnrow{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.xbtnrow.gctl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%;max-width:560px;margin:8px auto}
+.xbtnrow.gctl .xbtn{min-width:0;justify-content:center;text-align:center;padding:6px 2px;white-space:nowrap;font-size:12.5px}
 .xbtn{font:inherit;cursor:pointer;min-height:44px;border:3px solid #fff;border-radius:999px;background:linear-gradient(180deg,var(--x1),var(--x2));color:#fff;font-weight:800;font-size:13.5px;box-shadow:0 3px 0 #1F6FA8;padding:6px 14px;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
 .xbtn.alt{background:#fff;color:var(--xink);border-color:var(--x1);box-shadow:0 3px 0 var(--x2)}
 .xbtn[aria-pressed="true"]{background:linear-gradient(180deg,#ffd0a8,var(--x4));box-shadow:0 3px 0 #d9733d}
@@ -100,8 +102,8 @@ body.xov-open #xdock{display:none}
 /* mind map */
 .mmwrap{position:relative;border:2px solid #86B6DA;border-radius:18px;background:#fffdfd;overflow:auto;-webkit-overflow-scrolling:touch;max-height:72vh;max-height:72dvh}
 .mmwrap svg{display:block;width:var(--mmw,100%);min-width:100%;height:auto}
-.mmtools{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
-.mmtools button{font:inherit;min-width:44px;min-height:44px;border:2px solid var(--x1);border-radius:999px;background:#fff;font-weight:800;cursor:pointer;color:var(--xink)}
+.mmtools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:6px 0;max-width:340px}
+.mmtools button{font:inherit;min-width:0;min-height:44px;border:2px solid var(--x1);border-radius:999px;background:#fff;font-weight:800;cursor:pointer;color:var(--xink)}
 .mmout{font-size:13.5px;line-height:1.7}
 .mmout details{border-left:4px solid var(--c,#7DB8E8);padding-left:8px;margin:6px 0}
 .mmout summary{font-weight:800;cursor:pointer;min-height:32px}
