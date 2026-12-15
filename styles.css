@@ -245,7 +245,7 @@ h1 .en, .tagline .en {
 .tag.t-soon { background: #fff; color: var(--muted); border: 1.5px dashed var(--pink-1); }
 
 .name-zh { margin: 0; font-size: 18px; font-weight: 800; color: var(--ink); line-height: 1.3; }
-.name-en { margin: 0; font-size: 12.5px; color: var(--muted); font-weight: 500; }
+.name-en { margin: 0; font-size: 13px; color: var(--muted); font-weight: 500; }
 .summary { margin: 0; font-size: 13.5px; line-height: 1.65; color: #1E3F5E; flex: 1; }
 
 .open {
@@ -287,7 +287,7 @@ footer {
   border-top: 2px dashed var(--line);
 }
 .foot-zh { margin: 0; font-weight: 700; color: var(--pink-2); }
-.foot-en, .foot-note { margin: 6px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+.foot-en, .foot-note { margin: 6px 0 0; font-size: 13px; color: var(--muted); line-height: 1.6; }
 
 @media (max-width: 960px) {
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -303,14 +303,14 @@ footer {
   body { padding-top: calc(10px + var(--safe-t)); padding-bottom: calc(18px + var(--safe-b)); }
   .hero { padding-top: 4px; }
   h1 .zh { font-size: 26px; }
-  h1 .en { font-size: 12.5px; line-height: 1.45; }
+  h1 .en { font-size: 13px; line-height: 1.45; }
   .tagline { margin-top: 8px; }
   .tagline .en { display: none; }
   .toolbar { margin-top: 12px; margin-bottom: 10px; }
   .toolbar h2 { font-size: 17px; }
   .filters { gap: 6px; }
   .chip { padding: 5px 10px; font-size: 12px; min-height: 40px; }
-  .chip .en { font-size: 9px; }
+  .chip .en { font-size: 12px; }
   .blob { opacity: 0.25; }
 }
 
@@ -332,6 +332,6 @@ footer {
 .card .sub-btn:hover{background:#A7D3F2;color:#17304A;transform:translateY(-1px)}
 .card .sub-btn:focus-visible{outline:3px solid #175A8A;outline-offset:2px}
 .card .sub-btn-main{display:block}
-.card .sub-btn-note{display:block;font-size:11.5px;font-weight:600;color:#1F6FA8}
+.card .sub-btn-note{display:block;font-size:12px;font-weight:600;color:#1F6FA8}
 .card .sub-btn:hover .sub-btn-note{color:#17304A}
 @media (prefers-reduced-motion: reduce){.card .sub-btn{transition:none}.card .sub-btn:hover{transform:none}}

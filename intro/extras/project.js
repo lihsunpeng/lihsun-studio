@@ -60,7 +60,7 @@ window.XCFG = {
     "shoes": "#F4F1EA"
    },
    "hq": {
-    "zh": "辦公室段：白襯衫＋莓果紅領巾＋深色長褲",
+    "zh": "辦公室段：白襯衫＋深海藍領巾＋深色長褲",
     "shirt": "#FFFFFF",
     "scarf": "#175A8A",
     "pants": "#3A3352",
@@ -241,8 +241,8 @@ window.XCFG = {
     "role": "強調"
    },
    {
-    "hex": "#F6925A",
-    "zh": "杏橘",
+    "hex": "#7DB8E8",
+    "zh": "晴空藍",
     "en": "Apricot",
     "role": "點綴"
    }
@@ -521,13 +521,13 @@ window.XCFG = {
    {
     "zh": "色彩",
     "en": "Colour",
-    "color": "#F6925A",
+    "color": "#7DB8E8",
     "cap": "Favela 漸層統一這頁",
     "img": "extras/mm/world_t.webp",
     "full": "extras/mm/world.webp",
     "kids": [
      {
-      "t": "定版粉暖",
+      "t": "定版天空藍",
       "img": "extras/mm/open_t.webp",
       "full": "extras/mm/open.webp",
       "cap": "平台色票"

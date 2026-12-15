@@ -1,9 +1,9 @@
 /* 共用：會動應用／色彩計劃／心智圖 浮動按鈕與面板（extras kit v1） */
-:root{--x1:var(--p1,#8FC878);--x2:var(--p2,#2F7D3A);--x3:var(--p3,#1B5E2E);--x4:var(--p4,#F6925A);--xink:#1F3A1B;--xbg:#EEF7E3;
+:root{--x1:var(--p1,#8FC878);--x2:var(--p2,#2F7D3A);--x3:var(--p3,#1B5E2E);--x4:var(--p4,#7DB8E8);--xink:#1F3A1B;--xbg:#EEF7E3;
 --xsat:env(safe-area-inset-top,0px);--xsab:env(safe-area-inset-bottom,0px);--xsal:env(safe-area-inset-left,0px);--xsar:env(safe-area-inset-right,0px)}
 #xdock{position:fixed;z-index:7;display:flex;gap:6px;align-items:flex-end;font-family:inherit}
 #xdock button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;background:#fff;color:var(--xink);border:3px solid var(--x1);border-radius:999px;box-shadow:0 3px 0 var(--x2);min-height:44px;padding:4px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;font-weight:800;font-size:13px;white-space:nowrap}
-#xdock button small{font-size:9.5px;font-weight:600;color:#3F7F5A}
+#xdock button small{font-size:12px;font-weight:600;color:#3F7F5A}
 #xdock button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--x2)}
 #xdock .xtoggle{display:none;background:linear-gradient(180deg,var(--x1),var(--x2));color:#fff;border-color:#fff}
 #xdock .xtoggle small{color:#fff}
@@ -24,10 +24,10 @@ body.xov-open #xdock{display:none}
 #xov[hidden]{display:none}
 #xovbar{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:calc(8px + var(--xsat)) calc(10px + var(--xsar)) 8px calc(12px + var(--xsal));background:#fff;border-bottom:3px solid var(--x1)}
 #xovt{flex:1;min-width:0;font-weight:800;color:var(--x2);font-size:16px;line-height:1.2}
-#xovt small{display:block;font-size:11px;color:#3F7F5A;font-weight:600}
+#xovt small{display:block;font-size:13px;color:#3F7F5A;font-weight:600}
 #xovtabs{display:flex;gap:4px;flex-wrap:wrap}
 #xovtabs button,#xovclose{font:inherit;cursor:pointer;min-height:44px;border:2px solid var(--x1);border-radius:999px;background:#fff;color:var(--xink);font-weight:800;font-size:12.5px;padding:2px 10px;line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:center}
-#xovtabs button small{font-size:9px;font-weight:600;color:#3F7F5A}
+#xovtabs button small{font-size:12px;font-weight:600;color:#3F7F5A}
 #xovtabs button.on{background:var(--x2);color:#fff;border-color:var(--x2)}
 #xovtabs button.on small{color:#fff}
 #xovclose{background:var(--x2);color:#fff;border-color:var(--x2);padding:2px 14px;font-size:14px}
@@ -35,13 +35,13 @@ body.xov-open #xdock{display:none}
 .xwrap{max-width:1080px;margin:0 auto}
 .xsec{background:#fff;border:3px solid var(--x1);border-radius:22px;box-shadow:0 4px 0 var(--x2);padding:14px 16px;margin:0 0 16px}
 .xsec h2{margin:0 0 6px;color:var(--x3);font-size:18px;line-height:1.3}
-.xsec h2 small{display:block;font-size:12px;color:#3F7F5A;font-weight:600}
+.xsec h2 small{display:block;font-size:13px;color:#3F7F5A;font-weight:600}
 .xsec h3{margin:12px 0 4px;color:var(--x2);font-size:15px}
 .xsec p{margin:6px 0;font-size:14px;line-height:1.7}
-.xen{color:#2F4D2A;font-size:12.5px;line-height:1.55}
+.xen{color:#2F4D2A;font-size:13px;line-height:1.55}
 .xsec ol,.xsec ul{margin:6px 0;padding-left:1.4em;font-size:14px;line-height:1.7}
 .xnote{background:#EEF7E3;border:2px dashed var(--x4);border-radius:14px;padding:8px 10px;font-size:13px;margin:8px 0}
-.xsrc{font-size:12px;color:#2B4A2E;line-height:1.6;word-break:break-word}
+.xsrc{font-size:13px;color:#2B4A2E;line-height:1.6;word-break:break-word}
 .xsrc a{color:var(--x2)}
 .xbtnrow{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .xbtnrow.gctl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%;max-width:560px;margin:8px auto}
@@ -50,7 +50,7 @@ body.xov-open #xdock{display:none}
 .xbtn.alt{background:#fff;color:var(--xink);border-color:var(--x1);box-shadow:0 3px 0 var(--x2)}
 .xbtn[aria-pressed="true"]{background:linear-gradient(180deg,#ffd0a8,var(--x4));box-shadow:0 3px 0 #d9733d}
 /* motion stage (Threads-style cinemagraph, golden split 61.8 / 38.2) */
-.mstage{position:relative;width:min(100%,560px);aspect-ratio:1/1;margin:6px auto 4px;background:#2a1720;border-radius:18px;overflow:hidden;box-shadow:0 8px 24px #5b233333;container-type:inline-size}
+.mstage{position:relative;width:min(100%,560px);aspect-ratio:1/1;margin:6px auto 4px;background:#2a1720;border-radius:18px;overflow:hidden;box-shadow:0 8px 24px #17304A33;container-type:inline-size}
 .mimg{position:absolute;left:0;top:0;width:100%;height:61.8%;overflow:hidden}
 .mimg>img.mbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .mlayer{position:absolute;transform-origin:50% 0;will-change:transform;pointer-events:none}
@@ -131,7 +131,7 @@ body.xov-open #xdock{display:none}
 
 /* v1.3 展示走廊導覽小人 */
 .gguide{width:min(100%,820px);margin:6px auto 0}
-.gstage{position:relative;width:100%;aspect-ratio:16/10;border-radius:18px;overflow:hidden;background:#EEF7E3;box-shadow:0 8px 24px #5b233333;border:3px solid #fff}
+.gstage{position:relative;width:100%;aspect-ratio:16/10;border-radius:18px;overflow:hidden;background:#EEF7E3;box-shadow:0 8px 24px #17304A33;border:3px solid #fff}
 @media (max-width:760px){.gstage{aspect-ratio:1/1}}
 .gstage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .ghud{position:absolute;left:10px;top:10px;right:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;pointer-events:none}
@@ -151,6 +151,6 @@ body.xov-open #xdock{display:none}
 @media (max-width:760px){.ghats{columns:1}}
 
 /* v1.4：色彩計劃主架構（五個架構輪流當主架構） */
-.ccard.cmain{border-color:var(--x3,#1B5E2E)!important;box-shadow:0 0 0 3px #F894BB55}
+.ccard.cmain{border-color:var(--x3,#1B5E2E)!important;box-shadow:0 0 0 3px #A7D3F255}
 .cbadge{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:linear-gradient(180deg,#8FC878,#2F7D3A);color:#fff;font-size:11px;font-weight:800;vertical-align:middle}
 .xmain{margin:8px 0;padding:8px 12px;border-radius:14px;background:#EEF7E3;border:2px dashed #8FC878;font-size:14px}
