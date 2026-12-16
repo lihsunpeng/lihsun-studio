@@ -223,11 +223,11 @@
     },
     {
       "id": "daily9-moves",
-      "nameZh": "每日 15 個健身動作",
-      "nameEn": "Daily Fifteen Moves",
-      "summaryZh": "像素遊戲背景跟練頁：15 個徒手動作，進頁自動循環播放，中英對照說明與秒數計時。抬膝、深蹲、登山者與體前彎、嬰兒式等伸展，能夠促進腸道蠕動。",
-      "summaryEn": "A pixel-game follow-along: fifteen bodyweight moves auto-playing on loop, with bilingual notes and timers. High knees, squats, mountain climbers, and stretches such as the forward fold and child’s pose can help promote intestinal motility.",
-      "url": "https://lihsunpeng.github.io/lihsun-studio/daily9/?v=5",
+      "nameZh": "天天運動減肥肚",
+      "nameEn": "Daily Belly-Trim Moves",
+      "summaryZh": "20 個動作由淺到深，每格獨立、同一個 3D 教練自動播放，中英做法與目的。",
+      "summaryEn": "Twenty moves ordered shallow to deep, each in its own cell with the same auto-playing 3D coach, bilingual how-to and purpose.",
+      "url": "https://lihsunpeng.github.io/lihsun-studio/daily9/?v=6",
       "thumb": "thumbs/daily9.jpg",
       "tags": [
         "daily9"
