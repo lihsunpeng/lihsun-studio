@@ -17,20 +17,20 @@ header{text-align:center}h1{margin:0;font-size:clamp(26px,6vw,44px);text-shadow:
 .meta{display:block;padding:10px}.no{font-weight:800;color:#9ef0c1}.no-en{color:#ffd75e;margin-left:6px;font-size:13px}.meta h3{margin:5px 0 2px;font-size:19px}.en-name{margin:0;color:#ffd75e;font-size:14px}.reps{margin:6px 0 0;color:#bfe8d8;font-weight:700;line-height:1.5}
 .new{color:#10222b;background:#9ef0c1;padding:1px 7px;font-weight:800;font-size:13px}
 .cta{z-index:5;display:block;text-align:center;background:#ffd75e;color:#231a00;border:4px solid #000;box-shadow:0 5px 0 #000;padding:13px;font-weight:900;text-decoration:none}.cta span{display:block;font-size:13px}
-footer{background:#10222bee;border-top:5px solid #000;line-height:1.7;color:#cfe6dc}footer a{color:#ffd75e}
+footer{padding-bottom:env(safe-area-inset-bottom);background:#10222bee;border-top:5px solid #000;line-height:1.7;color:#cfe6dc}footer a{color:#ffd75e}
 .lightbox{position:fixed;inset:0;z-index:20;background:#07151add;display:none;flex-direction:column}.lightbox.open{display:flex}
-.lb-bar{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#10222b;border-bottom:4px solid #ffd75e}.lb-title{margin:0;flex:1;font-size:clamp(20px,4vw,30px)}.lb-title .en{display:block;color:#ffd75e;font-size:.6em}
+.lb-bar{display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 12px calc(16px + env(safe-area-inset-left));background:#10222b;border-bottom:4px solid #ffd75e}.lb-title{margin:0;flex:1;font-size:clamp(20px,4vw,30px)}.lb-title .en{display:block;color:#ffd75e;font-size:.6em}
 button{font:inherit;font-weight:800;border:4px solid #000;background:#ffd75e;color:#231a00;padding:10px 12px;cursor:pointer;box-shadow:0 4px 0 #000}button:disabled{opacity:.4;cursor:default}button small{display:block;font-size:12px}
 .lb-stage{flex:1;overflow:auto;display:grid;grid-template-columns:minmax(280px,520px) 1fr;gap:16px;padding:16px;max-width:1180px;width:100%;margin:auto}
 .lb-video-wrap{align-self:start;background:#000;border:6px solid #000;box-shadow:0 0 0 4px #ffd75e}.lb-video-wrap video{width:100%;display:block;aspect-ratio:3/4;object-fit:cover;background:#000}
 .timer{background:#173b2a;border:4px solid #ffd75e;padding:12px;margin-top:12px;text-align:center}.timer .time{font-size:44px;font-weight:900;letter-spacing:2px}.timer .sets{color:#9ef0c1;font-weight:800}.timer .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
 .lb-body{background:#10222b;border:4px solid #000;padding:16px;line-height:1.7;align-self:start}.lb-reps{font-size:20px;color:#9ef0c1;font-weight:900}.lb-motility{background:#173b2a;border-left:6px solid #9ef0c1;padding:8px 12px}
 .block h4{margin:18px 0 4px;color:#ffd75e}.block p{margin:4px 0}.block .en{color:#cfe6dc}
-.lb-nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 16px;background:#10222b;border-top:4px solid #ffd75e}
-@media(max-width:760px){header{padding-top:72px}.grid{grid-template-columns:1fr 1fr}.flow-grid{grid-template-columns:1fr}.lb-stage{grid-template-columns:1fr}.hud{font-size:12px;gap:5px}.hud div{padding:5px 6px}.bar{min-width:44px}}
-.back{position:fixed;left:10px;top:10px;z-index:15;background:#000c;color:#ffd75e;border:3px solid #ffd75e;padding:7px 10px;font-weight:900;text-decoration:none;font-size:14px}.back small{display:block;font-size:11px;color:#fff7e6}
+.lb-nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px calc(16px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));background:#10222b;border-top:4px solid #ffd75e}
+@media(max-width:760px){header{padding-top:72px}.grid{grid-template-columns:1fr 1fr}.flow-grid{grid-template-columns:1fr}.lb-stage{grid-template-columns:1fr}.hud{font-size:13px;gap:5px}.hud div{padding:5px 6px}.bar{min-width:44px}}
+.back{position:fixed;left:calc(10px + env(safe-area-inset-left));top:calc(10px + env(safe-area-inset-top));z-index:15;background:#000c;color:#ffd75e;border:3px solid #ffd75e;padding:7px 10px;font-weight:900;text-decoration:none;font-size:14px}.back small{display:block;font-size:13px;color:#fff7e6}
 </style></head><body>
-<a class="back" href="../?v=43">← 回主網頁<small>Home</small></a>
+<a class="back" href="../?v=44">← 回主網頁<small>Home</small></a>
 <header><h1>每日 15 動作像素健身<span>DAILY 15 PIXEL FITNESS</span></h1>
 <div class="hud"><div>HP 體力 <span id="hp-num">15/15</span><div class="bar"><i id="hp-bar" style="width:100%"></i></div></div><div id="quest-num">QUEST 0/15 關卡</div><div>EXP 經驗 <span id="exp-num">0%</span><div class="bar exp"><i id="exp-bar" style="width:0%"></i></div></div></div></header>
 <main>
@@ -49,7 +49,7 @@ button{font:inherit;font-weight:800;border:4px solid #000;background:#ffd75e;col
 <footer><p id="general-zh"></p><p id="general-en" lang="en"></p>
 <p>動作說明由 Wendy 醫師整理。動作 1–5 跟練影片取自 BetterMe 公開短片（<a href="https://youtube.com/shorts/az7r3kBVvb8" rel="noopener noreferrer" target="_blank">youtube.com/shorts/az7r3kBVvb8</a>）；動作 6–9 取自 Ping Feng Hsieh 公開短片（<a href="https://www.facebook.com/reel/983499314520794" rel="noopener noreferrer" target="_blank">facebook.com/reel/983499314520794</a>）。畫面著作權屬原頻道所有，僅供個人對照練習。本頁不能取代醫師或物理治療師的個別評估。</p>
 <p lang="en">Coaching notes compiled by Dr Wendy. Follow-along clips for moves 1–5 are taken from a public BetterMe short; moves 6–9 from a public short by Ping Feng Hsieh. Copyright remains with the original channels; for personal practice only. This page does not replace individual medical or physiotherapy advice.</p>
-<p>新增動作查證來源（2026-12-15）：NHS 長者肌力與平衡運動（椅子坐站、提踵、側抬腿、單腳站、腳跟接腳尖走）、NHS 物理治療臀橋。新增 6 動作示範動畫為 AI 生成教練示範圖製作，僅供對照姿勢。 <span lang="en">Demo animations for the six new moves were made from AI-generated instructor images, for pose reference.</span></p><p>每日健身 v4 · Daily Fitness v4</p></footer>
+<p>新增動作查證來源（2026-12-15）：NHS 長者肌力與平衡運動（椅子坐站、提踵、側抬腿、單腳站、腳跟接腳尖走）、NHS 物理治療臀橋。新增 6 動作示範動畫為 AI 生成教練示範圖製作，僅供對照姿勢。 <span lang="en">Demo animations for the six new moves were made from AI-generated instructor images, for pose reference.</span></p><p>每日健身 v5 · Daily Fitness v5</p></footer>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lb-title">
 <div class="lb-bar"><h3 class="lb-title" id="lb-title"></h3><button type="button" id="lb-close" aria-label="關閉 Close">×</button></div>
