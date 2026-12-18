@@ -119,8 +119,8 @@ scrollbar-width:none;-webkit-overflow-scrolling:touch}
 <body>
 <div id="stage"></div>
 <header id="top">
- <a id="backHome" href="../?v=44">← 回主網頁 <small>Home</small></a>
- <a id="title" href="../?v=44"><span class="t1">圓頂演變 Duomo &amp; Cupola</span><span class="t2">The Evolution of the Dome · v19 · 2026-12-16</span></a>
+ <a id="backHome" href="../?v=51">← 回主網頁 <small>Home</small></a>
+ <a id="title" href="../?v=51"><span class="t1">圓頂演變 Duomo &amp; Cupola</span><span class="t2">The Evolution of the Dome · v20 · 2026-12-18</span></a>
  <div id="picker"><button id="prevCh" aria-label="上一座 Previous">‹ 上一座<small>Prev</small></button><select id="chSel" aria-label="選擇教堂 Church"></select><button id="nextCh" aria-label="下一座 Next">下一座 ›<small>Next</small></button></div>
  <nav id="views" aria-label="階段與視角 Phases and views">
   <button class="phase" data-phase="1" aria-pressed="false">第一階段<small>Phase 1 · 1420s</small></button>
@@ -754,5 +754,5 @@ const qv=q.get('view');if(views[qv]){camera.position.copy(views[qv][0]);controls
  window.__lbOpen=()=>lb.classList.contains('open');
 })();
 </script>
-</body>
+<div class="first-launch-badge" aria-label="最初上架：西元2026年12月14日 First launched: Dec 14, 2026 AD"><span>最初上架：西元2026年12月14日</span><span lang="en">First launched: Dec 14, 2026 AD</span></div><style>.first-launch-badge{position:fixed;left:calc(8px + env(safe-area-inset-left));bottom:calc(8px + env(safe-area-inset-bottom));z-index:9998;pointer-events:none;display:flex;flex-direction:column;gap:0;padding:3px 7px;border-radius:10px;background:rgba(20,38,56,.55);color:#fff;font-size:10px;line-height:1.3;letter-spacing:.02em;backdrop-filter:blur(3px);box-shadow:0 1px 5px rgba(0,0,0,.25)}.first-launch-badge span[lang=en]{font-size:9.5px;opacity:.92}</style></body>
 </html>
