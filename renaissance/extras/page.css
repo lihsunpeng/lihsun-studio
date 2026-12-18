@@ -17,3 +17,16 @@ body.x-try #pnav .on,body.x-try .fbar{background:var(--p1,#2A9D8F);color:#fff;bo
 }
 /* 本頁全域 svg{max-width:100%} 會把心智圖縮成手機寬、點擊熱區變太小 */
 #mmwrap svg{max-width:none}
+/* v5 評閱修正 */
+.method p.en, footer p.en{font-size:13px}
+.verify-hint{display:none;font-weight:800;color:var(--blue);text-align:center}
+.verify-scroll{overflow:auto}
+h1,h2,.verify,.poster{scroll-margin-top:70px}
+@media (max-width:760px){
+  body:has(#panel.open) #xdock{display:none}
+  .homebtn{left:8px;top:8px;padding:7px 11px;font-size:14px}
+  .verify{padding:14px}
+  .verify-hint{display:block}
+  .verify table{min-width:560px;font-size:13px}
+  .verify th,.verify td{padding:6px}
+}

@@ -233,13 +233,13 @@ function mindBind(root){
   const w = root.querySelector('#mmwrap');
   const narrow = () => Math.min(w.clientWidth || innerWidth, innerWidth) < 700;
   const VWn = hasImgs(C.mind) ? 1500 : 1200;
-  let z = narrow() ? (VWn > 1200 ? 1200 : 820) : 0;
+  let z = 0; /* 開啟先 Fit 看全圖，手機亦然 */
   const hit = e => { const g = e.target.closest && e.target.closest('.mmimg'); if (!g) return; e.preventDefault(); lbOpen(g.getAttribute('data-full'), g.getAttribute('data-cap')); };
   root.addEventListener('click', hit);
   root.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('.mmimg')) hit(e); });
   const set = () => { w.style.setProperty('--mmw', z ? z + 'px' : '100%'); };
   const center = () => { w.scrollLeft = Math.max(0, (w.scrollWidth - w.clientWidth) / 2); w.scrollTop = Math.max(0, (w.scrollHeight - w.clientHeight) / 2); };
-  const apply = () => { if (narrow() && (!z || z < 800)) z = VWn > 1200 ? 1200 : 820; set(); center(); };
+  const apply = () => { set(); center(); };
   set(); requestAnimationFrame(apply);
   root.querySelectorAll('[data-z]').forEach(b => b.addEventListener('click', () => {
     const d = +b.dataset.z;

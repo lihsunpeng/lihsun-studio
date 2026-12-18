@@ -96,156 +96,456 @@ window.XCFG = {
   },
   "works": [
    {
-    "zh": "蒙娜麗莎",
-    "en": "Mona Lisa",
-    "img": "extras/mm/monalisa_m.webp",
-    "full": "img/monalisa.webp",
-    "cap": "李奧納多・達文西，《蒙娜麗莎（喬孔達夫人）》（約 1503–1506，公有領域）",
-    "region": "flo",
-    "hat": "frame",
-    "hatZh": "金色畫框帽"
+      "zh": "哀悼基督",
+      "en": "The Lamentation",
+      "img": "images/01-giotto-lamentation.jpg",
+      "full": "images/01-giotto-lamentation.jpg",
+      "cap": "喬托 Giotto｜1304–1306｜濕壁畫 Fresco",
+      "region": "flo",
+      "hat": "frame",
+      "hatZh": "金色畫框帽"
    },
    {
-    "zh": "最後的晚餐",
-    "en": "The Last Supper",
-    "img": "extras/mm/lastsupper_m.webp",
-    "full": "img/lastsupper.webp",
-    "cap": "李奧納多・達文西，《最後的晚餐》（約 1495–1498，公有領域）",
-    "region": "mil",
-    "hat": "longtable",
-    "hatZh": "長桌帽（十三個小人）"
+      "zh": "聖母領報（與兩位聖徒）",
+      "en": "The Annunciation and Two Saints",
+      "img": "images/02-simone-annunciation.jpg",
+      "full": "images/02-simone-annunciation.jpg",
+      "cap": "西蒙尼・馬蒂尼與利波・梅米 Simone Martini & Lippo Memmi｜1333｜蛋彩與金箔木板 Tempera and gold on panel",
+      "region": "urb",
+      "hat": "curtain",
+      "hatZh": "簾幕帽"
    },
    {
-    "zh": "岩間聖母",
-    "en": "The Virgin of the Rocks",
-    "img": "extras/mm/rocks_m.webp",
-    "full": "img/rocks.webp",
-    "cap": "李奧納多・達文西，《岩間聖母（羅浮宮本）》（1483–1486，公有領域）",
-    "region": "mil",
-    "hat": "rockcave",
-    "hatZh": "岩洞帽"
+      "zh": "良政的影響（城市）",
+      "en": "Effects of Good Government in the City",
+      "img": "images/03-lorenzetti-good-government.jpg",
+      "full": "images/03-lorenzetti-good-government.jpg",
+      "cap": "安布羅喬・洛倫澤蒂 Ambrogio Lorenzetti｜1338–1339｜濕壁畫 Fresco",
+      "region": "urb",
+      "hat": "archway",
+      "hatZh": "拱廊帽"
    },
    {
-    "zh": "維納斯的誕生",
-    "en": "The Birth of Venus",
-    "img": "extras/mm/venus_m.webp",
-    "full": "img/venus.webp",
-    "cap": "桑德羅・波提切利，《維納斯的誕生》（約 1480 年代中期，公有領域）",
-    "region": "bot",
-    "hat": "shell",
-    "hatZh": "貝殼帽"
+      "zh": "納稅銀",
+      "en": "The Tribute Money",
+      "img": "images/04-masaccio-tribute.jpg",
+      "full": "images/04-masaccio-tribute.jpg",
+      "cap": "馬薩喬 Masaccio｜約 1425 c. 1425｜濕壁畫 Fresco",
+      "region": "flo",
+      "hat": "archway",
+      "hatZh": "拱廊帽"
    },
    {
-    "zh": "春",
-    "en": "Primavera",
-    "img": "extras/mm/primavera_m.webp",
-    "full": "img/primavera.webp",
-    "cap": "桑德羅・波提切利，《春》（約 1470 年代末至 1480 年代初，公有領域）",
-    "region": "bot",
-    "hat": "orangegrove",
-    "hatZh": "橘樹林帽"
+      "zh": "聖三位一體",
+      "en": "The Holy Trinity",
+      "img": "extras/mm/trinity_m.webp",
+      "full": "images/trinity.webp",
+      "cap": "馬薩喬，《聖三位一體》（約 1426–1428，公有領域）",
+      "region": "flo",
+      "hat": "barrelvault",
+      "hatZh": "筒形拱頂帽"
    },
    {
-    "zh": "雅典學院",
-    "en": "The School of Athens",
-    "img": "extras/mm/athens_m.webp",
-    "full": "img/athens.webp",
-    "cap": "拉斐爾，《雅典學院》（1509–1511，公有領域）",
-    "region": "rom",
-    "hat": "archway",
-    "hatZh": "拱廊與台階帽"
+      "zh": "根特祭壇畫：羔羊的崇拜",
+      "en": "Ghent Altarpiece: The Adoration of the Lamb",
+      "img": "images/05-ghent-adoration.jpg",
+      "full": "images/05-ghent-adoration.jpg",
+      "cap": "范艾克兄弟 Hubert & Jan van Eyck｜1432｜油彩橡木板 Oil on oak panel",
+      "region": "urb",
+      "hat": "curtain",
+      "hatZh": "簾幕帽"
    },
    {
-    "zh": "西斯汀聖母",
-    "en": "The Sistine Madonna",
-    "img": "extras/mm/sistine_m.webp",
-    "full": "img/sistine.webp",
-    "cap": "拉斐爾，《西斯汀聖母》（約 1512 受託，約 1513–1514 完成，公有領域）",
-    "region": "rom",
-    "hat": "curtain",
-    "hatZh": "綠簾幕帽"
+      "zh": "阿爾諾菲尼夫婦像",
+      "en": "The Arnolfini Portrait",
+      "img": "images/06-arnolfini.jpg",
+      "full": "images/06-arnolfini.jpg",
+      "cap": "揚・范艾克 Jan van Eyck｜1434｜油彩橡木板 Oil on oak panel",
+      "region": "urb",
+      "hat": "frame",
+      "hatZh": "金色畫框帽"
    },
    {
-    "zh": "創造亞當",
-    "en": "The Creation of Adam",
-    "img": "extras/mm/adam_m.webp",
-    "full": "img/adam.webp",
-    "cap": "米開朗基羅，《創造亞當》（約 1512，公有領域）",
-    "region": "rom",
-    "hat": "hands",
-    "hatZh": "兩指相對帽"
+      "zh": "基督下十字架",
+      "en": "The Descent from the Cross",
+      "img": "images/07-rogier-descent.jpg",
+      "full": "images/07-rogier-descent.jpg",
+      "cap": "羅吉爾・范德魏登 Rogier van der Weyden｜約 1435 c. 1435｜油彩橡木板 Oil on oak panel",
+      "region": "urb",
+      "hat": "pyramid",
+      "hatZh": "金字塔構圖帽"
    },
    {
-    "zh": "基督受洗",
-    "en": "The Baptism of Christ",
-    "img": "extras/mm/baptism_m.webp",
-    "full": "img/baptism.webp",
-    "cap": "皮耶羅・德拉・弗朗切斯卡，《基督受洗》（約 1448–1450，公有領域）",
-    "region": "urb",
-    "hat": "poplar",
-    "hatZh": "白楊樹與河水帽"
+      "zh": "聖母領報（聖馬可修道院）",
+      "en": "The Annunciation (San Marco)",
+      "img": "images/08-fra-angelico-annunciation.jpg",
+      "full": "images/08-fra-angelico-annunciation.jpg",
+      "cap": "弗拉・安傑利科 Fra Angelico｜約 1440–1445 c. 1440–1445｜濕壁畫 Fresco",
+      "region": "flo",
+      "hat": "archway",
+      "hatZh": "拱廊帽"
    },
    {
-    "zh": "聖三位一體",
-    "en": "The Holy Trinity",
-    "img": "extras/mm/trinity_m.webp",
-    "full": "img/trinity.webp",
-    "cap": "馬薩喬，《聖三位一體》（約 1426–1428，公有領域）",
-    "region": "flo",
-    "hat": "barrelvault",
-    "hatZh": "筒形拱頂帽"
+      "zh": "大衛像（多納太羅，青銅）",
+      "en": "David (Donatello, bronze)",
+      "img": "extras/mm/donatello_m.webp",
+      "full": "images/donatello.webp",
+      "cap": "多納太羅，《大衛像（多納太羅，青銅）》（約 1440 年代，CC BY 3.0，攝影：Rufus46）",
+      "region": "scu",
+      "hat": "bronzehat",
+      "hatZh": "青銅寬簷帽"
    },
    {
-    "zh": "烏爾比諾的維納斯",
-    "en": "Venus of Urbino",
-    "img": "extras/mm/urbino_m.webp",
-    "full": "img/urbino.webp",
-    "cap": "提香，《烏爾比諾的維納斯》（約 1534，公有領域）",
-    "region": "ven",
-    "hat": "lapdog",
-    "hatZh": "紅墊小狗帽"
+      "zh": "加塔梅拉塔騎馬像",
+      "en": "Equestrian Statue of Gattamelata",
+      "img": "images/09-donatello-gattamelata.jpg",
+      "full": "images/09-donatello-gattamelata.jpg",
+      "cap": "多納太羅 Donatello｜1447–1453｜青銅 Bronze",
+      "region": "scu",
+      "hat": "bronzehat",
+      "hatZh": "青銅寬簷帽"
    },
    {
-    "zh": "大衛像・米開朗基羅",
-    "en": "David",
-    "img": "extras/mm/david_m.webp",
-    "full": "img/david.webp",
-    "cap": "米開朗基羅，《大衛像（米開朗基羅）》（1501–1504，CC BY 3.0，攝影：Jörg Bittner Unna）",
-    "region": "scu",
-    "hat": "sling",
-    "hatZh": "投石帶帽"
+      "zh": "基督受洗",
+      "en": "The Baptism of Christ",
+      "img": "extras/mm/baptism_m.webp",
+      "full": "images/baptism.webp",
+      "cap": "皮耶羅・德拉・弗朗切斯卡，《基督受洗》（約 1448–1450，公有領域）",
+      "region": "urb",
+      "hat": "poplar",
+      "hatZh": "白楊樹與河水帽"
    },
    {
-    "zh": "聖殤",
-    "en": "Pietà",
-    "img": "extras/mm/pieta_m.webp",
-    "full": "img/pieta.webp",
-    "cap": "米開朗基羅，《聖殤（哀悼基督）》（1498–1499，CC0，攝影：Jebulon）",
-    "region": "scu",
-    "hat": "pyramid",
-    "hatZh": "金字塔構圖帽"
+      "zh": "基督受鞭打",
+      "en": "The Flagellation of Christ",
+      "img": "images/10-piero-flagellation.jpg",
+      "full": "images/10-piero-flagellation.jpg",
+      "cap": "皮耶羅・德拉・弗朗切斯卡 Piero della Francesca｜約 1455–1460 c. 1455–1460｜油彩與蛋彩木板 Oil and tempera on panel",
+      "region": "urb",
+      "hat": "archway",
+      "hatZh": "拱廊帽"
    },
    {
-    "zh": "摩西像",
-    "en": "Moses",
-    "img": "extras/mm/moses_m.webp",
-    "full": "img/moses.webp",
-    "cap": "米開朗基羅，《摩西像》（約 1513–1515，CC BY 2.0，攝影：Prasenberg）",
-    "region": "scu",
-    "hat": "marbleblock",
-    "hatZh": "大理石塊與鑿子帽"
+      "zh": "聖母領報",
+      "en": "The Annunciation",
+      "img": "images/11-leonardo-annunciation.jpg",
+      "full": "images/11-leonardo-annunciation.jpg",
+      "cap": "李奧納多・達文西 Leonardo da Vinci｜約 1472–1475 c. 1472–1475｜油彩與蛋彩木板 Oil and tempera on panel",
+      "region": "flo",
+      "hat": "poplar",
+      "hatZh": "白楊樹帽"
    },
    {
-    "zh": "大衛像・多納太羅",
-    "en": "David",
-    "img": "extras/mm/donatello_m.webp",
-    "full": "img/donatello.webp",
-    "cap": "多納太羅，《大衛像（多納太羅，青銅）》（約 1440 年代，CC BY 3.0，攝影：Rufus46）",
-    "region": "scu",
-    "hat": "bronzehat",
-    "hatZh": "青銅寬簷帽"
+      "zh": "春",
+      "en": "Primavera",
+      "img": "extras/mm/primavera_m.webp",
+      "full": "images/primavera.webp",
+      "cap": "桑德羅・波提切利，《春》（約 1470 年代末至 1480 年代初，公有領域）",
+      "region": "bot",
+      "hat": "orangegrove",
+      "hatZh": "橘樹林帽"
+   },
+   {
+      "zh": "哀悼死去的基督",
+      "en": "The Lamentation over the Dead Christ",
+      "img": "images/12-mantegna-dead-christ.jpg",
+      "full": "images/12-mantegna-dead-christ.jpg",
+      "cap": "安德烈亞・曼特尼亞 Andrea Mantegna｜約 1480 c. 1480｜蛋彩畫布 Tempera on canvas",
+      "region": "flo",
+      "hat": "pyramid",
+      "hatZh": "金字塔構圖帽"
+   },
+   {
+      "zh": "岩間聖母（羅浮宮本）",
+      "en": "The Virgin of the Rocks (Louvre version)",
+      "img": "extras/mm/rocks_m.webp",
+      "full": "images/rocks.webp",
+      "cap": "李奧納多・達文西，《岩間聖母（羅浮宮本）》（1483–1486，公有領域）",
+      "region": "mil",
+      "hat": "rockcave",
+      "hatZh": "岩洞帽"
+   },
+   {
+      "zh": "維納斯的誕生",
+      "en": "The Birth of Venus",
+      "img": "extras/mm/venus_m.webp",
+      "full": "images/venus.webp",
+      "cap": "桑德羅・波提切利，《維納斯的誕生》（約 1480 年代中期，公有領域）",
+      "region": "bot",
+      "hat": "shell",
+      "hatZh": "貝殼帽"
+   },
+   {
+      "zh": "抱銀貂的女子",
+      "en": "Lady with an Ermine",
+      "img": "images/13-lady-ermine.jpg",
+      "full": "images/13-lady-ermine.jpg",
+      "cap": "李奧納多・達文西 Leonardo da Vinci｜約 1489–1491 c. 1489–1491｜油彩胡桃木板 Oil on walnut panel",
+      "region": "mil",
+      "hat": "frame",
+      "hatZh": "金色畫框帽"
+   },
+   {
+      "zh": "人間樂園（三聯畫）",
+      "en": "The Garden of Earthly Delights",
+      "img": "images/14-bosch-garden.jpg",
+      "full": "images/14-bosch-garden.jpg",
+      "cap": "希羅尼穆斯・博斯 Hieronymus Bosch｜約 1490–1510 c. 1490–1510｜油彩橡木板三聯畫 Oil on oak panels (triptych)",
+      "region": "urb",
+      "hat": "orangegrove",
+      "hatZh": "橘樹林帽"
+   },
+   {
+      "zh": "最後的晚餐",
+      "en": "The Last Supper (L’Ultima Cena)",
+      "img": "extras/mm/lastsupper_m.webp",
+      "full": "images/lastsupper.webp",
+      "cap": "李奧納多・達文西，《最後的晚餐》（約 1495–1498，公有領域）",
+      "region": "mil",
+      "hat": "longtable",
+      "hatZh": "長桌帽（十三個小人）"
+   },
+   {
+      "zh": "聖殤（哀悼基督）",
+      "en": "Pietà",
+      "img": "extras/mm/pieta_m.webp",
+      "full": "images/pieta.webp",
+      "cap": "米開朗基羅，《聖殤（哀悼基督）》（1498–1499，CC0，攝影：Jebulon）",
+      "region": "scu",
+      "hat": "pyramid",
+      "hatZh": "金字塔構圖帽"
+   },
+   {
+      "zh": "自畫像（1500）",
+      "en": "Self-Portrait (1500)",
+      "img": "images/15-durer-self.jpg",
+      "full": "images/15-durer-self.jpg",
+      "cap": "阿爾布雷希特・杜勒 Albrecht Dürer｜1500｜油彩椴木板 Oil on linden panel",
+      "region": "urb",
+      "hat": "frame",
+      "hatZh": "金色畫框帽"
+   },
+   {
+      "zh": "大衛像（米開朗基羅）",
+      "en": "David (Michelangelo)",
+      "img": "extras/mm/david_m.webp",
+      "full": "images/david.webp",
+      "cap": "米開朗基羅，《大衛像（米開朗基羅）》（1501–1504，CC BY 3.0，攝影：Jörg Bittner Unna）",
+      "region": "scu",
+      "hat": "sling",
+      "hatZh": "投石帶帽"
+   },
+   {
+      "zh": "蒙娜麗莎（喬孔達夫人）",
+      "en": "Mona Lisa (La Gioconda)",
+      "img": "extras/mm/monalisa_m.webp",
+      "full": "images/monalisa.webp",
+      "cap": "李奧納多・達文西，《蒙娜麗莎（喬孔達夫人）》（約 1503–1506，公有領域）",
+      "region": "flo",
+      "hat": "frame",
+      "hatZh": "金色畫框帽"
+   },
+   {
+      "zh": "聖母的婚禮",
+      "en": "The Marriage of the Virgin",
+      "img": "images/16-raphael-marriage.jpg",
+      "full": "images/16-raphael-marriage.jpg",
+      "cap": "拉斐爾 Raphael｜1504｜油彩木板 Oil on panel",
+      "region": "urb",
+      "hat": "archway",
+      "hatZh": "拱廊帽"
+   },
+   {
+      "zh": "聖扎卡里亞祭壇畫",
+      "en": "San Zaccaria Altarpiece",
+      "img": "images/17-bellini-san-zaccaria.jpg",
+      "full": "images/17-bellini-san-zaccaria.jpg",
+      "cap": "喬凡尼・貝里尼 Giovanni Bellini｜1505｜油彩畫布（由木板轉移） Oil on canvas (transferred from panel)",
+      "region": "ven",
+      "hat": "curtain",
+      "hatZh": "簾幕帽"
+   },
+   {
+      "zh": "多尼圓畫",
+      "en": "Doni Tondo",
+      "img": "images/18-michelangelo-doni.jpg",
+      "full": "images/18-michelangelo-doni.jpg",
+      "cap": "米開朗基羅 Michelangelo｜約 1507 c. 1507｜蛋彩與油彩木板 Tempera and oil on panel",
+      "region": "flo",
+      "hat": "pyramid",
+      "hatZh": "金字塔構圖帽"
+   },
+   {
+      "zh": "暴風雨",
+      "en": "The Tempest",
+      "img": "images/19-giorgione-tempest.jpg",
+      "full": "images/19-giorgione-tempest.jpg",
+      "cap": "喬爾喬內 Giorgione｜約 1508 c. 1508｜油彩畫布 Oil on canvas",
+      "region": "ven",
+      "hat": "poplar",
+      "hatZh": "白楊樹帽"
+   },
+   {
+      "zh": "雅典學院",
+      "en": "The School of Athens",
+      "img": "extras/mm/athens_m.webp",
+      "full": "images/athens.webp",
+      "cap": "拉斐爾，《雅典學院》（1509–1511，公有領域）",
+      "region": "rom",
+      "hat": "archway",
+      "hatZh": "拱廊與台階帽"
+   },
+   {
+      "zh": "伊森海姆祭壇畫（十字架）",
+      "en": "Isenheim Altarpiece (Crucifixion)",
+      "img": "images/20-grunewald-isenheim.jpg",
+      "full": "images/20-grunewald-isenheim.jpg",
+      "cap": "馬蒂亞斯・格呂內瓦爾德 Matthias Grünewald｜1512–1516｜油彩與蛋彩木板 Oil and tempera on panel",
+      "region": "urb",
+      "hat": "pyramid",
+      "hatZh": "金字塔構圖帽"
+   },
+   {
+      "zh": "創造亞當",
+      "en": "The Creation of Adam",
+      "img": "extras/mm/adam_m.webp",
+      "full": "images/adam.webp",
+      "cap": "米開朗基羅，《創造亞當》（約 1512，公有領域）",
+      "region": "rom",
+      "hat": "hands",
+      "hatZh": "兩指相對帽"
+   },
+   {
+      "zh": "西斯汀聖母",
+      "en": "The Sistine Madonna",
+      "img": "extras/mm/sistine_m.webp",
+      "full": "images/sistine.webp",
+      "cap": "拉斐爾，《西斯汀聖母》（約 1512 受託，約 1513–1514 完成，公有領域）",
+      "region": "rom",
+      "hat": "curtain",
+      "hatZh": "綠簾幕帽"
+   },
+   {
+      "zh": "摩西像",
+      "en": "Moses",
+      "img": "extras/mm/moses_m.webp",
+      "full": "images/moses.webp",
+      "cap": "米開朗基羅，《摩西像》（約 1513–1515，CC BY 2.0，攝影：Prasenberg）",
+      "region": "scu",
+      "hat": "marbleblock",
+      "hatZh": "大理石塊與鑿子帽"
+   },
+   {
+      "zh": "憂鬱 I",
+      "en": "Melencolia I",
+      "img": "images/21-durer-melencolia.jpg",
+      "full": "images/21-durer-melencolia.jpg",
+      "cap": "阿爾布雷希特・杜勒 Albrecht Dürer｜1514｜銅版雕版 Engraving",
+      "region": "urb",
+      "hat": "frame",
+      "hatZh": "金色畫框帽"
+   },
+   {
+      "zh": "聖母升天",
+      "en": "The Assumption of the Virgin",
+      "img": "images/22-titian-assumption.jpg",
+      "full": "images/22-titian-assumption.jpg",
+      "cap": "提香 Titian｜1516–1518｜油彩木板 Oil on panel",
+      "region": "ven",
+      "hat": "curtain",
+      "hatZh": "簾幕帽"
+   },
+   {
+      "zh": "基督顯聖容",
+      "en": "The Transfiguration",
+      "img": "images/23-raphael-transfiguration.jpg",
+      "full": "images/23-raphael-transfiguration.jpg",
+      "cap": "拉斐爾 Raphael｜1516–1520｜油彩木板 Oil on panel",
+      "region": "rom",
+      "hat": "pyramid",
+      "hatZh": "金字塔構圖帽"
+   },
+   {
+      "zh": "酒神與阿里阿德涅",
+      "en": "Bacchus and Ariadne",
+      "img": "images/24-titian-bacchus.jpg",
+      "full": "images/24-titian-bacchus.jpg",
+      "cap": "提香 Titian｜1520–1523｜油彩畫布 Oil on canvas",
+      "region": "ven",
+      "hat": "orangegrove",
+      "hatZh": "橘樹林帽"
+   },
+   {
+      "zh": "大使們",
+      "en": "The Ambassadors",
+      "img": "images/25-holbein-ambassadors.jpg",
+      "full": "images/25-holbein-ambassadors.jpg",
+      "cap": "小漢斯・霍爾拜因 Hans Holbein the Younger｜1533｜油彩橡木板 Oil on oak panel",
+      "region": "urb",
+      "hat": "frame",
+      "hatZh": "金色畫框帽"
+   },
+   {
+      "zh": "烏爾比諾的維納斯",
+      "en": "Venus of Urbino",
+      "img": "extras/mm/urbino_m.webp",
+      "full": "images/urbino.webp",
+      "cap": "提香，《烏爾比諾的維納斯》（約 1534，公有領域）",
+      "region": "ven",
+      "hat": "lapdog",
+      "hatZh": "紅墊小狗帽"
+   },
+   {
+      "zh": "最後的審判",
+      "en": "The Last Judgment",
+      "img": "images/26-michelangelo-last-judgment.jpg",
+      "full": "images/26-michelangelo-last-judgment.jpg",
+      "cap": "米開朗基羅 Michelangelo｜1536–1541｜濕壁畫 Fresco",
+      "region": "rom",
+      "hat": "archway",
+      "hatZh": "拱廊帽"
+   },
+   {
+      "zh": "聖馬可拯救奴隸的奇蹟",
+      "en": "The Miracle of St Mark Freeing the Slave",
+      "img": "images/27-tintoretto-miracle.jpg",
+      "full": "images/27-tintoretto-miracle.jpg",
+      "cap": "丁托列托 Tintoretto｜1548｜油彩畫布 Oil on canvas",
+      "region": "ven",
+      "hat": "curtain",
+      "hatZh": "簾幕帽"
+   },
+   {
+      "zh": "巴別塔",
+      "en": "The Tower of Babel",
+      "img": "images/28-bruegel-tower.jpg",
+      "full": "images/28-bruegel-tower.jpg",
+      "cap": "老彼得・勃魯蓋爾 Pieter Bruegel the Elder｜1563｜油彩橡木板 Oil on oak panel",
+      "region": "urb",
+      "hat": "archway",
+      "hatZh": "拱廊帽"
+   },
+   {
+      "zh": "迦拿的婚禮",
+      "en": "The Wedding at Cana",
+      "img": "images/29-veronese-cana.jpg",
+      "full": "images/29-veronese-cana.jpg",
+      "cap": "保羅・委羅內塞 Paolo Veronese｜1563｜油彩畫布 Oil on canvas",
+      "region": "ven",
+      "hat": "longtable",
+      "hatZh": "長桌帽"
+   },
+   {
+      "zh": "奧爾加斯伯爵的葬禮",
+      "en": "The Burial of the Count of Orgaz",
+      "img": "images/30-elgreco-orgaz.jpg",
+      "full": "images/30-elgreco-orgaz.jpg",
+      "cap": "葛雷柯 El Greco｜1586–1588｜油彩畫布 Oil on canvas",
+      "region": "rom",
+      "hat": "curtain",
+      "hatZh": "簾幕帽"
    }
-  ]
+]
  },
  "color": {
   "ink": "#1F3A1B",
@@ -412,18 +712,18 @@ window.XCFG = {
      {
       "t": "岩間聖母",
       "img": "extras/mm/rocks_t.webp",
-      "full": "img/rocks.webp",
+      "full": "images/rocks.webp",
       "cap": "李奧納多・達文西，《岩間聖母（羅浮宮本）》（公有領域）"
      },
      {
       "t": "維納斯的誕生",
       "img": "extras/mm/venus_t.webp",
-      "full": "img/venus.webp",
+      "full": "images/venus.webp",
       "cap": "桑德羅・波提切利，《維納斯的誕生》（公有領域）"
      }
     ],
     "img": "extras/mm/venus_t.webp",
-    "full": "img/venus.webp",
+    "full": "images/venus.webp",
     "cap": "桑德羅・波提切利，《維納斯的誕生》"
    },
    {
@@ -434,30 +734,30 @@ window.XCFG = {
      {
       "t": "最後的晚餐",
       "img": "extras/mm/lastsupper_t.webp",
-      "full": "img/lastsupper.webp",
+      "full": "images/lastsupper.webp",
       "cap": "李奧納多・達文西，《最後的晚餐》（公有領域）"
      },
      {
       "t": "雅典學院",
       "img": "extras/mm/athens_t.webp",
-      "full": "img/athens.webp",
+      "full": "images/athens.webp",
       "cap": "拉斐爾，《雅典學院》（公有領域）"
      },
      {
       "t": "基督受洗",
       "img": "extras/mm/baptism_t.webp",
-      "full": "img/baptism.webp",
+      "full": "images/baptism.webp",
       "cap": "皮耶羅・德拉・弗朗切斯卡，《基督受洗》（公有領域）"
      },
      {
       "t": "聖三位一體",
       "img": "extras/mm/trinity_t.webp",
-      "full": "img/trinity.webp",
+      "full": "images/trinity.webp",
       "cap": "馬薩喬，《聖三位一體》（公有領域）"
      }
     ],
     "img": "extras/mm/lastsupper_t.webp",
-    "full": "img/lastsupper.webp",
+    "full": "images/lastsupper.webp",
     "cap": "李奧納多・達文西，《最後的晚餐》"
    },
    {
@@ -468,18 +768,18 @@ window.XCFG = {
      {
       "t": "蒙娜麗莎",
       "img": "extras/mm/monalisa_t.webp",
-      "full": "img/monalisa.webp",
+      "full": "images/monalisa.webp",
       "cap": "李奧納多・達文西，《蒙娜麗莎（喬孔達夫人）》（公有領域）"
      },
      {
       "t": "西斯汀聖母",
       "img": "extras/mm/sistine_t.webp",
-      "full": "img/sistine.webp",
+      "full": "images/sistine.webp",
       "cap": "拉斐爾，《西斯汀聖母》（公有領域）"
      }
     ],
     "img": "extras/mm/monalisa_t.webp",
-    "full": "img/monalisa.webp",
+    "full": "images/monalisa.webp",
     "cap": "李奧納多・達文西，《蒙娜麗莎（喬孔達夫人）》",
     "text": "#1F3A1B"
    },
@@ -491,24 +791,24 @@ window.XCFG = {
      {
       "t": "春",
       "img": "extras/mm/primavera_t.webp",
-      "full": "img/primavera.webp",
+      "full": "images/primavera.webp",
       "cap": "桑德羅・波提切利，《春》（公有領域）"
      },
      {
       "t": "創造亞當",
       "img": "extras/mm/adam_t.webp",
-      "full": "img/adam.webp",
+      "full": "images/adam.webp",
       "cap": "米開朗基羅，《創造亞當》（公有領域）"
      },
      {
       "t": "烏爾比諾的維納斯",
       "img": "extras/mm/urbino_t.webp",
-      "full": "img/urbino.webp",
+      "full": "images/urbino.webp",
       "cap": "提香，《烏爾比諾的維納斯》（公有領域）"
      }
     ],
     "img": "extras/mm/primavera_t.webp",
-    "full": "img/primavera.webp",
+    "full": "images/primavera.webp",
     "cap": "桑德羅・波提切利，《春》"
    },
    {
@@ -519,30 +819,30 @@ window.XCFG = {
      {
       "t": "大衛像・米開朗基羅",
       "img": "extras/mm/david_t.webp",
-      "full": "img/david.webp",
+      "full": "images/david.webp",
       "cap": "米開朗基羅，《大衛像（米開朗基羅）》（CC BY 3.0，攝影：Jörg Bittner Unna）"
      },
      {
       "t": "聖殤",
       "img": "extras/mm/pieta_t.webp",
-      "full": "img/pieta.webp",
+      "full": "images/pieta.webp",
       "cap": "米開朗基羅，《聖殤（哀悼基督）》（CC0，攝影：Jebulon）"
      },
      {
       "t": "摩西像",
       "img": "extras/mm/moses_t.webp",
-      "full": "img/moses.webp",
+      "full": "images/moses.webp",
       "cap": "米開朗基羅，《摩西像》（CC BY 2.0，攝影：Prasenberg）"
      },
      {
       "t": "大衛像・多納太羅",
       "img": "extras/mm/donatello_t.webp",
-      "full": "img/donatello.webp",
+      "full": "images/donatello.webp",
       "cap": "多納太羅，《大衛像（多納太羅，青銅）》（CC BY 3.0，攝影：Rufus46）"
      }
     ],
     "img": "extras/mm/david_t.webp",
-    "full": "img/david.webp",
+    "full": "images/david.webp",
     "cap": "米開朗基羅，《大衛像（米開朗基羅）》"
    },
    {
