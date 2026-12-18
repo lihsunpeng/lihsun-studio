@@ -2,6 +2,8 @@ const TAG_LABEL = {
   intro: '自我介紹影片',
   footsteps: '石板路上的足跡',
   taipei: '台北建築島',
+  taichung: '台中建築島',
+  dajia: '大甲拾光',
   greek: '古典五柱式',
   domes: '圓頂 Domes',
   office: '3D 辦公室',
@@ -12,7 +14,7 @@ const TAG_LABEL = {
   soon: '即將推出'
 };
 
-const VERSION = '41';
+const VERSION = '42';
 let data = null;
 let active = 'all';
 
