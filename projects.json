@@ -92,7 +92,8 @@
         "intro"
       ],
       "status": "live",
-      "year": 2026
+      "year": 2026,
+      "firstLaunch": "2026-11-29"
     },
     {
       "id": "taipei-arch-island",
@@ -106,7 +107,8 @@
         "taipei"
       ],
       "status": "live",
-      "year": 2026
+      "year": 2026,
+      "firstLaunch": "2026-11-05"
     },
     {
       "id": "taichung-arch-island",
@@ -120,7 +122,8 @@
         "taichung"
       ],
       "status": "live",
-      "year": 2026
+      "year": 2026,
+      "firstLaunch": "2026-12-16"
     },
     {
       "id": "dajia-zoom-in",
@@ -134,7 +137,8 @@
         "dajia"
       ],
       "status": "live",
-      "year": 2026
+      "year": 2026,
+      "firstLaunch": "2026-12-18"
     },
     {
       "id": "lixun-office-3d",
@@ -148,7 +152,8 @@
         "office"
       ],
       "status": "live",
-      "year": 2026
+      "year": 2026,
+      "firstLaunch": "2026-11-01"
     },
     {
       "id": "greek-orders-3d",
@@ -166,7 +171,8 @@
       "subUrl": "https://lihsunpeng.github.io/lihsun-studio/greek/?v=7",
       "subLabelZh": "講義補充",
       "subLabelEn": "Lecture",
-      "subNoteZh": "比較表・時間軸・台灣實例・測驗"
+      "subNoteZh": "比較表・時間軸・台灣實例・測驗",
+      "firstLaunch": "2026-11-22"
     },
     {
       "id": "domes-evolution",
@@ -182,7 +188,8 @@
       ],
       "status": "live",
       "year": 2026,
-      "thumbAlt": "圓頂演變縮圖：佛羅倫斯聖羅倫佐教堂"
+      "thumbAlt": "圓頂演變縮圖：佛羅倫斯聖羅倫佐教堂",
+      "firstLaunch": "2026-12-14"
     },
     {
       "id": "europe-footsteps-3d",
@@ -196,7 +203,8 @@
         "footsteps"
       ],
       "status": "live",
-      "year": 2026
+      "year": 2026,
+      "firstLaunch": "2026-12-06"
     },
     {
       "id": "poster-golden-ratio",
@@ -210,7 +218,8 @@
         "poster"
       ],
       "status": "live",
-      "year": 2026
+      "year": 2026,
+      "firstLaunch": "2026-11-29"
     },
     {
       "id": "renaissance-golden-ratio",
@@ -224,7 +233,8 @@
         "renaissance"
       ],
       "status": "live",
-      "year": 2026
+      "year": 2026,
+      "firstLaunch": "2026-12-06"
     },
     {
       "id": "pardon-card",
@@ -238,7 +248,8 @@
         "pardon"
       ],
       "status": "live",
-      "year": 2026
+      "year": 2026,
+      "firstLaunch": "2026-12-06"
     },
     {
       "id": "daily9-moves",
@@ -252,7 +263,8 @@
         "daily9"
       ],
       "status": "live",
-      "year": 2026
+      "year": 2026,
+      "firstLaunch": "2026-12-06"
     },
     {
       "id": "coming-soon-1",

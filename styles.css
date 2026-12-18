@@ -335,3 +335,7 @@ footer {
 .card .sub-btn-note{display:block;font-size:12px;font-weight:600;color:#1F6FA8}
 .card .sub-btn:hover .sub-btn-note{color:#17304A}
 @media (prefers-reduced-motion: reduce){.card .sub-btn{transition:none}.card .sub-btn:hover{transform:none}}
+
+/* 每張作品卡自己的最初上架日期 */
+.card .launch-date{margin:0;padding:7px 10px;border-radius:10px;background:#EAF4FC;color:#17304A;font-size:13px;font-weight:700;line-height:1.45}
+.card .launch-date span[lang=en]{display:block;font-size:12px;font-weight:600;color:#1F6FA8}

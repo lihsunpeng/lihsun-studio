@@ -14,7 +14,7 @@ const TAG_LABEL = {
   soon: '即將推出'
 };
 
-const VERSION = '43';
+const VERSION = '52';
 let data = null;
 let active = 'all';
 
@@ -56,6 +56,75 @@ function renderFilters() {
   });
 }
 
+const CATEGORY_PROJECT = {
+  intro: 'intro-55s',
+  footsteps: 'europe-footsteps-3d',
+  taipei: 'taipei-arch-island',
+  taichung: 'taichung-arch-island',
+  dajia: 'dajia-zoom-in',
+  greek: 'greek-orders-3d',
+  domes: 'domes-evolution',
+  office: 'lixun-office-3d',
+  poster: 'poster-golden-ratio',
+  renaissance: 'renaissance-golden-ratio',
+  pardon: 'pardon-card',
+  daily9: 'daily9-moves'
+};
+const CATEGORY_NAME = {
+  intro: ['自我介紹影片', 'Intro Video'],
+  footsteps: ['石板路上的足跡', 'Footprints on Cobblestones'],
+  taipei: ['台北建築島', 'Taipei Architecture Island'],
+  taichung: ['台中建築島', 'Taichung Architecture Island'],
+  dajia: ['大甲拾光', 'Dajia Heritage'],
+  greek: ['古典五柱式', 'Classical Orders'],
+  domes: ['圓頂演變', 'Domes'],
+  office: ['3D 辦公室', '3D Office'],
+  poster: ['海報構圖', 'Poster Composition'],
+  renaissance: ['文藝復興', 'Renaissance'],
+  pardon: ['特赦卡', 'The Pardon Card'],
+  daily9: ['每日健身', 'Daily Workout']
+};
+
+function dateParts(iso) {
+  const [y, m, d] = iso.split('-').map(Number);
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return { zh: `西元${y}年${m}月${d}日`, en: `${months[m - 1]} ${d}, ${y} AD` };
+}
+
+function launchHtml(p) {
+  if (!p.firstLaunch) return `<p class="launch-date">尚未上架 <span lang="en">Not launched yet</span></p>`;
+  const dt = dateParts(p.firstLaunch);
+  return `<p class="launch-date">最初上架：${dt.zh} <span lang="en">First launched: ${dt.en}</span></p>`;
+}
+
+function updateLaunchBadge() {
+  const badge = document.querySelector('.first-launch-badge');
+  if (!badge || !data) return;
+  let zh;
+  let en;
+  if (active === 'all') {
+    const dt = dateParts('2026-11-22');
+    zh = `主網頁最初上架：${dt.zh}`;
+    en = `Main page first launched: ${dt.en}`;
+  } else if (active === 'soon') {
+    zh = '即將推出：尚未上架';
+    en = 'Coming Soon: not launched yet';
+  } else {
+    const project = (data.projects || []).find((p) => p.id === CATEGORY_PROJECT[active]);
+    const name = CATEGORY_NAME[active] || [active, active];
+    if (project && project.firstLaunch) {
+      const dt = dateParts(project.firstLaunch);
+      zh = `${name[0]}最初上架：${dt.zh}`;
+      en = `${name[1]} first launched: ${dt.en}`;
+    } else {
+      zh = `${name[0]}：尚未上架`;
+      en = `${name[1]}: not launched yet`;
+    }
+  }
+  badge.setAttribute('aria-label', `${zh} ${en}`);
+  badge.innerHTML = `<span>${escapeHtml(zh)}</span><span lang="en">${escapeHtml(en)}</span>`;
+}
+
 function cardHtml(p) {
   const soon = p.status === 'soon';
   const tags = (p.tags || []).map((t) => `<span class="tag t-${escapeHtml(t)}">${escapeHtml(TAG_LABEL[t] || t)}</span>`).join('');
@@ -76,6 +145,7 @@ function cardHtml(p) {
       <h3 class="name-zh">${escapeHtml(p.nameZh)}</h3>
       <p class="name-en">${escapeHtml(p.nameEn || '')}</p>
       <p class="summary">${escapeHtml(p.summaryZh)}</p>
+      ${launchHtml(p)}
       ${action}
       ${sub}
     </div>
@@ -88,6 +158,7 @@ function renderGrid() {
   const empty = document.getElementById('empty');
   grid.innerHTML = list.map(cardHtml).join('');
   empty.hidden = list.length > 0;
+  updateLaunchBadge();
 }
 
 function applyPlatform(platform) {
