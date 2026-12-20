@@ -339,3 +339,69 @@ footer {
 /* 每張作品卡自己的最初上架日期 */
 .card .launch-date{margin:0;padding:7px 10px;border-radius:10px;background:#EAF4FC;color:#17304A;font-size:13px;font-weight:700;line-height:1.45}
 .card .launch-date span[lang=en]{display:block;font-size:12px;font-weight:600;color:#1F6FA8}
+
+/* v56 一扇門：墨綠＋金＋奶油（黃維瀚工藝象徵，與 intro v8 同語言） */
+:root{
+  --pink-1:#C9A227;--pink-2:#8A6D14;--pink-3:#14231E;--orange:#C9A227;
+  --ink:#22301F;--muted:#4A5A43;--bg:#14231E;--card:#FFF9EE;--cream:#EDE3C8;
+  --line:#C9A227;--shadow:0 10px 28px rgba(0,0,0,.35);
+  --p1:#C9A227;--p2:#8A6D14;--p3:#14231E;--p4:#EDE3C8;
+}
+body{background:radial-gradient(1100px 560px at 12% -10%,#1E3A30 0%,transparent 60%),radial-gradient(900px 500px at 110% 6%,#24382B 0%,transparent 55%),var(--bg);color:#EDE3C8}
+.decor .blob{background:#C9A227;opacity:.10}.decor .star{color:#C9A227;opacity:.5}.decor .cloud{display:none}
+.hero{display:grid;grid-template-columns:300px 1fr;gap:40px;align-items:center;text-align:left;padding:26px 0 18px;max-width:1120px}
+.arch{border:3px solid #C9A227;border-radius:150px 150px 12px 12px;padding:10px;background:rgba(237,227,200,.06)}
+.arch img{width:100%;height:360px;object-fit:cover;border-radius:140px 140px 8px 8px}
+.badge{background:rgba(237,227,200,.08);border-color:#C9A227;color:#EDE3C8;font-size:13px}
+.badge [lang=en]{font-size:13px;font-weight:500;opacity:.85}
+.logo{background:linear-gradient(135deg,#C9A227,#8A6D14);color:#14231E}
+h1 .zh{font-family:"Noto Serif TC","Noto Sans TC",serif;color:#EDE3C8;font-size:clamp(32px,5vw,54px)}
+h1 .en{color:#C9A227;font-size:clamp(13px,2vw,16px)}
+.door-line{font-family:"Noto Serif TC",serif;font-size:clamp(19px,3vw,26px);font-weight:700;color:#C9A227;margin:16px 0 0;line-height:1.5}
+.door-line [lang=en]{display:block;font-family:"Noto Sans",sans-serif;font-size:13px;font-weight:500;color:#EDE3C8;opacity:.85;margin-top:4px}
+.tagline{margin:12px 0 0;max-width:38em}
+.tagline .zh{color:#EDE3C8}.tagline .en{color:#EDE3C8;opacity:.8}
+.symbols{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.sym{appearance:none;cursor:pointer;min-height:64px;min-width:104px;padding:8px 14px;border-radius:14px;border:1px solid rgba(201,162,39,.55);background:rgba(237,227,200,.06);color:#EDE3C8;font:inherit;font-size:14px;font-weight:700;display:flex;flex-direction:column;align-items:flex-start;gap:1px;line-height:1.35}
+.sym b{font-family:"Noto Serif TC",serif;font-size:22px;color:#C9A227;line-height:1.2}
+.sym [lang=en]{font-size:12px;font-weight:500;opacity:.8}
+.sym:hover{background:rgba(201,162,39,.18)}
+.sym:focus-visible{outline:3px solid #C9A227;outline-offset:2px}
+.toolbar h2{color:#EDE3C8;font-family:"Noto Serif TC",serif}
+.toolbar h2 [lang=en]{color:#C9A227;font-size:13px}
+.chip{background:#FFF9EE;border-color:rgba(201,162,39,.6);color:#22301F}
+.chip:hover{border-color:#C9A227}
+.chip.is-on{background:linear-gradient(90deg,#C9A227,#A8861B);color:#14231E}
+.card{border-color:rgba(201,162,39,.65)}
+.card.soon{background:linear-gradient(180deg,#FFF9EE,#EDE3C8)}
+.thumb{background:#1C322A}
+.year{border-color:#C9A227;color:#8A6D14}
+.tag{background:#1C322A;color:#EDE3C8;font-size:12px}
+.tag [lang=en]{font-size:12px;font-weight:500;opacity:.85}
+.tag.t-footsteps,.tag.t-office{background:#8A6D14;color:#FFF9EE}
+.tag.t-poster{background:#14231E}.tag.t-renaissance{background:#6B5210}.tag.t-pardon{background:#6B5210}
+.tag.t-soon{background:#fff;color:#4A5A43;border-color:#C9A227}
+.name-en{font-size:13px}
+.summary{flex:none}
+.summary-en{margin:0;font-size:13px;line-height:1.6;color:#4A5A43;flex:1}
+.open{background:linear-gradient(90deg,#C9A227,#A8861B);color:#14231E}
+.open [lang=en]{font-size:13px}
+.card .sub-btn{border-color:#8A6D14;background:#EDE3C8;color:#5C4708}
+.card .sub-btn:hover{background:#C9A227;color:#14231E}
+.card .sub-btn-note{font-size:13px;color:#8A6D14}
+.card .launch-date{background:#EDE3C8;color:#22301F}
+.card .launch-date span[lang=en]{font-size:13px;color:#8A6D14}
+.empty{color:#EDE3C8;font-size:14px}
+.visits{color:#22301F}
+footer{border-top:2px dashed rgba(201,162,39,.5)}
+.foot-zh{color:#C9A227}.foot-en,.foot-note{color:#EDE3C8;opacity:.85}
+@media(max-width:760px){
+  .hero{grid-template-columns:1fr;gap:24px;padding-top:14px;text-align:left}
+  .arch{max-width:290px;margin:0 auto;width:100%}
+  .arch img{height:310px}
+  .sym{min-width:calc(50% - 5px);flex:1}
+}
+@media(max-width:420px) and (max-height:700px){
+  .arch img{height:240px}
+  .tagline .en{display:block;font-size:13px}
+}

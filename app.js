@@ -14,7 +14,14 @@ const TAG_LABEL = {
   soon: '即將推出'
 };
 
-const VERSION = '55';
+const TAG_EN = {
+  intro: 'Intro Video', footsteps: 'Cobblestones', taipei: 'Taipei Island',
+  taichung: 'Taichung Island', dajia: 'Dajia Heritage', greek: 'Classical Orders',
+  domes: 'Domes', office: '3D Office', poster: 'Poster Composition',
+  renaissance: 'Renaissance', pardon: 'The Pardon Card', daily9: 'Daily Workout',
+  soon: 'Coming Soon'
+};
+const VERSION = '56';
 let data = null;
 let active = 'all';
 
@@ -127,14 +134,14 @@ function updateLaunchBadge() {
 
 function cardHtml(p) {
   const soon = p.status === 'soon';
-  const tags = (p.tags || []).map((t) => `<span class="tag t-${escapeHtml(t)}">${escapeHtml(TAG_LABEL[t] || t)}</span>`).join('');
+  const tags = (p.tags || []).map((t) => `<span class="tag t-${escapeHtml(t)}">${escapeHtml(TAG_LABEL[t] || t)}${TAG_EN[t] ? ` <span lang="en">${escapeHtml(TAG_EN[t])}</span>` : ''}</span>`).join('');
   const thumb = p.thumb
     ? `<img src="${escapeHtml(p.thumb)}" alt="${escapeHtml(p.thumbAlt || (p.nameZh + ' 預覽'))}" width="1280" height="800" loading="lazy">`
     : `<div class="placeholder" aria-hidden="true">✦ ✧ ✦</div>`;
   const year = p.year ? `<span class="year">${escapeHtml(p.year)}</span>` : '';
   const action = soon || !p.url
     ? `<div class="soon-label">即將推出 <span lang="en">Coming Soon</span></div>`
-    : `<a class="open" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">開啟作品 Open <span aria-hidden="true">↗</span></a>`;
+    : `<a class="open" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">開啟作品 <span lang="en">Open</span> <span aria-hidden="true">↗</span></a>`;
   const sub = (!soon && p.subUrl)
     ? `<a class="sub-btn" href="${escapeHtml(p.subUrl)}"><span class="sub-btn-main">${escapeHtml(p.subLabelZh || '補充頁面')}${p.subLabelEn ? ` <span lang="en">${escapeHtml(p.subLabelEn)}</span>` : ''} <span aria-hidden="true">↗</span></span>${p.subNoteZh ? `<span class="sub-btn-note">${escapeHtml(p.subNoteZh)}</span>` : ''}</a>`
     : '';
@@ -145,6 +152,7 @@ function cardHtml(p) {
       <h3 class="name-zh">${escapeHtml(p.nameZh)}</h3>
       <p class="name-en">${escapeHtml(p.nameEn || '')}</p>
       <p class="summary">${escapeHtml(p.summaryZh)}</p>
+      ${p.summaryEn ? `<p class="summary-en" lang="en">${escapeHtml(p.summaryEn)}</p>` : ''}
       ${launchHtml(p)}
       ${action}
       ${sub}
@@ -197,6 +205,14 @@ async function boot() {
   applyPlatform(data.platform);
   renderFilters();
   renderGrid();
+  document.querySelectorAll('.sym[data-cat]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      active = btn.dataset.cat;
+      renderFilters();
+      renderGrid();
+      document.querySelector('.toolbar').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
 }
 
 boot().catch((err) => {
