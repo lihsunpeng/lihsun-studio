@@ -21,7 +21,7 @@ const TAG_EN = {
   renaissance: 'Renaissance', pardon: 'The Pardon Card', daily9: 'Daily Workout',
   soon: 'Coming Soon'
 };
-const VERSION = '56';
+const VERSION = '57';
 let data = null;
 let active = 'all';
 

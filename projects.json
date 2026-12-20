@@ -2,8 +2,8 @@
   "platform": {
     "nameZh": "彭立勛博士 互動設計平台",
     "nameEn": "Dr. Lihsun PENG’s Interactive Design Platform",
-    "taglineZh": "一個入口，收藏所有作品。原本的專案連結都不會變。",
-    "taglineEn": "One doorway to every work. Original project links do not change.",
+    "taglineZh": "退休後把教室搬到世界。我是彭立勛，創設系退休副教授，用設計人的眼睛走歐洲，再和人工智慧把旅途做成立體作品。",
+    "taglineEn": "After retiring, I moved my classroom into the world. I travel Europe with a designer’s eye, then turn the journeys into 3D works with AI.",
     "companyZh": "立勛整合設計公司",
     "companyEn": "Lihsun Integrative Design"
   },
@@ -86,7 +86,7 @@
       "nameEn": "Li-Hsun Peng: Moving My Classroom into the World (55 sec)",
       "summaryZh": "創設系退休老師彭立勛的 55 秒自我介紹，帶你走進石板路上的足跡、台北建築島、古典五柱式與 3D 辦公室。",
       "summaryEn": "A 55-second introduction by retired teacher Li-Hsun Peng, walking you through his interactive works.",
-      "url": "https://lihsunpeng.github.io/lihsun-studio/intro/?v=9",
+      "url": "https://lihsunpeng.github.io/lihsun-studio/intro/?v=10",
       "thumb": "thumbs/intro.jpg",
       "tags": [
         "intro"
@@ -101,7 +101,7 @@
       "nameEn": "Taipei Architecture Island",
       "summaryZh": "四座小島、四座橋，用 3D 漫遊認識台北建築、美食與時光故事。",
       "summaryEn": "Four islands and four bridges: a 3D stroll through Taipei’s architecture, food, and history.",
-      "url": "https://lihsunpeng.github.io/taipei-arch-island/?v=66",
+      "url": "https://lihsunpeng.github.io/taipei-arch-island/?v=67",
       "thumb": "thumbs/taipei.jpg",
       "tags": [
         "taipei"
@@ -116,7 +116,7 @@
       "nameEn": "Taichung Architecture Island",
       "summaryZh": "五座小島、89件建築與節慶、六座造型橋，用3D漫遊認識台中時光、美食、現代、當代與節慶；四種風格、全新台中主題音樂。",
       "summaryEn": "Five islands, 89 buildings and festivals, and six sculptural bridges: a 3D stroll through Taichung history, food, modern and contemporary architecture, and festivals — four styles with newly composed Taichung music.",
-      "url": "https://lihsunpeng.github.io/taichung-arch-island/?v=12",
+      "url": "https://lihsunpeng.github.io/taichung-arch-island/?v=13",
       "thumb": "thumbs/taichung.jpg?v=1",
       "tags": [
         "taichung"
@@ -131,7 +131,7 @@
       "nameEn": "Dajia Heritage Zoom-In",
       "summaryZh": "20 張台中大甲老街屋與歷史建築實拍：3D 地球儀從地球、亞洲、台灣輪廓、台中市、大甲區一路拉近到街屋，中英對照欣賞細節與建築風格。",
       "summaryEn": "20 photographs of historic shophouses in Dajia, Taichung: a 3D globe zoom from Earth, Asia, Taiwan outline, Taichung City and Dajia District to street level, with bilingual architectural notes.",
-      "url": "https://lihsunpeng.github.io/dajia-zoom-in/?v=11",
+      "url": "https://lihsunpeng.github.io/dajia-zoom-in/?v=12",
       "thumb": "thumbs/dajia.jpg?v=1",
       "tags": [
         "dajia"
@@ -146,7 +146,7 @@
       "nameEn": "3D Virtual Office",
       "summaryZh": "立勛整合設計的虛擬辦公室：專員狀態、財位水族箱與植栽競賽都在這裡。",
       "summaryEn": "The studio’s virtual office, with staff status boards, a fortune aquarium, and a plant contest.",
-      "url": "https://lihsunpeng.github.io/lixun-office-3d/index.html?v=11",
+      "url": "https://lihsunpeng.github.io/lixun-office-3d/index.html?v=12",
       "thumb": "thumbs/office.jpg",
       "tags": [
         "office"
@@ -161,14 +161,14 @@
       "nameEn": "The Five Greek Orders in 3D",
       "summaryZh": "原本的 3D 舞台：托斯卡納、多立克、愛奧尼克、柯林斯、複合式五柱與五位彩色人物，拖曳旋轉、放大縮小、柱頭特寫、講義對照圖，走進舞台看比例。",
       "summaryEn": "The original 3D stage: five orders with five colour figures — drag to rotate, pinch to zoom, close-ups of capitals, and a proportion handout.",
-      "url": "https://lihsunpeng.github.io/greek-orders-3d/?v=14",
+      "url": "https://lihsunpeng.github.io/greek-orders-3d/?v=15",
       "thumb": "thumbs/greek.jpg?v=23",
       "tags": [
         "greek"
       ],
       "status": "live",
       "year": 2026,
-      "subUrl": "https://lihsunpeng.github.io/lihsun-studio/greek/?v=10",
+      "subUrl": "https://lihsunpeng.github.io/lihsun-studio/greek/?v=11",
       "subLabelZh": "講義補充",
       "subLabelEn": "Lecture",
       "subNoteZh": "比較表・時間軸・台灣實例・測驗",
@@ -180,7 +180,7 @@
       "nameEn": "The Evolution of the Dome in 3D",
       "summaryZh": "文藝復興到巴洛克20座圓頂演變：依完工年選擇，每座截框線比例3D彩色模型可旋轉縮放、階段切換，下方左外觀、右圓頂內部照片。縮圖為佛羅倫斯聖羅倫佐教堂。",
       "summaryEn": "20 Renaissance-to-Baroque domes by completion year: frame-traced proportional 3D models, phase toggle, exterior and interior photos.",
-      "url": "https://lihsunpeng.github.io/lihsun-studio/domes/?v=23",
+      "url": "https://lihsunpeng.github.io/lihsun-studio/domes/?v=24",
       "thumb": "thumbs/domes.jpg?v=37",
       "tags": [
         "domes"
@@ -196,7 +196,7 @@
       "nameEn": "Footprints on Cobblestones 3D",
       "summaryZh": "雲科大演講「用設計人的眼睛看歐洲」：從 3D 地球飛到希臘、土耳其、義大利、波蘭 25 站，再走進石板路一站一站看照片。",
       "summaryEn": "From a 3D globe to 25 stops in Greece, Türkiye, Italy and Poland, then a cobblestone walk through each stop's photos.",
-      "url": "https://lihsunpeng.github.io/europe-footsteps-3d/?v=19",
+      "url": "https://lihsunpeng.github.io/europe-footsteps-3d/?v=20",
       "thumb": "thumbs/europe.jpg",
       "tags": [
         "footsteps"
@@ -211,7 +211,7 @@
       "nameEn": "57 Posters & Masterpieces — Straight & Curved Golden Section",
       "summaryZh": "57 件海報與名作依年代排列，每件直線 38.2/61.8 與曲線黃金螺線兩種分析疊圖，下方放原作比較。",
       "summaryEn": "57 posters and masterpieces in chronological order, each with straight and curved golden-section overlays and the original below for comparison.",
-      "url": "https://lihsunpeng.github.io/lihsun-studio/posters/?v=19",
+      "url": "https://lihsunpeng.github.io/lihsun-studio/posters/?v=20",
       "thumb": "thumbs/poster.jpg?v=11",
       "tags": [
         "poster"
@@ -226,7 +226,7 @@
       "nameEn": "Renaissance Works — Golden Ratio Analysis",
       "summaryZh": "45 件文藝復興作品依年代排列（1304–1588，喬托、范艾克、達文西、米開朗基羅、拉斐爾、提香、勃魯蓋爾……），每件直線與曲線兩種黃金分割分析，中英對照，下方原作比較，工具按鈕收合不遮作品。",
       "summaryEn": "45 Renaissance works arranged chronologically (1304–1588), each with straight and curved golden-section analysis, bilingual, original artwork below for comparison, collapsible tools.",
-      "url": "https://lihsunpeng.github.io/lihsun-studio/renaissance/?v=9",
+      "url": "https://lihsunpeng.github.io/lihsun-studio/renaissance/?v=10",
       "thumb": "thumbs/renaissance.jpg?v=3",
       "tags": [
         "renaissance"
@@ -241,7 +241,7 @@
       "nameEn": "The Pardon Card",
       "summaryZh": "政治諷刺短片。同一頁依序可見新作 10 秒短片、原作短片，以及第一、二、三版圖像，並有中英對照的作品理念、創作背景與特赦卡意義。",
       "summaryEn": "A political satire. This page presents a new 10-second film, the original short, and still Versions 1–3, with bilingual notes on the concept, background and meaning of the pardon card.",
-      "url": "https://lihsunpeng.github.io/lihsun-studio/pardon/?v=6",
+      "url": "https://lihsunpeng.github.io/lihsun-studio/pardon/?v=7",
       "thumb": "thumbs/pardon.jpg",
       "tags": [
         "pardon"
@@ -256,7 +256,7 @@
       "nameEn": "Daily Belly-Trim Moves",
       "summaryZh": "21 個動作由淺到深，每格獨立、同一個 3D 教練自動播放，中英做法與目的。",
       "summaryEn": "Twenty-one moves ordered shallow to deep, each in its own cell with the same auto-playing 3D coach, bilingual how-to and purpose.",
-      "url": "https://lihsunpeng.github.io/lihsun-studio/daily9/?v=13",
+      "url": "https://lihsunpeng.github.io/lihsun-studio/daily9/?v=14",
       "thumb": "thumbs/daily9.jpg",
       "tags": [
         "daily9"
