@@ -2,7 +2,7 @@
 
 Dr. Lihsun PENG’s Interactive Design Platform
 
-公開網址：https://lihsunpeng.github.io/lihsun-studio/?v=60
+公開網址：https://lihsunpeng.github.io/lihsun-studio/?v=61
 
 這是包在既有專案外面的總入口。點卡片會用新分頁打開原本的網址，各專案的連結、倉庫都不會被改動。分類按鈕以各專案為題目，中英對照；已沒有「教學」分類。
 

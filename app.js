@@ -3,6 +3,7 @@ const TAG_LABEL = {
   footsteps: '石板路上的足跡',
   taipei: '台北建築島',
   taichung: '台中建築島',
+  tainan: '台南建築島',
   dajia: '大甲拾光',
   greek: '古典五柱式',
   domes: '圓頂 Domes',
@@ -16,7 +17,7 @@ const TAG_LABEL = {
 
 const TAG_EN = {
   intro: 'Intro Video', footsteps: 'Cobblestones', taipei: 'Taipei Island',
-  taichung: 'Taichung Island', dajia: 'Dajia Heritage', greek: 'Classical Orders',
+  taichung: 'Taichung Island', tainan: 'Tainan Island', dajia: 'Dajia Heritage', greek: 'Classical Orders',
   domes: 'Domes', office: '3D Office', poster: 'Poster Composition',
   renaissance: 'Renaissance', pardon: 'The Pardon Card', daily9: 'Daily Workout',
   soon: 'Coming Soon'
@@ -68,6 +69,7 @@ const CATEGORY_PROJECT = {
   footsteps: 'europe-footsteps-3d',
   taipei: 'taipei-arch-island',
   taichung: 'taichung-arch-island',
+  tainan: 'tainan-arch-island',
   dajia: 'dajia-zoom-in',
   greek: 'greek-orders-3d',
   domes: 'domes-evolution',
@@ -82,6 +84,7 @@ const CATEGORY_NAME = {
   footsteps: ['石板路上的足跡', 'Footprints on Cobblestones'],
   taipei: ['台北建築島', 'Taipei Architecture Island'],
   taichung: ['台中建築島', 'Taichung Architecture Island'],
+  tainan: ['台南建築島', 'Tainan Architecture Island'],
   dajia: ['大甲拾光', 'Dajia Heritage'],
   greek: ['古典五柱式', 'Classical Orders'],
   domes: ['圓頂演變', 'Domes'],
