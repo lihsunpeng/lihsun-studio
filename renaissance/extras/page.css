@@ -30,3 +30,18 @@ h1,h2,.verify,.poster{scroll-margin-top:70px}
   .verify table{min-width:560px;font-size:13px}
   .verify th,.verify td{padding:6px}
 }
+
+/* v12 評閱修正（手機）：回主頁改靜態列不壓標題；工具面板限高可捲，不蓋滿方法說明 */
+@media (max-width:760px){
+  body{padding-top:16px}
+  .homebtn{position:static;display:inline-block;margin:0 0 10px}
+  #panel.open{max-height:38vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  #toolwrap{bottom:calc(10px + env(safe-area-inset-bottom))}
+  body:has(#panel.open){padding-bottom:calc(300px + env(safe-area-inset-bottom))}
+}
+@media (max-width:760px){
+  #toolwrap{left:auto;align-items:flex-end}
+  #panel{width:200px}
+  #panel.open{display:block;max-height:46vh}
+  #panel .btn{margin:5px 0}
+}

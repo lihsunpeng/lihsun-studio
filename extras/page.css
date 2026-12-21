@@ -12,3 +12,14 @@ body.x-try .card:not(.soon){border-color:var(--local, var(--p1, #3D9BB3))}
 }
 /* 本頁全域 svg{max-width:100%} 會把心智圖縮成手機寬、點擊熱區變太小 */
 #mmwrap svg{max-width:none}
+
+/* v62 評閱修正：桌機浮動列收合成單顆「設計」鈕（展開才向上列三項），不再壓分類按鈕；
+   手機設計鈕移右下，不疊個人照 */
+#xdock{flex-direction:column-reverse;align-items:flex-end}
+#xdock .xtoggle{display:flex;min-height:44px}
+#xdock .xitems{display:none;flex-direction:column;align-items:flex-end}
+#xdock.open .xitems{display:flex}
+@media (max-width:760px){
+  #xdock{left:auto;right:calc(8px + var(--xsar));top:auto;bottom:calc(12px + var(--xsab));flex-direction:column-reverse;align-items:flex-end}
+  #xdock .xitems{align-items:flex-end}
+}

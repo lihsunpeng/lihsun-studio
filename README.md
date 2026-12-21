@@ -2,14 +2,14 @@
 
 Dr. Lihsun PENG’s Interactive Design Platform
 
-公開網址：https://lihsunpeng.github.io/lihsun-studio/?v=61
+公開網址：https://lihsunpeng.github.io/lihsun-studio/?v=62
 
 這是包在既有專案外面的總入口。點卡片會用新分頁打開原本的網址，各專案的連結、倉庫都不會被改動。分類按鈕以各專案為題目，中英對照；已沒有「教學」分類。
 
 ## 作品（原網址不變）
 
 - 自我介紹影片：我是彭立勛：退休後把教室搬到世界（55 秒） https://lihsunpeng.github.io/lihsun-studio/intro/?v=12（2026-11-29 加入，放在本倉庫 `intro/`，網頁用 1280×720 H.264）
-- 台北建築島 https://lihsunpeng.github.io/taipei-arch-island/?v=70
+- 台北建築島 https://lihsunpeng.github.io/taipei-arch-island/?v=71
 - 3D 辦公室 https://lihsunpeng.github.io/lixun-office-3d/index.html?v=14
 - 希臘五柱式 3D https://lihsunpeng.github.io/greek-orders-3d/?v=17
 - 石板路上的足跡 3D https://lihsunpeng.github.io/europe-footsteps-3d/?v=22
