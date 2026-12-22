@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>高雄建築島｜第 1 批：打狗時光島（22 項）實景照片與輪廓線審核 v2</title>
+<title>高雄建築島｜第 1 批：打狗時光島（22 項）實景照片與輪廓線審核 v3</title>
 <style>
   :root { --sea:#0B3C5D; --harbor:#1F6F8B; --sand:#F3E9D2; --bg:#F7F3EA; --sun:#E0A526; --green:#2E8B6E; --ink:#1D2B36; --muted:#52626E; --border:#E2DAC8; }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
@@ -52,14 +52,14 @@
 </head>
 <body>
 <header>
-  <div class="sub">高雄建築島・建築物輪廓線審核 v2</div>
+  <div class="sub">高雄建築島・建築物輪廓線審核 v3</div>
   <h1>高雄建築島｜第 1 批：打狗時光島（22 項）實景照片與輪廓線審核</h1>
-  <p>v2：第 1 輪通過的 8 項已預先打勾；未通過的 14 項已針對曲線（燕尾、翹脊、拱門、山牆、花瓶欄杆等）以平滑曲線重描，預設只顯示這 14 項。每項左邊是實景照片、右邊是輪廓線，點圖片可放大對比。</p>
+  <p>v3：已通過的 14 項維持不動並預先打勾；需重做的 8 項改用「原照片透明紙直接描圖」——直接從原照片像素擷取深藍細線，再去除天空、背景與前景雜物，預設只顯示這 8 項。每項左邊是實景照片、右邊是輪廓線，點圖片可放大對比。</p>
   <span class="rule">打勾＝通過（可建模）｜未勾＝需重做</span>
 </header>
 <div class="sticky">
   <div class="cnt" id="cnt">通過 0 / 22</div>
-  <div class="btns"><button class="chip on" data-f="redo">待複審 (14)</button><button class="chip" data-f="all">全部 (22)</button><button class="chip" data-f="picked">已通過</button><button class="chip" data-f="todo">未勾選</button></div>
+  <div class="btns"><button class="chip on" data-f="redo">待複審 (8)</button><button class="chip" data-f="all">全部 (22)</button><button class="chip" data-f="picked">已通過</button><button class="chip" data-f="todo">未勾選</button></div>
 </div>
 <div class="quick"><button class="chip q" id="all">全選</button><button class="chip q" id="none">清空</button></div>
 <main id="list"></main>
@@ -69,7 +69,7 @@
 </div></div>
 <div class="lb" id="lb"><div class="cap" id="lbcap"></div><button class="x" id="lbx" aria-label="關閉">×</button><img id="lbimg" alt=""></div>
 <script>
-const V = "2";
+const V = "3";
 const ITEMS = [
   {n:1, zh:"鳳山縣舊城（左營舊城）", meta:"左營區｜1825｜國定古蹟"},
   {n:2, zh:"鳳山舊城孔廟崇聖祠", meta:"左營區｜清治｜市定古蹟"},
@@ -80,7 +80,7 @@ const ITEMS = [
   {n:7, zh:"旗後燈塔", meta:"旗津區旗後山｜清治｜市定古蹟"},
   {n:8, zh:"葉宗禮墓", meta:"旗津區｜清治｜市定古蹟"},
   {n:9, zh:"打狗公學校", meta:"旗津區｜日治｜市定古蹟（歷史照片）"},
-  {n:10, zh:"原臺灣總督府交通局高雄築港出張所平和町官舍群", meta:"旗津區｜日治｜歷史建築"},
+  {n:10, zh:"原臺灣總督府交通局高雄築港出張所平和町官舍群", meta:"旗津區｜日治｜歷史建築（修復計畫封面之完整外觀圖）"},
   {n:11, zh:"李氏古宅", meta:"鼓山區內惟｜清治｜市定古蹟"},
   {n:12, zh:"西子灣蔣介石行館（原高雄水族館）", meta:"鼓山區西子灣｜1935｜市定古蹟"},
   {n:13, zh:"西子灣隧道及其防空設施（壽山洞／龍貓隧道）", meta:"鼓山區哈瑪星｜日治｜歷史建築"},
@@ -94,12 +94,13 @@ const ITEMS = [
   {n:21, zh:"鳳儀書院", meta:"鳳山區｜清道光年間｜市定古蹟"},
   {n:22, zh:"橋仔頭糖廠", meta:"橋頭區｜1902｜市定古蹟＋文化景觀"},
 ];
-const KEY = "kh_contours_1_v2";
+const KEY = "kh_contours_1_v3";
 let picked = {};
-const PASS1 = [2,7,12,13,16,17,19,22];
+const PASS1 = [1,2,4,7,8,12,13,15,16,17,18,19,21,22];
+const REDO = [3,5,6,9,10,11,14,20];
 const had = localStorage.getItem(KEY);
 try { picked = JSON.parse(had || "{}") || {}; } catch (e) { picked = {}; }
-if (had === null) PASS1.forEach(n => picked[n] = true);
+PASS1.forEach(n => picked[n] = true); REDO.forEach(n => delete picked[n]);
 let filter = "redo";
 const pad = n => String(n).padStart(2, "0");
 function save() { try { localStorage.setItem(KEY, JSON.stringify(picked)); } catch (e) {} }
@@ -107,7 +108,7 @@ function selected() { return ITEMS.filter(b => picked[b.n]); }
 function rejected() { return ITEMS.filter(b => !picked[b.n]); }
 const fmt = arr => arr.length ? arr.map(b => b.n + "." + b.zh).join("、") : "（無）";
 function output() {
-  return "打狗時光島 輪廓線審核結果 v2（通過 " + selected().length + " / 22）\n✅ 通過：" + fmt(selected()) + "\n🔁 需重做（未勾選）：" + fmt(rejected());
+  return "打狗時光島 輪廓線審核結果 v3（通過 " + selected().length + " / 22）\n✅ 通過：" + fmt(selected()) + "\n🔁 需重做（未勾選）：" + fmt(rejected());
 }
 function render() {
   const list = document.getElementById("list");
@@ -128,14 +129,14 @@ function render() {
     const t = document.createElement("div"); t.className = "t";
     const nm = document.createElement("div"); nm.className = "name"; nm.textContent = b.n + ". " + b.zh;
     const mt = document.createElement("div"); mt.className = "meta"; mt.textContent = b.meta;
-    const bg = document.createElement("span"); bg.className = "badge " + (PASS1.includes(b.n) ? "ok" : "re"); bg.textContent = PASS1.includes(b.n) ? "✅ 第1輪已通過" : "🔁 v2 重做待審";
+    const bg = document.createElement("span"); bg.className = "badge " + (PASS1.includes(b.n) ? "ok" : "re"); bg.textContent = PASS1.includes(b.n) ? "✅ 已通過" : "🔁 v3 重做待審";
     t.appendChild(nm); t.appendChild(bg); t.appendChild(mt);
     head.appendChild(cb); head.appendChild(t);
     const pair = document.createElement("div"); pair.className = "pair";
-    [["photo", "實景照片", "", ".jpg"], ["contour", "截取輪廓線", " ct", ".png"]].forEach(([kind, label, cls, ext]) => {
+    [["photo", "實景照片", "", ".jpg"], ["contour", "透明紙描圖輪廓線", " ct", ".png"]].forEach(([kind, label, cls, ext]) => {
       const fig = document.createElement("figure"); fig.className = "fig" + cls;
       const img = document.createElement("img");
-      img.src = "assets/kh-contours-1/" + kind + "_" + pad(b.n) + "_v2" + ext + "?v=" + V;
+      img.src = "assets/kh-contours-1/" + kind + "_" + pad(b.n) + "_v3" + ext + "?v=" + V;
       img.alt = b.zh + " " + label; img.loading = "lazy"; img.decoding = "async";
       img.addEventListener("click", () => openLb(img.src, b.n + ". " + b.zh + "・" + label));
       const cap = document.createElement("figcaption"); cap.textContent = label;
