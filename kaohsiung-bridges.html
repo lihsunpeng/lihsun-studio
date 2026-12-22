@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>高雄建築島｜12 座橋樑 實景照片＋截取輪廓線 勾選表 v1</title>
+<style>
+  :root { --sea:#0B3C5D; --harbor:#1F6F8B; --sand:#F3E9D2; --bg:#F7F3EA; --sun:#E0A526; --green:#2E8B6E; --ink:#1D2B36; --muted:#52626E; --border:#E2DAC8; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC",sans-serif; background:var(--bg); color:var(--ink); padding-bottom:calc(150px + env(safe-area-inset-bottom)); }
+  header { background:var(--sea); color:#fff; padding:18px 16px 14px; }
+  header .sub { font-size:12px; color:var(--sand); letter-spacing:1px; }
+  header h1 { margin:4px 0 6px; font-size:20px; line-height:1.35; }
+  header p { margin:0; font-size:13px; color:#DCE8F0; line-height:1.55; }
+  .sticky { position:sticky; top:0; z-index:20; background:var(--bg); border-bottom:1px solid var(--border); padding:8px 12px; display:flex; gap:8px; align-items:center; justify-content:space-between; }
+  .sticky .cnt { font-size:15px; font-weight:800; color:var(--sea); }
+  .sticky .btns { display:flex; gap:6px; }
+  .chip { border:1px solid #C5D3DC; background:#fff; color:var(--sea); border-radius:999px; padding:6px 11px; font-size:13px; font-weight:600; cursor:pointer; }
+  .chip.on { background:var(--sea); color:#fff; }
+  main { padding:12px; max-width:860px; margin:0 auto; }
+  .card { background:#fff; border:2px solid var(--border); border-radius:14px; padding:10px; margin-bottom:12px; }
+  .card.on { background:#E6F2EC; border-color:var(--green); }
+  .head { display:flex; gap:10px; align-items:center; cursor:pointer; user-select:none; margin-bottom:8px; }
+  .head input { width:26px; height:26px; margin:0; accent-color:var(--green); flex:0 0 auto; cursor:pointer; }
+  .head .t { flex:1; min-width:0; }
+  .head .name { font-size:16px; font-weight:800; line-height:1.3; }
+  .head .meta { font-size:12px; color:var(--muted); margin-top:2px; line-height:1.4; }
+  .pair { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+  .fig { margin:0; }
+  .fig img { display:block; width:100%; height:auto; aspect-ratio:8/5; object-fit:cover; border-radius:8px; border:1px solid var(--border); background:#fff; cursor:zoom-in; }
+  .fig figcaption { font-size:12px; font-weight:700; text-align:center; margin-top:3px; color:var(--harbor); }
+  .fig.ct figcaption { color:var(--sea); }
+  .hl { font-size:12.5px; color:var(--harbor); margin-top:6px; line-height:1.45; }
+  .bar { position:fixed; left:0; right:0; bottom:0; z-index:30; background:#fff; border-top:1px solid var(--border); padding:8px 12px calc(10px + env(safe-area-inset-bottom)); box-shadow:0 -4px 14px rgba(0,0,0,.06); }
+  .bar .row { max-width:860px; margin:0 auto; display:flex; gap:8px; align-items:center; }
+  .bar button { flex:0 0 auto; background:var(--sea); color:#fff; border:0; border-radius:10px; padding:11px 14px; font-size:15px; font-weight:800; cursor:pointer; }
+  .bar textarea { flex:1; min-width:0; height:64px; font-size:13px; border:1px solid var(--border); border-radius:8px; padding:6px; resize:none; font-family:inherit; }
+  .lb { position:fixed; inset:0; z-index:50; background:rgba(0,0,0,.88); display:none; align-items:center; justify-content:center; padding:10px; }
+  .lb.show { display:flex; }
+  .lb img { max-width:100%; max-height:86vh; background:#fff; border-radius:8px; }
+  .lb .cap { position:absolute; top:calc(12px + env(safe-area-inset-top)); left:0; right:0; text-align:center; color:#fff; font-size:14px; font-weight:700; }
+  .lb .x { position:absolute; top:calc(8px + env(safe-area-inset-top)); right:12px; color:#fff; font-size:30px; background:none; border:0; cursor:pointer; }
+</style>
+</head>
+<body>
+<header>
+  <div class="sub">高雄建築島・橋樑造型選擇 v1</div>
+  <h1>12 座橋樑：實景照片 ＋ 截取輪廓線 對照勾選表</h1>
+  <p>每座橋左邊是實景照片、右邊是從照片截取的輪廓線。點圖片可放大。輪廓線抓得好、而且喜歡這座橋，就打勾；沒做好就不勾。最後按「複製已勾選」。</p>
+</header>
+<div class="sticky">
+  <div class="cnt" id="cnt">已勾選 0 / 12</div>
+  <div class="btns"><button class="chip on" data-f="all">全部</button><button class="chip" data-f="picked">只看已勾</button></div>
+</div>
+<main id="list"></main>
+<div class="bar"><div class="row">
+  <button id="copy">複製已勾選</button>
+  <textarea id="out" readonly aria-label="已勾選清單"></textarea>
+</div></div>
+<div class="lb" id="lb"><div class="cap" id="lbcap"></div><button class="x" id="lbx" aria-label="關閉">×</button><img id="lbimg" alt=""></div>
+<script>
+const V = "1";
+const BRIDGES = [
+  {n:1, zh:"大港橋", meta:"鹽埕區・跨高雄港第三船渠｜2020", hl:"白色斜張橋、旋轉開啟的「天使翅膀」橋面"},
+  {n:2, zh:"愛河之心情人橋（S 型橋）", meta:"三民區・愛河之心西湖｜2007", hl:"湖面上約 100 公尺的 S 型曲線橋"},
+  {n:3, zh:"前鎮之星（凱旋自行車橋）", meta:"前鎮區・跨越凱旋四路｜2013", hl:"中央圓形螺旋觀景台，像童話豆藤"},
+  {n:4, zh:"高屏溪斜張橋", meta:"大樹區／屏東九如｜國道三號｜1999", hl:"單橋塔、非對稱斜張鋼索"},
+  {n:5, zh:"中都願景橋", meta:"三民區／鼓山區・跨愛河｜2012", hl:"兩側斜向拱，拱體傾斜的弧線律動"},
+  {n:6, zh:"翠華自行車景觀天橋", meta:"左營區・跨越翠華路｜2010", hl:"斜塔拉索＋曲線引道的自行車高架橋"},
+  {n:7, zh:"苓雅寮鐵橋（愛河舊鐵橋）", meta:"鹽埕區愛河口｜2018 重生", hl:"舊鐵道桁架橋＋石砌拱圈橋墩"},
+  {n:8, zh:"下淡水溪鐵橋", meta:"大樹區｜1913｜國定古蹟", hl:"連續鋼桁架拱橋"},
+  {n:9, zh:"高雄橋", meta:"鹽埕區／鼓山區・跨愛河", hl:"淺拱橋身＋欄杆"},
+  {n:10, zh:"澄清湖九曲橋", meta:"鳥松區・澄清湖風景區", hl:"湖面上連續轉折的九曲步道橋"},
+  {n:11, zh:"輕軌愛河橋", meta:"鹽埕區愛河口・高雄輕軌", hl:"夜間發光的雙拱輕軌橋"},
+  {n:12, zh:"旗山地景橋", meta:"旗山區・跨旗山溪", hl:"紅色弧形橋面與高聳橋墩"}
+];
+const KEY = "kh_bridges_contour_v1";
+let picked = {};
+try { picked = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { picked = {}; }
+let filter = "all";
+const pad = n => String(n).padStart(2, "0");
+function save() { try { localStorage.setItem(KEY, JSON.stringify(picked)); } catch (e) {} }
+function selected() { return BRIDGES.filter(b => picked[b.n]); }
+function output() {
+  const s = selected();
+  return "高雄建築島 橋樑勾選（實景＋輪廓線）\n" + (s.length ? s.map(b => b.n + ". " + b.zh).join("\n") : "（尚未勾選）") + "\n已勾選：" + s.length + " / 12";
+}
+function render() {
+  const list = document.getElementById("list");
+  list.innerHTML = "";
+  BRIDGES.forEach(b => {
+    const on = !!picked[b.n];
+    if (filter === "picked" && !on) return;
+    const card = document.createElement("div");
+    card.className = "card" + (on ? " on" : "");
+    card.dataset.n = b.n;
+    const head = document.createElement("label");
+    head.className = "head";
+    const cb = document.createElement("input");
+    cb.type = "checkbox"; cb.checked = on; cb.id = "cb" + b.n;
+    cb.addEventListener("change", () => { if (cb.checked) picked[b.n] = true; else delete picked[b.n]; save(); render(); });
+    const t = document.createElement("div"); t.className = "t";
+    t.innerHTML = '<div class="name">' + b.n + ". " + b.zh + '</div><div class="meta">' + b.meta + "</div>";
+    head.appendChild(cb); head.appendChild(t);
+    const pair = document.createElement("div"); pair.className = "pair";
+    [["photo", "實景照片", ""], ["contour", "截取輪廓線", " ct"]].forEach(([kind, label, cls]) => {
+      const fig = document.createElement("figure"); fig.className = "fig" + cls;
+      const img = document.createElement("img");
+      img.src = "assets/kh-bridges/" + kind + "_" + pad(b.n) + (kind === "photo" ? ".jpg" : ".png") + "?v=" + V;
+      img.alt = b.zh + " " + label; img.loading = "lazy"; img.decoding = "async";
+      img.addEventListener("click", () => openLb(img.src, b.n + ". " + b.zh + "・" + label));
+      const cap = document.createElement("figcaption"); cap.textContent = label;
+      fig.appendChild(img); fig.appendChild(cap); pair.appendChild(fig);
+    });
+    const hl = document.createElement("div"); hl.className = "hl"; hl.textContent = "造型：" + b.hl;
+    card.appendChild(head); card.appendChild(pair); card.appendChild(hl);
+    list.appendChild(card);
+  });
+  document.getElementById("cnt").textContent = "已勾選 " + selected().length + " / 12";
+  document.getElementById("out").value = output();
+}
+function openLb(src, cap) {
+  document.getElementById("lbimg").src = src;
+  document.getElementById("lbcap").textContent = cap;
+  document.getElementById("lb").classList.add("show");
+}
+function closeLb() { document.getElementById("lb").classList.remove("show"); }
+document.getElementById("lb").addEventListener("click", closeLb);
+document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => {
+  filter = c.dataset.f;
+  document.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === c));
+  render();
+}));
+document.getElementById("copy").addEventListener("click", async () => {
+  const ta = document.getElementById("out");
+  ta.value = output();
+  let ok = false;
+  try { await navigator.clipboard.writeText(ta.value); ok = true; } catch (e) {}
+  if (!ok) { ta.focus(); ta.select(); try { ok = document.execCommand("copy"); } catch (e) {} }
+  const btn = document.getElementById("copy");
+  btn.textContent = ok ? "已複製 ✓" : "請長按下方文字複製";
+  setTimeout(() => { btn.textContent = "複製已勾選"; }, 1800);
+});
+render();
+</script>
+</body>
+</html>
