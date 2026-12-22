@@ -9,7 +9,7 @@ window.XCFG = {
   "title": "會動的設計作品應用：立勛導覽小人",
   "titleEn": "Motion Design Application · Li-Hsun the 3D guide",
   "alt": "3D Q 版立勛小人換上呼應各專案的可愛服飾與帽子，帶看首頁六張作品卡片",
-  "intro": "同一位 3D Q 版立勛小人（灰白捲髮、無框圓眼鏡、笑臉、中等身材），帶大家依首頁卡片順序參觀十件上線作品。走到每張卡片前停 1 秒、舉手指向，再把作品畫面放大 3 秒，然後走向下一張，一直循環。帽子呼應各專案：拍板（自我介紹影片）、101（台北建築島）、耳麥（3D 辦公室）、柱頭（古典五柱式）、蘑菇屋（石板路上的足跡）、黃金螺旋（海報構圖）、文藝復興、特赦卡、健身動作（每日健身）。「即將推出」卡片不列入導覽，分類、卡片與連結都不改動。",
+  "intro": "同一位 3D Q 版立勛小人（灰白捲髮、無框圓眼鏡、笑臉、中等身材），帶大家依首頁卡片順序參觀十件上線作品。走到每張卡片前停 1 秒、舉手指向，再把作品畫面放大 3 秒，然後走向下一張，一直循環。帽子呼應各專案：拍板（自我介紹影片）、101（台北建築島）、耳麥（3D 辦公室）、柱頭（古典五柱式）、蘑菇屋（石板路上的足跡）、黃金螺旋（海報構圖）、文藝復興、特赦卡、健身動作（減肥肚的各種鍛鍊）。「即將推出」卡片不列入導覽，分類、卡片與連結都不改動。",
   "introEn": "The same cute 3D Li-Hsun walks the six live project cards in homepage order: stop 1 s, open 3 s, then on. Hats echo each work (clapper, 101, headset, capital, trullo, golden spiral). Coming-soon cards are skipped. Categories, cards and links stay unchanged.",
   "how": [
    "像本人：灰白捲髮、無框圓眼鏡、笑臉；體型用「中等身材」；與石板路、台北島、希臘五柱式、3D 辦公室、海報構圖、自我介紹影片同一個角色。",
