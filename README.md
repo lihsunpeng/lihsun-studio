@@ -2,7 +2,7 @@
 
 Dr. Lihsun PENG’s Interactive Design Platform
 
-公開網址：https://lihsunpeng.github.io/lihsun-studio/?v=62
+公開網址：https://lihsunpeng.github.io/lihsun-studio/?v=65
 
 這是包在既有專案外面的總入口。點卡片會用新分頁打開原本的網址，各專案的連結、倉庫都不會被改動。分類按鈕以各專案為題目，中英對照；已沒有「教學」分類。
 
@@ -16,7 +16,7 @@ Dr. Lihsun PENG’s Interactive Design Platform
 - 海報構圖｜20 世紀初經典海報黃金比例示範 https://lihsunpeng.github.io/lihsun-studio/posters/?v=22（放在本倉庫 `posters/` 資料夾）
 - 文藝復興作品｜黃金比例分割 https://lihsunpeng.github.io/lihsun-studio/renaissance/?v=12（2026-12-06 加入，放在本倉庫 `renaissance/`：15 件繪畫與雕塑、網格與螺旋可翻轉、逐部位「對得上」表格與局部放大圖、3D 導覽小人、色彩計劃［主架構布拉諾］、心智圖；底色與每週輪替沿用 `theme/rotate_theme.py`，新檔一律使用當週色票 hex）
 - 特赦卡 The Pardon Card https://lihsunpeng.github.io/lihsun-studio/pardon/?v=9（2026-12-06 加入，放在本倉庫 `pardon/`：新作 10 秒短片、原作短片、第一／二／三版圖像同一頁，並有中英對照的作品理念、創作背景與特赦卡意義；底色沿用當週淺草綠 #B5D99C。尚未上線，待週五 17:00 再推送）
-- 每日 9 個健身動作 https://lihsunpeng.github.io/lihsun-studio/daily9/?v=16（2026-12-06 本機完成，放在本倉庫 `daily9/`：黃黑電影感、燈箱放大影片、中英對照；本頁色彩固定，不納入每週底色輪替；全頁不用粉紅色。尚未上線，待週五 17:00 台北時間隨例行更新再推送）
+- 減肥肚的各種鍛鍊 Belly-Trim Workout Collection https://lihsunpeng.github.io/lihsun-studio/daily9/?v=19（2026-12-06 加入，放在本倉庫 `daily9/`：26 個動作由淺到深、含進階椅子腹肌四式，中英對照；本頁色彩固定，不納入每週底色輪替；全頁不用粉紅色）
 
 ## 如何新增一個專案
 
