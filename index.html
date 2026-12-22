@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700;800&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=62">
+  <link rel="stylesheet" href="styles.css?v=63">
 <style id="gate-css">
 #gate{position:fixed;inset:0;z-index:999;background:#14231E;color:#EDE3C8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));box-sizing:border-box;text-align:center;overflow:hidden}
 html.gate-done #gate{display:none}
@@ -40,12 +40,16 @@ body.gate-lock{overflow:hidden}
 .gate-push .en{font-size:15px;font-weight:800}
 .gate-skip{position:absolute;top:calc(12px + env(safe-area-inset-top));right:calc(14px + env(safe-area-inset-right));min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid #C9A227;background:transparent;color:#EDE3C8;font-size:15px;font-weight:700;cursor:pointer}
 .gate-skip .en{font-size:13px}
-@media (max-height:700px){.gate-arch{max-height:44vh}.gate-title .zh,.gate-title .en{font-size:clamp(19px,4vw,28px)}}
+.gate-xmas{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px;padding:10px 24px;border-radius:999px;border:2px solid #E8C766;background:linear-gradient(135deg,#8E1F2F,#B3273B);color:#FFF6DE;text-decoration:none;font-size:18px;font-weight:900;box-shadow:0 10px 28px rgba(179,39,59,.45);animation:xmasGlow 1.8s ease-in-out infinite alternate}
+.gate-xmas .en{font-size:13px;font-weight:700;color:#FFE9A8}
+@keyframes xmasGlow{from{box-shadow:0 8px 22px rgba(179,39,59,.35)}to{box-shadow:0 10px 34px rgba(232,199,102,.65)}}
+@media (prefers-reduced-motion:reduce){.gate-xmas{animation:none}}
+@media (max-height:700px){.gate-arch{max-height:36vh}.gate-xmas{font-size:16px;min-height:50px;padding:8px 18px}.gate-title .zh,.gate-title .en{font-size:clamp(19px,4vw,28px)}}
 </style>
 <script>try{if(sessionStorage.getItem('gateOpened')==='1'||new URLSearchParams(location.search).has('enter'))document.documentElement.classList.add('gate-done')}catch(e){}</script>
 
-  <link rel="stylesheet" href="extras/extras.css?v=62">
-  <link rel="stylesheet" href="extras/page.css?v=62">
+  <link rel="stylesheet" href="extras/extras.css?v=63">
+  <link rel="stylesheet" href="extras/page.css?v=63">
   <link rel="stylesheet" href="extras/visits.css?v=2">
 </head>
 <body>
@@ -54,6 +58,7 @@ body.gate-lock{overflow:hidden}
   <h1 class="gate-title"><span class="zh">彭立勛博士互動設計平台</span><span class="en" lang="en">Dr. Lihsun PENG's Interactive Design Platform</span></h1>
   <p class="gate-sub">一扇門，通往世界的教室 <span class="en" lang="en">One Door to a Classroom in the World</span></p>
   <div class="gate-arch"><img src="intro/assets/portrait.jpg" alt="彭立勛在格丁尼亞港帆船前 Li-Hsun Peng by the sailboats in Gdynia harbour"><div class="gate-door gate-left" aria-hidden="true"></div><div class="gate-door gate-right" aria-hidden="true"></div></div>
+  <a class="gate-xmas" href="christmas2026/?v=1">🎄 點一下星星，十五顆吊飾點亮聖誕樹<span class="en" lang="en">Tap the star — 15 ornaments light up the Christmas tree</span></a>
   <button type="button" class="gate-push" id="gatePush">🚪 推開大門進入 <span class="en" lang="en">Push the Door to Enter</span></button>
 </div>
 <script>
@@ -88,6 +93,7 @@ document.getElementById('gatePush').addEventListener('click',function(){g.classL
       </p>
       <nav class="hero-cta" aria-label="快速入口 Quick links">
         <a class="cta cta-main" href="intro/?v=12">▶ 播放 55 秒自我介紹 <span lang="en">Play the 55-sec intro</span></a>
+        <a class="cta" href="christmas2026/?v=1">🎄 2026 聖誕動畫 <span lang="en">Christmas 2026</span></a>
         <a class="cta" href="#works">看作品一覽 <span lang="en">Browse the works</span></a>
       </nav>
     </div>
@@ -119,12 +125,12 @@ document.getElementById('gatePush').addEventListener('click',function(){g.classL
   </section>
 
   <footer>
-    <p class="foot-zh">彭立勛博士 互動設計平台 v62 · 2026-12-21</p>
+    <p class="foot-zh">彭立勛博士 互動設計平台 v63 · 2026-12-22</p>
     <p class="foot-en" lang="en">Each card opens the original project URL in a new tab.</p>
     <p class="foot-note">各專案的原網址維持不變，朋友手上的舊連結照樣能開。</p>
   </footer>
 
-  <script src="app.js?v=62"></script>
+  <script src="app.js?v=63"></script>
   <script src="extras/refs.js"></script>
   <script src="extras/project.js"></script>
   <script src="extras/extras.js?v=3"></script>
