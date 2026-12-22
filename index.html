@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700;800&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=63">
+  <link rel="stylesheet" href="styles.css?v=64">
 <style id="gate-css">
 #gate{position:fixed;inset:0;z-index:999;background:#14231E;color:#EDE3C8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));box-sizing:border-box;text-align:center;overflow:hidden}
 html.gate-done #gate{display:none}
@@ -48,9 +48,9 @@ body.gate-lock{overflow:hidden}
 </style>
 <script>try{if(sessionStorage.getItem('gateOpened')==='1'||new URLSearchParams(location.search).has('enter'))document.documentElement.classList.add('gate-done')}catch(e){}</script>
 
-  <link rel="stylesheet" href="extras/extras.css?v=63">
-  <link rel="stylesheet" href="extras/page.css?v=63">
-  <link rel="stylesheet" href="extras/visits.css?v=2">
+  <link rel="stylesheet" href="extras/extras.css?v=64">
+  <link rel="stylesheet" href="extras/page.css?v=64">
+  <link rel="stylesheet" href="extras/visits.css?v=3">
 </head>
 <body>
 <div id="gate" role="dialog" aria-label="大門 The Gate">
@@ -121,19 +121,19 @@ document.getElementById('gatePush').addEventListener('click',function(){g.classL
       <ul id="vc-list"><li class="vc-msg">讀取中… <small lang="en">Loading…</small></li></ul>
       <button type="button" id="vc-toggle" aria-expanded="false" hidden>看全部國家 <span lang="en">Show all</span></button>
     </div>
-    <p class="vc-note">每個瀏覽工作階段只計一次；本星期自週一 00:00（台北時間）起算。 Counted once per browser session; the week starts Monday 00:00 (Taipei time).</p>
+    <p class="vc-note">入口、聖誕頁與各子頁都計入；每個瀏覽工作階段只計一次，本星期自週一 00:00（台北時間）起算。 Visits to the home, Christmas and sub pages all count, once per browser session; the week starts Monday 00:00 (Taipei time).</p>
   </section>
 
   <footer>
-    <p class="foot-zh">彭立勛博士 互動設計平台 v63 · 2026-12-22</p>
+    <p class="foot-zh">彭立勛博士 互動設計平台 v64 · 2026-12-22</p>
     <p class="foot-en" lang="en">Each card opens the original project URL in a new tab.</p>
     <p class="foot-note">各專案的原網址維持不變，朋友手上的舊連結照樣能開。</p>
   </footer>
 
-  <script src="app.js?v=63"></script>
+  <script src="app.js?v=64"></script>
   <script src="extras/refs.js"></script>
   <script src="extras/project.js"></script>
   <script src="extras/extras.js?v=3"></script>
-  <script src="extras/visits.js?v=1"></script>
+  <script src="extras/visits.js?v=2"></script>
 <div class="first-launch-badge" aria-label="主網頁最初上架：西元2026年11月22日 Main page first launched: Nov 22, 2026 AD"><span>主網頁最初上架：西元2026年11月22日</span><span lang="en">Main page first launched: Nov 22, 2026 AD</span></div><style>.first-launch-badge{position:static;width:fit-content;max-width:calc(100vw - 32px);box-sizing:border-box;overflow-wrap:anywhere;display:flex;flex-direction:column;gap:0;margin:14px auto calc(18px + env(safe-area-inset-bottom));padding:4px 8px;border-radius:10px;background:rgba(23,58,94,.92);border:1px solid #173A5E;color:#fff;font-size:13px;line-height:1.35;letter-spacing:.02em;pointer-events:none}.first-launch-badge span[lang=en]{font-size:13px;opacity:.92}</style></body>
 </html>

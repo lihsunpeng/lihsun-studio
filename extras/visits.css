@@ -35,3 +35,5 @@
   #vc-list li{padding:6px 8px;gap:6px}
   #vc-list li img{width:22px;height:16px}
 }
+
+#vc-list .vc-flag-x{width:28px;height:20px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;background:#e8e2d4;border-radius:3px;font-weight:800;color:var(--muted)}
