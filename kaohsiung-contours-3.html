@@ -69,30 +69,30 @@
 </div></div>
 <div class="lb" id="lb"><div class="cap" id="lbcap"></div><button class="x" id="lbx" aria-label="關閉">×</button><img id="lbimg" alt=""></div>
 <script>
-const V = "1";
+const V = "2";
 const ITEMS = [
-  { id: 1, name: "高雄武德殿", note: "日治時期武道場，唐破風入母屋屋頂與紅磚立面", photo: 'assets/kh-contours-3/photo_01.jpg?v=1', contour: 'assets/kh-contours-3/contour_01.png?v=1' },
-  { id: 2, name: "原愛國婦人會館", note: "哈瑪星紅磚洋樓建築立面", photo: 'assets/kh-contours-3/photo_02.jpg?v=1', contour: 'assets/kh-contours-3/contour_02.png?v=1' },
-  { id: 3, name: "舊打狗驛", note: "高雄首座火車站，哈瑪星鐵道起點", photo: 'assets/kh-contours-3/photo_03.jpg?v=1', contour: 'assets/kh-contours-3/contour_03.png?v=1' },
-  { id: 4, name: "高雄舊車站（帝冠式）", note: "和洋折衷帝冠式屋頂站體", photo: 'assets/kh-contours-3/photo_04.jpg?v=1', contour: 'assets/kh-contours-3/contour_04.png?v=1' },
-  { id: 5, name: "逍遙園", note: "大谷光瑞別邸，和洋折衷雙層木構建築", photo: 'assets/kh-contours-3/photo_05.jpg?v=1', contour: 'assets/kh-contours-3/contour_05.png?v=1' },
-  { id: 6, name: "玫瑰聖母聖殿主教座堂", note: "哥德與羅馬式混合尖塔與尖拱立面", photo: 'assets/kh-contours-3/photo_06.jpg?v=1', contour: 'assets/kh-contours-3/contour_06.png?v=1' },
-  { id: 7, name: "高雄中學紅樓", note: "日治紅磚拱廊校舍正面", photo: 'assets/kh-contours-3/photo_07.jpg?v=1', contour: 'assets/kh-contours-3/contour_07.png?v=1' },
-  { id: 8, name: "高雄港港史館", note: "原高雄港務局紅磚歷史建築", photo: 'assets/kh-contours-3/photo_08.jpg?v=1', contour: 'assets/kh-contours-3/contour_08.png?v=1' },
-  { id: 9, name: "高雄港棧二庫與棧二之一庫（棧貳庫）", note: "百年港濱倉庫與現代玻璃山形鋼構入口", photo: 'assets/kh-contours-3/photo_09.jpg?v=1', contour: 'assets/kh-contours-3/contour_09.png?v=1' },
-  { id: 10, name: "打狗水道淨水池", note: "日治圓筒造型歷史水道建築", photo: 'assets/kh-contours-3/photo_10.jpg?v=1', contour: 'assets/kh-contours-3/contour_10.png?v=1' },
-  { id: 11, name: "中都唐榮磚窯廠", note: "經典高聳雙紅磚煙囪與八卦窯體", photo: 'assets/kh-contours-3/photo_11.jpg?v=1', contour: 'assets/kh-contours-3/contour_11.png?v=1' },
-  { id: 12, name: "原淺野水泥台灣工場", note: "壽山腳下三座紅磚石灰窯歷史遺構", photo: 'assets/kh-contours-3/photo_12.jpg?v=1', contour: 'assets/kh-contours-3/contour_12.png?v=1' },
-  { id: 13, name: "原日本海軍鳳山無線電信所", note: "日治大型軍事通訊磚造與混凝土堡壘立面", photo: 'assets/kh-contours-3/photo_13.jpg?v=1', contour: 'assets/kh-contours-3/contour_13.png?v=1' },
-  { id: 14, name: "左營海軍中山堂", note: "現代主義大面積玻璃立面與寬幅雨遮", photo: 'assets/kh-contours-3/photo_14.jpg?v=1', contour: 'assets/kh-contours-3/contour_14.png?v=1' },
-  { id: 15, name: "臺灣銀行高雄分行", note: "日治晚期古典對稱柱列與屋頂塔樓立面", photo: 'assets/kh-contours-3/photo_15.jpg?v=1', contour: 'assets/kh-contours-3/contour_15.png?v=1' },
-  { id: 16, name: "竹仔門電廠", note: "巴洛克風格連續拱窗水力發電廠", photo: 'assets/kh-contours-3/photo_16.jpg?v=1', contour: 'assets/kh-contours-3/contour_16.png?v=1' },
-  { id: 17, name: "旗山車站", note: "擬洋風木造八角尖塔與山形屋頂站體", photo: 'assets/kh-contours-3/photo_17.jpg?v=1', contour: 'assets/kh-contours-3/contour_17.png?v=1' },
-  { id: 18, name: "旗山農會", note: "昭和時期轉角立面與雙層柱廊", photo: 'assets/kh-contours-3/photo_18.jpg?v=1', contour: 'assets/kh-contours-3/contour_18.png?v=1' },
-  { id: 19, name: "岡山水塔", note: "高聳八角柱架圓筒水塔地標", photo: 'assets/kh-contours-3/photo_19.jpg?v=1', contour: 'assets/kh-contours-3/contour_19.png?v=1' },
-  { id: 20, name: "三信家商波浪教室", note: "建築師陳仁和經典連續波浪屋頂教室", photo: 'assets/kh-contours-3/photo_20.jpg?v=1', contour: 'assets/kh-contours-3/contour_20.png?v=1' },
+  {n:1, zh:"高雄武德殿", meta:"鼓山區｜日治時期武道場，唐破風入母屋屋頂與紅磚立面"},
+  {n:2, zh:"原愛國婦人會館", meta:"鼓山區｜哈瑪星紅磚洋樓建築立面"},
+  {n:3, zh:"舊打狗驛", meta:"鼓山區｜高雄首座火車站，哈瑪星鐵道起點"},
+  {n:4, zh:"高雄舊車站（帝冠式）", meta:"三民區｜和洋折衷帝冠式屋頂站體"},
+  {n:5, zh:"逍遙園", meta:"新興區｜大谷光瑞別邸，和洋折衷雙層木構建築"},
+  {n:6, zh:"玫瑰聖母聖殿主教座堂", meta:"苓雅區｜哥德與羅馬式混合尖塔與尖拱立面"},
+  {n:7, zh:"高雄中學紅樓", meta:"三民區｜日治紅磚拱廊校舍正面"},
+  {n:8, zh:"高雄港港史館", meta:"鼓山區｜原高雄港務局紅磚歷史建築"},
+  {n:9, zh:"高雄港棧二庫與棧二之一庫（棧貳庫）", meta:"鼓山區｜百年港濱倉庫與現代玻璃山形鋼構入口"},
+  {n:10, zh:"打狗水道淨水池", meta:"鼓山區｜日治圓筒造型歷史水道建築"},
+  {n:11, zh:"中都唐榮磚窯廠", meta:"三民區｜經典高聳雙紅磚煙囪與八卦窯體"},
+  {n:12, zh:"原淺野水泥台灣工場", meta:"鼓山區｜壽山腳下三座紅磚石灰窯歷史遺構"},
+  {n:13, zh:"原日本海軍鳳山無線電信所", meta:"鳳山區｜日治大型軍事通訊磚造與混凝土堡壘立面"},
+  {n:14, zh:"左營海軍中山堂", meta:"左營區｜現代主義大面積玻璃立面與寬幅雨遮"},
+  {n:15, zh:"臺灣銀行高雄分行", meta:"鹽埕區｜日治晚期古典對稱柱列與屋頂塔樓立面"},
+  {n:16, zh:"竹仔門電廠", meta:"美濃區｜巴洛克風格連續拱窗水力發電廠"},
+  {n:17, zh:"旗山車站", meta:"旗山區｜擬洋風木造八角尖塔與山形屋頂站體"},
+  {n:18, zh:"旗山農會", meta:"旗山區｜昭和時期轉角立面與雙層柱廊"},
+  {n:19, zh:"岡山水塔", meta:"岡山區｜高聳八角柱架圓筒水塔地標"},
+  {n:20, zh:"三信家商波浪教室", meta:"苓雅區｜建築師陳仁和經典連續波浪屋頂教室"},
 ];
-const KEY = "kh_contours_3_v1";
+const KEY = "kh_contours_3_v2";
 let picked = {};
 try { picked = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { picked = {}; }
 let filter = "all";
