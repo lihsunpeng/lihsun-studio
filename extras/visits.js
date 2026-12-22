@@ -97,8 +97,18 @@
     return hit('creg').then(function (n) {
       return j(API + '/create/' + NS + '/cs-' + n).then(function (d) {
         if (!d.admin_key) return;
-        return fetch(API + '/set/' + NS + '/cs-' + n + '?value=' + enc(cc),
-          { method: 'POST', headers: { Authorization: 'Bearer ' + d.admin_key } });
+        var tries = 0;
+        function setSlot() { // 登記寫入失敗重試, 避免新國家有計數卻不在名單
+          return fetch(API + '/set/' + NS + '/cs-' + n + '?value=' + enc(cc),
+            { method: 'POST', headers: { Authorization: 'Bearer ' + d.admin_key } })
+            .then(function (r) { if (!r.ok) throw 0; return get('cs-' + n); })
+            .then(function (v) { if (v !== enc(cc)) throw 0; })
+            .catch(function (e) {
+              if (++tries < 4) return new Promise(function (res) { setTimeout(res, 1500 * tries); }).then(setSlot);
+              throw e;
+            });
+        }
+        return setSlot();
       }).then(function () {
         slotCache[n] = enc(cc);
         try { localStorage.setItem(LKEY, JSON.stringify(slotCache)); } catch (e) {}
