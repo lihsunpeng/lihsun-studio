@@ -4,6 +4,7 @@ const TAG_LABEL = {
   taipei: '台北建築島',
   taichung: '台中建築島',
   tainan: '台南建築島',
+  kaohsiung: '高雄建築島',
   dajia: '大甲拾光',
   greek: '古典五柱式',
   domes: '圓頂 Domes',
@@ -17,12 +18,12 @@ const TAG_LABEL = {
 
 const TAG_EN = {
   intro: 'Intro Video', footsteps: 'Cobblestones', taipei: 'Taipei Island',
-  taichung: 'Taichung Island', tainan: 'Tainan Island', dajia: 'Dajia Heritage', greek: 'Classical Orders',
+  taichung: 'Taichung Island', tainan: 'Tainan Island', kaohsiung: 'Kaohsiung Island', dajia: 'Dajia Heritage', greek: 'Classical Orders',
   domes: 'Domes', office: '3D Office', poster: 'Poster Composition',
   renaissance: 'Renaissance', pardon: 'The Pardon Card', daily9: 'Belly-Trim Workout Collection',
   soon: 'Coming Soon'
 };
-const VERSION = '62';
+const VERSION = '66';
 let data = null;
 let active = 'all';
 

@@ -39,6 +39,11 @@
       "labelEn": "Tainan Island"
     },
     {
+      "id": "kaohsiung",
+      "labelZh": "高雄建築島",
+      "labelEn": "Kaohsiung Island"
+    },
+    {
       "id": "dajia",
       "labelZh": "大甲拾光",
       "labelEn": "Dajia Heritage"
@@ -144,6 +149,21 @@
       "status": "live",
       "year": 2026,
       "firstLaunch": "2026-12-20"
+    },
+    {
+      "id": "kaohsiung-arch-island",
+      "nameZh": "高雄建築島",
+      "nameEn": "Kaohsiung Architecture Island",
+      "summaryZh": "五座小島、103件建築與節慶、6座造型橋：3D消波塊開場、四層入海親水階梯、朗克洛色彩地理學實景上色3D模型，配港都水手立勛Q版導覽與原創音樂。",
+      "summaryEn": "Five islands, 103 buildings and festivals, and six sculptural bridges: a 3D tetrapod intro, four-tier stepped shorelines, Lenclos Geography of Color 3D models, a harbor-sailor Q-avatar corridor tour, and original music.",
+      "url": "https://lihsunpeng.github.io/kaohsiung-arch-island/?v=1",
+      "thumb": "thumbs/kaohsiung-arch-island.jpg?v=1",
+      "tags": [
+        "kaohsiung"
+      ],
+      "status": "live",
+      "year": 2026,
+      "firstLaunch": "2026-12-22"
     },
     {
       "id": "dajia-zoom-in",
