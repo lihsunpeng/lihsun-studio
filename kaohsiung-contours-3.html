@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>高雄建築島｜第 3 批：現代建築島（20 項）實景照片與輪廓線審核</title>
+<style>
+  :root { --sea:#0B3C5D; --harbor:#1F6F8B; --sand:#F3E9D2; --bg:#F7F3EA; --sun:#E0A526; --green:#2E8B6E; --ink:#1D2B36; --muted:#52626E; --border:#E2DAC8; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC",sans-serif; background:var(--bg); color:var(--ink); padding-bottom:calc(150px + env(safe-area-inset-bottom)); }
+  header { background:var(--sea); color:#fff; padding:18px 16px 14px; }
+  header .sub { font-size:12px; color:var(--sand); letter-spacing:1px; }
+  header h1 { margin:4px 0 6px; font-size:20px; line-height:1.35; }
+  header p { margin:0; font-size:13px; color:#DCE8F0; line-height:1.55; }
+  .sticky { position:sticky; top:0; z-index:20; background:var(--bg); border-bottom:1px solid var(--border); padding:8px 12px; display:flex; gap:8px; align-items:center; justify-content:space-between; }
+  .sticky .cnt { font-size:15px; font-weight:800; color:var(--sea); }
+  .sticky .btns { display:flex; gap:6px; }
+  .chip { border:1px solid #C5D3DC; background:#fff; color:var(--sea); border-radius:999px; padding:6px 11px; font-size:13px; font-weight:600; cursor:pointer; }
+  .chip.on { background:var(--sea); color:#fff; }
+  main { padding:12px; max-width:860px; margin:0 auto; }
+  .card { background:#fff; border:2px solid var(--border); border-radius:14px; padding:10px; margin-bottom:12px; }
+  .card.on { background:#E6F2EC; border-color:var(--green); }
+  .head { display:flex; gap:10px; align-items:center; cursor:pointer; user-select:none; margin-bottom:8px; }
+  .head input { width:26px; height:26px; margin:0; accent-color:var(--green); flex:0 0 auto; cursor:pointer; }
+  .head .t { flex:1; min-width:0; }
+  .head .name { font-size:16px; font-weight:800; line-height:1.3; }
+  .head .meta { font-size:12px; color:var(--muted); margin-top:2px; line-height:1.4; }
+  .pair { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+  .fig { margin:0; }
+  .fig img { display:block; width:100%; height:auto; aspect-ratio:8/5; object-fit:cover; border-radius:8px; border:1px solid var(--border); background:#fff; cursor:zoom-in; }
+  .fig figcaption { font-size:12px; font-weight:700; text-align:center; margin-top:3px; color:var(--harbor); }
+  .fig.ct figcaption { color:var(--sea); }
+  .hl { font-size:12.5px; color:var(--harbor); margin-top:6px; line-height:1.45; }
+  .bar { position:fixed; left:0; right:0; bottom:0; z-index:30; background:#fff; border-top:1px solid var(--border); padding:8px 12px calc(10px + env(safe-area-inset-bottom)); box-shadow:0 -4px 14px rgba(0,0,0,.06); }
+  .bar .row { max-width:860px; margin:0 auto; display:flex; gap:8px; align-items:center; }
+  .bar button { flex:0 0 auto; background:var(--sea); color:#fff; border:0; border-radius:10px; padding:11px 14px; font-size:15px; font-weight:800; cursor:pointer; }
+  .bar textarea { flex:1; min-width:0; height:64px; font-size:13px; border:1px solid var(--border); border-radius:8px; padding:6px; resize:none; font-family:inherit; }
+  .lb { position:fixed; inset:0; z-index:50; background:rgba(0,0,0,.88); display:none; align-items:center; justify-content:center; padding:10px; }
+  .lb.show { display:flex; }
+  .lb img { max-width:100%; max-height:86vh; background:#fff; border-radius:8px; }
+  .lb .cap { position:absolute; top:calc(12px + env(safe-area-inset-top)); left:0; right:0; text-align:center; color:#fff; font-size:14px; font-weight:700; }
+  .lb .x { position:absolute; top:calc(8px + env(safe-area-inset-top)); right:12px; color:#fff; font-size:30px; background:none; border:0; cursor:pointer; }
+  .filters { }
+  .quick { display:flex; gap:6px; padding:8px 12px 0; max-width:860px; margin:0 auto; }
+  .chip.q { border-color:var(--sea); }
+  .rule { display:inline-block; margin-top:8px; background:#E8C76A; color:#1D2B36; font-weight:800; border-radius:8px; padding:4px 10px; font-size:13px; }
+  .sticky { flex-wrap:wrap; }
+  .badge { display:inline-block; margin-top:3px; border-radius:6px; padding:2px 7px; font-size:12px; font-weight:800; }
+  .badge.ok { background:#DDF0E6; color:#1F6B52; }
+  .badge.re { background:#FCE8D2; color:#B5561A; }
+</style>
+</head>
+<body>
+<header>
+  <div class="sub">高雄建築島・建築物輪廓線審核 第 2 批</div>
+  <h1>高雄建築島｜第 3 批：現代建築島（20 項）實景照片與輪廓線審核</h1>
+  <p>全部 21 項沿用打狗時光島通過的「原照片透明紙直接描圖」做法：直接從原照片像素擷取深藍細線，再去除天空、背景與前景雜物。每項左邊是實景照片、右邊是輪廓線，點圖片可放大對比。</p>
+  <span class="rule">打勾＝通過（可建模）｜未勾＝需重做</span>
+</header>
+<div class="sticky">
+  <div class="cnt" id="cnt">通過 0 / 20</div>
+  <div class="btns"><button class="chip on" data-f="all">全部 (20)</button><button class="chip" data-f="picked">已通過</button><button class="chip" data-f="todo">未勾選（待重做）</button></div>
+</div>
+<div class="quick"><button class="chip q" id="all">全選</button><button class="chip q" id="none">清空</button></div>
+<main id="list"></main>
+<div class="bar"><div class="row">
+  <button id="copy">複製審核結果</button>
+  <textarea id="out" readonly aria-label="審核結果"></textarea>
+</div></div>
+<div class="lb" id="lb"><div class="cap" id="lbcap"></div><button class="x" id="lbx" aria-label="關閉">×</button><img id="lbimg" alt=""></div>
+<script>
+const V = "1";
+const ITEMS = [
+  { id: 1, name: "高雄武德殿", note: "日治時期武道場，唐破風入母屋屋頂與紅磚立面", photo: 'assets/kh-contours-3/photo_01.jpg?v=1', contour: 'assets/kh-contours-3/contour_01.png?v=1' },
+  { id: 2, name: "原愛國婦人會館", note: "哈瑪星紅磚洋樓建築立面", photo: 'assets/kh-contours-3/photo_02.jpg?v=1', contour: 'assets/kh-contours-3/contour_02.png?v=1' },
+  { id: 3, name: "舊打狗驛", note: "高雄首座火車站，哈瑪星鐵道起點", photo: 'assets/kh-contours-3/photo_03.jpg?v=1', contour: 'assets/kh-contours-3/contour_03.png?v=1' },
+  { id: 4, name: "高雄舊車站（帝冠式）", note: "和洋折衷帝冠式屋頂站體", photo: 'assets/kh-contours-3/photo_04.jpg?v=1', contour: 'assets/kh-contours-3/contour_04.png?v=1' },
+  { id: 5, name: "逍遙園", note: "大谷光瑞別邸，和洋折衷雙層木構建築", photo: 'assets/kh-contours-3/photo_05.jpg?v=1', contour: 'assets/kh-contours-3/contour_05.png?v=1' },
+  { id: 6, name: "玫瑰聖母聖殿主教座堂", note: "哥德與羅馬式混合尖塔與尖拱立面", photo: 'assets/kh-contours-3/photo_06.jpg?v=1', contour: 'assets/kh-contours-3/contour_06.png?v=1' },
+  { id: 7, name: "高雄中學紅樓", note: "日治紅磚拱廊校舍正面", photo: 'assets/kh-contours-3/photo_07.jpg?v=1', contour: 'assets/kh-contours-3/contour_07.png?v=1' },
+  { id: 8, name: "高雄港港史館", note: "原高雄港務局紅磚歷史建築", photo: 'assets/kh-contours-3/photo_08.jpg?v=1', contour: 'assets/kh-contours-3/contour_08.png?v=1' },
+  { id: 9, name: "高雄港棧二庫與棧二之一庫（棧貳庫）", note: "百年港濱倉庫與現代玻璃山形鋼構入口", photo: 'assets/kh-contours-3/photo_09.jpg?v=1', contour: 'assets/kh-contours-3/contour_09.png?v=1' },
+  { id: 10, name: "打狗水道淨水池", note: "日治圓筒造型歷史水道建築", photo: 'assets/kh-contours-3/photo_10.jpg?v=1', contour: 'assets/kh-contours-3/contour_10.png?v=1' },
+  { id: 11, name: "中都唐榮磚窯廠", note: "經典高聳雙紅磚煙囪與八卦窯體", photo: 'assets/kh-contours-3/photo_11.jpg?v=1', contour: 'assets/kh-contours-3/contour_11.png?v=1' },
+  { id: 12, name: "原淺野水泥台灣工場", note: "壽山腳下三座紅磚石灰窯歷史遺構", photo: 'assets/kh-contours-3/photo_12.jpg?v=1', contour: 'assets/kh-contours-3/contour_12.png?v=1' },
+  { id: 13, name: "原日本海軍鳳山無線電信所", note: "日治大型軍事通訊磚造與混凝土堡壘立面", photo: 'assets/kh-contours-3/photo_13.jpg?v=1', contour: 'assets/kh-contours-3/contour_13.png?v=1' },
+  { id: 14, name: "左營海軍中山堂", note: "現代主義大面積玻璃立面與寬幅雨遮", photo: 'assets/kh-contours-3/photo_14.jpg?v=1', contour: 'assets/kh-contours-3/contour_14.png?v=1' },
+  { id: 15, name: "臺灣銀行高雄分行", note: "日治晚期古典對稱柱列與屋頂塔樓立面", photo: 'assets/kh-contours-3/photo_15.jpg?v=1', contour: 'assets/kh-contours-3/contour_15.png?v=1' },
+  { id: 16, name: "竹仔門電廠", note: "巴洛克風格連續拱窗水力發電廠", photo: 'assets/kh-contours-3/photo_16.jpg?v=1', contour: 'assets/kh-contours-3/contour_16.png?v=1' },
+  { id: 17, name: "旗山車站", note: "擬洋風木造八角尖塔與山形屋頂站體", photo: 'assets/kh-contours-3/photo_17.jpg?v=1', contour: 'assets/kh-contours-3/contour_17.png?v=1' },
+  { id: 18, name: "旗山農會", note: "昭和時期轉角立面與雙層柱廊", photo: 'assets/kh-contours-3/photo_18.jpg?v=1', contour: 'assets/kh-contours-3/contour_18.png?v=1' },
+  { id: 19, name: "岡山水塔", note: "高聳八角柱架圓筒水塔地標", photo: 'assets/kh-contours-3/photo_19.jpg?v=1', contour: 'assets/kh-contours-3/contour_19.png?v=1' },
+  { id: 20, name: "三信家商波浪教室", note: "建築師陳仁和經典連續波浪屋頂教室", photo: 'assets/kh-contours-3/photo_20.jpg?v=1', contour: 'assets/kh-contours-3/contour_20.png?v=1' },
+];
+const KEY = "kh_contours_3_v1";
+let picked = {};
+try { picked = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { picked = {}; }
+let filter = "all";
+const pad = n => String(n).padStart(2, "0");
+function save() { try { localStorage.setItem(KEY, JSON.stringify(picked)); } catch (e) {} }
+function selected() { return ITEMS.filter(b => picked[b.n]); }
+function rejected() { return ITEMS.filter(b => !picked[b.n]); }
+const fmt = arr => arr.length ? arr.map(b => b.n + "." + b.zh).join("、") : "（無）";
+function output() {
+  return "現代建築島 輪廓線審核結果（通過 " + selected().length + " / 20）\n✅ 通過：" + fmt(selected()) + "\n🔁 需重做（未勾選）：" + fmt(rejected());
+}
+function render() {
+  const list = document.getElementById("list");
+  list.innerHTML = "";
+  ITEMS.forEach(b => {
+    const on = !!picked[b.n];
+    if (filter === "picked" && !on) return;
+    if (filter === "todo" && on) return;
+    const card = document.createElement("div");
+    card.className = "card" + (on ? " on" : "");
+    card.dataset.n = b.n;
+    const head = document.createElement("label");
+    head.className = "head";
+    const cb = document.createElement("input");
+    cb.type = "checkbox"; cb.checked = on; cb.id = "cb" + b.n;
+    cb.addEventListener("change", () => { if (cb.checked) picked[b.n] = true; else delete picked[b.n]; save(); render(); });
+    const t = document.createElement("div"); t.className = "t";
+    const nm = document.createElement("div"); nm.className = "name"; nm.textContent = b.n + ". " + b.zh;
+    const mt = document.createElement("div"); mt.className = "meta"; mt.textContent = b.meta;
+    t.appendChild(nm); t.appendChild(mt);
+    head.appendChild(cb); head.appendChild(t);
+    const pair = document.createElement("div"); pair.className = "pair";
+    [["photo", "實景照片", "", ".jpg"], ["contour", "透明紙描圖輪廓線", " ct", ".png"]].forEach(([kind, label, cls, ext]) => {
+      const fig = document.createElement("figure"); fig.className = "fig" + cls;
+      const img = document.createElement("img");
+      img.src = "assets/kh-contours-3/" + kind + "_" + pad(b.n) + ext + "?v=" + V;
+      img.alt = b.zh + " " + label; img.loading = "lazy"; img.decoding = "async";
+      img.addEventListener("click", () => openLb(img.src, b.n + ". " + b.zh + "・" + label));
+      const cap = document.createElement("figcaption"); cap.textContent = label;
+      fig.appendChild(img); fig.appendChild(cap); pair.appendChild(fig);
+    });
+    card.appendChild(head); card.appendChild(pair);
+    list.appendChild(card);
+  });
+  document.getElementById("cnt").textContent = "通過 " + selected().length + " / 20";
+  document.getElementById("out").value = output();
+}
+function openLb(src, cap) {
+  document.getElementById("lbimg").src = src;
+  document.getElementById("lbcap").textContent = cap;
+  document.getElementById("lb").classList.add("show");
+}
+function closeLb() { document.getElementById("lb").classList.remove("show"); }
+document.getElementById("lb").addEventListener("click", closeLb);
+document.querySelectorAll(".chip[data-f]").forEach(c => c.addEventListener("click", () => {
+  filter = c.dataset.f;
+  document.querySelectorAll(".chip[data-f]").forEach(x => x.classList.toggle("on", x === c));
+  render();
+}));
+document.getElementById("all").addEventListener("click", () => { ITEMS.forEach(b => picked[b.n] = true); save(); render(); });
+document.getElementById("none").addEventListener("click", () => { picked = {}; save(); render(); });
+document.getElementById("copy").addEventListener("click", async () => {
+  const ta = document.getElementById("out");
+  ta.value = output();
+  let ok = false;
+  try { await navigator.clipboard.writeText(ta.value); ok = true; } catch (e) {}
+  if (!ok) { ta.focus(); ta.select(); try { ok = document.execCommand("copy"); } catch (e) {} }
+  const btn = document.getElementById("copy");
+  btn.textContent = ok ? "已複製 ✓" : "請長按下方文字複製";
+  setTimeout(() => { btn.textContent = "複製審核結果"; }, 1800);
+});
+render();
+</script>
+</body>
+</html>
