@@ -11,7 +11,7 @@ const TAG_LABEL = {
   poster: '海報構圖',
   renaissance: '文藝復興作品',
   pardon: '特赦卡',
-  daily9: '每日健身',
+  daily9: '減肥肚的各種鍛鍊',
   soon: '即將推出'
 };
 
@@ -19,7 +19,7 @@ const TAG_EN = {
   intro: 'Intro Video', footsteps: 'Cobblestones', taipei: 'Taipei Island',
   taichung: 'Taichung Island', tainan: 'Tainan Island', dajia: 'Dajia Heritage', greek: 'Classical Orders',
   domes: 'Domes', office: '3D Office', poster: 'Poster Composition',
-  renaissance: 'Renaissance', pardon: 'The Pardon Card', daily9: 'Daily Workout',
+  renaissance: 'Renaissance', pardon: 'The Pardon Card', daily9: 'Belly-Trim Workout Collection',
   soon: 'Coming Soon'
 };
 const VERSION = '62';
@@ -92,7 +92,7 @@ const CATEGORY_NAME = {
   poster: ['海報構圖', 'Poster Composition'],
   renaissance: ['文藝復興', 'Renaissance'],
   pardon: ['特赦卡', 'The Pardon Card'],
-  daily9: ['每日健身', 'Daily Workout']
+  daily9: ['減肥肚的各種鍛鍊', 'Belly-Trim Workout Collection']
 };
 
 function dateParts(iso) {

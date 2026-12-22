@@ -1,4 +1,4 @@
-// 天天運動減肥肚 v7 — 真關節動畫：同一教練骨架，每動作關節實際移動，非圖片位移
+// 減肥肚的各種鍛鍊（v7 起）— 真關節動畫：同一教練骨架，每動作關節實際移動，非圖片位移
 (function(){
 const P=['head','neck','shL','shR','elL','elR','wrL','wrR','pelvis','hipL','hipR','kneeL','kneeR','ankL','ankR'];
 const BASE={
