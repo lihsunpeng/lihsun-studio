@@ -23,7 +23,7 @@ const TAG_EN = {
   renaissance: 'Renaissance', pardon: 'The Pardon Card', daily9: 'Belly-Trim Workout Collection',
   soon: 'Coming Soon'
 };
-const VERSION = '66';
+const VERSION = '67';
 let data = null;
 let active = 'all';
 
