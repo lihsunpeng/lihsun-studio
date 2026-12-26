@@ -24,6 +24,11 @@
       "labelEn": "Cobblestones"
     },
     {
+      "id": "poland",
+      "labelZh": "波蘭500年",
+      "labelEn": "Poland 500 Years"
+    },
+    {
       "id": "taipei",
       "labelZh": "台北建築島",
       "labelEn": "Architecture Island"
@@ -90,6 +95,21 @@
     }
   ],
   "projects": [
+    {
+      "id": "poland-500-years",
+      "nameZh": "波蘭500年：版圖消長",
+      "nameEn": "Poland 500 Years: Borders in Motion",
+      "summaryZh": "1569盧布林聯邦到2026，14階段地圖緩慢變形、每時代國徽吉祥物，2分06秒中英對照影片。",
+      "summaryEn": "From the 1569 Union of Lublin to 2026: 14 stages of slowly morphing borders with each era's coat of arms, in a 2m06s bilingual film.",
+      "url": "https://lihsunpeng.github.io/poland-500-years/?v=1",
+      "thumb": "thumbs/poland.jpg?v=69",
+      "tags": [
+        "poland"
+      ],
+      "status": "live",
+      "year": 2026,
+      "firstLaunch": "2026-12-26"
+    },
     {
       "id": "intro-55s",
       "nameZh": "我是彭立勛：退休後把教室搬到世界（55 秒）",
