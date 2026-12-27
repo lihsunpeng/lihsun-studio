@@ -96,6 +96,21 @@
   ],
   "projects": [
     {
+      "id": "newyear-2027",
+      "nameZh": "一輪紅日賀新年：2027 新年賀卡",
+      "nameEn": "A Red Sun Greets the New Year: Happy New Year 2027",
+      "summaryZh": "點太陽升起、羊年吉祥、山羊爬山、煙火在字上綻放，五個最近設計案燈籠按鈕，鋼琴弦樂。",
+      "summaryEn": "Tap the rising sun: goat climbs, fireworks bloom over the words, five recent works as lantern buttons, piano and strings.",
+      "url": "https://lihsunpeng.github.io/lihsun-studio/newyear2027/?v=1",
+      "thumb": "thumbs/newyear2027.jpg?v=71",
+      "tags": [
+        "soon"
+      ],
+      "status": "live",
+      "year": 2027,
+      "firstLaunch": "2026-12-27"
+    },
+    {
       "id": "poland-500-years",
       "nameZh": "波蘭500年：版圖消長",
       "nameEn": "Poland 500 Years: Borders in Motion",
