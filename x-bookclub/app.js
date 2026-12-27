@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const DATA_URL = "./data/issues.json?v=20261227";
+  const DATA_URL = "./data/issues.json?v=20261227b";
   const ACCENT_COLORS = {
     cyan: "#06B6D4",
     emerald: "#10B981",
@@ -16,6 +16,22 @@
 
   function fmtNum(n) {
     return Number(n || 0).toLocaleString("zh-TW");
+  }
+
+  const TAG_EN = {
+    "建築島": "Architecture Island",
+    "希臘五柱式": "Greek Orders",
+    "石板路": "Stone Path",
+    "文藝復興": "Renaissance",
+    "社區參與式設計": "Community Participatory Design",
+  };
+
+  function biLine(zh, en) {
+    return '<span class="bi-line"><span class="bi-zh">' + zh + '</span><span class="bi-en" lang="en">' + en + "</span></span>";
+  }
+
+  function enLine(en) {
+    return '<span class="en-line" lang="en">' + escHtml(en) + "</span>";
   }
 
   function escHtml(s) {
@@ -280,7 +296,7 @@
       toggleBtn.addEventListener("click", () => {
         paused = !paused;
         toggleBtn.setAttribute("aria-pressed", String(paused));
-        toggleBtn.textContent = paused ? "▶ 播放" : "⏸ 暫停";
+        toggleBtn.innerHTML = paused ? biLine("▶ 播放", "▶ Play") : biLine("⏸ 暫停", "⏸ Pause");
       });
     }
 
@@ -291,15 +307,15 @@
 
   /* ===================== Analytics SVG & Charts ===================== */
   function buildRadarSvg(topics) {
-    const size = 280;
+    const size = 300;
     const cx = 140;
     const cy = 140;
     const maxR = 96;
     const axes = [
-      { key: "likes", label: "按讚熱度" },
-      { key: "retweets", label: "轉發擴散" },
-      { key: "bookmarks", label: "收藏深度" },
-      { key: "views", label: "瀏覽觸及" },
+      { key: "likes", label: "按讚", en: "Likes" },
+      { key: "retweets", label: "轉發", en: "Reposts" },
+      { key: "bookmarks", label: "收藏", en: "Saves" },
+      { key: "views", label: "瀏覽", en: "Views" },
     ];
     const maxVals = {};
     axes.forEach((ax) => {
@@ -324,7 +340,7 @@
       const ly = cy + Math.sin(a) * (maxR + 18) + 4;
       return (
         '<line x1="' + cx + '" y1="' + cy + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="rgba(212,175,55,0.3)" stroke-width="1"/>' +
-        '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" fill="#CBD5E1" font-size="11" font-weight="700">' + ax.label + "</text>"
+        '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" fill="#CBD5E1" font-size="11" font-weight="700">' + ax.label + '<tspan x="' + lx.toFixed(1) + '" dy="13" font-size="11">' + ax.en + "</tspan></text>"
       );
     });
 
@@ -357,8 +373,8 @@
           const col = ACCENT_COLORS[tp.accent] || "#D4AF37";
           return (
             '<div class="legend-item">' +
-            '<div class="legend-left"><span class="legend-swatch" style="background:' + col + '"></span><strong>#' + tp.no + " " + escHtml(tp.shortTitle) + "</strong></div>" +
-            '<span class="legend-nums">' + fmtNum(tp.metrics.likes) + " 讚 · " + fmtNum(tp.metrics.bookmarks) + " 收藏</span>" +
+            '<div class="legend-left"><span class="legend-swatch" style="background:' + col + '"></span><strong>#' + tp.no + " " + escHtml(tp.shortTitle) + enLine("#" + tp.no + " " + (tp.shortTitleEn || "")) + "</strong></div>" +
+            '<span class="legend-nums">' + fmtNum(tp.metrics.likes) + " 讚 · " + fmtNum(tp.metrics.bookmarks) + " 收藏" + enLine(fmtNum(tp.metrics.likes) + " likes · " + fmtNum(tp.metrics.bookmarks) + " bookmarks") + "</span>" +
             "</div>"
           );
         })
@@ -366,7 +382,7 @@
       container.innerHTML =
         '<div class="radar-layout">' +
         '<div class="radar-svg-wrap">' + buildRadarSvg(topics) + "</div>" +
-        '<div class="legend-list">' + legend + '<p class="draft-note">※ 以各指標開方標準化呈現四則選題的互動輪廓（100% 取自 X API 真實數據）。</p></div>' +
+        '<div class="legend-list">' + legend + '<p class="draft-note">※ 以各指標開方標準化呈現四則選題的互動輪廓（100% 取自 X API 真實數據）。' + enLine("※ Square-root normalized per metric to show the engagement profile of the four topics (100% real X API data).") + "</p></div>" +
         "</div>";
       return;
     }
@@ -387,19 +403,19 @@
             const w = Math.max(6, (ratio / maxRatio) * 100);
             return (
               '<div class="bar-row">' +
-              "<span>#" + tp.no + " " + escHtml(tp.shortTitle) + "</span>" +
+              "<span>#" + tp.no + " " + escHtml(tp.shortTitle) + enLine("#" + tp.no + " " + (tp.shortTitleEn || "")) + "</span>" +
               '<div class="bar-track"><div class="bar-fill" style="width:' + w.toFixed(1) + "%;background:" + col + '"></div></div>' +
               '<span class="bar-val">' + ratio.toFixed(1) + "%</span>" +
               "</div>"
             );
           })
           .join("") +
-        '<p class="draft-note">※ 收藏／按讚比越高，代表設計與技術圈越傾向「存下來實作或教學參考」。</p></div>';
+        '<p class="draft-note">※ 收藏／按讚比越高，代表設計與技術圈越傾向「存下來實作或教學參考」。' + enLine("※ A higher bookmark-to-like ratio means design and tech readers are more likely to save it for practice or teaching.") + "</p></div>";
       return;
     }
 
     // Horizontal bar chart
-    const labels = { views: "瀏覽數", bookmarks: "收藏數", likes: "按讚數", retweets: "轉發數" };
+    const labels = { views: ["瀏覽數", "Views"], bookmarks: ["收藏數", "Bookmarks"], likes: ["按讚數", "Likes"], retweets: ["轉發數", "Reposts"] };
     const key = metricKey || "views";
     const maxV = Math.max(1, ...topics.map((tp) => tp.metrics[key] || 0));
     const metricBtns = Object.keys(labels)
@@ -407,7 +423,7 @@
         (k) =>
           '<button type="button" class="viz-tab' +
           (k === key ? " is-active" : "") +
-          '" data-metric="' + k + '">' + labels[k] + "</button>"
+          '" data-metric="' + k + '">' + biLine(labels[k][0], labels[k][1]) + "</button>"
       )
       .join("");
     const rows = topics
@@ -417,7 +433,7 @@
         const w = Math.max(4, (val / maxV) * 100);
         return (
           '<div class="bar-row">' +
-          "<span>#" + tp.no + " " + escHtml(tp.shortTitle) + "</span>" +
+          "<span>#" + tp.no + " " + escHtml(tp.shortTitle) + enLine("#" + tp.no + " " + (tp.shortTitleEn || "")) + "</span>" +
           '<div class="bar-track"><div class="bar-fill" style="width:' + w.toFixed(1) + "%;background:" + col + '"></div></div>' +
           '<span class="bar-val">' + fmtNum(val) + "</span>" +
           "</div>"
@@ -441,7 +457,7 @@
     const item = lbImages[lbIndex];
     lbImg.src = item.src;
     lbImg.alt = item.alt || "";
-    lbCap.textContent = item.caption || "";
+    lbCap.innerHTML = "<span>" + escHtml(item.caption) + "</span>" + enLine(item.captionEn || "");
     lbCounter.textContent = lbIndex + 1 + " / " + lbImages.length;
   }
 
@@ -514,27 +530,27 @@
       block.innerHTML =
         '<div class="issue-banner">' +
           '<div class="issue-date-row">' +
-            '<span class="week-badge">📅 ' + escHtml(issue.weekLabel) + "｜" + escHtml(issue.date) + "</span>" +
-            '<span class="period-badge">' + escHtml(issue.period) + "</span>" +
-            (issueIdx === 0 ? '<span class="latest-badge">最新置頂</span>' : "") +
+            '<span class="week-badge"><span class="bi-zh" data-bi="week-zh">📅 ' + escHtml(issue.weekLabel) + "｜" + escHtml(issue.date) + '</span><span class="bi-en" lang="en" data-bi="week-en">📅 ' + escHtml(issue.weekLabelEn) + "｜" + escHtml(issue.dateEn) + "</span></span>" +
+            '<span class="period-badge">' + biLine(escHtml(issue.period), escHtml(issue.periodEn)) + "</span>" +
+            (issueIdx === 0 ? '<span class="latest-badge">' + biLine("最新置頂", "Latest · Pinned") + "</span>" : "") +
           "</div>" +
-          '<h2 class="issue-title">' + escHtml(issue.title) + "</h2>" +
-          '<p class="issue-sub">' + escHtml(issue.subtitle) + " · 數據擷取：" + escHtml(issue.capturedAt) + "</p>" +
-          '<p class="issue-summary">' + escHtml(issue.summary) + "</p>" +
+          '<h2 class="issue-title"><span class="bi-zh">' + escHtml(issue.title) + '</span><span class="bi-en" lang="en">' + escHtml(issue.titleEn) + "</span></h2>" +
+          '<p class="issue-sub">' + escHtml(issue.subtitle) + " · 數據擷取：" + escHtml(issue.capturedAt) + enLine((issue.subtitleEn || "") + " · Data captured: " + (issue.capturedAtEn || "")) + "</p>" +
+          '<p class="issue-summary">' + escHtml(issue.summary) + enLine(issue.summaryEn) + (issue.priorityNote ? "<br>" + escHtml(issue.priorityNote) + enLine(issue.priorityNoteEn) : "") + "</p>" +
           '<div class="kpi-strip">' +
-            '<div class="kpi-card"><span class="val">' + issue.topics.length + ' 則</span><span class="lbl">本期精選選題</span></div>' +
-            '<div class="kpi-card"><span class="val">' + fmtNum(sumLikes) + '</span><span class="lbl">總按讚數</span></div>' +
-            '<div class="kpi-card"><span class="val">' + fmtNum(sumBookmarks) + '</span><span class="lbl">總收藏數</span></div>' +
-            '<div class="kpi-card"><span class="val">' + fmtNum(sumViews) + '</span><span class="lbl">總瀏覽 · ' + sumImgs + ' 張實景圖</span></div>' +
+            '<div class="kpi-card"><span class="val">' + issue.topics.length + ' 則' + enLine(issue.topics.length + " topics") + '</span><span class="lbl">本期精選選題' + enLine("Featured topics this issue") + "</span></div>" +
+            '<div class="kpi-card"><span class="val">' + fmtNum(sumLikes) + '</span><span class="lbl">總按讚數' + enLine("Total likes") + "</span></div>" +
+            '<div class="kpi-card"><span class="val">' + fmtNum(sumBookmarks) + '</span><span class="lbl">總收藏數' + enLine("Total bookmarks") + "</span></div>" +
+            '<div class="kpi-card"><span class="val">' + fmtNum(sumViews) + '</span><span class="lbl">總瀏覽 · ' + sumImgs + ' 張實景圖' + enLine("Total views · " + sumImgs + " real images") + "</span></div>" +
           "</div>" +
         "</div>" +
         '<div class="viz-panel">' +
           '<div class="viz-header">' +
-            "<h3>📊 本期互動數據視覺化</h3>" +
+            '<h3><span class="bi-zh">📊 本期互動數據視覺化</span><span class="bi-en" lang="en">📊 Engagement Data Visualization</span></h3>' +
             '<div class="viz-tabs">' +
-              '<button type="button" class="viz-tab is-active" data-vmode="radar">四維互動雷達圖</button>' +
-              '<button type="button" class="viz-tab" data-vmode="ratio">收藏／按讚比排行</button>' +
-              '<button type="button" class="viz-tab" data-vmode="bars">互動量橫條圖</button>' +
+              '<button type="button" class="viz-tab is-active" data-vmode="radar">' + biLine("四維互動雷達圖", "Four-Axis Engagement Radar") + "</button>" +
+              '<button type="button" class="viz-tab" data-vmode="ratio">' + biLine("收藏／按讚比排行", "Bookmark-to-Like Ratio Ranking") + "</button>" +
+              '<button type="button" class="viz-tab" data-vmode="bars">' + biLine("互動量橫條圖", "Engagement Bar Chart") + "</button>" +
             "</div>" +
           "</div>" +
           '<div class="viz-body"></div>' +
@@ -563,66 +579,66 @@
               '<figure class="gallery-item" data-img-idx="' + idx + '">' +
                 '<div class="gallery-thumb-wrap">' +
                   '<img src="' + escHtml(img.src) + '" alt="' + escHtml(img.alt) + '">' +
-                  '<span class="zoom-pill">🔍 放大</span>' +
+                  '<span class="zoom-pill">' + biLine("🔍 放大", "🔍 Zoom") + "</span>" +
                 "</div>" +
-                "<figcaption>" + escHtml(img.caption) + "</figcaption>" +
+                "<figcaption>" + escHtml(img.caption) + enLine(img.captionEn) + "</figcaption>" +
               "</figure>"
           )
           .join("");
 
         const pointsHtml = (tp.points || [])
-          .map((pt) => "<li><b>" + escHtml(pt.label) + "：</b>" + escHtml(pt.text) + "</li>")
+          .map((pt) => "<li><b>" + escHtml(pt.label) + "：</b>" + escHtml(pt.text) + enLine("<b>" + escHtml(pt.labelEn) + ":</b> " + escHtml(pt.textEn)).replace("&lt;b&gt;", "<b>").replace("&lt;/b&gt;", "</b>") + "</li>")
           .join("");
 
         const anglesHtml = (tp.angles || [])
-          .map((ag) => '<li><span class="angle-chip">' + escHtml(ag.tag) + "</span>" + escHtml(ag.text) + "</li>")
+          .map((ag) => '<li><span class="angle-chip">' + escHtml(ag.tag) + enLine(escHtml(ag.tagEn)) + "</span>" + escHtml(ag.text) + enLine(ag.textEn) + "</li>")
           .join("");
 
         const tagsHtml = (tp.tags || [])
-          .map((tg) => '<span class="work-tag">#' + escHtml(tg) + "</span>")
+          .map((tg) => '<span class="work-tag">#' + biLine(escHtml(tg), escHtml(TAG_EN[tg] || tg)) + "</span>")
           .join("");
 
         card.innerHTML =
           '<div class="topic-inner">' +
             '<div class="topic-head">' +
               "<div>" +
-                '<span class="topic-badge">' + escHtml(tp.badge) + "</span>" +
-                '<h3 class="topic-title">' + escHtml(tp.title) + "</h3>" +
+                '<span class="topic-badge">' + biLine(escHtml(tp.badge), escHtml(tp.badgeEn)) + "</span>" +
+                '<h3 class="topic-title"><span class="bi-zh" data-bi="topic-zh">' + escHtml(tp.title) + '</span><span class="bi-en" lang="en" data-bi="topic-en">' + escHtml(tp.titleEn) + "</span></h3>" +
               "</div>" +
-              '<a class="x-origin-btn" href="' + escHtml(tp.postUrl) + '" target="_blank" rel="noopener noreferrer">開啟 X 原貼文 ↗</a>' +
+              '<a class="x-origin-btn" href="' + escHtml(tp.postUrl) + '" target="_blank" rel="noopener noreferrer">' + biLine("開啟 X 原貼文 ↗", "Open original X post ↗") + "</a>" +
             "</div>" +
             '<div class="topic-meta">' +
-              "<span>作者：<strong>" + escHtml(tp.handle) + "</strong> · " + escHtml(tp.author) + "</span>" +
-              "<span>發布：" + escHtml(tp.postedAt) + "</span>" +
+              "<span>作者：<strong>" + escHtml(tp.handle) + "</strong> · " + escHtml(tp.author) + enLine("Author: " + escHtml(tp.handle) + " · " + escHtml(tp.authorEn)) + "</span>" +
+              "<span>發布：" + escHtml(tp.postedAt) + enLine("Posted: " + escHtml(tp.postedAtEn)) + "</span>" +
             "</div>" +
             '<div class="metrics-row">' +
-              '<span class="metric-pill">❤️ <b>' + fmtNum(tp.metrics.likes) + "</b> 讚</span>" +
-              '<span class="metric-pill">🔁 <b>' + fmtNum(tp.metrics.retweets) + "</b> 轉發</span>" +
-              '<span class="metric-pill">🔖 <b>' + fmtNum(tp.metrics.bookmarks) + "</b> 收藏</span>" +
-              '<span class="metric-pill">💬 <b>' + fmtNum(tp.metrics.replies) + "</b> 回覆</span>" +
-              '<span class="metric-pill">👁️ <b>' + fmtNum(tp.metrics.views) + "</b> 瀏覽" + (tp.metrics.note ? "（" + escHtml(tp.metrics.note) + "）" : "") + "</span>" +
-              '<span class="metric-pill ratio">收藏／讚比 <b>' + ratio + "%</b></span>" +
+              '<span class="metric-pill">❤️ <b>' + fmtNum(tp.metrics.likes) + "</b> 讚" + enLine(fmtNum(tp.metrics.likes) + " likes") + "</span>" +
+              '<span class="metric-pill">🔁 <b>' + fmtNum(tp.metrics.retweets) + "</b> 轉發" + enLine(fmtNum(tp.metrics.retweets) + " reposts") + "</span>" +
+              '<span class="metric-pill">🔖 <b>' + fmtNum(tp.metrics.bookmarks) + "</b> 收藏" + enLine(fmtNum(tp.metrics.bookmarks) + " bookmarks") + "</span>" +
+              '<span class="metric-pill">💬 <b>' + fmtNum(tp.metrics.replies) + "</b> 回覆" + enLine(fmtNum(tp.metrics.replies) + " replies") + "</span>" +
+              '<span class="metric-pill">👁️ <b>' + fmtNum(tp.metrics.views) + "</b> 瀏覽" + (tp.metrics.note ? "（" + escHtml(tp.metrics.note) + "）" : "") + enLine(fmtNum(tp.metrics.views) + " views" + (tp.metrics.noteEn ? " (" + escHtml(tp.metrics.noteEn) + ")" : "")) + "</span>" +
+              '<span class="metric-pill ratio">收藏／讚比 <b>' + ratio + "%</b>" + enLine("Bookmark/like ratio <b>" + ratio + "%</b>") + "</span>" +
             "</div>" +
             '<div class="tag-row">' + tagsHtml + "</div>" +
             "<div>" +
-              '<p class="gallery-label">🖼️ ' + escHtml(tp.mediaLabel || "原貼文實景影像（點擊可全螢幕檢視）") + "</p>" +
+              '<p class="gallery-label">🖼️ ' + escHtml(tp.mediaLabel || "原貼文實景影像（點擊可全螢幕檢視）") + enLine(tp.mediaLabelEn || "Original-post images (click for full screen)") + "</p>" +
               '<div class="gallery-grid">' + galleryHtml + "</div>" +
             "</div>" +
             '<div class="two-col-info">' +
-              '<div class="info-box"><h4>📌 話題重點與事件經過</h4><ul class="info-list">' + pointsHtml + "</ul></div>" +
-              '<div class="info-box"><h4>🏛️ 與立勛作品及設計觀點結合切角</h4><ul class="info-list">' + anglesHtml + "</ul></div>" +
+              '<div class="info-box"><h4><span class="bi-zh">📌 話題重點與事件經過</span><span class="bi-en" lang="en">📌 Key Points and Background</span></h4><ul class="info-list">' + pointsHtml + "</ul></div>" +
+              '<div class="info-box"><h4><span class="bi-zh">🏛️ 建築與互動設計觀察／策展觀點</span><span class="bi-en" lang="en">🏛️ Architecture &amp; Interaction Design Notes / Curatorial View</span></h4><ul class="info-list">' + anglesHtml + "</ul></div>" +
             "</div>" +
             '<div class="draft-panel">' +
               '<div class="draft-top">' +
-                "<h4>✍️ X 貼文雙語草稿（一鍵複製）</h4>" +
-                '<div class="draft-actions">' +
-                  '<button type="button" class="lang-btn is-active" data-lang="zh">中文切角</button>' +
-                  '<button type="button" class="lang-btn" data-lang="en">English Angle</button>' +
-                  '<button type="button" class="copy-btn">📋 一鍵複製草稿</button>' +
-                "</div>" +
+                '<h4><span class="bi-zh">✍️ X 社群貼文草稿（中英對照）</span><span class="bi-en" lang="en">✍️ X Post Drafts (Chinese–English)</span></h4>' +
               "</div>" +
-              '<pre class="draft-text">' + escHtml(tp.drafts.zh) + "</pre>" +
-              '<p class="draft-note">※ 僅供選題與草稿複製參考，須由本人親自發佈，系統絕不自動發文。</p>' +
+              '<div class="draft-pair">' +
+                '<div class="draft-col"><div class="draft-col-head"><span class="draft-lang">中文草稿｜Chinese Draft</span><button type="button" class="copy-btn" data-lang="zh">' + biLine("📋 複製中文草稿", "📋 Copy Chinese draft") + "</button></div>" +
+                '<pre class="draft-text">' + escHtml(tp.drafts.zh) + "</pre></div>" +
+                '<div class="draft-col"><div class="draft-col-head"><span class="draft-lang" lang="en">英文草稿｜English Draft</span><button type="button" class="copy-btn" data-lang="en">' + biLine("📋 複製英文草稿", "📋 Copy English draft") + "</button></div>" +
+                '<pre class="draft-text" lang="en">' + escHtml(tp.drafts.en) + "</pre></div>" +
+              "</div>" +
+              '<p class="draft-note">※ 僅供選題與草稿複製參考，須由本人親自發佈，系統絕不自動發文。' + enLine("※ For topic and draft reference only; posting must be done personally, and the system never posts automatically.") + "</p>" +
             "</div>" +
           "</div>";
 
@@ -631,36 +647,27 @@
           fig.addEventListener("click", () => openLightbox(tp.images, Number(fig.dataset.imgIdx)));
         });
 
-        // Bilingual draft toggle + copy
-        let currentLang = "zh";
-        const draftPre = card.querySelector(".draft-text");
-        const copyBtn = card.querySelector(".copy-btn");
-        card.querySelectorAll(".lang-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            currentLang = btn.dataset.lang;
-            card.querySelectorAll(".lang-btn").forEach((b) => b.classList.toggle("is-active", b === btn));
-            draftPre.textContent = tp.drafts[currentLang] || "";
-          });
-        });
-        copyBtn.addEventListener("click", async () => {
-          const text = tp.drafts[currentLang] || "";
-          try {
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              await navigator.clipboard.writeText(text);
-            } else {
-              const ta = document.createElement("textarea");
-              ta.value = text;
-              document.body.appendChild(ta);
-              ta.select();
-              document.execCommand("copy");
-              ta.remove();
+        card.querySelectorAll(".copy-btn").forEach((copyBtn) => {
+          const original = copyBtn.innerHTML;
+          copyBtn.addEventListener("click", async () => {
+            const text = tp.drafts[copyBtn.dataset.lang] || "";
+            try {
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                await navigator.clipboard.writeText(text);
+              } else {
+                const ta = document.createElement("textarea");
+                ta.value = text;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand("copy");
+                ta.remove();
+              }
+              copyBtn.innerHTML = biLine("✅ 已複製草稿", "✅ Draft copied");
+            } catch (_) {
+              copyBtn.innerHTML = biLine("請手動選取複製", "Please select and copy manually");
             }
-            copyBtn.textContent = "✅ 已複製草稿";
-            setTimeout(() => { copyBtn.textContent = "📋 一鍵複製草稿"; }, 1800);
-          } catch (_) {
-            copyBtn.textContent = "請手動選取複製";
-            setTimeout(() => { copyBtn.textContent = "📋 一鍵複製草稿"; }, 1800);
-          }
+            setTimeout(() => { copyBtn.innerHTML = original; }, 1800);
+          });
         });
 
         listEl.appendChild(card);
@@ -670,9 +677,9 @@
     });
 
     if (totalShown === 0) {
-      feed.innerHTML = '<div class="empty-state">目前篩選標籤下尚無對應選題，請切換「全部」或其他作品標籤。</div>';
+      feed.innerHTML = '<div class="empty-state">目前篩選標籤下尚無對應選題，請切換「全部」或其他作品標籤。' + enLine("No topics match this tag yet. Please switch to “All” or another work tag.") + "</div>";
     }
-    countEl.innerHTML = "顯示 <b>" + totalShown + "</b> 則選題（共 " + totalIssuesShown + " 期）";
+    countEl.innerHTML = biLine("顯示 <b>" + totalShown + "</b> 則選題（共 " + totalIssuesShown + " 期）", "Showing <b>" + totalShown + "</b> topics (" + totalIssuesShown + " issue" + (totalIssuesShown === 1 ? "" : "s") + ")");
   }
 
   function renderIssueNav() {
@@ -682,7 +689,7 @@
         (issue, idx) =>
           '<a class="issue-nav-btn' +
           (idx === 0 ? " is-active" : "") +
-          '" href="#issue-' + escHtml(issue.id) + '">' + escHtml(issue.shortLabel || issue.weekLabel) + "</a>"
+          '" href="#issue-' + escHtml(issue.id) + '">' + biLine(escHtml(issue.shortLabel || issue.weekLabel), escHtml(issue.shortLabelEn || issue.weekLabelEn || "")) + "</a>"
       )
       .join("");
   }
@@ -705,7 +712,7 @@
       renderFeed();
     } catch (err) {
       document.getElementById("issuesFeed").innerHTML =
-        '<div class="empty-state">資料載入失敗：' + escHtml(err.message) + "</div>";
+        '<div class="empty-state">資料載入失敗：' + escHtml(err.message) + enLine("Failed to load data: " + escHtml(err.message)) + "</div>";
     }
   }
 

@@ -38,25 +38,35 @@
         "points": [
           {
             "label": "誰與何時",
-            "text": "開源專案維護者 Jack Vinijtrongjit（@juminoz）於台北時間 2026-12-21 晚間發布免費開源軟體 Angelo 3.2（基於 Blender 5.3.1 分支改寫），並附 149 秒全片由該軟體製作渲染的 60fps 示範影片。收藏數（892）大幅高於按讚數（671），顯示 3D 與設計實務圈高度重視。"
+            "text": "開源專案維護者 Jack Vinijtrongjit（@juminoz）於台北時間 2026-12-21 晚間發布免費開源軟體 Angelo 3.2（基於 Blender 5.3.1 分支改寫），並附 149 秒全片由該軟體製作渲染的 60fps 示範影片。收藏數（892）大幅高於按讚數（671），顯示 3D 與設計實務圈高度重視。",
+            "labelEn": "Who and when",
+            "textEn": "Open-source project maintainer Jack Vinijtrongjit (@juminoz) released the free, open-source Angelo 3.2 (a fork rewritten from Blender 5.3.1) on the evening of Dec 21, 2026, Taipei time, with a 149-second 60fps demo video made and rendered entirely in the software. Bookmarks (892) far exceed likes (671), showing strong interest from 3D and design practitioners."
           },
           {
             "label": "關鍵技術與數字",
-            "text": "團隊以 Clang 24、ThinLTO 與按需載入重編，在內建 AI Agent、參數化 B-Rep／NURBS CAD（OpenCASCADE 8.0，支援無損 STEP／IGES／3DM）、原生 3D 高斯潑濺（3D Gaussian Splatting，支援光影重打與網格轉換）、Unreal／Unity／Godot 雙向 Live-Link 與 80+ 工作室模組後，體積從原廠 953 MiB 縮小 52% 至 458 MiB；啟動快 21%、EEVEE Metal 快 1.46 倍、即時 1440p GPU 記憶體降 74%。"
+            "text": "團隊以 Clang 24、ThinLTO 與按需載入重編，在內建 AI Agent、參數化 B-Rep／NURBS CAD（OpenCASCADE 8.0，支援無損 STEP／IGES／3DM）、原生 3D 高斯潑濺（3D Gaussian Splatting，支援光影重打與網格轉換）、Unreal／Unity／Godot 雙向 Live-Link 與 80+ 工作室模組後，體積從原廠 953 MiB 縮小 52% 至 458 MiB；啟動快 21%、EEVEE Metal 快 1.46 倍、即時 1440p GPU 記憶體降 74%。",
+            "labelEn": "Key technology and figures",
+            "textEn": "The team rebuilt with Clang 24, ThinLTO and on-demand loading. Even after adding a built-in AI Agent, parametric B-Rep/NURBS CAD (OpenCASCADE 8.0, lossless STEP/IGES/3DM), native 3D Gaussian Splatting (relighting and mesh conversion), two-way Live-Link with Unreal/Unity/Godot and 80+ studio modules, the size dropped 52% from the official 953 MiB to 458 MiB; startup is 21% faster, EEVEE Metal is 1.46× faster, and real-time 1440p GPU memory use is down 74%."
           },
           {
             "label": "核心設計哲學",
-            "text": "作者強調「Every single tool still works 100% by hand with AI turned off（把 AI 關掉，每個工具依然能 100% 手動操作）」，並提供「零 Token 巨集」（錄製一次驗證修改、零成本套用百件資產）與「設計師可編輯節點協作」。"
+            "text": "作者強調「Every single tool still works 100% by hand with AI turned off（把 AI 關掉，每個工具依然能 100% 手動操作）」，並提供「零 Token 巨集」（錄製一次驗證修改、零成本套用百件資產）與「設計師可編輯節點協作」。",
+            "labelEn": "Core design philosophy",
+            "textEn": "The author stresses: “Every single tool still works 100% by hand with AI turned off,” and offers “zero-token macros” (record a verified edit once and apply it to hundreds of assets at no cost) plus designer-editable node co-authoring."
           }
         ],
         "angles": [
           {
             "tag": "設計教育與基本功",
-            "text": "呼應「關掉 AI 也能 100% 手動操作」——如同「建築島」與「希臘五柱式」互動設計，AI 是加速試作的助手，決定空間比例與結構秩序的依然是設計師雙手建立的規則。"
+            "text": "呼應「關掉 AI 也能 100% 手動操作」——如同「建築島」與「希臘五柱式」互動設計，AI 是加速試作的助手，決定空間比例與結構秩序的依然是設計師雙手建立的規則。",
+            "tagEn": "Design education and fundamentals",
+            "textEn": "This echoes “every tool still works 100% by hand with AI turned off”: as in the interactive designs Architecture Island and Greek Orders, AI is an assistant that speeds up prototyping, while the rules that decide spatial proportion and structural order are still built by the designer’s own hands."
           },
           {
             "tag": "社區場域數位保存",
-            "text": "原生 3D Gaussian Splatting 與免費開源特性，讓社區與部落文化保存（如蜈蚣崙、北港等社區空間 App）更容易以低成本掃描老街聚落並轉化為互動教材。"
+            "text": "原生 3D Gaussian Splatting 與免費開源特性，讓社區與部落文化保存（如蜈蚣崙、北港等社區空間 App）更容易以低成本掃描老街聚落並轉化為互動教材。",
+            "tagEn": "Digital preservation of community places",
+            "textEn": "Native 3D Gaussian Splatting and free open-source access make it easier for community and tribal cultural preservation (such as the community space apps for Wugonglun and Beigang) to scan old streets and settlements at low cost and turn them into interactive teaching materials."
           }
         ],
         "mediaLabel": "原貼文 1080p 實機影片關鍵幀（4 張）",
@@ -64,28 +74,38 @@
           {
             "src": "./issues/2026-12-27/t1_28s.jpg",
             "alt": "Angelo 3.2 參數化 B-Rep CAD",
-            "caption": "圖 1-1（影片第 28 秒）：內建參數化 B-Rep CAD 模組（OpenCASCADE），可無損編輯孔位、倒角與薄殼，匯出 STEP／3DM 格式。"
+            "caption": "圖 1-1（影片第 28 秒）：內建參數化 B-Rep CAD 模組（OpenCASCADE），可無損編輯孔位、倒角與薄殼，匯出 STEP／3DM 格式。",
+            "captionEn": "Fig. 1-1 (video at 28 s): The built-in parametric B-Rep CAD module (OpenCASCADE) allows lossless editing of holes, chamfers and shells, and exports STEP/3DM formats."
           },
           {
             "src": "./issues/2026-12-27/t1_68s.jpg",
             "alt": "Angelo 3.2 節點協作",
-            "caption": "圖 1-2（影片第 68 秒）：「Node Co-Authoring」幾何與材質節點介面，自動整理節點並暴露手動滑桿，強調人機協作而非黑箱生成。"
+            "caption": "圖 1-2（影片第 68 秒）：「Node Co-Authoring」幾何與材質節點介面，自動整理節點並暴露手動滑桿，強調人機協作而非黑箱生成。",
+            "captionEn": "Fig. 1-2 (video at 68 s): The “Node Co-Authoring” geometry and material node interface automatically organizes nodes and exposes manual sliders, emphasizing human–machine collaboration rather than black-box generation."
           },
           {
             "src": "./issues/2026-12-27/t1_88s.jpg",
             "alt": "Angelo 3.2 空間淨空與場景品管",
-            "caption": "圖 1-3（影片第 88 秒）：「Automated Scene QA」場景品管畫面，在古典柱列與橋樑 3D 場景中即時量測網格淨空（Clearance）。"
+            "caption": "圖 1-3（影片第 88 秒）：「Automated Scene QA」場景品管畫面，在古典柱列與橋樑 3D 場景中即時量測網格淨空（Clearance）。",
+            "captionEn": "Fig. 1-3 (video at 88 s): The “Automated Scene QA” screen measures mesh clearance in real time within a 3D scene of classical colonnades and bridges."
           },
           {
             "src": "./issues/2026-12-27/t1_108s.jpg",
             "alt": "Angelo 3.2 輕量化 60fps 渲染",
-            "caption": "圖 1-4（影片第 108 秒）：全片 60fps 夜景實機渲染畫面，呈現安裝體積僅 457.8 MiB（比原廠 Blender 小 52%）的高效能成果。"
+            "caption": "圖 1-4（影片第 108 秒）：全片 60fps 夜景實機渲染畫面，呈現安裝體積僅 457.8 MiB（比原廠 Blender 小 52%）的高效能成果。",
+            "captionEn": "Fig. 1-4 (video at 108 s): A 60fps night-scene live render from the full video, showing the high performance of an install size of only 457.8 MiB (52% smaller than official Blender)."
           }
         ],
         "drafts": {
           "zh": "這週看到開源 3D 引擎 Angelo 3.2 發表，最打動我的不是把 Blender 縮小一半，而是這句：「把 AI 關掉，每個工具依然能 100% 手動操作。」好的設計工具不該是黑箱抽卡；無論參數化幾何，或我做的「建築島」與「希臘五柱式」，比例與空間秩序始終該握在人的手裡。\n#互動設計 #建築教育 #3D設計 #AI與設計",
           "en": "What impressed me most about the open-source Angelo 3.2 release isn't shrinking Blender by 52%—it's one line: \"Every single tool still works 100% by hand with AI turned off.\" Good design tools shouldn't be black boxes. In interactive architecture platforms like Architecture Island and Greek Orders, proportion belongs to human hands.\n#InteractiveDesign #Architecture #DesignEducation"
-        }
+        },
+        "badgeEn": "Topic 1 | Featured Pick",
+        "shortTitleEn": "Angelo 3.2 Open-Source 3D",
+        "titleEn": "Open-Source AI × 3D Design Engine Angelo 3.2: Every Tool Still Works 100% by Hand with AI Turned Off",
+        "authorEn": "Jack Vinijtrongjit (Angelo open-source maintainer, 81K followers)",
+        "postedAtEn": "Dec 21, 2026, 21:26 (Taipei, UTC+8)",
+        "mediaLabelEn": "Keyframes from the original post’s 1080p live demo video (4 images)"
       },
       {
         "no": 2,
@@ -112,29 +132,41 @@
         "points": [
           {
             "label": "誰與何時",
-            "text": "關注氣候調適與在地建材的建築設計師 Shav Ngah 於 2026-12-24 分享印度班加羅爾（Bengaluru）一棟新建住宅案例（設計：Gayathri Padmam / Aanai Design Studio；攝影：Parth Swaminath），附 13 張實景攝影，累積 500 讚與 238 次收藏。"
+            "text": "關注氣候調適與在地建材的建築設計師 Shav Ngah 於 2026-12-24 分享印度班加羅爾（Bengaluru）一棟新建住宅案例（設計：Gayathri Padmam / Aanai Design Studio；攝影：Parth Swaminath），附 13 張實景攝影，累積 500 讚與 238 次收藏。",
+            "labelEn": "Who and when",
+            "textEn": "Architect Shav Ngah, who follows climate adaptation and local building materials, shared on Dec 24, 2026 a newly built house in Bengaluru, India (design: Gayathri Padmam / Aanai Design Studio; photography: Parth Swaminath), with 13 photographs, gathering 500 likes and 238 bookmarks."
           },
           {
             "label": "核心設計故事",
-            "text": "年輕屋主一家委託設計新居時，帶著家族祖宅留下的古董木柱。建築師沒有把它們束之高閣，而是「圍繞這批老木柱長出整棟房子」，讓老木柱成為中央合院（courtyard）的視覺與動線核心。"
+            "text": "年輕屋主一家委託設計新居時，帶著家族祖宅留下的古董木柱。建築師沒有把它們束之高閣，而是「圍繞這批老木柱長出整棟房子」，讓老木柱成為中央合院（courtyard）的視覺與動線核心。",
+            "labelEn": "Core design story",
+            "textEn": "When the young homeowners commissioned their new home, they brought antique wooden pillars left from the family’s ancestral house. Instead of putting them away, the architects “grew the whole house around these old pillars,” making them the visual and circulation core of the central courtyard."
           },
           {
             "label": "零浪費材料智慧",
-            "text": "團隊為配合曼加羅爾（Mangalore）紅瓦屋頂調整老木柱比例，裁切餘木全數化作客廳通往廚房的空間標記，真正落實「Nothing was wasted」。紅磚由外牆延伸入室，地坪以 Kota 石、花崗岩、Jaisalmer 石與手工 Athangudi 幾何花磚鑲邊劃分區域，並以 Jharokha 景窗串聯廚房與中庭。"
+            "text": "團隊為配合曼加羅爾（Mangalore）紅瓦屋頂調整老木柱比例，裁切餘木全數化作客廳通往廚房的空間標記，真正落實「Nothing was wasted」。紅磚由外牆延伸入室，地坪以 Kota 石、花崗岩、Jaisalmer 石與手工 Athangudi 幾何花磚鑲邊劃分區域，並以 Jharokha 景窗串聯廚房與中庭。",
+            "labelEn": "Zero-waste material intelligence",
+            "textEn": "To adapt the old pillars to the Mangalore tiled roof, the team resized them, and every offcut became a spatial marker on the way from the living room to the kitchen—truly “Nothing was wasted.” Red brick extends from the exterior walls indoors; floors are zoned with Kota stone, granite, Jaisalmer stone and handmade Athangudi geometric tile borders, and a Jharokha window links the kitchen and the courtyard."
           },
           {
             "label": "金句觀點",
-            "text": "「A home does not have to whisper about who it belongs to.（一座家宅不必對自己來自哪裡輕聲細語。）」回應全球化極簡白盒子風潮下的在地文化自信。"
+            "text": "「A home does not have to whisper about who it belongs to.（一座家宅不必對自己來自哪裡輕聲細語。）」回應全球化極簡白盒子風潮下的在地文化自信。",
+            "labelEn": "Key quote",
+            "textEn": "“A home does not have to whisper about who it belongs to.” A response of local cultural confidence to the global trend of minimalist white boxes."
           }
         ],
         "angles": [
           {
             "tag": "社區與部落文化設計",
-            "text": "呼應長期深耕台灣社區與部落參與式設計——把使用者的家族記憶當成設計起點，不是把文化當成牆面裝飾，而是讓舊構件重新支撐當代生活。"
+            "text": "呼應長期深耕台灣社區與部落參與式設計——把使用者的家族記憶當成設計起點，不是把文化當成牆面裝飾，而是讓舊構件重新支撐當代生活。",
+            "tagEn": "Community and tribal cultural design",
+            "textEn": "This echoes long-term work in participatory design with Taiwanese communities and tribes—taking users’ family memory as the starting point of design, not treating culture as wall decoration, but letting old components support contemporary life again."
           },
           {
             "tag": "石板路與鋪面分區",
-            "text": "該案利用 Kota 石、花崗岩與花磚鑲邊來劃分空間領域，與「石板路」作品關注的「鋪面材質如何引導步行節奏與空間記憶」高度相通。"
+            "text": "該案利用 Kota 石、花崗岩與花磚鑲邊來劃分空間領域，與「石板路」作品關注的「鋪面材質如何引導步行節奏與空間記憶」高度相通。",
+            "tagEn": "Stone Path and paving zones",
+            "textEn": "The project uses Kota stone, granite and tile borders to divide spatial territories, closely aligned with how the Stone Path work explores how paving materials guide walking rhythm and spatial memory."
           }
         ],
         "mediaLabel": "原貼文實景建築攝影精選（4 張，攝影：Parth Swaminath）",
@@ -142,28 +174,38 @@
           {
             "src": "./issues/2026-12-27/t2_0.jpg",
             "alt": "祖宅老木柱與廊道",
-            "caption": "圖 2-1：家族祖宅保留的雕花古董木柱成為半戶外廊道主角，搭配外露紅磚牆、斜瓦屋頂與手工 Athangudi 幾何花磚地坪滾邊。"
+            "caption": "圖 2-1：家族祖宅保留的雕花古董木柱成為半戶外廊道主角，搭配外露紅磚牆、斜瓦屋頂與手工 Athangudi 幾何花磚地坪滾邊。",
+            "captionEn": "Fig. 2-1: Carved antique wooden pillars kept from the family’s ancestral house become the focus of the semi-outdoor corridor, paired with exposed red brick walls, a pitched tiled roof and handmade Athangudi geometric tile floor borders."
           },
           {
             "src": "./issues/2026-12-27/t2_1.jpg",
             "alt": "紅磚立面與門廊石材過渡",
-            "caption": "圖 2-2：紅磚與紅土石交錯砌築的入口牆面、圓拱壁龕與雕花實木大門，門檻處以暖色系幾何花磚清楚標示室內外空間界線。"
+            "caption": "圖 2-2：紅磚與紅土石交錯砌築的入口牆面、圓拱壁龕與雕花實木大門，門檻處以暖色系幾何花磚清楚標示室內外空間界線。",
+            "captionEn": "Fig. 2-2: An entrance wall of alternating red brick and laterite stone, an arched niche and a carved solid-wood door; warm-toned geometric tiles at the threshold clearly mark the boundary between inside and outside."
           },
           {
             "src": "./issues/2026-12-27/t2_3.jpg",
             "alt": "挑高客廳與傳統木質吊椅",
-            "caption": "圖 2-3：挑高客廳延續紅磚主牆與傳統印度木質吊椅（Jhoola），樓梯踢面貼滿手工花磚，將工藝色彩節制而精準地融入起居日常。"
+            "caption": "圖 2-3：挑高客廳延續紅磚主牆與傳統印度木質吊椅（Jhoola），樓梯踢面貼滿手工花磚，將工藝色彩節制而精準地融入起居日常。",
+            "captionEn": "Fig. 2-3: The double-height living room continues the red brick feature wall and a traditional Indian wooden swing (Jhoola); the stair risers are covered with handmade tiles, bringing craft color into daily living with restraint and precision."
           },
           {
             "src": "./issues/2026-12-27/t2_12.jpg",
             "alt": "紅瓦屋簷與室內書房過渡",
-            "caption": "圖 2-4：室內書房望向陽台的視角：可見曼加羅爾紅瓦屋簷、粗面砌石牆與木柱，展現呼應熱帶氣候的陰影、通風與在地建材語彙。"
+            "caption": "圖 2-4：室內書房望向陽台的視角：可見曼加羅爾紅瓦屋簷、粗面砌石牆與木柱，展現呼應熱帶氣候的陰影、通風與在地建材語彙。",
+            "captionEn": "Fig. 2-4: View from the indoor study toward the balcony, showing the Mangalore tiled eaves, rough masonry walls and wooden pillars—shade, ventilation and a local material language suited to the tropical climate."
           }
         ],
         "drafts": {
           "zh": "在流行「極簡白盒子」的時代，這棟班加羅爾住宅給了動人的示範：屋主帶著祖宅老木柱來找建築師，建築師讓老木柱成為中庭核心，連裁切餘木都化作空間過渡，做到「Nothing was wasted」。做文化設計時我常想：在地文化不必縮小音量，舊構件走進日常，空間自然會說故事。\n#在地建築 #文化設計 #永續建築 #空間記憶",
           "en": "In an era of generic minimalist white boxes, this Bengaluru home by Aanai Design Studio stands out: antique wooden pillars from the family's ancestral house aren't relics on display—they anchor the central courtyard, with every leftover timber fragment reused. Heritage doesn't need to whisper.\n#VernacularArchitecture #CulturalDesign #SustainableDesign"
-        }
+        },
+        "badgeEn": "Topic 2 | Featured Pick",
+        "shortTitleEn": "Bengaluru Ancestral-Pillar House",
+        "titleEn": "An Unrestrained Local Cultural Language: How a Bengaluru House Makes Ancestral Wooden Pillars the Spatial Core",
+        "authorEn": "Shav Ngah (architect and commentator on local materials, 17K followers)",
+        "postedAtEn": "Dec 24, 2026, 15:10 (Taipei, UTC+8)",
+        "mediaLabelEn": "Selected architectural photographs from the original post (4 images, photography: Parth Swaminath)"
       },
       {
         "no": 3,
@@ -190,25 +232,35 @@
         "points": [
           {
             "label": "誰與何時",
-            "text": "荷蘭古典繪畫策展帳號 @DailyDutchArt 於 2026-12-24 推出「今日荷蘭大師」專題，介紹 19 世紀浪漫主義與海牙畫派（Hague School）代表畫家 Johannes Bosboom（1817–1891），精選 5 幅教堂室內與歷史城鎮建築畫作，獲 390 讚與 42 次轉發。"
+            "text": "荷蘭古典繪畫策展帳號 @DailyDutchArt 於 2026-12-24 推出「今日荷蘭大師」專題，介紹 19 世紀浪漫主義與海牙畫派（Hague School）代表畫家 Johannes Bosboom（1817–1891），精選 5 幅教堂室內與歷史城鎮建築畫作，獲 390 讚與 42 次轉發。",
+            "labelEn": "Who and when",
+            "textEn": "The Dutch classical painting curatorial account @DailyDutchArt presented a “Dutch Master of the Day” feature on Dec 24, 2026, introducing Johannes Bosboom (1817–1891), a leading painter of 19th-century Romanticism and the Hague School, with 5 paintings of church interiors and historic town architecture, receiving 390 likes and 42 reposts."
           },
           {
             "label": "視覺文化脈絡",
-            "text": "貼文指出 Bosboom 承襲 17 世紀荷蘭黃金時代建築畫大師 Pieter Saenredam（精準線性透視）與 Emanuel de Witte（戲劇化光影與人物尺度）的傳統，專精於描繪歷史教堂內部空間與歐洲老城天際線。"
+            "text": "貼文指出 Bosboom 承襲 17 世紀荷蘭黃金時代建築畫大師 Pieter Saenredam（精準線性透視）與 Emanuel de Witte（戲劇化光影與人物尺度）的傳統，專精於描繪歷史教堂內部空間與歐洲老城天際線。",
+            "labelEn": "Visual culture context",
+            "textEn": "The post notes that Bosboom inherited the tradition of 17th-century Dutch Golden Age architectural painters Pieter Saenredam (precise linear perspective) and Emanuel de Witte (dramatic light and human scale), specializing in historic church interiors and European old-town skylines."
           },
           {
             "label": "當代建築與 AI 對照",
-            "text": "在 AI 算圖常過度追求高飽和與銳利細節的當下，Bosboom 克制的灰暖色調、斜射進高聳石柱間的「大氣光線（atmospheric light）」與極小人物比例，反而讓觀者更直觀體會古典建築的宏偉尺度。"
+            "text": "在 AI 算圖常過度追求高飽和與銳利細節的當下，Bosboom 克制的灰暖色調、斜射進高聳石柱間的「大氣光線（atmospheric light）」與極小人物比例，反而讓觀者更直觀體會古典建築的宏偉尺度。",
+            "labelEn": "Value for comparing contemporary architecture and AI imagery",
+            "textEn": "While AI renderings often chase oversaturation and sharp detail, Bosboom’s restrained grey-warm palette, the “atmospheric light” slanting between tall stone columns, and the tiny scale of figures let viewers grasp the grandeur of classical architecture more directly."
           }
         ],
         "angles": [
           {
             "tag": "文藝復興與希臘五柱式",
-            "text": "古典建築的「秩序」不只在柱頭雕刻，更在柱列節奏與光線進入室內的方式。可藉由 Bosboom 畫作對照「文藝復興」與「希臘五柱式」互動作品，談「透視＋光影＋人物尺度」如何共同構成空間莊嚴感。"
+            "text": "古典建築的「秩序」不只在柱頭雕刻，更在柱列節奏與光線進入室內的方式。可藉由 Bosboom 畫作對照「文藝復興」與「希臘五柱式」互動作品，談「透視＋光影＋人物尺度」如何共同構成空間莊嚴感。",
+            "tagEn": "Renaissance and Greek Orders",
+            "textEn": "The “order” of classical architecture lies not only in carved capitals but also in the rhythm of colonnades and the way light enters the interior. Bosboom’s paintings can be set alongside the interactive works Renaissance and Greek Orders to discuss how perspective, light and human scale together create a sense of spatial solemnity."
           },
           {
             "tag": "視覺文化教學",
-            "text": "建築繪畫曾是沒有廣角鏡頭時代的「空間詮釋模型」——畫家微調視點與光線，反而比冷冰冰的 3D 渲染更能教學生看見空間氣氛。"
+            "text": "建築繪畫曾是沒有廣角鏡頭時代的「空間詮釋模型」——畫家微調視點與光線，反而比冷冰冰的 3D 渲染更能教學生看見空間氣氛。",
+            "tagEn": "Visual culture teaching",
+            "textEn": "Architectural painting was once a “model for interpreting space” before wide-angle lenses—by fine-tuning viewpoint and light, painters can teach students to see spatial atmosphere better than cold 3D renders."
           }
         ],
         "mediaLabel": "原貼文精選建築畫作（4 張，Johannes Bosboom 作品）",
@@ -216,28 +268,38 @@
           {
             "src": "./issues/2026-12-27/t3_0.jpg",
             "alt": "Bosboom 教堂唱詩班屏風與管風琴",
-            "caption": "圖 3-1：哥德式教堂內部與高聳木雕唱詩班屏風、管風琴樓座。前景深色木雕與後方明亮石柱形成明暗層次，底部人物突顯空間尺度。"
+            "caption": "圖 3-1：哥德式教堂內部與高聳木雕唱詩班屏風、管風琴樓座。前景深色木雕與後方明亮石柱形成明暗層次，底部人物突顯空間尺度。",
+            "captionEn": "Fig. 3-1: A Gothic church interior with a tall carved wooden choir screen and organ loft. The dark foreground woodcarving contrasts with the bright stone columns behind, and figures at the bottom reveal the scale of the space."
           },
           {
             "src": "./issues/2026-12-27/t3_1.jpg",
             "alt": "Bosboom 教堂巨柱與雕塑紀念碑",
-            "caption": "圖 3-2：古典石柱列與拱廊縱深透視。畫家透過側窗柔和天光勾勒柱頭、圓柱與前景雕塑紀念碑，展現荷蘭建築畫的透視精髓。"
+            "caption": "圖 3-2：古典石柱列與拱廊縱深透視。畫家透過側窗柔和天光勾勒柱頭、圓柱與前景雕塑紀念碑，展現荷蘭建築畫的透視精髓。",
+            "captionEn": "Fig. 3-2: Deep perspective through classical stone colonnades and arcades. Soft daylight from side windows outlines capitals, columns and a foreground sculptural monument, showing the essence of Dutch architectural painting."
           },
           {
             "src": "./issues/2026-12-27/t3_4.jpg",
             "alt": "Bosboom 教堂側廊與彩繪玻璃光影",
-            "caption": "圖 3-3：教堂側廊、尖拱結構與懸挑木雕管風琴。遠方彩繪玻璃透出暖金微光，使厚重石牆呈現溫潤呼吸感與深邃進深。"
+            "caption": "圖 3-3：教堂側廊、尖拱結構與懸挑木雕管風琴。遠方彩繪玻璃透出暖金微光，使厚重石牆呈現溫潤呼吸感與深邃進深。",
+            "captionEn": "Fig. 3-3: A church aisle, pointed-arch structure and cantilevered carved wooden organ. Stained glass in the distance lets in a warm golden glow, giving the heavy stone walls a gentle, breathing quality and deep depth."
           },
           {
             "src": "./issues/2026-12-27/t3_3.jpg",
             "alt": "Bosboom 荷蘭歷史城鎮廣場建築",
-            "caption": "圖 3-4：荷蘭歷史城鎮廣場與階梯山牆市政建築，以低地平線與雲層光影襯托老城輪廓與廣場人群尺度。"
+            "caption": "圖 3-4：荷蘭歷史城鎮廣場與階梯山牆市政建築，以低地平線與雲層光影襯托老城輪廓與廣場人群尺度。",
+            "captionEn": "Fig. 3-4: A historic Dutch town square with stepped-gable civic buildings, using a low horizon and cloud light to set off the old-town silhouette and the scale of people in the square."
           }
         ],
         "drafts": {
           "zh": "看 19 世紀荷蘭畫家 Johannes Bosboom 畫的教堂室內，總覺得比許多現代 3D 渲染更有「空間感」。秘密不在細節畫得多滿，而在三件事：高聳柱列的節奏、斜射進來的柔和天光，以及柱腳邊極小的人物尺度。理解建築透視與比例，看一幅老畫有時比看一百張參數表更有收穫。\n#視覺文化 #古典建築 #文藝復興 #建築光影",
           "en": "19th-century Dutch painter Johannes Bosboom captured more architectural atmosphere on canvas than many hyper-sharp 3D renders today. The secret lies in three timeless lessons: rhythmic columns, soft directional daylight, and tiny human figures revealing monumental scale.\n#VisualCulture #ClassicalArchitecture #DesignEducation"
-        }
+        },
+        "badgeEn": "Topic 3",
+        "shortTitleEn": "Bosboom Church Light",
+        "titleEn": "Classical Church Light and Space through the 19th-Century Hague School: Johannes Bosboom’s Lesson in Architectural Perspective",
+        "authorEn": "Daily Dutch Masters (curatorial account for Dutch classical painting, 21K followers)",
+        "postedAtEn": "Dec 24, 2026, 17:00 (Taipei, UTC+8)",
+        "mediaLabelEn": "Selected architectural paintings from the original post (4 images, works by Johannes Bosboom)"
       },
       {
         "no": 4,
@@ -256,7 +318,8 @@
           "bookmarks": 9,
           "replies": 1,
           "views": 1461,
-          "note": "發布未滿 12 小時"
+          "note": "發布未滿 12 小時",
+          "noteEn": "posted less than 12 hours earlier"
         },
         "tags": [
           "石板路",
@@ -265,25 +328,35 @@
         "points": [
           {
             "label": "誰與何時",
-            "text": "擁有 8.2 萬追蹤的參數化與當代建築媒體 ParametricArchitecture（@parametricarch）於台北時間 2026-12-26 深夜發布 20 張實景組照（法國攝影師 Guillaume Amat 拍攝），介紹日本建築大師隈研吾（Kengo Kuma）為法國昂熱（Angers）13 世紀聖莫里斯大教堂（Saint-Maurice Cathedral）前庭打造的當代門廊（Portico）。"
+            "text": "擁有 8.2 萬追蹤的參數化與當代建築媒體 ParametricArchitecture（@parametricarch）於台北時間 2026-12-26 深夜發布 20 張實景組照（法國攝影師 Guillaume Amat 拍攝），介紹日本建築大師隈研吾（Kengo Kuma）為法國昂熱（Angers）13 世紀聖莫里斯大教堂（Saint-Maurice Cathedral）前庭打造的當代門廊（Portico）。",
+            "labelEn": "Who and when",
+            "textEn": "ParametricArchitecture (@parametricarch), a parametric and contemporary architecture media account with 82K followers, posted 20 photographs (by French photographer Guillaume Amat) late on Dec 26, 2026, Taipei time, introducing the contemporary portico that Japanese architect Kengo Kuma designed for the forecourt of the 13th-century Saint-Maurice Cathedral in Angers, France."
           },
           {
             "label": "建築介入手法",
-            "text": "為保護教堂珍貴的 12 世紀彩繪石雕正門並重塑教堂與廣場的關係，隈研吾既不做玻璃盒、也不做仿古雕花，而是以層層退縮的同心圓拱肋條構建當代門廊，作為歷史立面與公共石階廣場間的「空間門檻（architectural threshold）」。"
+            "text": "為保護教堂珍貴的 12 世紀彩繪石雕正門並重塑教堂與廣場的關係，隈研吾既不做玻璃盒、也不做仿古雕花，而是以層層退縮的同心圓拱肋條構建當代門廊，作為歷史立面與公共石階廣場間的「空間門檻（architectural threshold）」。",
+            "labelEn": "Architectural intervention",
+            "textEn": "To protect the cathedral’s precious 12th-century painted stone portal and reshape the relationship between the cathedral and the square, Kuma chose neither a glass box nor faux-historic carving. Instead, he built a contemporary portico from concentric arch ribs that step back in layers, acting as an “architectural threshold” between the historic façade and the public stone-stepped square."
           },
           {
             "label": "核心評析",
-            "text": "該案「不與歷史競爭，而在過去與現在之間開啟安靜的對話」。淺色石材拱廊既呼應中世紀大教堂的哥德韻律與色調，又以極簡幾何誠實標示當代時代印記。（註：原貼文內文誤稱為木構，由實景細節可見為淺色石材構造。）"
+            "text": "該案「不與歷史競爭，而在過去與現在之間開啟安靜的對話」。淺色石材拱廊既呼應中世紀大教堂的哥德韻律與色調，又以極簡幾何誠實標示當代時代印記。（註：原貼文內文誤稱為木構，由實景細節可見為淺色石材構造。）",
+            "labelEn": "Core critique",
+            "textEn": "The project “does not compete with history, but opens a quiet dialogue between past and present.” The light-colored stone arcade echoes the Gothic rhythm and tones of the medieval cathedral while honestly marking its contemporary moment with minimal geometry. (Note: the original post text mistakenly calls it timber; close views show a light-colored stone structure echoing the cathedral.)"
           }
         ],
         "angles": [
           {
             "tag": "石板路與前庭廣場",
-            "text": "從圖 4-1 可見，整條石板階梯廣場引導行人緩步走向門廊再進入教堂——正是「石板路」與「建築島」想傳達的「從鋪面、門檻到立面的連續空間體驗」。"
+            "text": "從圖 4-1 可見，整條石板階梯廣場引導行人緩步走向門廊再進入教堂——正是「石板路」與「建築島」想傳達的「從鋪面、門檻到立面的連續空間體驗」。",
+            "tagEn": "Stone Path and the forecourt square",
+            "textEn": "Fig. 4-1 shows the whole stone-paved stepped square guiding pedestrians slowly toward the portico and into the cathedral—exactly the “continuous spatial experience from paving, threshold to façade” that Stone Path and Architecture Island aim to convey."
           },
           {
             "tag": "古典建築與當代保存",
-            "text": "面對歐洲或台灣古蹟保存，該案提供了極佳討論題：新建築介入歷史地標，該選「仿古」、「對比」還是用幾何韻律「轉譯」？"
+            "text": "面對歐洲或台灣古蹟保存，該案提供了極佳討論題：新建築介入歷史地標，該選「仿古」、「對比」還是用幾何韻律「轉譯」？",
+            "tagEn": "Classical architecture and contemporary conservation",
+            "textEn": "For heritage conservation in Europe or Taiwan, the project offers an excellent discussion question: when new architecture enters a historic landmark, should it choose imitation, contrast, or “translation” through geometric rhythm?"
           }
         ],
         "mediaLabel": "原貼文實景建築攝影精選（4 張，攝影：Guillaume Amat）",
@@ -291,29 +364,48 @@
           {
             "src": "./issues/2026-12-27/t4_1.jpg",
             "alt": "昂熱大教堂前庭中軸全景",
-            "caption": "圖 4-1：沿石板階梯廣場中軸仰望雙塔立面，底部五拱當代門廊自然承接廣場軸線與中世紀建築量體。"
+            "caption": "圖 4-1：沿石板階梯廣場中軸仰望雙塔立面，底部五拱當代門廊自然承接廣場軸線與中世紀建築量體。",
+            "captionEn": "Fig. 4-1: Looking up the central axis of the stone-stepped square toward the twin-tower façade, the five-arch contemporary portico at the base naturally connects the square’s axis with the medieval building mass."
           },
           {
             "src": "./issues/2026-12-27/t4_2.jpg",
             "alt": "當代同心拱廊斜角立面",
-            "caption": "圖 4-2：側視角度清楚呈現層層內縮的同心拱圈幾何，與下方既有古老石砌擋土牆、鐵欄杆形成克制並置。"
+            "caption": "圖 4-2：側視角度清楚呈現層層內縮的同心拱圈幾何，與下方既有古老石砌擋土牆、鐵欄杆形成克制並置。",
+            "captionEn": "Fig. 4-2: The oblique view clearly shows the geometry of concentric arches stepping inward, set in restrained juxtaposition with the existing old stone retaining wall and iron railing below."
           },
           {
             "src": "./issues/2026-12-27/t4_4.jpg",
             "alt": "拱廊內望歷史彩繪石雕",
-            "caption": "圖 4-3：穿越當代幾何拱肋望向受保護的 12 世紀石雕門楣，俐落線條成為框景，引導光線與視線聚焦歷史工藝。"
+            "caption": "圖 4-3：穿越當代幾何拱肋望向受保護的 12 世紀石雕門楣，俐落線條成為框景，引導光線與視線聚焦歷史工藝。",
+            "captionEn": "Fig. 4-3: Looking through the contemporary geometric arch ribs toward the protected 12th-century carved stone tympanum; the clean lines act as a frame, guiding light and sight toward the historic craftsmanship."
           },
           {
             "src": "./issues/2026-12-27/t4_6.jpg",
             "alt": "同心拱框住彩繪石雕正面特寫",
-            "caption": "圖 4-4：正面對稱特寫：極簡同心石拱如畫框般守護中世紀彩繪雕刻與木門，體現「可辨識、不搶戲」的修復美學。"
+            "caption": "圖 4-4：正面對稱特寫：極簡同心石拱如畫框般守護中世紀彩繪雕刻與木門，體現「可辨識、不搶戲」的修復美學。",
+            "captionEn": "Fig. 4-4: Frontal symmetrical close-up: the minimal concentric stone arches guard the medieval painted carvings and wooden doors like a picture frame, embodying a restoration aesthetic that is “recognizable, yet never upstages.”"
           }
         ],
         "drafts": {
           "zh": "怎麼在 13 世紀哥德式大教堂前加蓋保護門廊，既不仿古造假、又不破壞天際線？隈研吾在法國昂熱聖莫里斯大教堂用層層內縮的同心石拱呼應中世紀節奏，又以極簡幾何誠實標示當代印記。站在石板廣場仰望，歷史雕飾反而被框得更清楚。\n#古蹟保存 #當代建築 #隈研吾 #空間門檻",
           "en": "How do you add a protective portico to a 13th-century Gothic cathedral without faking history or overpowering it? At Angers Cathedral, Kengo Kuma answers with concentric stepped arches: echoing medieval rhythm in clean contemporary geometry that quietly frames the ancient sculpture.\n#HeritageConservation #KengoKuma #Architecture"
-        }
+        },
+        "badgeEn": "Topic 4",
+        "shortTitleEn": "Kuma’s Angers Cathedral Forecourt",
+        "titleEn": "A Contemporary Portico in a 13th-Century Heritage Forecourt: Kengo Kuma’s New Work at Saint-Maurice Cathedral, Angers, France",
+        "authorEn": "ParametricArchitecture (parametric and contemporary architecture media, 82K followers)",
+        "postedAtEn": "Dec 26, 2026, 22:50 (Taipei, UTC+8)",
+        "mediaLabelEn": "Selected architectural photographs from the original post (4 images, photography: Guillaume Amat)"
       }
-    ]
+    ],
+    "weekLabelEn": "Week 52, 2026",
+    "dateEn": "Dec 27, 2026",
+    "shortLabelEn": "2026 W52｜Dec 27",
+    "periodEn": "Covering Dec 20 – Dec 27, 2026",
+    "capturedAtEn": "2026-12-27 07:05 (Taipei time, UTC+8)",
+    "titleEn": "Open-Source 3D Human Control × Architecture in Dialogue with Local Memory",
+    "subtitleEn": "4 featured topics × 16 high-resolution original-post photographs and live demo video keyframes",
+    "summaryEn": "This week on X (Dec 20–27, 2026), high-quality real content in design, architecture and AI followed two threads well worth discussing. The first is the fusion of open-source 3D design engines and AI tools, with creators beginning to stress that every tool still works 100% by hand with AI turned off. The second is the dialogue between historical memory, local culture and contemporary architecture—from the revival of ancestral wooden pillars in a home in India, to 19th-century Dutch paintings of church light, to Kengo Kuma’s forecourt portico for a 13th-century French cathedral—all resonating strongly with Dr. Li-Hsun Peng’s interactive works and research expertise.",
+    "priorityNoteEn": "This week’s top picks are Topic 1 (Angelo 3.2, with 892 bookmarks far exceeding 671 likes) and Topic 2 (the Bengaluru house built around ancestral wooden pillars, with 500 likes and 238 bookmarks). All figures were captured live through the X API, and every image is an original-post photograph, a collection painting, or a keyframe from a 1080p live demo video."
   }
 ]

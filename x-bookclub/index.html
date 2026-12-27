@@ -3,64 +3,63 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>X設計每週讀書會｜彭立勛博士 互動設計平台</title>
-  <meta name="description" content="彭立勛博士「X設計每週讀書會」：固定單一網址持續累積每週 X 平台設計、建築與 AI 熱門選題、16 張實景藝廊與中英文草稿。">
+  <title>X設計每週讀書會｜X Design Weekly Book Club｜彭立勛博士 互動設計平台</title>
+  <meta name="description" content="彭立勛博士「X設計每週讀書會」：固定單一網址持續累積每週 X 平台設計、建築與 AI 熱門選題、16 張實景藝廊與中英文草稿。 Dr. Li-Hsun Peng’s X Design Weekly Book Club: a single fixed URL that keeps accumulating weekly X picks on design, architecture and AI.">
   <meta name="theme-color" content="#0B1221">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=20261227">
+  <link rel="stylesheet" href="./style.css?v=20261227b">
 </head>
 <body>
   <header class="topbar">
     <div class="wrap topbar-inner">
-      <a class="back-btn" href="../?enter">← 返回 彭立勛博士 互動設計平台</a>
-      <span class="brand-pill"><span class="brand-dot" aria-hidden="true"></span>X設計每週讀書會 · 固定網址持續更新</span>
-      <nav class="issue-nav" id="issueNav" aria-label="週次快速切換"></nav>
+      <a class="back-btn" href="../?enter"><span class="bi-line"><span class="bi-zh">← 返回 彭立勛博士 互動設計平台</span><span class="bi-en" lang="en">← Back to Dr. Li-Hsun Peng’s Interactive Design Platform</span></span></a>
+      <span class="brand-pill"><span class="brand-dot" aria-hidden="true"></span><span class="bi-line"><span class="bi-zh">X設計每週讀書會 · 固定網址持續更新</span><span class="bi-en" lang="en">X Design Weekly Book Club · One Fixed URL, Updated Weekly</span></span></span>
+      <nav class="issue-nav" id="issueNav" aria-label="週次快速切換 Week quick navigation"></nav>
     </div>
   </header>
 
   <main class="wrap">
-    <section class="hero-theater" aria-label="X設計每週讀書會互動光網劇場">
+    <section class="hero-theater" aria-label="X設計每週讀書會互動光網劇場 X Design Weekly Book Club interactive light-mesh theater">
       <div class="theater-grid">
         <div class="hero-copy">
-          <span class="kicker">✦ 持續更新貼文流 · WEEKLY X CURATION</span>
-          <h1 class="hero-title">X設計每週讀書會</h1>
-          <p class="hero-desc">
-            每週精選 X 平台最具討論價值的設計、建築與 AI 真實案例，結合彭立勛博士「建築島、希臘五柱式、石板路、文藝復興、社區參與式設計」觀點；最新一期永遠置頂，往期沿著同一網址持續累積。
-          </p>
+          <span class="kicker"><span class="bi-line"><span class="bi-zh">✦ 持續更新貼文流</span><span class="bi-en" lang="en">✦ Continuously Updated Post Stream · Weekly X Curation</span></span></span>
+          <h1 class="hero-title"><span class="bi-zh" data-bi="page-zh">X設計每週讀書會</span><span class="bi-en" lang="en" data-bi="page-en">X Design Weekly Book Club</span></h1>
+          <p class="hero-desc">每週精選 X 平台最具討論價值的設計、建築與 AI 真實案例，結合彭立勛博士「建築島、希臘五柱式、石板路、文藝復興、社區參與式設計」觀點；最新一期永遠置頂，往期沿著同一網址持續累積。</p>
+          <p class="hero-desc" lang="en">Each week we select the most discussion-worthy real cases of design, architecture and AI on X, read through Dr. Li-Hsun Peng’s perspectives on Architecture Island, Greek Orders, Stone Path, Renaissance and community participatory design. The newest issue is always pinned on top, and earlier issues keep accumulating along the same URL.</p>
           <div class="hero-meta-row" id="heroMeta">
-            <span class="meta-chip">📅 <b>每週日 07:20</b> 自動更新</span>
-            <span class="meta-chip">🖼️ <b>全真實原貼文影像</b></span>
-            <span class="meta-chip">✍️ <b>中英雙語草稿</b>一鍵複製</span>
+            <span class="meta-chip"><span class="bi-line"><span class="bi-zh">📅 <b>每週日 07:20</b> 自動更新</span><span class="bi-en" lang="en">📅 Auto-updated <b>every Sunday 07:20</b></span></span></span>
+            <span class="meta-chip"><span class="bi-line"><span class="bi-zh">🖼️ <b>全真實原貼文影像</b></span><span class="bi-en" lang="en">🖼️ <b>All real original-post images</b></span></span></span>
+            <span class="meta-chip"><span class="bi-line"><span class="bi-zh">✍️ <b>中英雙語草稿</b>一鍵複製</span><span class="bi-en" lang="en">✍️ <b>Bilingual drafts</b>, one-click copy</span></span></span>
           </div>
         </div>
         <div class="canvas-stage">
-          <span class="drag-hint">拖曳可旋轉 3D 光網</span>
-          <canvas id="archCanvas" aria-label="互動 3D 建築光網特效"></canvas>
+          <span class="drag-hint"><span class="bi-line"><span class="bi-zh">拖曳可旋轉 3D 光網</span><span class="bi-en" lang="en">Drag to rotate the 3D light mesh</span></span></span>
+          <canvas id="archCanvas" aria-label="互動 3D 建築光網特效 Interactive 3D architectural light mesh"></canvas>
           <div class="canvas-hud">
-            <div class="mode-group" role="group" aria-label="光網模式切換">
-              <button type="button" class="hud-btn is-active" data-mode="classical">古典建築光網</button>
-              <button type="button" class="hud-btn" data-mode="gothic">哥德拱門矩陣</button>
-              <button type="button" class="hud-btn" data-mode="constellation">空間粒子星圖</button>
+            <div class="mode-group" role="group" aria-label="光網模式切換 Light-mesh mode">
+              <button type="button" class="hud-btn is-active" data-mode="classical"><span class="bi-line"><span class="bi-zh">古典建築光網</span><span class="bi-en" lang="en">Classical Architecture Mesh</span></span></button>
+              <button type="button" class="hud-btn" data-mode="gothic"><span class="bi-line"><span class="bi-zh">哥德拱門矩陣</span><span class="bi-en" lang="en">Gothic Arch Matrix</span></span></button>
+              <button type="button" class="hud-btn" data-mode="constellation"><span class="bi-line"><span class="bi-zh">空間粒子星圖</span><span class="bi-en" lang="en">Spatial Particle Constellation</span></span></button>
             </div>
-            <button type="button" class="hud-btn" id="toggleAnim" aria-pressed="false">⏸ 暫停</button>
+            <button type="button" class="hud-btn" id="toggleAnim" aria-pressed="false"><span class="bi-line"><span class="bi-zh">⏸ 暫停</span><span class="bi-en" lang="en">⏸ Pause</span></span></button>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="filter-bar" aria-label="作品標籤篩選">
+    <section class="filter-bar" aria-label="作品標籤篩選 Filter by work tag">
       <div class="filter-pills" id="tagFilters">
-        <button type="button" class="filter-pill is-active" data-tag="全部">全部</button>
-        <button type="button" class="filter-pill" data-tag="建築島">建築島</button>
-        <button type="button" class="filter-pill" data-tag="希臘五柱式">希臘五柱式</button>
-        <button type="button" class="filter-pill" data-tag="石板路">石板路</button>
-        <button type="button" class="filter-pill" data-tag="文藝復興">文藝復興</button>
-        <button type="button" class="filter-pill" data-tag="社區參與式設計">社區參與式設計</button>
+        <button type="button" class="filter-pill is-active" data-tag="全部"><span class="bi-line"><span class="bi-zh">全部</span><span class="bi-en" lang="en">All</span></span></button>
+        <button type="button" class="filter-pill" data-tag="建築島"><span class="bi-line"><span class="bi-zh">建築島</span><span class="bi-en" lang="en">Architecture Island</span></span></button>
+        <button type="button" class="filter-pill" data-tag="希臘五柱式"><span class="bi-line"><span class="bi-zh">希臘五柱式</span><span class="bi-en" lang="en">Greek Orders</span></span></button>
+        <button type="button" class="filter-pill" data-tag="石板路"><span class="bi-line"><span class="bi-zh">石板路</span><span class="bi-en" lang="en">Stone Path</span></span></button>
+        <button type="button" class="filter-pill" data-tag="文藝復興"><span class="bi-line"><span class="bi-zh">文藝復興</span><span class="bi-en" lang="en">Renaissance</span></span></button>
+        <button type="button" class="filter-pill" data-tag="社區參與式設計"><span class="bi-line"><span class="bi-zh">社區參與式設計</span><span class="bi-en" lang="en">Community Participatory Design</span></span></button>
       </div>
-      <div class="filter-count" id="filterCount">載入讀書會資料中…</div>
+      <div class="filter-count" id="filterCount"><span class="bi-line"><span class="bi-zh">載入讀書會資料中…</span><span class="bi-en" lang="en">Loading book club issues…</span></span></div>
     </section>
 
     <section id="issuesFeed" aria-live="polite"></section>
@@ -68,26 +67,28 @@
     <footer class="site-footer">
       <strong>X設計每週讀書會</strong>｜彭立勛博士 互動設計平台固定專區<br>
       每週日 07:20（台北時間 UTC+8）自動新增最新一期並置頂累積｜所有中英文貼文發想皆僅為草稿建議，絕不自動發送。
+      <span class="foot-en" lang="en"><strong>X Design Weekly Book Club</strong> | A fixed section of Dr. Li-Hsun Peng’s Interactive Design Platform<br>
+      Every Sunday at 07:20 (Taipei time, UTC+8) the newest issue is added and pinned on top | All Chinese and English post ideas are draft suggestions only and are never posted automatically.</span>
     </footer>
   </main>
 
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="圖片燈箱檢視">
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="圖片燈箱檢視 Image lightbox">
     <div class="lb-dialog">
       <div class="lb-bar">
         <span id="lbCounter">1 / 4</span>
-        <button type="button" class="lb-close" id="lbClose">✕ 關閉 (Esc)</button>
+        <button type="button" class="lb-close" id="lbClose"><span class="bi-line"><span class="bi-zh">✕ 關閉 (Esc)</span><span class="bi-en" lang="en">✕ Close (Esc)</span></span></button>
       </div>
       <div class="lb-img-wrap">
         <img id="lbImg" src="" alt="">
       </div>
-      <p class="lb-caption" id="lbCaption"></p>
+      <div class="lb-caption" id="lbCaption"></div>
       <div class="lb-controls">
-        <button type="button" class="lb-nav-btn" id="lbPrev">← 上一張</button>
-        <button type="button" class="lb-nav-btn" id="lbNext">下一張 →</button>
+        <button type="button" class="lb-nav-btn" id="lbPrev"><span class="bi-line"><span class="bi-zh">← 上一張</span><span class="bi-en" lang="en">← Previous</span></span></button>
+        <button type="button" class="lb-nav-btn" id="lbNext"><span class="bi-line"><span class="bi-zh">下一張 →</span><span class="bi-en" lang="en">Next →</span></span></button>
       </div>
     </div>
   </div>
 
-  <script src="./app.js?v=20261227"></script>
+  <script src="./app.js?v=20261227b"></script>
 </body>
 </html>

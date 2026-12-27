@@ -69,7 +69,10 @@ body.gate-lock{overflow:hidden}
 .cta-bookclub .bc-icon{font-size:26px;line-height:1;filter:drop-shadow(0 1px 2px rgba(11,18,33,.25))}
 .cta-bookclub .bc-text{display:flex;flex-direction:column;align-items:flex-start;gap:1px}
 .cta-bookclub .bc-text strong{font-size:19px;font-weight:900;letter-spacing:.02em;color:#0B1221}
-.cta-bookclub .bc-text span[lang=en]{font-size:13.5px;font-weight:700;color:#271D05}
+.cta-bookclub .bc-text .bc-zh,.cta-bookclub .bc-text .bc-en{display:block;font-size:19px;font-weight:900;line-height:1.3;letter-spacing:.02em;color:#0B1221}
+.cta-bookclub .bc-badge{display:inline-flex;flex-direction:column;align-items:center;gap:1px;line-height:1.3}
+.cta-bookclub .bc-badge .bc-badge-zh,.cta-bookclub .bc-badge .bc-badge-en{display:block;font-size:12.5px;font-weight:900}
+@media (max-width:480px){.cta-bookclub{flex-wrap:wrap}.cta-bookclub .bc-text{flex:1 1 180px;min-width:0}}
 .cta-bookclub .bc-badge{background:#0B1221;color:#F2D272;font-weight:900;font-size:12.5px;border:1px solid rgba(242,210,114,.55);border-radius:999px;padding:4px 10px;white-space:nowrap;letter-spacing:.03em}
 </style>
 </head>
@@ -113,7 +116,7 @@ document.getElementById('gatePush').addEventListener('click',function(){g.classL
         <span class="en" lang="en">After retiring, I moved my classroom into the world. I travel Europe with a designer’s eye, then turn the journeys into 3D works with AI.</span>
       </p>
       <nav class="hero-cta" aria-label="快速入口 Quick links">
-        <a class="cta cta-bookclub" href="./x-bookclub/?v=1"><span class="bc-icon" aria-hidden="true">✦</span><span class="bc-text"><strong>X設計每週讀書會</strong><span lang="en">Weekly X Design Book Club</span></span><span class="bc-badge">每週更新｜W52</span></a>
+        <a class="cta cta-bookclub" href="./x-bookclub/?v=2"><span class="bc-icon" aria-hidden="true">✦</span><span class="bc-text"><strong class="bc-zh" data-bi="home-zh">X設計每週讀書會</strong><span class="bc-en" lang="en" data-bi="home-en">X Design Weekly Book Club</span></span><span class="bc-badge"><span class="bc-badge-zh">每週更新｜W52</span><span class="bc-badge-en" lang="en">Weekly Update｜W52</span></span></a>
         <a class="cta cta-main" href="intro/?v=12">▶ 播放 55 秒自我介紹 <span lang="en">Play the 55-sec intro</span></a>
         <a class="cta" href="christmas2026/?v=2">🎄 2026 聖誕動畫 <span lang="en">Christmas 2026</span></a>
         <a class="cta cta-poland" href="https://lihsunpeng.github.io/poland-500-years/?v=1"><span class="pl-eagle" aria-hidden="true">🦅</span><span class="pl-text"><strong>波蘭500年：版圖消長</strong><span lang="en">Poland 500 Years: Borders in Motion</span></span><span class="pl-badge">新作 <span lang="en">NEW</span></span></a>
