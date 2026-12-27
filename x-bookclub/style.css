@@ -87,7 +87,8 @@ img { max-width: 100%; display: block; }
   border: 1px solid rgba(255, 244, 198, 0.85);
   box-shadow: 0 4px 16px rgba(212, 175, 55, 0.28);
   transition: transform 0.18s ease, box-shadow 0.18s ease;
-  white-space: nowrap;
+  white-space: normal;
+  max-width: 100%;
 }
 .back-btn:hover {
   transform: translateY(-1px);
@@ -120,7 +121,7 @@ img { max-width: 100%; display: block; }
 .issue-nav-btn {
   padding: 6px 12px;
   border-radius: 999px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   text-decoration: none;
   color: var(--gold-bright);
@@ -174,7 +175,7 @@ img { max-width: 100%; display: block; }
   max-width: 100%;
   padding: 5px 12px;
   border-radius: 999px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.08em;
   color: var(--gold-bright);
@@ -214,7 +215,7 @@ img { max-width: 100%; display: block; }
   gap: 6px;
   padding: 5px 11px;
   border-radius: 10px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--ink);
   background: rgba(15, 23, 42, 0.72);
@@ -264,7 +265,7 @@ img { max-width: 100%; display: block; }
 .hud-btn {
   padding: 6px 10px;
   border-radius: 999px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--ink-dim);
   background: rgba(15, 23, 42, 0.82);
@@ -287,7 +288,7 @@ img { max-width: 100%; display: block; }
   top: 10px;
   right: 12px;
   z-index: 3;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--ink-muted);
   background: rgba(11, 18, 33, 0.72);
   border: 1px solid rgba(148, 163, 184, 0.22);
@@ -394,7 +395,7 @@ img { max-width: 100%; display: block; }
 }
 
 .latest-badge {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
   color: #06281E;
   background: var(--emerald);
@@ -446,7 +447,7 @@ img { max-width: 100%; display: block; }
   line-height: 1.2;
 }
 .kpi-card .lbl {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--ink-muted);
 }
 
@@ -483,7 +484,7 @@ img { max-width: 100%; display: block; }
 .viz-tab {
   padding: 6px 12px;
   border-radius: 999px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--ink-dim);
   background: rgba(19, 32, 58, 0.85);
@@ -543,9 +544,9 @@ img { max-width: 100%; display: block; }
   flex-shrink: 0;
 }
 .legend-nums {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--ink-muted);
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .bar-controls {
@@ -622,7 +623,7 @@ img { max-width: 100%; display: block; }
   display: inline-block;
   padding: 4px 11px;
   border-radius: 999px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.04em;
   color: #0B1221;
@@ -653,7 +654,8 @@ img { max-width: 100%; display: block; }
   color: var(--gold-bright);
   background: rgba(11, 18, 33, 0.85);
   border: 1px solid rgba(212, 175, 55, 0.45);
-  white-space: nowrap;
+  white-space: normal;
+  max-width: 100%;
   transition: all 0.16s ease;
 }
 .x-origin-btn:hover {
@@ -678,7 +680,7 @@ img { max-width: 100%; display: block; }
 .metric-pill {
   padding: 5px 11px;
   border-radius: 10px;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 700;
   background: rgba(11, 18, 33, 0.72);
   border: 1px solid var(--border-soft);
@@ -695,7 +697,7 @@ img { max-width: 100%; display: block; }
 .work-tag {
   padding: 4px 10px;
   border-radius: 999px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   color: #A7F3D0;
   background: rgba(16, 185, 129, 0.14);
@@ -749,7 +751,7 @@ img { max-width: 100%; display: block; }
   bottom: 8px;
   padding: 3px 8px;
   border-radius: 999px;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   color: #FFFDF7;
   background: rgba(11, 18, 33, 0.78);
@@ -757,7 +759,7 @@ img { max-width: 100%; display: block; }
 }
 .gallery-item figcaption {
   padding: 8px 10px;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.45;
   color: var(--ink-dim);
 }
@@ -795,7 +797,7 @@ img { max-width: 100%; display: block; }
   display: inline-block;
   padding: 1px 8px;
   border-radius: 6px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
   color: #0B1221;
   background: var(--gold-bright);
@@ -835,7 +837,7 @@ img { max-width: 100%; display: block; }
 .lang-btn {
   padding: 5px 11px;
   border-radius: 999px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--ink-dim);
   background: rgba(11, 18, 33, 0.8);
@@ -850,7 +852,7 @@ img { max-width: 100%; display: block; }
 .copy-btn {
   padding: 5px 12px;
   border-radius: 999px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
   color: #06281E;
   background: var(--emerald);
@@ -873,7 +875,7 @@ img { max-width: 100%; display: block; }
 
 .draft-note {
   margin: 8px 0 0;
-  font-size: 11.5px;
+  font-size: 13px;
   color: var(--ink-muted);
 }
 
@@ -998,7 +1000,7 @@ img { max-width: 100%; display: block; }
   .topic-inner { padding: 14px; }
   .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gallery-grid { grid-template-columns: 1fr; }
-  .bar-row { grid-template-columns: 112px 1fr 62px; gap: 8px; font-size: 12px; }
+  .bar-row { grid-template-columns: 112px 1fr 62px; gap: 8px; font-size: 13px; }
   .topbar-inner { padding: 8px 0; }
   .back-btn { font-size: 13px; padding: 7px 12px; }
 }
@@ -1043,3 +1045,48 @@ img { max-width: 100%; display: block; }
 
 
 .angle-chip .en-line { color: #0B1221; font-weight: 700; }
+
+
+/* v2: image source credits and version mark */
+.img-credit {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink-dim);
+  font-weight: 600;
+}
+.img-credit-link {
+  color: var(--gold-bright);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-size: 13px;
+  font-weight: 800;
+}
+.img-credit-link:hover { color: #FFF7DC; }
+.lb-source {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink-dim);
+}
+.footer-version {
+  display: block;
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--gold-bright);
+}
+.back-btn .bi-line,
+.back-btn .bi-zh,
+.back-btn .bi-en,
+.x-origin-btn .bi-line,
+.hud-btn .bi-line,
+.filter-pill .bi-line,
+.viz-tab .bi-line,
+.copy-btn .bi-line,
+.issue-nav-btn .bi-line {
+  max-width: 100%;
+  overflow: visible;
+  white-space: normal;
+}

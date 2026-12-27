@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const DATA_URL = "./data/issues.json?v=20261227b";
+  const DATA_URL = "./data/issues.json?v=2";
   const ACCENT_COLORS = {
     cyan: "#06B6D4",
     emerald: "#10B981",
@@ -13,6 +13,7 @@
   let activeTag = "全部";
   let lbImages = [];
   let lbIndex = 0;
+  let lbTopic = null;
 
   function fmtNum(n) {
     return Number(n || 0).toLocaleString("zh-TW");
@@ -340,7 +341,7 @@
       const ly = cy + Math.sin(a) * (maxR + 18) + 4;
       return (
         '<line x1="' + cx + '" y1="' + cy + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="rgba(212,175,55,0.3)" stroke-width="1"/>' +
-        '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" fill="#CBD5E1" font-size="11" font-weight="700">' + ax.label + '<tspan x="' + lx.toFixed(1) + '" dy="13" font-size="11">' + ax.en + "</tspan></text>"
+        '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" fill="#CBD5E1" font-size="15" font-weight="700">' + ax.label + '<tspan x="' + lx.toFixed(1) + '" dy="16" font-size="15">' + ax.en + "</tspan></text>"
       );
     });
 
@@ -446,6 +447,18 @@
     });
   }
 
+
+  function sourceCreditHtml(img, topic) {
+    const handle = (img && img.sourceHandle) || (topic && topic.handle) || "";
+    const url = (img && img.sourceUrl) || (topic && topic.postUrl) || "";
+    if (!handle || !url) return "";
+    return (
+      '<span class="img-credit">圖片出處／Source：' +
+      '<a class="img-credit-link" href="' + escHtml(url) + '" target="_blank" rel="noopener noreferrer">' +
+      escHtml(handle) + " (X)</a></span>"
+    );
+  }
+
   /* ===================== Lightbox ===================== */
   const lbEl = document.getElementById("lightbox");
   const lbImg = document.getElementById("lbImg");
@@ -458,11 +471,14 @@
     lbImg.src = item.src;
     lbImg.alt = item.alt || "";
     lbCap.innerHTML = "<span>" + escHtml(item.caption) + "</span>" + enLine(item.captionEn || "");
+    const lbSource = document.getElementById("lbSource");
+    if (lbSource) lbSource.innerHTML = sourceCreditHtml(item, lbTopic);
     lbCounter.textContent = lbIndex + 1 + " / " + lbImages.length;
   }
 
-  function openLightbox(images, startIndex) {
+  function openLightbox(images, startIndex, topic) {
     lbImages = images;
+    lbTopic = topic || null;
     lbIndex = startIndex || 0;
     updateLightbox();
     lbEl.classList.add("is-open");
@@ -486,6 +502,13 @@
   lbEl.addEventListener("click", (e) => {
     if (e.target === lbEl) closeLightbox();
   });
+  const lbSourceEl = document.getElementById("lbSource");
+  if (lbSourceEl) {
+    lbSourceEl.addEventListener("click", (e) => {
+      const link = e.target.closest && e.target.closest("a.img-credit-link");
+      if (link) e.stopPropagation();
+    });
+  }
   document.addEventListener("keydown", (e) => {
     if (!lbEl.classList.contains("is-open")) return;
     if (e.key === "Escape") closeLightbox();
@@ -581,7 +604,7 @@
                   '<img src="' + escHtml(img.src) + '" alt="' + escHtml(img.alt) + '">' +
                   '<span class="zoom-pill">' + biLine("🔍 放大", "🔍 Zoom") + "</span>" +
                 "</div>" +
-                "<figcaption>" + escHtml(img.caption) + enLine(img.captionEn) + "</figcaption>" +
+                "<figcaption>" + escHtml(img.caption) + enLine(img.captionEn) + sourceCreditHtml(img, tp) + "</figcaption>" +
               "</figure>"
           )
           .join("");
@@ -617,7 +640,7 @@
               '<span class="metric-pill">🔖 <b>' + fmtNum(tp.metrics.bookmarks) + "</b> 收藏" + enLine(fmtNum(tp.metrics.bookmarks) + " bookmarks") + "</span>" +
               '<span class="metric-pill">💬 <b>' + fmtNum(tp.metrics.replies) + "</b> 回覆" + enLine(fmtNum(tp.metrics.replies) + " replies") + "</span>" +
               '<span class="metric-pill">👁️ <b>' + fmtNum(tp.metrics.views) + "</b> 瀏覽" + (tp.metrics.note ? "（" + escHtml(tp.metrics.note) + "）" : "") + enLine(fmtNum(tp.metrics.views) + " views" + (tp.metrics.noteEn ? " (" + escHtml(tp.metrics.noteEn) + ")" : "")) + "</span>" +
-              '<span class="metric-pill ratio">收藏／讚比 <b>' + ratio + "%</b>" + enLine("Bookmark/like ratio <b>" + ratio + "%</b>") + "</span>" +
+              '<span class="metric-pill ratio">收藏／讚比 <b>' + ratio + "%</b>" + '<span class="en-line" lang="en">Bookmark/like ratio <b>' + ratio + '%</b></span>'  + "</span>" +
             "</div>" +
             '<div class="tag-row">' + tagsHtml + "</div>" +
             "<div>" +
@@ -644,7 +667,13 @@
 
         // Lightbox bindings
         card.querySelectorAll(".gallery-item").forEach((fig) => {
-          fig.addEventListener("click", () => openLightbox(tp.images, Number(fig.dataset.imgIdx)));
+          fig.addEventListener("click", (e) => {
+            if (e.target.closest && e.target.closest("a.img-credit-link")) return;
+            openLightbox(tp.images, Number(fig.dataset.imgIdx), tp);
+          });
+          fig.querySelectorAll("a.img-credit-link").forEach((link) => {
+            link.addEventListener("click", (e) => { e.stopPropagation(); });
+          });
         });
 
         card.querySelectorAll(".copy-btn").forEach((copyBtn) => {

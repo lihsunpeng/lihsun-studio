@@ -75,25 +75,37 @@
             "src": "./issues/2026-12-27/t1_28s.jpg",
             "alt": "Angelo 3.2 參數化 B-Rep CAD",
             "caption": "圖 1-1（影片第 28 秒）：內建參數化 B-Rep CAD 模組（OpenCASCADE），可無損編輯孔位、倒角與薄殼，匯出 STEP／3DM 格式。",
-            "captionEn": "Fig. 1-1 (video at 28 s): The built-in parametric B-Rep CAD module (OpenCASCADE) allows lossless editing of holes, chamfers and shells, and exports STEP/3DM formats."
+            "captionEn": "Fig. 1-1 (video at 28 s): The built-in parametric B-Rep CAD module (OpenCASCADE) allows lossless editing of holes, chamfers and shells, and exports STEP/3DM formats.",
+            "sourceHandle": "@juminoz",
+            "sourceUrl": "https://x.com/juminoz/status/2135004079701275063",
+            "sourceLabel": "圖片出處／Source"
           },
           {
             "src": "./issues/2026-12-27/t1_68s.jpg",
             "alt": "Angelo 3.2 節點協作",
             "caption": "圖 1-2（影片第 68 秒）：「Node Co-Authoring」幾何與材質節點介面，自動整理節點並暴露手動滑桿，強調人機協作而非黑箱生成。",
-            "captionEn": "Fig. 1-2 (video at 68 s): The “Node Co-Authoring” geometry and material node interface automatically organizes nodes and exposes manual sliders, emphasizing human–machine collaboration rather than black-box generation."
+            "captionEn": "Fig. 1-2 (video at 68 s): The “Node Co-Authoring” geometry and material node interface automatically organizes nodes and exposes manual sliders, emphasizing human–machine collaboration rather than black-box generation.",
+            "sourceHandle": "@juminoz",
+            "sourceUrl": "https://x.com/juminoz/status/2135004079701275063",
+            "sourceLabel": "圖片出處／Source"
           },
           {
             "src": "./issues/2026-12-27/t1_88s.jpg",
             "alt": "Angelo 3.2 空間淨空與場景品管",
             "caption": "圖 1-3（影片第 88 秒）：「Automated Scene QA」場景品管畫面，在古典柱列與橋樑 3D 場景中即時量測網格淨空（Clearance）。",
-            "captionEn": "Fig. 1-3 (video at 88 s): The “Automated Scene QA” screen measures mesh clearance in real time within a 3D scene of classical colonnades and bridges."
+            "captionEn": "Fig. 1-3 (video at 88 s): The “Automated Scene QA” screen measures mesh clearance in real time within a 3D scene of classical colonnades and bridges.",
+            "sourceHandle": "@juminoz",
+            "sourceUrl": "https://x.com/juminoz/status/2135004079701275063",
+            "sourceLabel": "圖片出處／Source"
           },
           {
             "src": "./issues/2026-12-27/t1_108s.jpg",
             "alt": "Angelo 3.2 輕量化 60fps 渲染",
             "caption": "圖 1-4（影片第 108 秒）：全片 60fps 夜景實機渲染畫面，呈現安裝體積僅 457.8 MiB（比原廠 Blender 小 52%）的高效能成果。",
-            "captionEn": "Fig. 1-4 (video at 108 s): A 60fps night-scene live render from the full video, showing the high performance of an install size of only 457.8 MiB (52% smaller than official Blender)."
+            "captionEn": "Fig. 1-4 (video at 108 s): A 60fps night-scene live render from the full video, showing the high performance of an install size of only 457.8 MiB (52% smaller than official Blender).",
+            "sourceHandle": "@juminoz",
+            "sourceUrl": "https://x.com/juminoz/status/2135004079701275063",
+            "sourceLabel": "圖片出處／Source"
           }
         ],
         "drafts": {
@@ -175,25 +187,37 @@
             "src": "./issues/2026-12-27/t2_0.jpg",
             "alt": "祖宅老木柱與廊道",
             "caption": "圖 2-1：家族祖宅保留的雕花古董木柱成為半戶外廊道主角，搭配外露紅磚牆、斜瓦屋頂與手工 Athangudi 幾何花磚地坪滾邊。",
-            "captionEn": "Fig. 2-1: Carved antique wooden pillars kept from the family’s ancestral house become the focus of the semi-outdoor corridor, paired with exposed red brick walls, a pitched tiled roof and handmade Athangudi geometric tile floor borders."
+            "captionEn": "Fig. 2-1: Carved antique wooden pillars kept from the family’s ancestral house become the focus of the semi-outdoor corridor, paired with exposed red brick walls, a pitched tiled roof and handmade Athangudi geometric tile floor borders.",
+            "sourceHandle": "@shavnyuyngah",
+            "sourceUrl": "https://x.com/shavnyuyngah/status/2135996616087584793",
+            "sourceLabel": "圖片出處／Source"
           },
           {
             "src": "./issues/2026-12-27/t2_1.jpg",
             "alt": "紅磚立面與門廊石材過渡",
             "caption": "圖 2-2：紅磚與紅土石交錯砌築的入口牆面、圓拱壁龕與雕花實木大門，門檻處以暖色系幾何花磚清楚標示室內外空間界線。",
-            "captionEn": "Fig. 2-2: An entrance wall of alternating red brick and laterite stone, an arched niche and a carved solid-wood door; warm-toned geometric tiles at the threshold clearly mark the boundary between inside and outside."
+            "captionEn": "Fig. 2-2: An entrance wall of alternating red brick and laterite stone, an arched niche and a carved solid-wood door; warm-toned geometric tiles at the threshold clearly mark the boundary between inside and outside.",
+            "sourceHandle": "@shavnyuyngah",
+            "sourceUrl": "https://x.com/shavnyuyngah/status/2135996616087584793",
+            "sourceLabel": "圖片出處／Source"
           },
           {
             "src": "./issues/2026-12-27/t2_3.jpg",
             "alt": "挑高客廳與傳統木質吊椅",
             "caption": "圖 2-3：挑高客廳延續紅磚主牆與傳統印度木質吊椅（Jhoola），樓梯踢面貼滿手工花磚，將工藝色彩節制而精準地融入起居日常。",
-            "captionEn": "Fig. 2-3: The double-height living room continues the red brick feature wall and a traditional Indian wooden swing (Jhoola); the stair risers are covered with handmade tiles, bringing craft color into daily living with restraint and precision."
+            "captionEn": "Fig. 2-3: The double-height living room continues the red brick feature wall and a traditional Indian wooden swing (Jhoola); the stair risers are covered with handmade tiles, bringing craft color into daily living with restraint and precision.",
+            "sourceHandle": "@shavnyuyngah",
+            "sourceUrl": "https://x.com/shavnyuyngah/status/2135996616087584793",
+            "sourceLabel": "圖片出處／Source"
           },
           {
             "src": "./issues/2026-12-27/t2_12.jpg",
             "alt": "紅瓦屋簷與室內書房過渡",
             "caption": "圖 2-4：室內書房望向陽台的視角：可見曼加羅爾紅瓦屋簷、粗面砌石牆與木柱，展現呼應熱帶氣候的陰影、通風與在地建材語彙。",
-            "captionEn": "Fig. 2-4: View from the indoor study toward the balcony, showing the Mangalore tiled eaves, rough masonry walls and wooden pillars—shade, ventilation and a local material language suited to the tropical climate."
+            "captionEn": "Fig. 2-4: View from the indoor study toward the balcony, showing the Mangalore tiled eaves, rough masonry walls and wooden pillars—shade, ventilation and a local material language suited to the tropical climate.",
+            "sourceHandle": "@shavnyuyngah",
+            "sourceUrl": "https://x.com/shavnyuyngah/status/2135996616087584793",
+            "sourceLabel": "圖片出處／Source"
           }
         ],
         "drafts": {
@@ -269,25 +293,37 @@
             "src": "./issues/2026-12-27/t3_0.jpg",
             "alt": "Bosboom 教堂唱詩班屏風與管風琴",
             "caption": "圖 3-1：哥德式教堂內部與高聳木雕唱詩班屏風、管風琴樓座。前景深色木雕與後方明亮石柱形成明暗層次，底部人物突顯空間尺度。",
-            "captionEn": "Fig. 3-1: A Gothic church interior with a tall carved wooden choir screen and organ loft. The dark foreground woodcarving contrasts with the bright stone columns behind, and figures at the bottom reveal the scale of the space."
+            "captionEn": "Fig. 3-1: A Gothic church interior with a tall carved wooden choir screen and organ loft. The dark foreground woodcarving contrasts with the bright stone columns behind, and figures at the bottom reveal the scale of the space.",
+            "sourceHandle": "@DailyDutchArt",
+            "sourceUrl": "https://x.com/DailyDutchArt/status/2136024104901947442",
+            "sourceLabel": "圖片出處／Source"
           },
           {
             "src": "./issues/2026-12-27/t3_1.jpg",
             "alt": "Bosboom 教堂巨柱與雕塑紀念碑",
             "caption": "圖 3-2：古典石柱列與拱廊縱深透視。畫家透過側窗柔和天光勾勒柱頭、圓柱與前景雕塑紀念碑，展現荷蘭建築畫的透視精髓。",
-            "captionEn": "Fig. 3-2: Deep perspective through classical stone colonnades and arcades. Soft daylight from side windows outlines capitals, columns and a foreground sculptural monument, showing the essence of Dutch architectural painting."
+            "captionEn": "Fig. 3-2: Deep perspective through classical stone colonnades and arcades. Soft daylight from side windows outlines capitals, columns and a foreground sculptural monument, showing the essence of Dutch architectural painting.",
+            "sourceHandle": "@DailyDutchArt",
+            "sourceUrl": "https://x.com/DailyDutchArt/status/2136024104901947442",
+            "sourceLabel": "圖片出處／Source"
           },
           {
             "src": "./issues/2026-12-27/t3_4.jpg",
             "alt": "Bosboom 教堂側廊與彩繪玻璃光影",
             "caption": "圖 3-3：教堂側廊、尖拱結構與懸挑木雕管風琴。遠方彩繪玻璃透出暖金微光，使厚重石牆呈現溫潤呼吸感與深邃進深。",
-            "captionEn": "Fig. 3-3: A church aisle, pointed-arch structure and cantilevered carved wooden organ. Stained glass in the distance lets in a warm golden glow, giving the heavy stone walls a gentle, breathing quality and deep depth."
+            "captionEn": "Fig. 3-3: A church aisle, pointed-arch structure and cantilevered carved wooden organ. Stained glass in the distance lets in a warm golden glow, giving the heavy stone walls a gentle, breathing quality and deep depth.",
+            "sourceHandle": "@DailyDutchArt",
+            "sourceUrl": "https://x.com/DailyDutchArt/status/2136024104901947442",
+            "sourceLabel": "圖片出處／Source"
           },
           {
             "src": "./issues/2026-12-27/t3_3.jpg",
             "alt": "Bosboom 荷蘭歷史城鎮廣場建築",
             "caption": "圖 3-4：荷蘭歷史城鎮廣場與階梯山牆市政建築，以低地平線與雲層光影襯托老城輪廓與廣場人群尺度。",
-            "captionEn": "Fig. 3-4: A historic Dutch town square with stepped-gable civic buildings, using a low horizon and cloud light to set off the old-town silhouette and the scale of people in the square."
+            "captionEn": "Fig. 3-4: A historic Dutch town square with stepped-gable civic buildings, using a low horizon and cloud light to set off the old-town silhouette and the scale of people in the square.",
+            "sourceHandle": "@DailyDutchArt",
+            "sourceUrl": "https://x.com/DailyDutchArt/status/2136024104901947442",
+            "sourceLabel": "圖片出處／Source"
           }
         ],
         "drafts": {
@@ -365,25 +401,37 @@
             "src": "./issues/2026-12-27/t4_1.jpg",
             "alt": "昂熱大教堂前庭中軸全景",
             "caption": "圖 4-1：沿石板階梯廣場中軸仰望雙塔立面，底部五拱當代門廊自然承接廣場軸線與中世紀建築量體。",
-            "captionEn": "Fig. 4-1: Looking up the central axis of the stone-stepped square toward the twin-tower façade, the five-arch contemporary portico at the base naturally connects the square’s axis with the medieval building mass."
+            "captionEn": "Fig. 4-1: Looking up the central axis of the stone-stepped square toward the twin-tower façade, the five-arch contemporary portico at the base naturally connects the square’s axis with the medieval building mass.",
+            "sourceHandle": "@parametricarch",
+            "sourceUrl": "https://x.com/parametricarch/status/2136837004608364572",
+            "sourceLabel": "圖片出處／Source"
           },
           {
             "src": "./issues/2026-12-27/t4_2.jpg",
             "alt": "當代同心拱廊斜角立面",
             "caption": "圖 4-2：側視角度清楚呈現層層內縮的同心拱圈幾何，與下方既有古老石砌擋土牆、鐵欄杆形成克制並置。",
-            "captionEn": "Fig. 4-2: The oblique view clearly shows the geometry of concentric arches stepping inward, set in restrained juxtaposition with the existing old stone retaining wall and iron railing below."
+            "captionEn": "Fig. 4-2: The oblique view clearly shows the geometry of concentric arches stepping inward, set in restrained juxtaposition with the existing old stone retaining wall and iron railing below.",
+            "sourceHandle": "@parametricarch",
+            "sourceUrl": "https://x.com/parametricarch/status/2136837004608364572",
+            "sourceLabel": "圖片出處／Source"
           },
           {
             "src": "./issues/2026-12-27/t4_4.jpg",
             "alt": "拱廊內望歷史彩繪石雕",
             "caption": "圖 4-3：穿越當代幾何拱肋望向受保護的 12 世紀石雕門楣，俐落線條成為框景，引導光線與視線聚焦歷史工藝。",
-            "captionEn": "Fig. 4-3: Looking through the contemporary geometric arch ribs toward the protected 12th-century carved stone tympanum; the clean lines act as a frame, guiding light and sight toward the historic craftsmanship."
+            "captionEn": "Fig. 4-3: Looking through the contemporary geometric arch ribs toward the protected 12th-century carved stone tympanum; the clean lines act as a frame, guiding light and sight toward the historic craftsmanship.",
+            "sourceHandle": "@parametricarch",
+            "sourceUrl": "https://x.com/parametricarch/status/2136837004608364572",
+            "sourceLabel": "圖片出處／Source"
           },
           {
             "src": "./issues/2026-12-27/t4_6.jpg",
             "alt": "同心拱框住彩繪石雕正面特寫",
             "caption": "圖 4-4：正面對稱特寫：極簡同心石拱如畫框般守護中世紀彩繪雕刻與木門，體現「可辨識、不搶戲」的修復美學。",
-            "captionEn": "Fig. 4-4: Frontal symmetrical close-up: the minimal concentric stone arches guard the medieval painted carvings and wooden doors like a picture frame, embodying a restoration aesthetic that is “recognizable, yet never upstages.”"
+            "captionEn": "Fig. 4-4: Frontal symmetrical close-up: the minimal concentric stone arches guard the medieval painted carvings and wooden doors like a picture frame, embodying a restoration aesthetic that is “recognizable, yet never upstages.”",
+            "sourceHandle": "@parametricarch",
+            "sourceUrl": "https://x.com/parametricarch/status/2136837004608364572",
+            "sourceLabel": "圖片出處／Source"
           }
         ],
         "drafts": {
