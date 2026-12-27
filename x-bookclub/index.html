@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>X設計每週讀書會｜彭立勛博士 互動設計平台</title>
+  <meta name="description" content="彭立勛博士「X設計每週讀書會」：固定單一網址持續累積每週 X 平台設計、建築與 AI 熱門選題、16 張實景藝廊與中英文草稿。">
+  <meta name="theme-color" content="#0B1221">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css?v=20261227">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="back-btn" href="../?enter">← 返回 彭立勛博士 互動設計平台</a>
+      <span class="brand-pill"><span class="brand-dot" aria-hidden="true"></span>X設計每週讀書會 · 固定網址持續更新</span>
+      <nav class="issue-nav" id="issueNav" aria-label="週次快速切換"></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero-theater" aria-label="X設計每週讀書會互動光網劇場">
+      <div class="theater-grid">
+        <div class="hero-copy">
+          <span class="kicker">✦ 持續更新貼文流 · WEEKLY X CURATION</span>
+          <h1 class="hero-title">X設計每週讀書會</h1>
+          <p class="hero-desc">
+            每週精選 X 平台最具討論價值的設計、建築與 AI 真實案例，結合彭立勛博士「建築島、希臘五柱式、石板路、文藝復興、社區參與式設計」觀點；最新一期永遠置頂，往期沿著同一網址持續累積。
+          </p>
+          <div class="hero-meta-row" id="heroMeta">
+            <span class="meta-chip">📅 <b>每週日 07:20</b> 自動更新</span>
+            <span class="meta-chip">🖼️ <b>全真實原貼文影像</b></span>
+            <span class="meta-chip">✍️ <b>中英雙語草稿</b>一鍵複製</span>
+          </div>
+        </div>
+        <div class="canvas-stage">
+          <span class="drag-hint">拖曳可旋轉 3D 光網</span>
+          <canvas id="archCanvas" aria-label="互動 3D 建築光網特效"></canvas>
+          <div class="canvas-hud">
+            <div class="mode-group" role="group" aria-label="光網模式切換">
+              <button type="button" class="hud-btn is-active" data-mode="classical">古典建築光網</button>
+              <button type="button" class="hud-btn" data-mode="gothic">哥德拱門矩陣</button>
+              <button type="button" class="hud-btn" data-mode="constellation">空間粒子星圖</button>
+            </div>
+            <button type="button" class="hud-btn" id="toggleAnim" aria-pressed="false">⏸ 暫停</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="filter-bar" aria-label="作品標籤篩選">
+      <div class="filter-pills" id="tagFilters">
+        <button type="button" class="filter-pill is-active" data-tag="全部">全部</button>
+        <button type="button" class="filter-pill" data-tag="建築島">建築島</button>
+        <button type="button" class="filter-pill" data-tag="希臘五柱式">希臘五柱式</button>
+        <button type="button" class="filter-pill" data-tag="石板路">石板路</button>
+        <button type="button" class="filter-pill" data-tag="文藝復興">文藝復興</button>
+        <button type="button" class="filter-pill" data-tag="社區參與式設計">社區參與式設計</button>
+      </div>
+      <div class="filter-count" id="filterCount">載入讀書會資料中…</div>
+    </section>
+
+    <section id="issuesFeed" aria-live="polite"></section>
+
+    <footer class="site-footer">
+      <strong>X設計每週讀書會</strong>｜彭立勛博士 互動設計平台固定專區<br>
+      每週日 07:20（台北時間 UTC+8）自動新增最新一期並置頂累積｜所有中英文貼文發想皆僅為草稿建議，絕不自動發送。
+    </footer>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="圖片燈箱檢視">
+    <div class="lb-dialog">
+      <div class="lb-bar">
+        <span id="lbCounter">1 / 4</span>
+        <button type="button" class="lb-close" id="lbClose">✕ 關閉 (Esc)</button>
+      </div>
+      <div class="lb-img-wrap">
+        <img id="lbImg" src="" alt="">
+      </div>
+      <p class="lb-caption" id="lbCaption"></p>
+      <div class="lb-controls">
+        <button type="button" class="lb-nav-btn" id="lbPrev">← 上一張</button>
+        <button type="button" class="lb-nav-btn" id="lbNext">下一張 →</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js?v=20261227"></script>
+</body>
+</html>
