@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>台中市區3D動態導覽地圖 Taichung City 3D Guide Map</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;font-family:-apple-system,"PingFang TC","Noto Sans TC",sans-serif;background:#dcebf2;color:#17352a}
+#scene{position:fixed;inset:0}
+header{position:fixed;top:calc(10px + env(safe-area-inset-top));left:12px;right:12px;display:flex;gap:8px;align-items:flex-start;pointer-events:none;z-index:5}
+header>*{pointer-events:auto}
+a.home,button{font:inherit;cursor:pointer;border:0;border-radius:999px;background:#0f3d2e;color:#fff;padding:10px 16px;font-size:16px;text-decoration:none;box-shadow:0 4px 14px #0003;min-height:46px}
+a.home b,button b{font-weight:700} .en{font-size:13px;opacity:.92}
+.title{background:#ffffffee;border-radius:18px;padding:10px 16px;box-shadow:0 4px 14px #0002}
+.title h1{margin:0;font-size:22px;line-height:1.25}.title p{margin:2px 0 0;font-size:14px}
+.title p .en{font-size:13px}
+#toolbar{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;flex-wrap:wrap;z-index:5}
+#toolbar button{background:#fff;color:#0f3d2e;border:2px solid #0f3d2e}
+#toolbar button.on{background:#f5d67b}
+.label{position:fixed;transform:translate(-50%,-100%);background:#0f3d2ee8;color:#fff;border-radius:999px;padding:5px 11px;font-size:15px;white-space:nowrap;pointer-events:auto;cursor:pointer;z-index:4;border:2px solid #f5d67b}
+.label .en{font-size:12px}
+#card{position:fixed;right:12px;top:calc(96px + env(safe-area-inset-top));width:min(430px,calc(100vw - 24px));max-height:calc(100dvh - 190px);overflow:auto;background:#fff;border-radius:20px;box-shadow:0 10px 34px #0004;padding:16px;z-index:6;display:none}
+#card.show{display:block}
+#card img.hero{width:100%;height:min(38vh,340px);object-fit:cover;border-radius:14px;display:block}
+#card h2{margin:12px 0 2px;font-size:24px}#card h3{margin:0 0 8px;font-size:15px;color:#48665a;font-weight:600}
+#card p{font-size:16px;line-height:1.65;margin:8px 0}
+#card p.enp{font-size:14px;line-height:1.55;color:#33473f}
+.meta{font-size:14px;background:#eef6f1;border-radius:12px;padding:10px 12px;line-height:1.6}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.chip{font-size:12px;border:1px solid #ccc;border-radius:999px;padding:3px 8px}
+.chip i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px;border:1px solid #0003}
+.bigbtn{display:block;width:100%;text-align:center;background:#0f7a4d;color:#fff;text-decoration:none;border-radius:14px;padding:14px;font-size:18px;margin-top:10px;min-height:52px}
+.bigbtn.src{background:#8a5a12}.bigbtn .en{font-size:13px}
+#close{position:absolute;top:10px;right:10px;background:#000a;padding:6px 12px;min-height:40px}
+#loading{position:fixed;inset:0;background:#0f3d2e;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:20;text-align:center;padding:20px}
+#loading img{width:min(320px,80vw);border-radius:18px}
+footer{position:fixed;right:12px;bottom:calc(64px + env(safe-area-inset-bottom));font-size:13px;background:#ffffffcc;padding:4px 10px;border-radius:999px;z-index:4}
+@media(max-width:640px){.title h1{font-size:18px}.title p{display:none}#card{top:auto;bottom:calc(118px + env(safe-area-inset-bottom));max-height:52dvh}}
+</style></head><body>
+<div id="loading"><img src="photos/shiyakusho-front.jpg" alt="立勛在臺中市役所前 Lihsun at Taichung City Hall">
+<div><b>台中市區3D動態導覽地圖</b><br><span class="en">Taichung City 3D Guide Map · Loading…</span></div></div>
+<div id="scene"></div>
+<header>
+<a class="home" href="https://lihsunpeng.github.io/lihsun-studio/?v=72">← 回主網頁 <span class="en">Home</span></a>
+<div class="title"><h1>台中市區3D動態導覽地圖</h1><p>舊城六景・真經緯度落點 <span class="en">Taichung City 3D Guide Map · Six old-town sites at true coordinates</span></p></div>
+</header>
+<div id="labels"></div>
+<aside id="card"><button id="close">✕ 關閉 <span class="en">Close</span></button><div id="cardBody"></div></aside>
+<nav id="toolbar">
+<button id="tourBtn">▶ 導覽飛行 <span class="en">Fly tour</span></button>
+<button id="dayBtn" class="on">☀ 白天 <span class="en">Day</span></button>
+<button id="nightBtn">🌙 夜晚 <span class="en">Night</span></button>
+<button id="traceBtn">✎ 描摹框線 <span class="en">Tracing</span></button>
+</nav>
+<footer>v1 · 2026-12-29</footer>
+<script type="importmap">{"imports":{"three":"../domes/vendor/three.module.js","three/addons/":"../domes/vendor/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/OrbitControls.js';
+const SITES=[{"id": "shiyakusho", "no": "01", "kind": "shiyakusho", "nameZh": "臺中市役所", "nameEn": "Taichung Shiyakusho", "lat": 24.138334, "lng": 120.679106, "ry": 0.6, "photo": "photos/shiyakusho-front.jpg", "trace": "contours/shiyakusho-dome-trace.jpg", "source": "https://www.tchac.taichung.gov.tw/historybuilding?pid=1&uid=34", "colors": ["#e8e8ee", "#33302e", "#cabfb1"], "metaZh": "1911落成・原臺中廳公共埤圳聯合會事務所・建築師官方未載・愛奧尼克柱、黑半圓頂、圓老虎窗", "metaEn": "Completed 1911 · Former irrigation association office · Architect not recorded officially · Ionic columns, dark dome, round dormers", "zh": "站在民權路與市府路轉角，先抬頭看那座深色半圓頂。1911年落成的臺中市役所，最初不是市政府，而是管理灌溉水圳的臺中廳公共埤圳聯合會事務所；1920年臺中設市，才成為市役所。它是臺中早期鐵筋混凝土建築，街角入口以挑高門廊、愛奧尼克巨柱、三角形山牆和勳章飾營造官署威嚴，圓頂內部則是八組木屋架，工藝細緻。戰後它曾作黨部、市政資料館與交通局辦公室，2002年登錄歷史建築。如今修復後作餐飲、展覽與文創空間，百年官廳重新走進市民日常，也與對街的臺中州廳互相輝映。", "en": "Stand at the corner of Minquan Road and Shifu Road and look up at the dark hemispherical dome. Completed in 1911, Taichung Shiyakusho was not originally city hall; it housed the Taichung Public Irrigation Association, which managed local waterways. It became the city office only after Taichung was established as a city in 1920. One of Taichung's earliest reinforced-concrete buildings, it presents a dignified corner entrance with a tall portico, Ionic columns, a triangular pediment and medallion ornament, while eight timber trusses support the dome. After the war it served as a party office, municipal archive and transport office, and was registered as a historic building in 2002. Restored for dining, exhibitions and creative retail, the century-old office now faces the Taichung Prefectural Hall across the street."}, {"id": "zhouting", "no": "02", "kind": "zhouting", "nameZh": "臺中州廳", "nameEn": "Taichung Prefectural Hall", "lat": 24.138539, "lng": 120.678406, "ry": 0.5, "photo": "photos/zhou-ting.jpg", "trace": "contours/zhou-ting-trace.jpg", "source": "https://www.tchac.taichung.gov.tw/building?uid=33&pid=18", "colors": ["#9c4a38", "#f4efe2", "#3a3f44"], "metaZh": "1913動工・森山松之助設計・黑馬薩屋頂、牛眼圓窗・一樓多立克、二樓愛奧尼克柱", "metaEn": "Begun 1913 · Designed by Matsunosuke Moriyama · Black Mansard roof, bull's-eye windows · Doric below, Ionic above", "zh": "臺中州廳是舊城區最具代表性的官署建築。1913年動工，由森山松之助設計，歷經五期擴建，到1934年才形成今日規模。1920年臺中州成立後，這裡成為管轄今臺中、彰化與南投的行政中心，戰後又長期作臺中市政府。建築採街角入口與雙翼配置，紅磚配灰白飾帶，黑色馬薩式屋頂上點綴老虎窗與牛眼圓窗；一樓多立克柱沉穩、二樓愛奧尼克柱優雅，車寄門廊更顯官廳氣勢。2019年升為國定古蹟，修復後轉型文化園區，讓百年行政中樞成為展覽與散步的公共空間。", "en": "Taichung Prefectural Hall is the old city's defining government building. Designed by Matsunosuke Moriyama and begun in 1913, it grew through five construction phases until reaching its present scale in 1934. After Taichung Prefecture was created in 1920, the hall governed today's Taichung, Changhua and Nantou; after the war it long served as Taichung City Hall. Its corner entrance and twin wings, red brick with pale bands, black French Mansard roof, dormers and bull's-eye windows create a stately silhouette. Doric columns below and Ionic columns above, together with the porte-cochère, express official authority. Designated a national monument in 2019 and restored as a cultural park, it is now a public place for exhibitions and strolling."}, {"id": "bank", "no": "03", "kind": "bank", "nameZh": "彰化銀行本店", "nameEn": "Chang Hwa Bank Head Office", "lat": 24.139675, "lng": 120.682093, "ry": -0.4, "photo": "photos/chang-hwa-bank.jpg", "trace": "contours/chang-hwa-bank-trace.jpg", "source": "https://www.tchac.taichung.gov.tw/building?pid=46&uid=33", "colors": ["#b8b0a4", "#8b8079", "#5f534a"], "metaZh": "1938落成・白倉好夫與畠山喜三郎設計・八根簡化古典圓柱（官方未定名多立克）", "metaEn": "Completed 1938 · By Yoshio Shirakura and Kisaburo Hatakeyama · Eight simplified classical columns", "zh": "自由路與臺灣大道口這棟灰白列柱建築，是1938年落成的株式會社彰化銀行本店。彰化銀行1905年由吳汝祥等中部士紳集資創立，是第一間以臺灣人為主體籌資的銀行，1910年總行遷到臺中，1936年起建新館。白倉好夫與畠山喜三郎以人造石和洗石子塑造石造銀行的穩重，正面八根兩層樓高的簡化古典圓柱、挑簷花紋飾帶，莊嚴而不浮誇，是歷史式樣走向現代主義的過渡作品。戰後改組為彰化商業銀行，總行北遷後這裡仍作營業部，二樓行史館保存點鈔機等文物，2015年指定市定古蹟。", "en": "The pale colonnaded building at Ziyou Road and Taiwan Boulevard is the former head office of the Chang Hwa Bank, completed in 1938. Founded in 1905 by Wu Ru-xiang and other central-Taiwan gentry, it was the first bank financed mainly by Taiwanese investors; its head office moved to Taichung in 1910, and construction of this building began in 1936. Architects Yoshio Shirakura and Kisaburo Hatakeyama used artificial stone and washed terrazzo to evoke solid masonry. Eight simplified classical columns, two storeys high, and a floral frieze beneath the eaves give the façade gravity without excess, marking the transition from historicism to modernism. Now the bank's business department, with a history museum upstairs by appointment, it was designated a municipal monument in 2015."}, {"id": "quanantang", "no": "04", "kind": "redbrick", "nameZh": "全安堂太陽餅博物館", "nameEn": "Quan An Tang Sun Cake Museum", "lat": 24.13968, "lng": 120.68241, "ry": -0.4, "photo": "photos/red-brick.jpg", "trace": "contours/red-brick-trace.jpg", "source": "https://tcmb.culture.tw/zh-tw/detail?id=662705&indexCode=Culture_Object", "colors": ["#9c4a38", "#f2ead8", "#6a4f35"], "metaZh": "1909落成・原全安堂藥房・設計人不可考・辰野式紅磚、拱形騎樓、中央山牆", "metaEn": "Completed 1909 · Former Quan An Tang pharmacy · Designer unknown · Tatsuno-style brick arcade", "zh": "彰化銀行旁這棟紅磚拱廊建築，是1909年落成的全安堂。創辦人盧安是日治時期臺中富商，在此經營藥局，代理日本藥品，也兼營金融與雜貨。建築採辰野式風格，清水紅磚配灰白飾帶，中央山牆高高隆起，鮑魚飾浮雕與女兒牆紋路精雕細琢；一樓大跨距拱形騎樓，讓店面既氣派又遮陽避雨。盧安逝世後產權分割，老屋一度被廣告帆布遮住、險遭拆除，所幸整修後於2015年成為台灣太陽餅博物館。一樓賣餅與DIY，二樓講太陽餅發明人魏清海的故事，藥香換成餅香，老建築繼續陪臺中過日子。", "en": "Beside the Chang Hwa Bank stands Quan An Tang, a red-brick arcade building completed in 1909. Its founder, Lu An, a leading Taichung merchant under Japanese rule, ran a pharmacy here selling Japanese medicines while also dealing in finance and sundries. Built in the Tatsuno style, it combines exposed red brick with pale bands, a raised central gable, shell-shaped reliefs and an ornate parapet; the broad arched arcade below gave the shopfront both grandeur and shade. After Lu's death, divided ownership and large advertising banners hid and endangered the house. Restored and reopened in 2015 as the Taiwan Sun Cake Museum, it now sells cakes and hosts DIY sessions downstairs, while upstairs tells the story of sun-cake inventor Wei Qing-hai."}, {"id": "ninesuns", "no": "05", "kind": "ninesuns", "nameZh": "九個太陽旗艦店", "nameEn": "Nine Suns Flagship Store", "lat": 24.14015, "lng": 120.68245, "ry": -0.7, "photo": "photos/nine-suns.jpg", "trace": "contours/nine-suns-trace.jpg", "source": "https://travel.taichung.gov.tw/zh-tw/shop/consume/4134", "colors": ["#e9e6e1", "#b03a2e", "#503f3a"], "metaZh": "2007年前後創立糕餅品牌・所在大樓原名與建築師查不到・現代商業大樓", "metaEn": "Bakery brand founded around 2007 · Building's original name and architect not found · Modern commercial block", "zh": "在臺灣大道與自由路口，紅色招牌的「九個太陽」是許多人認識台中太陽餅的第一站。它不是百年古蹟，而是2007年前後創立的糕餅品牌，以「后羿射下的九個太陽在台中誕生」一句廣告詞打開知名度。店面位在自由路太陽餅街的門戶位置，鄰近第二市場、彰化銀行舊總行與全安堂，剛好串起舊城的商業記憶：老銀行、老藥房與新一代餅店並肩而立。走進店裡可買傳統麥芽、牛奶與鹹蛋等口味，也能預約太陽餅DIY，親手壓模烘烤，把台中最甜的城市名片帶回家。", "en": "At the corner of Taiwan Boulevard and Ziyou Road, the red sign of Nine Suns is many visitors' first encounter with Taichung sun cakes. It is not a century-old monument but a bakery brand founded around 2007, made famous by the slogan that the nine suns shot down by Hou Yi were born in Taichung. Standing at the gateway to Ziyou Road's sun-cake street, near Second Market, the former Chang Hwa Bank headquarters and Quan An Tang, it links the old city's commercial memories: an old bank, an old pharmacy and a new generation of pastry shops side by side. Inside, visitors can buy malt, milk and salted-egg flavours or book a DIY session and bake Taichung's sweetest calling card themselves."}, {"id": "liuchuan", "no": "06", "kind": "liuchuan", "nameZh": "柳川藍帶水岸", "nameEn": "Liuchuan Blue Ribbon Waterfront", "lat": 24.14258, "lng": 120.67715, "ry": 0.3, "photo": "photos/liuchuan-night1.jpg", "trace": "contours/liuchuan-night2-trace.jpg", "source": "https://www.taichung.gov.tw/970211/post", "colors": ["#1c6487", "#1387b6", "#134b61"], "metaZh": "原大墩溪・1915改名柳川・2016第一期水岸開放・緩坡綠岸與夜間燈光", "metaEn": "Former Dadun Stream · Renamed Liuchuan in 1915 · First waterfront phase opened 2016 · Grassy banks and night lights", "zh": "柳川是臺中舊城的藍帶。它的前身是大墩溪，1915年因兩岸遍植柳樹而改名柳川，日治市區改正時整治河道，兼具景觀與疏洪。戰後市區人口密集，民生污水讓河水惡化，水泥護岸也把人擋在河外。2010年代市府投入污水截流、水質淨化與環境改善，把中正柳橋到民權柳橋一帶河道拓寬，改成緩坡綠岸、雨水花園與親水平台，第一期2016年底開放，之後向下游延伸約兩公里。白天看錦鯉與柳影，夜晚燈火倒映水面，從這裡散步可串連文學館、州廳與第五市場，重新走近舊城的水。", "en": "The Liuchuan River is the old city's blue ribbon. Formerly the Dadun Stream, it was renamed Liuchuan, 'willow river', in 1915 for the willows planted along its banks, and was straightened during Japanese-era city planning for both scenery and flood control. After the war, dense settlement and household sewage degraded the water, while concrete banks kept people away. In the 2010s the city intercepted sewage, built purification plants, widened the channel and replaced walls with grassy slopes, rain gardens and waterside platforms; the first phase opened at the end of 2016 and later extended about two kilometres downstream. By day visitors watch koi and willow shadows; by night lights reflect on the water, linking the literature museum, prefectural hall and Fifth Market."}];
+SITES.forEach(s=>s.labelDy={bank:0,quanantang:34,ninesuns:68,liuchuan:20}[s.id]||0);
+const center={lat:24.1402,lng:120.6802};
+const M=111320, ML=M*Math.cos(center.lat*Math.PI/180);
+const xy=s=>({x:(s.lng-center.lng)*ML, z:-(s.lat-center.lat)*M});
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+document.getElementById('scene').appendChild(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0xdcebf2);scene.fog=new THREE.Fog(0xdcebf2,900,2600);
+const camera=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,1,5000);
+camera.position.set(-420,330,520);
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true;controls.maxPolarAngle=Math.PI*0.49;controls.minDistance=60;controls.maxDistance=1600;
+const sun=new THREE.DirectionalLight(0xfff2d8,2.6);sun.position.set(-500,700,300);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-800;sun.shadow.camera.right=800;sun.shadow.camera.top=800;sun.shadow.camera.bottom=-800;
+scene.add(sun,new THREE.AmbientLight(0xffffff,.75));
+const mat=(c,r=.85)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
+function box(g,w,h,d,c,x=0,y=h/2,z=0,ry=0){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c));m.position.set(x,y,z);m.rotation.y=ry;m.castShadow=m.receiveShadow=true;g.add(m);return m}
+function cyl(g,r1,r2,h,c,x,y,z,seg=20){const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,seg),mat(c));m.position.set(x,y,z);m.castShadow=true;g.add(m);return m}
+function column(g,x,z,h,r,c,capital='ionic'){cyl(g,r*1.25,r*1.35,1.2,c,x,.6,z);cyl(g,r,r*1.12,h,c,x,h/2+1,z,18);
+ if(capital==='ionic'){box(g,r*2.7,1.1,r*2.2,c,x,h+1.5,z);[-1,1].forEach(s=>{const t=new THREE.Mesh(new THREE.TorusGeometry(r*.55,r*.22,8,18),mat(c));t.position.set(x+s*r*.95,h+1.5,z+r*1.05);g.add(t)})}
+ else box(g,r*2.5,1,r*2.5,c,x,h+1.4,z);}
+function prism(g,w,h,d,c,x,y,z){const s=new THREE.Shape();s.moveTo(-w/2,0);s.lineTo(w/2,0);s.lineTo(0,h);s.closePath();
+ const m=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:d,bevelEnabled:false}),mat(c));m.position.set(x,y,z-d/2);m.castShadow=true;g.add(m);return m}
+function dome(g,r,c,x,y,z){const m=new THREE.Mesh(new THREE.SphereGeometry(r,28,16,0,Math.PI*2,0,Math.PI/2),mat(c,.6));m.position.set(x,y,z);m.scale.y=.82;m.castShadow=true;g.add(m);
+ cyl(g,.35,.7,4,c,x,y+r*.82+1.6,z,10);return m}
+function roundWin(g,r,x,y,z,c=0x2c3438){const m=new THREE.Mesh(new THREE.CircleGeometry(r,24),mat(c,.4));m.position.set(x,y,z);g.add(m);
+ const t=new THREE.Mesh(new THREE.TorusGeometry(r,r*.14,8,24),mat(0xf2eee4));t.position.copy(m.position);g.add(t)}
+function windows(g,n,w,h,y,z,c=0x35424a,span=40){for(let i=0;i<n;i++){const x=n===1?0:-span/2+span*i/(n-1);box(g,w,h,.5,c,x,y,z)}}
+function tree(g,x,z,s=1){cyl(g,.35*s,.5*s,5*s,0x6b4a2f,x,2.5*s,z,8);const m=new THREE.Mesh(new THREE.SphereGeometry(3.4*s,14,10),mat(0x3e7d4e));m.position.set(x,8*s,z);m.castShadow=true;g.add(m)}
+function person(g,x,z,c){cyl(g,.55,.7,2.6,c,x,1.3,z,10);const h=new THREE.Mesh(new THREE.SphereGeometry(.75,12,10),mat(0xe8b98d));h.position.set(x,3.4,z);g.add(h)}
+
+/* ground, streets, river */
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(2400,2400),mat(0xb9cdb4,1));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+const roads=[[0,0,1500,26,0],[0,0,26,1500,0]];
+function road(x,z,w,d,ry=0){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),mat(0x8d9299,1));m.rotation.x=-Math.PI/2;m.rotation.z=ry;m.position.set(x,.15,z);m.receiveShadow=true;scene.add(m)}
+SITES.forEach(s=>{const p=xy(s);road(p.x,0,20,1500);road(0,p.z,1500,20)});
+
+for(let i=0;i<46;i++){const a=Math.random()*Math.PI*2,r=180+Math.random()*620;tree(scene,Math.cos(a)*r,Math.sin(a)*r*.8,.8+Math.random()*.9)}
+for(let i=0;i<14;i++)person(scene,-420+i*62,300-Math.sin(i/13*Math.PI)*150-i*17,[0xc0392b,0x2471a3,0xf39c12,0x7d3c98][i%4]);
+
+const builders={
+shiyakusho(g){const W=0xf2eee4,B=0x33302e;
+ box(g,86,7,54,0xd8d2c4,0,3.5,0);box(g,74,26,42,W,0,20,0);box(g,80,3,48,W,0,34.5,0);
+ [-30,-10,10,30].forEach(x=>column(g,x,30,30,2.6,W,'ionic'));
+ box(g,78,4,20,W,0,38,24);prism(g,80,11,20,W,0,40,24);
+ cyl(g,17,19,9,W,0,40,-2,24);dome(g,18,B,0,44,-2);
+ for(let i=0;i<5;i++){const a=-.9+i*.45;roundWin(g,2.6,Math.sin(a)*17.6,41,Math.cos(a)*17.6-2)}
+ windows(g,7,5,11,20,21.3,0x3a2f28,58);windows(g,7,5,8,8,21.3,0x3a2f28,58);
+ [-38,38].forEach(x=>{cyl(g,7,7,26,W,x,20,14,18);const u=new THREE.Mesh(new THREE.SphereGeometry(3.4,12,10),mat(W));u.position.set(x,35,14);g.add(u)});},
+zhouting(g){const W=0xf4efe2,R=0x9c4a38,B=0x3a3f44;
+ box(g,150,8,52,0xd8d2c4,0,4,0);box(g,142,24,44,W,0,20,0);
+ for(let i=0;i<11;i++){const x=-62+i*12.4;if(Math.abs(x)>16)box(g,7,24,1.2,R,x,20,22.4)}
+ const roof=prism(g,146,15,48,B,0,32,0);roof.scale.z=1;
+ box(g,44,30,10,W,0,23,24);[-16,-6,6,16].forEach(x=>column(g,x,34,27,2.1,W,'ionic'));
+ box(g,46,3.5,16,W,0,38,28);prism(g,47,8,16,W,0,39.5,28);roundWin(g,3,0,42,36.4);
+ windows(g,9,5,10,21,22.6,0x35424a,120);windows(g,9,5,7,9,22.6,0x35424a,120);
+ [-66,66].forEach(x=>{box(g,16,34,46,W,x,25,0);prism(g,18,9,48,B,x,42,0)});},
+ninesuns(g){const W=0xe9e6e1,R=0xb03a2e;
+ box(g,86,64,70,W,0,32,0);box(g,88,5,72,R,0,62,0);box(g,88,4,72,R,0,30,0);box(g,20,14,20,W,0,71,0);
+ for(let r=0;r<6;r++)windows(g,6,7,2.6,12+r*9,35.3,0x5d6d7e,66);
+ box(g,26,12,3,0x7b241c,0,6,36);},
+bank(g){const S=0xb8b0a4;
+ box(g,92,6,58,0xa79d8f,0,3,0);box(g,84,30,48,S,0,21,0);box(g,90,5,54,S,0,38,0);
+ [-33,-20,-7,7,20,33].forEach(x=>column(g,x,29,29,2.5,S,'doric'));
+ box(g,86,4,14,S,0,37,24);windows(g,6,5,13,20,24.3,0x2e3a42,64);
+ box(g,10,6,1,0xc0392b,30,33,24.6);},
+redbrick(g){const R=0x9c4a38,W=0xf2ead8;
+ box(g,58,26,36,R,0,13,0);box(g,62,3,40,W,0,27,0);prism(g,34,13,4,W,0,28,17);
+ [-18,0,18].forEach(x=>{box(g,13,15,1.4,0x2c2622,x,7.5,18.4);
+  const t=new THREE.Mesh(new THREE.TorusGeometry(6.5,1.1,8,20,Math.PI),mat(W));t.position.set(x,15,18.6);g.add(t)});
+ windows(g,5,6,11,20,18.4,0x2e2620,44);
+ for(let i=0;i<6;i++)box(g,3,2.2,1,W,-25+i*10,20,18.5);},
+liuchuan(g){
+ box(g,150,3,34,0x9db8a4,0,1.5,10);box(g,150,2,20,0x1c6487,0,1,-8);
+ window.__lights=[];
+ for(let i=0;i<7;i++){const x=-60+i*20;for(let k=0;k<3;k++){
+  const m=new THREE.Mesh(new THREE.TorusGeometry(4.5-k*1.1,.32,8,22),
+   new THREE.MeshStandardMaterial({color:0x9fe8ff,emissive:0x35b6e8,emissiveIntensity:.25}));
+  m.rotation.x=Math.PI/2;m.position.set(x,4+k*3.4,-8);g.add(m);window.__lights.push(m)}}
+ for(let i=0;i<9;i++)tree(g,-66+i*16,24,1.15);
+ box(g,34,72,30,0x8d9299,58,36,52);cyl(g,10,13,16,0x5d6d7e,58,80,52,20);
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(12,.7,8,28),new THREE.MeshStandardMaterial({color:0xf5d67b,emissive:0xf0b429,emissiveIntensity:.4}));
+ ring.rotation.x=Math.PI/2;ring.position.set(58,88,52);g.add(ring);window.__lights.push(ring);}
+};
+const groups={},labelsEl=document.getElementById('labels');
+SITES.forEach(s=>{const p=xy(s),g=new THREE.Group();g.position.set(p.x,0,p.z);g.rotation.y=s.ry||0;
+ builders[s.kind](g);g.traverse(o=>o.userData.site=s.id);scene.add(g);groups[s.id]=g;
+ const d=document.createElement('div');d.className='label';d.innerHTML=`${s.no} ${s.nameZh} <span class="en">${s.nameEn}</span>`;
+ d.onclick=()=>openSite(s.id,true);labelsEl.appendChild(d);s._el=d;s._p=p;});
+let current=null;
+function openSite(id,fly){const s=SITES.find(x=>x.id===id);current=s;
+ document.getElementById('cardBody').innerHTML=`
+ <img class="hero" src="${s.photo}" alt="${s.nameZh} ${s.nameEn}">
+ <h2>${s.no} ${s.nameZh}</h2><h3>${s.nameEn}</h3>
+ <div class="meta">${s.metaZh}<br><span class="en">${s.metaEn}</span></div>
+ <div class="chips">${s.colors.map(c=>`<span class="chip"><i style="background:${c}"></i>${c}</span>`).join('')}</div>
+ <p>${s.zh}</p><p class="enp">${s.en}</p>
+ <a class="bigbtn" href="${s.photo}" target="_blank" rel="noopener">📷 看照片 <span class="en">See photo</span></a>
+ <a class="bigbtn src" href="${s.source}" target="_blank" rel="noopener">🏛 官方出處 <span class="en">Official source</span></a>`;
+ document.getElementById('card').classList.add('show');
+ if(fly)flyTo(s);}
+document.getElementById('close').onclick=()=>document.getElementById('card').classList.remove('show');
+let flight=null;
+function flyTo(s,dur=2600){const p=s._p,a=(s.ry||0)+.65;
+ flight={t0:performance.now(),dur,fromP:camera.position.clone(),fromT:controls.target.clone(),
+ toP:new THREE.Vector3(p.x+Math.sin(a)*210,120,p.z+Math.cos(a)*210),toT:new THREE.Vector3(p.x,22,p.z)}}
+const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();let downAt=0;
+renderer.domElement.addEventListener('pointerdown',()=>downAt=Date.now());
+renderer.domElement.addEventListener('pointerup',e=>{if(Date.now()-downAt>260)return;
+ mouse.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(mouse,camera);
+ const hit=ray.intersectObjects(Object.values(groups),true)[0];
+ if(hit&&hit.object.userData.site)openSite(hit.object.userData.site,false);});
+let touring=false,tourIdx=0,tourTimer=null;
+const tourBtn=document.getElementById('tourBtn');
+function tourStep(){if(!touring)return;openSite(SITES[tourIdx%SITES.length].id,true);tourIdx++;
+ tourTimer=setTimeout(tourStep,5200)}
+tourBtn.onclick=()=>{touring=!touring;tourBtn.classList.toggle('on',touring);
+ tourBtn.innerHTML=touring?'⏸ 停止導覽 <span class="en">Stop tour</span>':'▶ 導覽飛行 <span class="en">Fly tour</span>';
+ if(touring)tourStep();else clearTimeout(tourTimer);};
+function setNight(n){scene.background.set(n?0x10222e:0xdcebf2);scene.fog.color.set(n?0x10222e:0xdcebf2);
+ sun.intensity=n?.55:2.6;sun.color.set(n?0xbfd9ff:0xfff2d8);
+ (window.__lights||[]).forEach(m=>m.material.emissiveIntensity=n?2.4:.3);
+ document.getElementById('dayBtn').classList.toggle('on',!n);
+ document.getElementById('nightBtn').classList.toggle('on',n);}
+document.getElementById('dayBtn').onclick=()=>setNight(false);
+document.getElementById('nightBtn').onclick=()=>setNight(true);
+document.getElementById('traceBtn').onclick=()=>{if(current)window.open(current.trace,'_blank')};
+const v=new THREE.Vector3();
+function animate(now){requestAnimationFrame(animate);
+ if(flight){let t=Math.min(1,(now-flight.t0)/flight.dur);t=t*t*(3-2*t);
+  camera.position.lerpVectors(flight.fromP,flight.toP,t);
+  controls.target.lerpVectors(flight.fromT,flight.toT,t);
+  if(t>=1)flight=null;}
+ controls.update();
+ SITES.forEach(s=>{v.set(s._p.x,86+(s.labelDy||0),s._p.z).project(camera);
+  const vis=v.z<1;s._el.style.display=vis?'block':'none';
+  if(vis){s._el.style.left=(v.x*.5+.5)*innerWidth+'px';s._el.style.top=(-v.y*.5+.5)*innerHeight+'px'}});
+ renderer.render(scene,camera);}
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+requestAnimationFrame(animate);
+setTimeout(()=>{document.getElementById('loading').style.display='none';openSite(SITES[0].id,true)},900);
+</script></body></html>
