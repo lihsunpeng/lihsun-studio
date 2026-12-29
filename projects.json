@@ -96,6 +96,21 @@
   ],
   "projects": [
     {
+      "id": "ldl-foods",
+      "nameZh": "降低 LDL 壞膽固醇：食物與食譜",
+      "nameEn": "Lowering LDL Cholesterol: Foods & Recipes",
+      "summaryZh": "十大證據食物分級、作用機制、六道精心設計食譜與一週輪替，中英對照，照片附出處，不寫療效保證。",
+      "summaryEn": "Ten evidence-graded foods, mechanisms, six designed recipes and a one-week rotation, bilingual with photo credits and no efficacy guarantee.",
+      "url": "https://lihsunpeng.github.io/lihsun-studio/ldl-foods/?v=1",
+      "thumb": "ldl-foods/photos/oats.jpg",
+      "tags": [
+        "daily9"
+      ],
+      "status": "live",
+      "year": 2026,
+      "firstLaunch": "2026-12-29"
+    },
+    {
       "id": "newyear-2027",
       "nameZh": "一輪紅日賀新年：2027 新年賀卡",
       "nameEn": "A Red Sun Greets the New Year: Happy New Year 2027",
