@@ -9,7 +9,7 @@ const TAG_LABEL = {
   poster: '海報構圖',
   renaissance: '文藝復興作品',
   pardon: '特赦卡',
-  daily9: '減肥肚的各種鍛鍊',
+  daily9: '運動健康',
   poland: '波蘭500年',
   soon: '即將推出'
 };
@@ -17,10 +17,10 @@ const TAG_LABEL = {
 const TAG_EN = {
   intro: 'Intro Video', footsteps: 'Cobblestones', taiwan: 'Taiwan Architecture Island', dajia: 'Dajia Heritage', greek: 'Classical Orders',
   domes: 'Domes', office: '3D Office', poster: 'Poster Composition',
-  renaissance: 'Renaissance', pardon: 'The Pardon Card', daily9: 'Belly-Trim Workout Collection',
+  renaissance: 'Renaissance', pardon: 'The Pardon Card', daily9: 'Exercise & Health',
   poland: 'Poland 500 Years', soon: 'Coming Soon'
 };
-const VERSION = '81';
+const VERSION = '82';
 let data = null;
 let active = 'all';
 
@@ -87,7 +87,7 @@ const CATEGORY_NAME = {
   poster: ['海報構圖', 'Poster Composition'],
   renaissance: ['文藝復興', 'Renaissance'],
   pardon: ['特赦卡', 'The Pardon Card'],
-  daily9: ['減肥肚的各種鍛鍊', 'Belly-Trim Workout Collection'],
+  daily9: ['運動健康', 'Exercise & Health'],
   poland: ['波蘭500年', 'Poland 500 Years']
 };
 
