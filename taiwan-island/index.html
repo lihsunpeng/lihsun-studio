@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>台灣建築島 Taiwan Architecture Island</title>
+<meta name="description" content="台灣建築島：台北、台中、台南、高雄四座建築島的 3D 入口。粒子匯聚成台灣島、金線串連四城地標，點選進入各島。">
+<link rel="icon" href="../favicon.svg">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;font-family:-apple-system,"PingFang TC","Noto Sans TC",sans-serif;background:#07131c;color:#f3ead2}
+#scene{position:fixed;inset:0}
+#loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#07131c;z-index:20;font-size:17px}
+#loading .en{font-size:13px;opacity:.85}
+header{position:fixed;top:calc(10px + env(safe-area-inset-top));left:12px;right:12px;display:flex;gap:8px;align-items:flex-start;pointer-events:none;z-index:6}
+header>*{pointer-events:auto}
+a.home,button{font:inherit;cursor:pointer;border:0;border-radius:999px;background:#0f3d2e;color:#fff;padding:10px 16px;font-size:16px;text-decoration:none;box-shadow:0 4px 14px #0006;min-height:46px;display:inline-flex;align-items:center;gap:6px}
+.en{font-size:13px;opacity:.92}
+.title{background:#0b2233e6;border:1px solid #d9a44188;border-radius:18px;padding:9px 16px;box-shadow:0 4px 14px #0006}
+.title h1{margin:0;font-size:22px;line-height:1.25;color:#f5d67b}
+.title p{margin:2px 0 0;font-size:14px}
+.hud{position:fixed;top:calc(96px + env(safe-area-inset-top));z-index:5;font-family:ui-monospace,Menlo,monospace;background:#0b2233cc;border:1px solid #37b6c966;border-radius:12px;padding:9px 12px;font-size:13px;line-height:1.65;pointer-events:none;min-width:172px}
+#hudL{left:12px}#hudR{right:12px;text-align:right;border-color:#d9a44188}
+.hud b{color:#f5d67b;font-size:17px}.hud .cy{color:#7fd8e8}
+.hud .row{opacity:.32;transition:opacity .4s}.hud .row.on{opacity:1}
+#lock{position:fixed;left:50%;top:calc(96px + env(safe-area-inset-top));transform:translateX(-50%);z-index:5;text-align:center;font-family:ui-monospace,monospace;pointer-events:none}
+#lockPct{font-size:34px;font-weight:700;color:#f5d67b;text-shadow:0 2px 12px #000}
+#lockLab{font-size:13px;color:#cfe8ef}
+#banner{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%) scale(.9);z-index:7;background:linear-gradient(135deg,#d9a441,#f5d67b);color:#17352a;font-weight:800;font-size:clamp(22px,5vw,40px);padding:14px 30px;border-radius:16px;box-shadow:0 12px 40px #000a;opacity:0;pointer-events:none;text-align:center;transition:all .5s cubic-bezier(.2,1.6,.4,1)}
+#banner.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#banner .en{display:block;font-size:15px;letter-spacing:2px}
+.citylab{position:fixed;transform:translate(-50%,-130%);z-index:4;background:#0b2233e8;border:2px solid #d9a441;color:#fff;border-radius:999px;padding:5px 13px;font-size:15px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .4s}
+.citylab.on{opacity:1}.citylab .en{font-size:13px;color:#f5d67b}
+#islands{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:6;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#islands a{display:flex;flex-direction:column;align-items:center;gap:1px;text-decoration:none;color:#fff;border-radius:16px;padding:11px 6px;min-height:64px;justify-content:center;box-shadow:0 6px 18px #0007;border:2px solid #ffffff33;text-align:center}
+#islands a:active{transform:scale(.97)}
+#islands .zh{font-size:19px;font-weight:800}
+#islands .en{font-size:13px}
+#islands .cnt{font-size:13px;opacity:.92}
+a.tp{background:#14532d}a.tc{background:#7c4a12}a.tn{background:#8c2f1b}a.kh{background:#0b3c5d}
+#tools{position:fixed;right:12px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:6;display:flex;gap:8px}
+#tools button{background:#ffffff;color:#0f3d2e;border:2px solid #0f3d2e;padding:8px 14px}
+#about{position:fixed;left:12px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:6;max-width:min(430px,calc(100vw - 24px))}
+#about summary{cursor:pointer;background:#0b2233e6;border:1px solid #d9a44188;border-radius:999px;padding:10px 16px;font-size:15px;min-height:46px;display:flex;align-items:center}
+#about .box{background:#0b2233f2;border:1px solid #d9a44188;border-radius:16px;padding:13px 16px;font-size:14px;line-height:1.7;margin-top:8px;max-height:38dvh;overflow:auto}
+#about a{color:#f5d67b}
+#ver{position:fixed;left:12px;top:calc(196px + env(safe-area-inset-top));z-index:5;font-size:13px;color:#cfe8ef;pointer-events:none}
+@media(max-width:700px){
+ .title h1{font-size:17px}.title p{display:none}
+ a.home{font-size:14px;padding:9px 12px;white-space:nowrap}
+ header{gap:6px}.title{padding:8px 11px}
+ .hud{top:calc(84px + env(safe-area-inset-top));min-width:0;font-size:13px;padding:7px 9px}
+ #hudR{display:none}
+ #lock{top:calc(168px + env(safe-area-inset-top));left:auto;right:12px;transform:none}
+ #lockPct{font-size:26px}
+ #islands{grid-template-columns:1fr 1fr}
+ #tools{bottom:calc(164px + env(safe-area-inset-bottom))}
+ #about{bottom:calc(164px + env(safe-area-inset-bottom))}
+ #ver{display:none}
+}
+@media(prefers-reduced-motion:reduce){#banner{transition:none}}
+</style></head><body>
+<div id="scene" aria-label="台灣建築島 3D 動畫 Taiwan Architecture Island 3D animation"></div>
+<div id="loading">載入台灣建築島… <span class="en">Loading Taiwan Architecture Island…</span></div>
+<header>
+ <a class="home" href="https://lihsunpeng.github.io/lihsun-studio/?v=79">← 回主網頁 <span class="en">Home</span></a>
+ <div class="title"><h1>台灣建築島 <span class="en">Taiwan Architecture Island</span></h1>
+ <p>四城四島・一條金線串起來 <span class="en">Four cities, four islands, one golden route</span></p></div>
+</header>
+<div class="hud" id="hudL" aria-live="polite">
+ <div>ISLANDS <b id="hudIslands">0 / 4</b></div>
+ <div>BUILDINGS <b>357</b> <span class="cy">件</span></div>
+ <div>BRIDGES <b>24</b> <span class="cy">座橋</span></div>
+</div>
+<div class="hud" id="hudR">
+ <div class="row" data-city="0">TAIPEI <span class="cy">60 件</span></div>
+ <div class="row" data-city="1">TAICHUNG <span class="cy">89 件</span></div>
+ <div class="row" data-city="2">TAINAN <span class="cy">105 件</span></div>
+ <div class="row" data-city="3">KAOHSIUNG <span class="cy">103 件</span></div>
+</div>
+<div id="lock"><div id="lockPct">0%</div><div id="lockLab">四島鎖定進度 <span class="en">Islands locked</span></div></div>
+<div id="ver">v1 · 2026-12-30</div>
+<div id="banner">台灣建築島<span class="en">TAIWAN ARCHITECTURE ISLAND</span></div>
+<details id="about"><summary>關於與致敬 <span class="en">About</span></summary>
+ <div class="box">
+ <p>粒子匯聚成台灣島、掃描光帶由北向南揭示、金線依真實經緯度串連台北（60 件）、台中（89 件）、台南（105 件）、高雄（103 件）四座建築島，共 357 件、24 座橋；鎖定百分比為已點亮島數 ÷ 4 的真實進度。特效原則參考 MH370 參考條目 001（光線畫路線、粒子匯聚、掃描揭示、鎖定收尾），學原則不抄內容，數字皆為本站真實件數。</p>
+ <p lang="en">Particles converge into Taiwan, a scan band reveals the island north to south, and a golden route links Taipei (60), Taichung (89), Tainan (105) and Kaohsiung (103) by true coordinates — 357 works and 24 bridges in total. The lock percentage is the real share of islands lit, out of four.</p>
+ <p>向 Puma 的 HEART 政策島 致敬。本頁為獨立建築導覽創作，靈感來源來自Puma的HEART政策島的二創，非官方、未獲授權或背書；互動語彙受其啟發，內容與觀點為本頁自製。<a href="https://puma.taipei" target="_blank" rel="noopener noreferrer">puma.taipei ↗</a></p>
+ </div>
+</details>
+<div id="tools">
+ <button id="pauseBtn" type="button">⏸ 暫停 <span class="en">Pause</span></button>
+ <button id="replayBtn" type="button">↻ 重播 <span class="en">Replay</span></button>
+</div>
+<nav id="islands" aria-label="四座建築島 Four architecture islands">
+ <a class="tp" href="https://lihsunpeng.github.io/taipei-arch-island/?v=78"><span class="zh">台北建築島</span><span class="en">Taipei Island</span><span class="cnt">60 件 · 101 與淡水河</span></a>
+ <a class="tc" href="https://lihsunpeng.github.io/taichung-arch-island/?v=24"><span class="zh">台中建築島</span><span class="en">Taichung Island</span><span class="cnt">89 件 · 湖心亭與綠川</span></a>
+ <a class="tn" href="https://lihsunpeng.github.io/tainan-arch-island-deploy/?v=17"><span class="zh">台南建築島</span><span class="en">Tainan Island</span><span class="cnt">105 件 · 赤崁樓與安平</span></a>
+ <a class="kh" href="https://lihsunpeng.github.io/kaohsiung-arch-island/?v=3"><span class="zh">高雄建築島</span><span class="en">Kaohsiung Island</span><span class="cnt">103 件 · 85大樓與港灣</span></a>
+</nav>
+<a id="sublink" href="https://lihsunpeng.github.io/lihsun-studio/taichung-city3d/?v=6" style="position:fixed;left:50%;transform:translateX(-50%);z-index:6;background:#7c4a12;color:#fff;text-decoration:none;border:2px solid #f5d67b;border-radius:999px;padding:9px 18px;font-size:15px;min-height:46px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap">台中島下：台中市區3D導覽地圖 <span class="en">Taichung City 3D</span> ↗</a>
+<style>#sublink{bottom:calc(88px + env(safe-area-inset-bottom))}@media(max-width:700px){#sublink{bottom:calc(222px + env(safe-area-inset-bottom));font-size:14px;max-width:calc(100vw - 20px);overflow:hidden;text-overflow:ellipsis}}</style>
+<script type="importmap">{"imports":{"three":"../domes/vendor/three.module.js","three/addons/":"../domes/vendor/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/OrbitControls.js';
+
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x07131c);
+scene.fog = new THREE.Fog(0x07131c, 26, 60);
+const camera = new THREE.PerspectiveCamera(46, innerWidth/innerHeight, .1, 200);
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(innerWidth,innerHeight);
+renderer.shadowMap.enabled = true;
+document.getElementById('scene').appendChild(renderer.domElement);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.maxPolarAngle = 1.35; controls.minDistance = 8; controls.maxDistance = 34;
+controls.target.set(0,0.6,0);
+
+scene.add(new THREE.HemisphereLight(0xbfe3f2,0x1c3a2a,.95));
+const sun = new THREE.DirectionalLight(0xffe6b0,2.1);
+sun.position.set(-8,14,7); sun.castShadow = true;
+sun.shadow.mapSize.set(1024,1024); sun.shadow.camera.left=-9; sun.shadow.camera.right=9; sun.shadow.camera.top=9; sun.shadow.camera.bottom=-9;
+scene.add(sun);
+const rim = new THREE.DirectionalLight(0x37b6c9,.8); rim.position.set(9,5,-8); scene.add(rim);
+
+/* 台灣本島輪廓（經緯度描邊，簡化海岸線）Taiwan outline traced from lon/lat */
+const COAST = [[120.12,25.30],[120.85,25.28],[121.55,25.28],[121.95,24.98],[121.88,24.62],[121.66,24.18],[121.38,23.62],[121.16,23.12],[121.06,22.74],[120.88,22.36],[120.76,21.94],[120.64,22.16],[120.34,22.56],[120.16,22.96],[120.05,23.46],[120.14,23.96],[120.54,24.36],[120.86,24.76],[121.26,25.06]];
+const P = (lon,lat)=>new THREE.Vector2((lon-120.95)*4.4,(lat-23.62)*4.4);
+const pts = COAST.map(c=>P(c[0],c[1]));
+const shape = new THREE.Shape(pts);
+const islandGeo = new THREE.ExtrudeGeometry(shape,{depth:.55,bevelEnabled:true,bevelThickness:.12,bevelSize:.1,bevelSegments:2});
+islandGeo.rotateX(-Math.PI/2); /* shape Y -> -Z (north up), depth -> +Y */
+const islandMat = new THREE.MeshStandardMaterial({color:0x3f9e63,roughness:.8,emissive:0x0d2f1c,flatShading:true,transparent:true,opacity:0});
+const island = new THREE.Mesh(islandGeo,islandMat);
+island.receiveShadow = true; island.castShadow = true;
+scene.add(island);
+/* 海岸金線 coastline */
+const coastPts = pts.map(p=>new THREE.Vector3(p.x,.62,-p.y)); coastPts.push(coastPts[0].clone());
+const coast = new THREE.Line(new THREE.BufferGeometry().setFromPoints(coastPts),
+  new THREE.LineBasicMaterial({color:0xf5d67b,transparent:true,opacity:0}));
+scene.add(coast);
+/* 中央山脈量體 central range */
+const ridge = new THREE.Group();
+const ridgeMat = new THREE.MeshStandardMaterial({color:0x1f5c3a,roughness:.9,flatShading:true,transparent:true,opacity:0});
+[[121.25,24.55,1.5],[121.05,24.05,1.9],[120.95,23.55,2.2],[120.88,23.05,1.8],[120.82,22.62,1.3]].forEach(r=>{
+  const p=P(r[0],r[1]);
+  const cone=new THREE.Mesh(new THREE.ConeGeometry(r[2]*.30,r[2]*.72,6),ridgeMat);
+  cone.position.set(p.x,.5+r[2]*.36,-p.y); cone.castShadow=true; ridge.add(cone);
+});
+scene.add(ridge);
+/* 海面 sea */
+const sea = new THREE.Mesh(new THREE.CircleGeometry(30,48),
+  new THREE.MeshStandardMaterial({color:0x0d2f47,roughness:.85,metalness:0,transparent:true,opacity:.92}));
+sea.rotation.x=-Math.PI/2; sea.position.y=-.08; sea.receiveShadow=true; scene.add(sea);
+
+/* 四城真實經緯度 + 地標描邊量體 */
+const CITIES=[
+ {zh:'台北 · 101',en:'Taipei 101',lon:121.565,lat:25.033,color:0x1f8a8c},
+ {zh:'台中 · 湖心亭',en:'Taichung',lon:120.683,lat:24.137,color:0xc96a2c},
+ {zh:'台南 · 赤崁樓',en:'Tainan',lon:120.213,lat:22.992,color:0xa83c22},
+ {zh:'高雄 · 85大樓',en:'Kaohsiung',lon:120.312,lat:22.620,color:0x3a6ea8},
+];
+function extrudeProfile(profile,color,depth=.34){
+  const s=new THREE.Shape(profile.map(p=>new THREE.Vector2(p[0],p[1])));
+  const g=new THREE.ExtrudeGeometry(s,{depth,bevelEnabled:true,bevelThickness:.03,bevelSize:.03,bevelSegments:1});
+  g.translate(0,0,-depth/2);
+  const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color,roughness:.6,flatShading:true}));
+  m.castShadow=true; return m;
+}
+/* 101：八段收分塔身＋尖塔 Taipei 101 stacked taper + spire */
+function build101(){
+  const prof=[[-.34,0]]; let y=0,w=.34;
+  for(let i=0;i<8;i++){ prof.push([-w,y+.30],[-w+.045,y+.30]); y+=.30; w-=.045; }
+  prof.push([-.03,y],[0,y+.62],[.03,y]);
+  w=.34; const right=[];
+  for(let i=0;i<8;i++){ right.push([w-.045,2.4-i*.30],[w,2.4-i*.30]); w-=.045; }
+  return extrudeProfile(prof.concat(right,[[.34,0]]),0x1f8a8c,.4);
+}
+/* 湖心亭：雙層屋頂涼亭 double-roof pavilion */
+function buildPavilion(){
+  const g=new THREE.Group();
+  g.add(extrudeProfile([[-.55,0],[-.55,.62],[.55,.62],[.55,0]],0xf2e3c2,.5));
+  g.add(extrudeProfile([[-.78,.62],[0,1.06],[.78,.62],[.6,.62],[0,.9],[-.6,.62]],0xb03a24,.62));
+  g.add(extrudeProfile([[-.3,1.0],[-.3,1.28],[.3,1.28],[.3,1.0]],0xf2e3c2,.4));
+  g.add(extrudeProfile([[-.5,1.28],[0,1.68],[.5,1.28],[.34,1.28],[0,1.5],[-.34,1.28]],0xb03a24,.52));
+  return g;
+}
+/* 赤崁樓：燕尾脊雙屋頂 swallowtail double roof */
+function buildChihkan(){
+  const g=new THREE.Group();
+  g.add(extrudeProfile([[-.72,0],[-.72,.78],[.72,.78],[.72,0]],0xa83c22,.55));
+  g.add(extrudeProfile([[-.95,1.06],[-.72,.82],[.72,.82],[.95,1.06],[.66,.78],[-.66,.78]],0x6e2a18,.66));
+  g.add(extrudeProfile([[-.42,1.02],[-.42,1.34],[.42,1.34],[.42,1.02]],0xc14e2e,.45));
+  g.add(extrudeProfile([[-.66,1.62],[-.42,1.38],[.42,1.38],[.66,1.62],[.4,1.34],[-.4,1.34]],0x6e2a18,.55));
+  return g;
+}
+/* 85大樓：雙塔＋中央「高」字量體 twin towers */
+function build85(){
+  const g=new THREE.Group();
+  g.add(extrudeProfile([[-.62,0],[-.62,1.9],[-.3,1.9],[-.3,0]],0x3a6ea8,.42));
+  g.add(extrudeProfile([[.3,0],[.3,1.9],[.62,1.9],[.62,0]],0x3a6ea8,.42));
+  g.add(extrudeProfile([[-.3,.85],[.3,.85],[.3,1.25],[-.3,1.25]],0x5b8cc0,.42));
+  g.add(extrudeProfile([[-.16,1.25],[-.16,2.45],[0,2.72],[.16,2.45],[.16,1.25]],0x2c5a8c,.4));
+  return g;
+}
+const builders=[build101,buildPavilion,buildChihkan,build85];
+const cityPos=CITIES.map(c=>{const p=P(c.lon,c.lat);return new THREE.Vector3(p.x,.62,-p.y);});
+const landmarks=[], rings=[], labels=[];
+CITIES.forEach((c,i)=>{
+  const lm=builders[i]();
+  lm.position.copy(cityPos[i]); lm.scale.setScalar(0.001);
+  lm.rotation.y=[-.5,.45,.4,-.35][i];
+  scene.add(lm); landmarks.push(lm);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(.72,.035,10,48),
+    new THREE.MeshBasicMaterial({color:0xf5d67b,transparent:true,opacity:0}));
+  ring.rotation.x=Math.PI/2; ring.position.copy(cityPos[i]).y+=.06;
+  scene.add(ring); rings.push(ring);
+  const el=document.createElement('div'); el.className='citylab';
+  el.innerHTML=`${c.zh} <span class="en">${c.en}</span>`;
+  document.body.appendChild(el); labels.push(el);
+});
+
+/* 金線路線 golden route through the four cities */
+const routeCurve=new THREE.CatmullRomCurve3(cityPos.map(p=>p.clone().add(new THREE.Vector3(0,.55,0))));
+const routePts=routeCurve.getPoints(220);
+const routeGeo=new THREE.TubeGeometry(routeCurve,220,.04,8,false);
+const route=new THREE.Mesh(routeGeo,new THREE.MeshBasicMaterial({color:0xf5d67b}));
+const routeIdx=routeGeo.index.count;
+routeGeo.setDrawRange(0,0); scene.add(route);
+const flyer=new THREE.Mesh(new THREE.SphereGeometry(.14,18,18),
+  new THREE.MeshBasicMaterial({color:0xffe9a8}));
+flyer.visible=false; scene.add(flyer);
+const flyGlow=new THREE.PointLight(0xf5d67b,0,6); scene.add(flyGlow);
+
+/* 粒子匯聚 particles converge onto the coastline */
+const N=1400, pGeo=new THREE.BufferGeometry();
+const pPos=new Float32Array(N*3), pFrom=new Float32Array(N*3), pTo=new Float32Array(N*3);
+for(let i=0;i<N;i++){
+  const a=coastPts[Math.floor(Math.random()*(coastPts.length-1))];
+  pTo.set([a.x+(Math.random()-.5)*.5,.3+Math.random()*.7,a.z+(Math.random()-.5)*.5],i*3);
+  const th=Math.random()*Math.PI*2, r=11+Math.random()*9;
+  pFrom.set([Math.cos(th)*r,Math.random()*7-1,Math.sin(th)*r],i*3);
+}
+pPos.set(pFrom);
+pGeo.setAttribute('position',new THREE.BufferAttribute(pPos,3));
+const particles=new THREE.Points(pGeo,new THREE.PointsMaterial({color:0x7fd8e8,size:.07,transparent:true,opacity:.95}));
+scene.add(particles);
+
+/* 掃描光帶 scan band */
+const scan=new THREE.Mesh(new THREE.PlaneGeometry(9,.5),
+  new THREE.MeshBasicMaterial({color:0xf5d67b,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));
+scan.rotation.x=-Math.PI/2; scan.position.y=.75; scene.add(scan);
+/* 鎖定準星環 lock ring */
+const lockRing=new THREE.Mesh(new THREE.TorusGeometry(8.1,.05,10,110),
+  new THREE.MeshBasicMaterial({color:0xf5d67b,transparent:true,opacity:0}));
+lockRing.rotation.x=Math.PI/2; lockRing.position.y=.8; scene.add(lockRing);
+const lockRing2=lockRing.clone(); lockRing2.scale.setScalar(.86); scene.add(lockRing2);
+
+const hudIslands=document.getElementById('hudIslands');
+const lockPct=document.getElementById('lockPct');
+const banner=document.getElementById('banner');
+const rows=[...document.querySelectorAll('#hudR .row')];
+const clamp01=v=>Math.max(0,Math.min(1,v));
+const ease=v=>{v=clamp01(v);return 1-Math.pow(1-v,3);};
+const bounce=v=>{v=clamp01(v);const c=1.70158;return 1+(c+1)*Math.pow(v-1,3)+c*Math.pow(v-1,2);};
+
+let start=performance.now(), paused=false, pauseAt=0, done=false;
+const freezeT=parseFloat(new URLSearchParams(location.search).get('t'));
+const DUR=12500;
+function reset(){ start=performance.now(); done=false; banner.classList.remove('show');
+  rows.forEach(r=>r.classList.remove('on')); labels.forEach(l=>l.classList.remove('on')); }
+document.getElementById('replayBtn').onclick=()=>{paused=false;document.getElementById('pauseBtn').innerHTML='⏸ 暫停 <span class="en">Pause</span>';reset();};
+document.getElementById('pauseBtn').onclick=e=>{
+  paused=!paused;
+  if(paused) pauseAt=performance.now(); else start+=performance.now()-pauseAt;
+  e.currentTarget.innerHTML=paused?'▶ 繼續 <span class="en">Resume</span>':'⏸ 暫停 <span class="en">Pause</span>';
+};
+if(reduced){ start=performance.now()-DUR; }
+
+const v3=new THREE.Vector3();
+function frame(now){
+  requestAnimationFrame(frame);
+  if(document.hidden) return;
+  const t=isFinite(freezeT)?freezeT*1000:(paused?(pauseAt-start):(now-start));
+  const s=t/1000;
+  /* 1 粒子匯聚 0–2.4s */
+  const pc=ease(s/2.4);
+  for(let i=0;i<N*3;i++) pPos[i]=pFrom[i]+(pTo[i]-pFrom[i])*pc;
+  pGeo.attributes.position.needsUpdate=true;
+  particles.material.opacity=.95*(1-ease((s-2.6)/1.2))+.12;
+  /* 2 掃描揭示 1.6–4.2s：光帶北→南，島體浮現 */
+  const sc=ease((s-1.6)/2.6);
+  scan.position.z=-6.4+sc*12.8;
+  scan.material.opacity=(s>1.6&&s<4.4)?.55:0;
+  islandMat.opacity=ease((s-1.8)/2.2);
+  ridgeMat.opacity=islandMat.opacity;
+  coast.material.opacity=ease((s-2.4)/1.6);
+  island.position.y=-.5*(1-ease((s-1.8)/2.4));
+  ridge.position.y=island.position.y;
+  /* 3 金線飛行串四城 4.0–9.6s */
+  const rp=clamp01((s-4.0)/5.6);
+  routeGeo.setDrawRange(0,Math.floor(rp*routeIdx/3)*3);
+  flyer.visible=rp>0&&rp<1;
+  if(flyer.visible){ flyer.position.copy(routeCurve.getPoint(rp));
+    flyGlow.position.copy(flyer.position); flyGlow.intensity=7; } else flyGlow.intensity=0;
+  let lit=0;
+  CITIES.forEach((c,i)=>{
+    const at=4.0+ (i/3)*5.6;               /* 金線抵達該城的時刻 */
+    const pop=bounce((s-at)/.8);
+    landmarks[i].scale.setScalar(Math.max(.001,pop*.82));
+    landmarks[i].position.y=cityPos[i].y+Math.sin(now/700+i)*0.03*(pop>=1?1:0);
+    const on=s>=at; if(on) lit++;
+    rings[i].material.opacity=on?.85:0;
+    rings[i].rotation.z=now/1400*(i%2?1:-1);
+    rows[i].classList.toggle('on',on);
+    labels[i].classList.toggle('on',on);
+    v3.copy(cityPos[i]); v3.y+=[3.3,2.1,2.2,3.2][i]; v3.project(camera);
+    labels[i].style.left=((v3.x*.5+.5)*innerWidth+[0,0,-40,34][i])+'px';
+    labels[i].style.top=((-v3.y*.5+.5)*innerHeight+[0,0,-16,18][i])+'px';
+  });
+  hudIslands.textContent=`${lit} / 4`;
+  lockPct.textContent=`${lit*25}%`;   /* 真實進度：已點亮島數 ÷ 4 */
+  /* 4 鎖定環＋橫幅 9.8s 起 */
+  const lk=ease((s-9.8)/1.2);
+  lockRing.material.opacity=lk*.9; lockRing2.material.opacity=lk*.55;
+  lockRing.rotation.z=now/2600; lockRing2.rotation.z=-now/2000;
+  const shrink=1.22-.22*lk; lockRing.scale.set(.58*shrink,shrink,1); lockRing2.scale.set(.5*shrink,.86*shrink,1);
+  if(s>10.6&&!done){done=true;banner.classList.add('show');
+    setTimeout(()=>banner.classList.remove('show'),3400);}
+  /* 鏡頭真飛行：由遠而近環繞，之後緩慢自轉（使用者拖曳優先） */
+  if(!controls.enabled||s<12){
+    const camP=ease(s/11);
+    const ang=-.9+camP*.92+Math.max(0,s-11)*.045;
+    const fit=camera.aspect<0.8?1.6:camera.aspect<1.15?1.22:1;const rad=(24-11.5*camP)*fit, h=(17-1*camP)*fit;
+    if(s<12||!userMoved) camera.position.set(Math.sin(ang)*rad,h,Math.cos(ang)*rad);
+  }
+  controls.update();
+  renderer.render(scene,camera);
+}
+let userMoved=false;
+controls.addEventListener('start',()=>userMoved=true);
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
+document.getElementById('loading').remove();
+requestAnimationFrame(frame);
+</script></body></html>

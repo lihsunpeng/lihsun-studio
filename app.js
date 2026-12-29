@@ -1,10 +1,7 @@
 const TAG_LABEL = {
   intro: '自我介紹影片',
   footsteps: '石板路上的足跡',
-  taipei: '台北建築島',
-  taichung: '台中建築島',
-  tainan: '台南建築島',
-  kaohsiung: '高雄建築島',
+  taiwan: '台灣建築島',
   dajia: '大甲拾光',
   greek: '古典五柱式',
   domes: '圓頂 Domes',
@@ -18,13 +15,12 @@ const TAG_LABEL = {
 };
 
 const TAG_EN = {
-  intro: 'Intro Video', footsteps: 'Cobblestones', taipei: 'Taipei Island',
-  taichung: 'Taichung Island', tainan: 'Tainan Island', kaohsiung: 'Kaohsiung Island', dajia: 'Dajia Heritage', greek: 'Classical Orders',
+  intro: 'Intro Video', footsteps: 'Cobblestones', taiwan: 'Taiwan Architecture Island', dajia: 'Dajia Heritage', greek: 'Classical Orders',
   domes: 'Domes', office: '3D Office', poster: 'Poster Composition',
   renaissance: 'Renaissance', pardon: 'The Pardon Card', daily9: 'Belly-Trim Workout Collection',
   poland: 'Poland 500 Years', soon: 'Coming Soon'
 };
-const VERSION = '78';
+const VERSION = '79';
 let data = null;
 let active = 'all';
 
@@ -45,7 +41,7 @@ function catLabel(cat) {
 }
 
 function matches(project, filter) {
-  if (filter === 'all') return true;
+  if (filter === 'all') return !project.hideInAll;
   if (filter === 'soon') return project.status === 'soon' || (project.tags || []).includes('soon');
   return (project.tags || []).includes(filter) && project.status !== 'soon';
 }
@@ -69,9 +65,7 @@ function renderFilters() {
 const CATEGORY_PROJECT = {
   intro: 'intro-55s',
   footsteps: 'europe-footsteps-3d',
-  taipei: 'taipei-arch-island',
-  taichung: 'taichung-arch-island',
-  tainan: 'tainan-arch-island',
+  taiwan: 'taiwan-arch-island',
   dajia: 'dajia-zoom-in',
   greek: 'greek-orders-3d',
   domes: 'domes-evolution',
@@ -85,9 +79,7 @@ const CATEGORY_PROJECT = {
 const CATEGORY_NAME = {
   intro: ['自我介紹影片', 'Intro Video'],
   footsteps: ['石板路上的足跡', 'Footprints on Cobblestones'],
-  taipei: ['台北建築島', 'Taipei Architecture Island'],
-  taichung: ['台中建築島', 'Taichung Architecture Island'],
-  tainan: ['台南建築島', 'Tainan Architecture Island'],
+  taiwan: ['台灣建築島', 'Taiwan Architecture Island'],
   dajia: ['大甲拾光', 'Dajia Heritage'],
   greek: ['古典五柱式', 'Classical Orders'],
   domes: ['圓頂演變', 'Domes'],
