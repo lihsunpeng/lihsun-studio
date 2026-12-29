@@ -1,0 +1,205 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>台積創新館參觀 TSMC Museum of Innovation v1</title>
+<meta name="description" content="立勛與正佳參觀新竹台積創新館十九張親拍照片，真3D晶圓粒子開場，中英對照。">
+<link rel="icon" href="../favicon.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"PingFang TC","Microsoft JhengHei",sans-serif;background:#050d1a;color:#eaf2ff;line-height:1.7}
+.home{position:fixed;top:calc(10px + env(safe-area-inset-top));left:10px;z-index:30;background:#c8102e;color:#fff;padding:10px 16px;border-radius:999px;font-weight:700;text-decoration:none;font-size:16px;box-shadow:0 4px 18px rgba(0,0,0,.45)}
+#hero{position:relative;height:86vh;min-height:560px;overflow:hidden;background:radial-gradient(1200px 600px at 50% 20%,#0b2a52,#050d1a 70%)}
+#hero canvas{width:100%;height:100%;display:block}
+.hud{position:absolute;z-index:6;font-size:13px;letter-spacing:.06em;color:#9fd8ff;background:rgba(4,18,38,.62);border:1px solid rgba(80,180,255,.45);border-radius:10px;padding:8px 12px;pointer-events:none;backdrop-filter:blur(3px)}
+.hud b{color:#ffd76a;font-size:15px}
+#hudTL{top:calc(64px + env(safe-area-inset-top));left:10px}
+#hudTR{top:calc(64px + env(safe-area-inset-top));right:10px;text-align:right}
+#hudBL{left:10px;bottom:86px}
+#lockPct{font-size:26px;color:#ffd76a;font-weight:800}
+.heroText{padding:0 14px;position:absolute;left:0;right:0;bottom:86px;text-align:center;pointer-events:none;text-shadow:0 2px 16px rgba(0,0,0,.7);z-index:5}
+.heroText h1{font-size:clamp(34px,7vw,64px);margin:0;color:#fff}.heroText h1 span{display:block;font-size:clamp(19px,4vw,32px);color:#ffd76a}
+.heroText p{font-size:16px;margin:6px auto 0}
+.toolbar{position:absolute;left:8px;right:8px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px;flex-wrap:wrap;justify-content:center;z-index:7}
+button{background:#0b2a52;color:#eaf2ff;border:2px solid #50b4ff;border-radius:999px;padding:10px 16px;font-size:16px;font-weight:700;min-height:46px;cursor:pointer}
+button[aria-pressed="true"]{background:#c8102e;border-color:#ffd76a}
+main{max-width:1100px;margin:auto;padding:16px}
+.lead{background:#0a1e38;border:1px solid #50b4ff;border-radius:18px;padding:22px;font-size:17px}
+.en{color:#bcd7f5;font-size:16px}
+.card{display:grid;grid-template-columns:1fr 1fr;gap:20px;background:#0a1e38;border:1px solid rgba(80,180,255,.35);border-radius:18px;padding:16px;margin:20px 0}
+.card img{width:100%;height:100%;object-fit:cover;border-radius:12px;min-height:280px}
+h2{color:#ffd76a;font-size:24px;margin-top:0}h2 span{display:block;font-size:21px;color:#9fd8ff}
+.btn{display:block;text-align:center;background:#c8102e;color:#fff;font-weight:700;padding:14px;border-radius:12px;text-decoration:none;font-size:17px;margin-top:10px;min-height:48px}
+.btn.official{background:#0b2a52;border:2px solid #ffd76a;color:#ffd76a}
+.refs{background:#081830;border-radius:18px;padding:22px;font-size:15px}
+.refs p{padding-left:2em;text-indent:-2em;margin:.6em 0}
+.refs a{color:#9fd8ff;word-break:break-all}
+footer{text-align:center;padding:30px 16px calc(30px + env(safe-area-inset-bottom))}footer a{color:#ffd76a}
+.hidden{display:none!important}
+@media(max-width:700px){.card{grid-template-columns:1fr}.card img{min-height:0}#hero{height:82vh;min-height:580px}.heroText{bottom:150px}.heroText p{font-size:15px;background:rgba(4,18,38,.55);border-radius:12px;padding:6px 12px;max-width:94vw}.toolbar button{font-size:14px;padding:8px 12px;min-height:44px}#hudBL,#hudTL{display:none}.hud{font-size:13px;padding:6px 9px}}
+</style></head><body>
+<a class="home" href="https://lihsunpeng.github.io/lihsun-studio/?v=80">← 回主網頁 Home</a>
+<section id="hero" aria-label="晶圓粒子匯聚台灣真3D開場 Wafer particles converge into Taiwan, true 3D opening">
+<div class="hud" id="hudTL">TSMC MUSEUM OF INNOVATION<br><b>台積創新館 · 新竹科學園區</b><br>24.77°N · 121.01°E</div>
+<div class="hud" id="hudTR">SCAN LOCK 掃描鎖定新竹<br><span id="lockPct">0.0%</span><br><span id="lockState">PARTICLE CONVERGENCE 粒子匯聚中</span></div>
+<div class="hud" id="hudBL">OPENED 2016-12-05 · 約200坪<br>3 EXHIBITION ZONES 三大展區<br>力行七路1號 Li-Hsin 7th Rd.</div>
+<div class="heroText"><h1>台積創新館參觀<span>Visiting the TSMC Museum of Innovation</span></h1>
+<p>看不見，卻無所不在 · 立勛與正佳親拍十九張<br>Invisible, Yet Everywhere · Nineteen Photographs by Lihsun &amp; Zhengjia</p></div>
+<div class="toolbar">
+<button id="togglePhotos" aria-pressed="false">🖼 關閉照片看動畫 Hide photos</button>
+<button id="replay">↺ 重播開場 Replay opening</button>
+</div></section>
+<main>
+<section class="lead">
+<p>台積創新館位於新竹科學園區力行七路1號、台積公司全球總部與晶圓十二A廠旁，佔地約二百坪，2016年12月5日正式對外開放（台積公司，2018）。館內分「創新無所不在」「釋放創新動能」「台積公司創辦人張忠謀博士」三大展區，以互動技術、數位內容與歷史資料，說明小小積體電路如何無所不在、改變現代生活，也呈現台積對全球積體電路創新與台灣經濟的貢獻（台積創新館，無日期）。這趟立勛與正佳親自到場，從紅色雨棚、晶圓標誌、環幕劇場到懸吊晶圓與VR體驗，親拍十九張；封面真3D開場以晶圓粒子匯聚成台灣、掃描鎖定新竹，向這座代表台灣高科技形象的創新館致敬。</p>
+<p class="en">The TSMC Museum of Innovation stands at No. 1, Li-Hsin 7th Road, Hsinchu Science Park, beside TSMC's global headquarters and Fab 12A; covering about 200 ping, it opened to the public on December 5, 2016 (TSMC, 2018). Its three zones—Innovation Everywhere, Unleashing Innovation, and Founder Dr. Morris Chang—use interactive technology, digital content and historical material to show how tiny integrated circuits became ubiquitous and changed modern life, and how TSMC contributed to global IC innovation and Taiwan's economy (TSMC Museum of Innovation, n.d.). Lihsun and Zhengjia visited in person and took nineteen photographs, from the red canopy and wafer emblem to the wraparound theatre, suspended wafers and VR. The true-3D opening converges wafer particles into Taiwan and scan-locks Hsinchu, saluting this emblem of Taiwan's high-tech image.</p>
+<a class="btn official" href="https://www.tsmcmoi.com/ch" target="_blank" rel="noopener">🏛 官方出處 Official source ↗</a>
+</section>
+<div id="cards"></div>
+<section class="refs">
+<h2>參考書目 References</h2>
+<p>台積公司（2018）。<i>台積創新館</i>。台積公司永續發展網站。https://esg.tsmc.com/zh-Hant/articles/220（無 DOI）</p>
+<p>台積創新館（無日期）。<i>台積創新館簡介與參觀資訊</i>。檢索於2026年12月30日，https://www.tsmcmoi.com/ch（無 DOI）</p>
+<p lang="en">TSMC. (2018). <i>TSMC Museum of Innovation</i>. TSMC ESG. https://esg.tsmc.com/zh-Hant/articles/220 (No DOI)</p>
+<p lang="en">TSMC Museum of Innovation. (n.d.). <i>About the museum and visitor information</i>. Retrieved December 30, 2026, from https://www.tsmcmoi.com/ch (No DOI)</p>
+</section>
+</main>
+<footer>v1 · 2026-12-30<br><a href="https://lihsunpeng.github.io/lihsun-studio/?v=80">← 回主網頁 Home</a></footer>
+<script>
+const OFF="https://www.tsmcmoi.com/ch";
+const photos=[
+{n:1,t:"夫妻自拍與晶圓標誌",e:"Couple Selfie at the Wafer Emblem",zh:"立勛戴紅帽、圍灰圍脖，與正佳在台積創新館門前自拍，身後紅色雨棚寫著館名，圓形晶圓牆上是紅色tsmc字樣，細雨中的笑容格外燦爛。這是參觀的個人紀念照，放在專題第一頁，證明十九張全是親自到場、親手拍下。",en:"In a red cap and grey neck warmer, Lihsun selfies with Zhengjia before the museum: the red canopy bears the museum name, red tsmc letters cross the round wafer wall, and their smiles shine through drizzle. This personal keepsake opens the feature—proof all nineteen photographs were taken on site by hand."},
+{n:2,t:"接待大廳與晶圓牆",e:"Reception Hall and Wafer Wall",zh:"大廳白色流線櫃台後，圓形晶圓格紋牆中央嵌著紅色tsmc標誌，天花吊著生日慶祝旗幟，吉祥物與禮物盒色彩繽紛，右邊一盆黃蝴蝶蘭。科技公司的大廳不冰冷，反而像派對現場，迎接每一位來探索晶片世界的訪客。",en:"Behind the white flowing reception desk, red tsmc letters sit on a round wafer-grid wall; birthday banners with mascots and gift boxes hang above, yellow orchids at the side. The tech giant's lobby feels less like an office than a party, welcoming every visitor into the chip world."},
+{n:3,t:"華頓商學院參訪團",e:"Wharton Taiwan Trek Group",zh:"入口石階上，美國賓州大學華頓商學院學生拉著「Wharton Taiwan Trek」布條合影，背後紅雨棚與台積創新館字樣清楚可見。全球頂尖商學院專程來台參訪台積，足見這座創新館已是台灣高科技形象的國際門面。",en:"On the entrance steps, Wharton School students from the University of Pennsylvania pose with a 'Wharton Taiwan Trek' banner beneath the red canopy and museum name. That a world-leading business school flies to Taiwan for TSMC shows this museum is an international face of Taiwan's high-tech image."},
+{n:4,t:"創新館入口全景",e:"Museum Entrance Panorama",zh:"米白磁磚立面、長條深色玻璃窗，紅色弧形雨棚下是玻璃入口，石階旁白色剪影人物雕塑與圓形晶圓tsmc標誌，綠樹環繞。這是描邊建模的依據：封面3D建築照此比例——米白量體、紅雨棚、石階與晶圓標誌。",en:"Cream tile façade, a long band of dark glass, glass doors beneath the red curved canopy, white silhouette figures and the round wafer tsmc emblem beside stone steps, all ringed by trees. This governed the model: the cover 3D building follows its proportions—cream mass, red canopy, steps and wafer emblem."},
+{n:5,t:"環幕劇場裡的夫妻",e:"The Couple in the Wraparound Theatre",zh:"立勛與正佳坐在環幕劇場裡自拍，脖子掛著參觀證，粗糙石紋牆面透著藍紫光影，其他訪客在後排仰頭看片。黑暗中兩人的笑容被螢幕光照亮，是這趟高科技之旅最溫暖的一張，科技再先進也比不上並肩而坐。",en:"Lihsun and Zhengjia selfie inside the wraparound theatre, visitor badges around their necks, blue-violet light washing the rough stone wall as others gaze up behind. Screen light warms their smiles in the dark—the tenderest frame of this high-tech trip; no technology beats sitting side by side."},
+{n:6,t:"環幕影片：看不見，卻無所不在",e:"Wraparound Film: Invisible, Yet Everywhere",zh:"弧形巨幕上，一位工程師在藍色數據流與0、1之間操作筆電，字幕寫著「看不見 卻無所不在」。這正是積體電路的寫照：小到看不見，卻藏在手機、汽車與醫療裡，支撐現代生活每一刻，封面標題便取自這句話。",en:"On the curved giant screen an engineer works at a laptop amid blue data streams and binary digits, subtitled 'Invisible, yet everywhere.' That is the integrated circuit exactly: too small to see, hidden in phones, cars and medicine, supporting every moment of modern life—the cover title comes from this line."},
+{n:7,t:"懸吊晶圓光盤",e:"Suspended Wafer Light Discs",zh:"天花懸吊著大小圓盤，兩片巨型晶圓投影發光：一片是彩色電路區塊，一片是粉橘晶粒陣列，周圍小金屬圓片如星群垂落。晶圓被放大成藝術裝置，站在下方仰望，彷彿走進一片由晶片組成的星空，設計感十足。",en:"Discs hang from the ceiling, two giant projected wafers glowing—one of coloured circuit blocks, one of pink-orange die arrays—while small metal discs fall like a starfield. Enlarged into art, the wafer lets visitors stand beneath a sky made of chips; pure design theatre."},
+{n:8,t:"晶圓晶粒虹彩陣列",e:"Iridescent Wafer Die Array",zh:"近看懸吊晶圓，數百顆晶粒排成整齊陣列，在光線下折射出綠、黃、藍、橘的虹彩，像寶石馬賽克。每一顆小方格都將成為一顆晶片，進入某台裝置改變世界；奈米尺度的精密，在這裡被放大成肉眼可見的壯麗。",en:"Up close, hundreds of dies tile the suspended wafer in neat arrays, refracting green, yellow, blue and orange iridescence like a jewel mosaic. Each small square will become a chip inside some device that changes the world; nanometre precision is magnified here into visible grandeur."},
+{n:9,t:"展場螢幕：搜尋台積電",e:"Exhibit Screen: Searching TSMC",zh:"展場螢幕模擬搜尋「Taiwan Semiconductor Manufacturing Company Limited」，右側知識面板寫著台積是全球最大的專業積體電路製造服務公司，總部與主要營運在台灣。展覽用日常搜尋畫面開場，讓訪客從熟悉的介面走進晶片世界。",en:"An exhibit screen simulates searching 'Taiwan Semiconductor Manufacturing Company Limited'; the knowledge panel calls TSMC the world's largest dedicated independent semiconductor foundry, headquartered with main operations in Taiwan. Opening from a familiar search interface, the exhibition walks visitors into the chip world."},
+{n:10,t:"書法牆：嚴峻挑戰之後",e:"Calligraphy Wall: After Severe Challenges",zh:"柔光牆面上墨跡書法寫著關於嚴峻挑戰與美好結果的一句話，字跡瀟灑、留白寬廣，與滿館的螢幕形成強烈對比。創新館不只談技術，也談創辦人的處世哲學——面對挑戰的態度，往往決定企業能走多遠。",en:"On a softly lit wall, ink calligraphy speaks of severe challenges and the fine results beyond them, brushwork free and whitespace generous—a striking contrast to a hall of screens. The museum speaks not only of technology but of the founder's philosophy: attitude toward challenge decides how far a company goes."},
+{n:11,t:"黃光無塵室產線",e:"Yellow-Lit Cleanroom Production Line",zh:"整面牆投影出晶圓廠無塵室：黃光下長長走道兩側排列精密機台，地面黑白格線引導動線，穿無塵衣的工程師在遠處工作。黃光能避免光阻曝光，是半導體製程的標誌色彩，訪客不用進廠也能一窺產線全貌。",en:"A wall projection reveals the fab cleanroom: a long aisle between precision tools under yellow light, black-and-white floor markings guiding movement, bunny-suited engineers at work afar. Yellow light protects photoresist from exposure—the signature colour of chipmaking—letting visitors glimpse the line without entering the fab."},
+{n:12,t:"創新商業模式手稿",e:"The Innovative Business Model Sketch",zh:"環幕上是手繪流程圖：Design、Technology Development、Fabless等英文詞與黃色螢光標記，箭頭串起設計公司、技術開發與專業製造的分工。這正是台積開創的晶圓代工模式——只製造、不設計，與客戶永遠不競爭。",en:"The wraparound screen shows a hand-drawn flow: Design, Technology Development, Fabless and yellow highlights, arrows linking design houses, technology development and dedicated manufacturing. This is TSMC's pioneering foundry model—manufacture only, never design, never compete with customers."},
+{n:13,t:"智慧城市環幕投影",e:"Smart City Wraparound Projection",zh:"弧形巨幕展開一座彩色智慧城市地圖，道路、河流、建築與數據節點交織，前景一排黑色座椅供訪客坐下觀看。晶片讓城市變聰明：交通、能源、醫療全靠感測與運算，展覽把抽象的物聯網畫成一座可以俯瞰的城市。",en:"The curved screen unfolds a colourful smart-city map—roads, rivers, buildings and data nodes interwoven—before a row of black seats. Chips make cities smart: traffic, energy and healthcare run on sensing and computing, and the exhibit draws the abstract Internet of Things as a city to overlook."},
+{n:14,t:"晶圓投影與製程解說",e:"Wafer Projection and Process Narration",zh:"環幕左側浮現一片巨大晶圓，晶粒陣列清晰可數，下方字幕正在解說製程步驟。把直徑三十公分的晶圓放大到整面牆，訪客才看得清每一顆晶粒的排列，也理解為何一片晶圓能切出成百上千顆晶片。",en:"A giant wafer floats on the wraparound screen, its die array countable, subtitles narrating process steps below. Magnifying a 300-millimetre wafer to wall size lets visitors see each die's placement and grasp how one wafer yields hundreds or thousands of chips."},
+{n:15,t:"智慧城市近景",e:"Smart City, Closer View",zh:"走近環幕，智慧城市的細節浮現：藍色水道、綠色公園、彩色建築群與發光的數據連線，座椅背影在前景。展覽設計讓人先坐下被城市包圍，再站起來細看，沉浸感正是創新館互動技術的拿手好戲。",en:"Closer to the screen, smart-city details emerge: blue waterways, green parks, coloured building clusters and glowing data links, seat backs in front. Visitors first sit enveloped by the city, then stand to inspect—immersion is this museum's interactive specialty."},
+{n:16,t:"導覽解說智慧城市",e:"Guided Tour of the Smart City",zh:"導覽員站在環幕前抬手解說，訪客坐在黑色座椅上聆聽，牆上是線描風格的城市全景。真人導覽加上沉浸投影，是創新館的參觀方式：先聽故事、再看畫面，抽象的晶片應用變成聽得懂、記得住的城市日常。",en:"A guide gestures before the wraparound screen as visitors listen from black seats, a line-drawn city panorama on the wall. Human narration plus immersive projection is the museum's way: hear the story, then see it—abstract chip applications become memorable city life."},
+{n:17,t:"早期電腦書房場景",e:"Early Computer Study Scene",zh:"木牆書房裡，一位年輕人坐在桌前用著早期個人電腦，CRT螢幕、木書櫃、吉他與窗外綠意，完整重現數十年前的家庭場景。從這台笨重電腦到今天的手機，晶片算力翻了無數倍，展覽用場景讓人感受時代的距離。",en:"In a wood-panelled study a young man uses an early personal computer—CRT monitor, bookcase, guitar and greenery outside—recreating a home scene from decades ago. From this bulky machine to today's phone, chip power multiplied countless times; the set piece lets visitors feel the distance of an era."},
+{n:18,t:"懷錶動畫人物",e:"Pocket-Watch Animation Character",zh:"螢幕上動畫人物手持懷錶，背景是歐洲古典街道與馬車，彷彿帶訪客穿越時光。創新館用動畫講歷史：從機械時代的精密工藝，到晶片時代的奈米精密，人類追求精確的腳步從未停下，只是尺度越來越小。",en:"An animated character holds a pocket watch against a classical European street with carriages, carrying visitors through time. The museum tells history in animation: from mechanical-age precision craft to chip-age nanometre precision, humanity's pursuit of exactness never stopped—only its scale shrank."},
+{n:19,t:"VR虛擬實境體驗",e:"Virtual Reality Experience",zh:"訪客戴著VR頭盔、手持控制器，在藍紫光影中與虛擬介面互動，身旁是發光的展示櫃。創新館把最前沿的體驗也搬進來：晶片驅動的虛擬世界，讓人親身感受運算如何創造另一個現實，這是參觀的壓軸驚喜。",en:"Wearing a VR headset and holding controllers, a visitor interacts with a virtual interface amid blue-violet light beside glowing display cases. The museum brings the cutting edge inside: chip-powered virtual worlds let you feel how computing creates another reality—a fitting finale to the visit."}];
+document.getElementById('cards').innerHTML=photos.map((p,i)=>`<article class="card photoCard"><img src="photos/${p.n}.jpg" alt="${p.t} ${p.e}" ${i>2?'loading="lazy"':''}><div><h2>${String(i+1).padStart(2,'0')} ${p.t}<span>${p.e}</span></h2><p>${p.zh}</p><p class="en">${p.en}</p><a class="btn" href="photos/${p.n}.jpg" target="_blank" rel="noopener">📷 看照片 See photo ↗</a><a class="btn official" href="${OFF}" target="_blank" rel="noopener">🏛 官方出處 Official source ↗</a></div></article>`).join('');
+const tp=document.getElementById('togglePhotos');
+tp.onclick=()=>{const hide=document.querySelector('.photoCard').classList.toggle('hidden');document.querySelectorAll('.photoCard').forEach(c=>c.classList.toggle('hidden',hide));tp.setAttribute('aria-pressed',hide);tp.textContent=hide?'🖼 開啟照片 Show photos':'🖼 關閉照片看動畫 Hide photos';if(hide)document.getElementById('hero').scrollIntoView({behavior:'smooth'});};
+</script>
+<script type="importmap">{"imports":{"three":"../domes/vendor/three.module.js","three/addons/":"../domes/vendor/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const hero=document.getElementById('hero');
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));hero.prepend(renderer.domElement);
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x050d1a,16,34);
+const camera=new THREE.PerspectiveCamera(48,1,0.1,100);
+scene.add(new THREE.AmbientLight(0x88bbff,1.1));
+const key=new THREE.DirectionalLight(0xffffff,2.2);key.position.set(6,9,8);scene.add(key);
+const red=new THREE.PointLight(0xc8102e,60,30);red.position.set(-6,3,6);scene.add(red);
+const gold=new THREE.PointLight(0xffd76a,40,30);gold.position.set(6,-2,6);scene.add(gold);
+// Taiwan outline (lon,lat) simplified real coastline
+const TW=[[121.95,25.28],[121.72,25.24],[121.42,25.16],[121.0,24.96],[120.86,24.62],[120.66,24.26],[120.16,23.86],[120.04,23.46],[120.1,23.0],[120.16,22.62],[120.72,22.0],[120.9,21.94],[121.02,22.2],[121.22,22.62],[121.36,23.12],[121.62,23.62],[121.86,24.02],[121.9,24.62],[122.0,25.02]];
+const P=(lon,lat)=>new THREE.Vector2((lon-120.98)*1.75,(lat-23.62)*1.75);
+const shape=new THREE.Shape(TW.map(c=>P(c[0],c[1])));
+const island=new THREE.Mesh(new THREE.ExtrudeGeometry(shape,{depth:.38,bevelEnabled:true,bevelThickness:.06,bevelSize:.06,bevelSegments:2}),
+ new THREE.MeshStandardMaterial({color:0x0e4d7a,emissive:0x063a5e,metalness:.35,roughness:.35,transparent:true,opacity:0}));
+island.position.z=-.19;
+const edge=new THREE.LineSegments(new THREE.EdgesGeometry(island.geometry,18),new THREE.LineBasicMaterial({color:0x6fd2ff,transparent:true,opacity:0}));
+edge.position.copy(island.position);
+const world=new THREE.Group();world.add(island,edge);scene.add(world);
+// particles converge into Taiwan
+function inPoly(x,y){let inside=false;const pts=TW.map(c=>P(c[0],c[1]));for(let i=0,j=pts.length-1;i<pts.length;j=i++){const xi=pts[i].x,yi=pts[i].y,xj=pts[j].x,yj=pts[j].y;if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))inside=!inside;}return inside;}
+const N=2600,tgt=new Float32Array(N*3),src=new Float32Array(N*3),pos=new Float32Array(N*3);
+let filled=0;while(filled<N){const x=(Math.random()-.5)*4.4,y=(Math.random()-.5)*6.4;if(!inPoly(x,y))continue;
+ tgt.set([x,y,.45+Math.random()*.15],filled*3);
+ const a=Math.random()*Math.PI*2,r=7+Math.random()*7;
+ src.set([Math.cos(a)*r,(Math.random()-.5)*9,Math.sin(a)*r*.5],filled*3);filled++;}
+pos.set(src);
+const pGeo=new THREE.BufferGeometry();pGeo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+const particles=new THREE.Points(pGeo,new THREE.PointsMaterial({color:0xffd76a,size:.055,transparent:true,opacity:.95}));
+world.add(particles);
+// wafer disc behind
+const wafer=new THREE.Group();
+const disc=new THREE.Mesh(new THREE.CylinderGeometry(3.1,3.1,.12,72),new THREE.MeshStandardMaterial({color:0x223a66,metalness:.9,roughness:.18,emissive:0x0a1e44}));
+disc.rotation.x=Math.PI/2;wafer.add(disc);
+const dieCols=[0x37e08b,0xffd76a,0x50b4ff,0xff8a3d,0xb18cff];
+for(let gx=-6;gx<=6;gx++)for(let gy=-6;gy<=6;gy++){if(gx*gx+gy*gy>38)continue;
+ const d=new THREE.Mesh(new THREE.BoxGeometry(.34,.34,.05),new THREE.MeshStandardMaterial({color:dieCols[Math.abs(gx*7+gy*3)%5],emissive:dieCols[Math.abs(gx*7+gy*3)%5],emissiveIntensity:.55,metalness:.6,roughness:.3}));
+ d.position.set(gx*.42,gy*.42,.1);wafer.add(d);}
+wafer.position.set(2.9,1.15,-2.6);wafer.scale.setScalar(.001);scene.add(wafer);
+// circuit floor
+const floor=new THREE.Group();
+for(let i=0;i<26;i++){const horiz=i%2===0,len=4+Math.random()*9;
+ const line=new THREE.Mesh(new THREE.BoxGeometry(horiz?len:.045,.02,horiz?.045:len),
+  new THREE.MeshBasicMaterial({color:i%5?0x1d6fb8:0xffd76a,transparent:true,opacity:0}));
+ line.position.set((Math.random()-.5)*13,-3.35,(Math.random()-.5)*7+1);floor.add(line);
+ const node=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.04,16),line.material);
+ node.position.set(line.position.x+(horiz?len/2:0),-3.33,line.position.z+(horiz?0:len/2));floor.add(node);}
+scene.add(floor);
+// museum building (traced proportions: cream slab, red canopy, steps, wafer emblem)
+const bld=new THREE.Group();
+const slab=new THREE.Mesh(new THREE.BoxGeometry(4.6,2.5,.9),new THREE.MeshStandardMaterial({color:0xe8e0cf,roughness:.7}));
+slab.position.y=1.55;bld.add(slab);
+const glass=new THREE.Mesh(new THREE.BoxGeometry(4.2,.55,.06),new THREE.MeshStandardMaterial({color:0x2a3d55,metalness:.8,roughness:.2}));
+glass.position.set(0,2.25,.48);bld.add(glass);
+const canopy=new THREE.Mesh(new THREE.CylinderGeometry(1.55,1.55,.34,40,1,false,0,Math.PI),new THREE.MeshStandardMaterial({color:0xc8102e,roughness:.35,metalness:.25,side:THREE.DoubleSide}));
+canopy.rotation.z=Math.PI/2;canopy.rotation.y=Math.PI/2;canopy.position.set(0,1.28,.62);canopy.scale.set(1,1,.55);bld.add(canopy);
+const emblem=new THREE.Mesh(new THREE.CylinderGeometry(.52,.52,.1,40),new THREE.MeshStandardMaterial({color:0xf2ead8,roughness:.5}));
+emblem.rotation.x=Math.PI/2;emblem.position.set(1.35,.62,.72);bld.add(emblem);
+const ring=new THREE.Mesh(new THREE.TorusGeometry(.52,.045,10,48),new THREE.MeshStandardMaterial({color:0xc8102e,emissive:0x7a0a1e}));
+ring.position.copy(emblem.position);ring.position.z+=.06;bld.add(ring);
+for(let s=0;s<4;s++){const step=new THREE.Mesh(new THREE.BoxGeometry(4.4-s*.35,.16,.55),new THREE.MeshStandardMaterial({color:0xb9c0c9,roughness:.85}));
+ step.position.set(0,.08+s*.16,.75+s*.28);bld.add(step);}
+[-2.5,2.5].forEach(x=>{const tree=new THREE.Mesh(new THREE.SphereGeometry(.62,18,14),new THREE.MeshStandardMaterial({color:0x2e6b3e,roughness:.9}));
+ tree.position.set(x,.95,.5);bld.add(tree);
+ const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.07,.09,.7,8),new THREE.MeshStandardMaterial({color:0x5a4030}));
+ trunk.position.set(x,.35,.5);bld.add(trunk);});
+bld.position.set(-2.6,-3.35,1.6);bld.scale.set(1,.001,1);scene.add(bld);
+// golden route Taipei -> Hsinchu + scan rings at Hsinchu
+const taipei=P(121.56,25.03),hsinchu=P(121.01,24.77);
+const curve=new THREE.QuadraticBezierCurve3(new THREE.Vector3(taipei.x,taipei.y,.7),
+ new THREE.Vector3((taipei.x+hsinchu.x)/2+.5,(taipei.y+hsinchu.y)/2+.85,1.5),new THREE.Vector3(hsinchu.x,hsinchu.y,.7));
+const routePts=curve.getPoints(80);
+const routeGeo=new THREE.BufferGeometry().setFromPoints(routePts);
+const route=new THREE.Line(routeGeo,new THREE.LineBasicMaterial({color:0xffd76a,transparent:true,opacity:.95}));
+routeGeo.setDrawRange(0,0);world.add(route);
+const rings=[];
+for(let i=0;i<3;i++){const r=new THREE.Mesh(new THREE.TorusGeometry(.3,.022,8,48),new THREE.MeshBasicMaterial({color:i?0x6fd2ff:0xffd76a,transparent:true,opacity:0}));
+ r.position.set(hsinchu.x,hsinchu.y,.75);world.add(r);rings.push(r);}
+const dot=new THREE.Mesh(new THREE.SphereGeometry(.09,16,12),new THREE.MeshBasicMaterial({color:0xff3b57}));
+dot.position.set(hsinchu.x,hsinchu.y,.78);dot.scale.setScalar(.001);world.add(dot);
+world.position.x=-.4;
+function resize(){const w=hero.clientWidth,h=hero.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();}
+addEventListener('resize',resize);resize();
+const lockPct=document.getElementById('lockPct'),lockState=document.getElementById('lockState');
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),seg=(t,a,b)=>clamp((t-a)/(b-a),0,1),ease=v=>1-Math.pow(1-v,3);
+let start=performance.now();
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.getElementById('replay').onclick=()=>{start=performance.now();};
+function frame(now){
+ let t=reduced?16:(now-start)/1000;
+ const conv=ease(seg(t,0,3.2));
+ for(let i=0;i<N*3;i++)pos[i]=src[i]+(tgt[i]-src[i])*conv;
+ pGeo.attributes.position.needsUpdate=true;
+ particles.material.opacity=.95-seg(t,5.5,8)*.55;
+ const isl=seg(t,2.6,4.6);island.material.opacity=isl*.92;edge.material.opacity=isl;
+ const lock=seg(t,3.2,6.2);lockPct.textContent=(lock*100).toFixed(1)+'%';
+ lockState.textContent=lock>=1?'LOCKED · HSINCHU 已鎖定新竹':(t<3.2?'PARTICLE CONVERGENCE 粒子匯聚中':'SCANNING 掃描中');
+ rings.forEach((r,i)=>{const ph=((t*.55)+i/3)%1;r.scale.setScalar(.6+ph*2.6);r.material.opacity=lock*(1-ph)*.9;});
+ dot.scale.setScalar(Math.max(.001,ease(lock)));
+ routeGeo.setDrawRange(0,Math.floor(seg(t,5,7.6)*81));
+ const wf=ease(seg(t,6,9));wafer.scale.setScalar(Math.max(.001,wf));wafer.rotation.z=t*.14;wafer.rotation.y=Math.sin(t*.4)*.35;
+ floor.children.forEach((c,i)=>{c.material.opacity=seg(t,6.5+i*.09,8+i*.09)*.85;});
+ const bl=ease(seg(t,8,11));bld.scale.y=Math.max(.001,bl);
+ const ang=-.32+seg(t,0,14)*.85+Math.max(0,t-14)*.03;
+ const dist=13.5-seg(t,0,10)*2.6;
+ camera.position.set(Math.sin(ang)*dist,2.1+Math.sin(seg(t,0,12)*Math.PI)*1.6,Math.cos(ang)*dist);
+ camera.lookAt(0,.1,0);
+ world.rotation.y=Math.sin(t*.22)*.07;
+ renderer.render(scene,camera);
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script></body></html>
