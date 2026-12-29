@@ -16,7 +16,7 @@ a.home b,button b{font-weight:700} .en{font-size:13px;opacity:.92}
 #toolbar button{background:#fff;color:#0f3d2e;border:2px solid #0f3d2e}
 #toolbar button.on{background:#f5d67b}
 .label{position:fixed;transform:translate(-50%,-100%);background:#0f3d2ee8;color:#fff;border-radius:999px;padding:5px 11px;font-size:15px;white-space:nowrap;pointer-events:auto;cursor:pointer;z-index:4;border:2px solid #f5d67b}
-.label .en{font-size:12px}
+.label .en{font-size:13px}
 #card{position:fixed;right:12px;top:calc(96px + env(safe-area-inset-top));width:min(430px,calc(100vw - 24px));max-height:calc(100dvh - 190px);overflow:auto;background:#fff;border-radius:20px;box-shadow:0 10px 34px #0004;padding:16px;z-index:6;display:none}
 #card.show{display:block}
 body.nophoto #card{display:none!important}
@@ -25,7 +25,7 @@ body.nophoto #card{display:none!important}
 #card p{font-size:16px;line-height:1.65;margin:8px 0}
 #card p.enp{font-size:14px;line-height:1.55;color:#33473f}
 .meta{font-size:14px;background:#eef6f1;border-radius:12px;padding:10px 12px;line-height:1.6}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.chip{font-size:12px;border:1px solid #ccc;border-radius:999px;padding:3px 8px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.chip{font-size:13px;border:1px solid #ccc;border-radius:999px;padding:3px 8px}
 .chip i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px;border:1px solid #0003}
 .photoSec{margin-top:14px;border-top:2px solid #e3ede6;padding-top:10px}
 .photoSec h4{margin:0 0 8px;font-size:17px}
@@ -41,13 +41,13 @@ body.nophoto #card{display:none!important}
 #loading{position:fixed;inset:0;background:#0f3d2e;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:20;text-align:center;padding:20px}
 #loading img{width:min(320px,80vw);border-radius:18px}
 footer{position:fixed;right:12px;bottom:calc(64px + env(safe-area-inset-bottom));font-size:13px;background:#ffffffcc;padding:4px 10px;border-radius:999px;z-index:4}
-@media(max-width:640px){.title h1{font-size:18px}.title p{display:none}#card{top:auto;bottom:calc(168px + env(safe-area-inset-bottom));max-height:46dvh}#toolbar{gap:6px}#toolbar button{padding:8px 11px;font-size:14px;min-height:42px}}
+@media(max-width:640px){.title h1{font-size:18px}.title p{display:none}footer{top:calc(122px + env(safe-area-inset-top));bottom:auto;right:12px;z-index:5}#card{top:auto;bottom:calc(168px + env(safe-area-inset-bottom));max-height:38dvh}#card img.hero{height:min(22dvh,200px)}#toolbar{gap:6px}#toolbar button{padding:8px 11px;font-size:14px;min-height:42px}}
 </style></head><body>
 <div id="loading"><img src="photos/shiyakusho-front.jpg" alt="立勛在臺中市役所前 Lihsun at Taichung City Hall">
 <div><b>台中市區3D動態導覽地圖</b><br><span class="en">Taichung City 3D Guide Map · Loading…</span></div></div>
 <div id="scene"></div>
 <header>
-<a class="home" href="https://lihsunpeng.github.io/lihsun-studio/?v=77">← 回主網頁 <span class="en">Home</span></a>
+<a class="home" href="https://lihsunpeng.github.io/lihsun-studio/?v=78">← 回主網頁 <span class="en">Home</span></a>
 <div class="title"><h1>台中市區3D動態導覽地圖</h1><p>舊城七景・真經緯度落點 <span class="en">Taichung City 3D Guide Map · Seven old-town sites at true coordinates</span></p></div>
 </header>
 <div id="labels"></div>
@@ -60,7 +60,7 @@ footer{position:fixed;right:12px;bottom:calc(64px + env(safe-area-inset-bottom))
 <button id="invBtn">📋 盤點缺棟 <span class="en">Inventory</span></button>
 <button id="traceBtn">✎ 描摹框線 <span class="en">Tracing</span></button>
 </nav>
-<footer>v3 · 2026-12-29</footer>
+<footer>v4 · 2026-12-29</footer>
 <script type="importmap">{"imports":{"three":"../domes/vendor/three.module.js","three/addons/":"../domes/vendor/"}}</script>
 <script type="module">
 import * as THREE from 'three';

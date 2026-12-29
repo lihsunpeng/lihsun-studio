@@ -221,7 +221,7 @@ h1 .en, .tagline .en {
   background: rgba(255, 255, 255, 0.92);
   border: 1.5px solid var(--pink-1);
   color: var(--pink-2);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   border-radius: 999px;
   padding: 3px 8px;
@@ -230,7 +230,7 @@ h1 .en, .tagline .en {
 .body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .tag {
-  font-size: 11px; font-weight: 700;
+  font-size: 13px; font-weight: 700;
   color: #fff; background: var(--pink-2);
   border-radius: 999px; padding: 3px 8px;
 }
@@ -376,8 +376,8 @@ h1 .en{color:#C9A227;font-size:clamp(13px,2vw,16px)}
 .card.soon{background:linear-gradient(180deg,#FFF9EE,#EDE3C8)}
 .thumb{background:#1C322A}
 .year{border-color:#C9A227;color:#8A6D14}
-.tag{background:#1C322A;color:#EDE3C8;font-size:12px}
-.tag [lang=en]{font-size:12px;font-weight:500;opacity:.85}
+.tag{background:#1C322A;color:#EDE3C8;font-size:13px}
+.tag [lang=en]{font-size:13px;font-weight:500;opacity:.85}
 .tag.t-footsteps,.tag.t-office{background:#8A6D14;color:#FFF9EE}
 .tag.t-poster{background:#14231E}.tag.t-renaissance{background:#6B5210}.tag.t-pardon{background:#6B5210}
 .tag.t-soon{background:#fff;color:#4A5A43;border-color:#C9A227}
@@ -456,7 +456,7 @@ footer{border-top:2px solid #222}
 @media(max-width:760px){
   .hero{grid-template-columns:1fr}
   .hero-photo{order:-1}
-  .hero-photo img{min-height:300px;height:320px}
+  .hero-photo img{min-height:240px;height:240px}
   .hero-text{padding:24px 20px}
   .cta{width:100%;justify-content:center}
 }

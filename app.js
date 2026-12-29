@@ -24,7 +24,7 @@ const TAG_EN = {
   renaissance: 'Renaissance', pardon: 'The Pardon Card', daily9: 'Belly-Trim Workout Collection',
   poland: 'Poland 500 Years', soon: 'Coming Soon'
 };
-const VERSION = '77';
+const VERSION = '78';
 let data = null;
 let active = 'all';
 

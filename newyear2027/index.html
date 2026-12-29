@@ -50,10 +50,10 @@ h1 .en{display:block;font-size:34px;color:#26332e}
 .panel{padding:16px 16px 20px;background:#fbf6ea}
 .label{text-align:center;font-size:15px;font-weight:700;line-height:1.5}
 .label .en{display:block;font-size:15px}
-.five{display:flex;justify-content:center;gap:14px;margin:14px 0 6px}
-.five button{width:52px;height:64px;border:none;background:none;cursor:pointer;font-family:inherit}
+.five{display:flex;justify-content:center;gap:6px;margin:14px 0 6px}
+.five button{width:60px;min-height:88px;border:none;background:none;cursor:pointer;font-family:inherit}
 .five .dot{display:flex;align-items:center;justify-content:center;width:46px;height:46px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 36% 30%,#ff7a55,#c1271b 68%);color:#ffe9b0;font-size:19px;font-weight:900;box-shadow:0 6px 14px rgba(193,39,27,.35),inset 0 0 0 2px rgba(255,220,150,.55)}
-.five small{display:block;margin-top:3px;color:#b3271e;font-size:12px}
+.five small{display:block;margin-top:3px;color:#b3271e;font-size:13px;font-weight:700;line-height:1.35;white-space:nowrap}
 .bless{display:none;margin:12px 2px 4px;border:1px solid #e0cf9f;background:#fffaf0;border-radius:14px;padding:14px;text-align:center}
 .bless.show{display:block}.bless b{font-size:19px}.bless p{font-size:16px;line-height:1.6;margin-top:6px}
 .bless a{display:inline-block;margin-top:10px;background:#b3271e;color:#fff;text-decoration:none;font-size:16px;font-weight:700;padding:11px 22px;border-radius:999px;min-height:46px}
@@ -83,7 +83,7 @@ h1 .en{display:block;font-size:34px;color:#26332e}
  <div class="label">最近五個設計案，點燈籠看祝福<span class="en">Five recent designs — tap a lantern</span></div>
  <div class="five" id="five"></div><div class="bless" id="bless"></div>
  <div class="row"><button id="m1">🎹 音樂一 日出鋼琴弦樂 Music 1</button><button id="m2">🎹 音樂二 跳躍鋼琴弦樂 Music 2</button></div>
- <div class="row"><button id="replay">↺ 重播 Replay</button><button id="share">🔗 分享 Share</button><a href="https://lihsunpeng.github.io/lihsun-studio/?v=77">🏠 回主網頁 Home</a></div>
+ <div class="row"><button id="replay">↺ 重播 Replay</button><button id="share">🔗 分享 Share</button><a href="https://lihsunpeng.github.io/lihsun-studio/?v=78">🏠 回主網頁 Home</a></div>
  <a class="xmas" href="https://lihsunpeng.github.io/lihsun-studio/christmas2026/">🎄 2026 聖誕動畫 Christmas Animation</a>
  <div class="foot">v1 · 2026-12-27</div>
 </div></div></div>
@@ -94,9 +94,9 @@ function show(t,p,url){bless.innerHTML='<b>'+t+'</b><p>'+p+'</p>'+(url?'<a href=
 stage.addEventListener('click',e=>{if(e.target.closest('.lantern,.spark'))return;stage.classList.add('risen');launchShow();show('☀ 一輪紅日賀新年','紅日升起，山羊一步步爬上山脊——2027，願你步步登高、笑口常開！<br>The red sun rises and the goat climbs step by step — may 2027 lift you higher, with a smile.')});
 document.getElementById('lantern').onclick=e=>{e.stopPropagation();show('🏮 福燈高照','一盞紅燈，照亮新的一年，福氣滿滿。<br>One red lantern lights the new year with good fortune.')};
 document.getElementById('spark').onclick=e=>{e.stopPropagation();stage.classList.add('risen');launchShow();crackle();show('✨ 火花賀新年','鞭炮不用串，火花一點就熱鬧——劈啪一聲，好運到！<br>A spark of celebration — crackle, and good luck arrives!')};
-const works=[['波蘭500年','版圖消長五百年，一輪紅日照新程。','https://lihsunpeng.github.io/poland-500-years/?v=1'],['減肥肚的各種鍛鍊','新年動起來，肚子小一點，笑容大一點。','https://lihsunpeng.github.io/lihsun-studio/daily9/?v=25'],['台南建築島','府城五島燈火亮，新年登島看建築。','https://lihsunpeng.github.io/tainan-arch-island-deploy/?v=17'],['台北建築島','淡水河畔迎日出，台北島上賀新年。','https://lihsunpeng.github.io/taipei-arch-island/?v=77'],['台中建築島','台中島上春意濃，紅日升起萬象新。','https://lihsunpeng.github.io/taichung-arch-island/?v=23']];
+const works=[['波蘭500年','波蘭500年','版圖消長五百年，一輪紅日照新程。','https://lihsunpeng.github.io/poland-500-years/?v=1'],['減肥肚的各種鍛鍊','減肥鍛鍊','新年動起來，肚子小一點，笑容大一點。','https://lihsunpeng.github.io/lihsun-studio/daily9/?v=25'],['台南建築島','台南島','府城五島燈火亮，新年登島看建築。','https://lihsunpeng.github.io/tainan-arch-island-deploy/?v=17'],['台北建築島','台北島','淡水河畔迎日出，台北島上賀新年。','https://lihsunpeng.github.io/taipei-arch-island/?v=77'],['台中建築島','台中島','台中島上春意濃，紅日升起萬象新。','https://lihsunpeng.github.io/taichung-arch-island/?v=23']];
 const five=document.getElementById('five');
-works.forEach((w,i)=>{const b=document.createElement('button');b.innerHTML='<span class="dot">'+(i+1)+'</span><small>🏮</small>';b.onclick=()=>show((i+1)+'. '+w[0],w[1],w[2]);five.appendChild(b)});
+works.forEach((w,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',w[0]);b.innerHTML='<span class="dot">'+(i+1)+'</span><small>🏮 '+w[1]+'</small>';b.onclick=()=>show((i+1)+'. '+w[0],w[2],w[3]);five.appendChild(b)});
 document.getElementById('replay').onclick=()=>{stage.classList.remove('risen');bless.classList.remove('show')};
 document.getElementById('share').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);show('🔗 已複製連結','貼給朋友，一起賀新年！<br>Link copied — share the greeting!')}catch(e){show('🔗 分享','複製網址列連結即可。<br>Copy the address bar link.')}};
 stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;stage.style.transform='rotateY('+(x*7)+'deg) rotateX('+(-y*6)+'deg)'});

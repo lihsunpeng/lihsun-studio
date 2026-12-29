@@ -156,8 +156,9 @@
     $('#vc-ncty').textContent = fmt(known);
     $('#vc-list').innerHTML = list.map(function (c, i) {
       var nm = names(c.cc);
+      var flagEmoji = c.cc === 'XX' ? '' : String.fromCodePoint.apply(null, c.cc.split('').map(function (ch) { return 0x1F1E6 + ch.charCodeAt(0) - 65; }));
       var flag = c.cc === 'XX' ? '<span class="vc-flag-x" aria-hidden="true">?</span>'
-        : '<img src="https://flagcdn.com/w40/' + c.cc.toLowerCase() + '.png" width="28" height="20" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">';
+        : '<span class="vc-flag-emoji" aria-hidden="true" title="' + c.cc + '">' + flagEmoji + '</span>';
       return '<li' + (i >= 6 ? ' class="vc-more"' : '') + '>' + flag
         + '<span class="vc-cn"><b>' + esc(nm[0]) + '</b><small lang="en">' + esc(nm[1]) + '</small></span>'
         + '<span class="vc-cnt">' + fmt(c.n) + '</span></li>';
