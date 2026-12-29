@@ -123,6 +123,21 @@
       ]
     },
     {
+      "id": "fengcheng-moon",
+      "nameZh": "風城之月：竹北客家懷舊餐廳",
+      "nameEn": "Moon of Wind City: Hakka Nostalgia in Zhubei",
+      "summaryZh": "立勛親拍七張：室內老街、紅燈籠、客家合菜，250字導覽加逐張100字中英對照。",
+      "summaryEn": "Seven photographs by Lihsun: indoor old street, red lanterns and Hakka banquet, bilingual guide.",
+      "url": "https://lihsunpeng.github.io/lihsun-studio/fengcheng-moon/?v=1",
+      "thumb": "fengcheng-moon/photos/1.jpg",
+      "tags": [
+        "taichung"
+      ],
+      "status": "live",
+      "year": 2026,
+      "firstLaunch": "2026-12-29"
+    },
+    {
       "id": "poland-500-years",
       "nameZh": "波蘭500年：版圖消長",
       "nameEn": "Poland 500 Years: Borders in Motion",
