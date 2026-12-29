@@ -74,9 +74,14 @@
    "labelEn": "Belly-Trim Workout Collection"
   },
   {
-   "id": "tech",
-   "labelZh": "高科技參訪",
-   "labelEn": "Tech Visits"
+   "id": "tsmc",
+   "labelZh": "台積創新館",
+   "labelEn": "TSMC Museum"
+  },
+  {
+   "id": "angel",
+   "labelZh": "十二寮天使教堂",
+   "labelEn": "Chapel of Angels"
   },
   {
    "id": "soon",
@@ -94,7 +99,7 @@
    "url": "https://lihsunpeng.github.io/lihsun-studio/tsmc-museum/?v=1",
    "thumb": "thumbs/tsmc-museum.jpg",
    "tags": [
-    "tech"
+    "tsmc"
    ],
    "status": "live",
    "year": 2026,
@@ -151,7 +156,7 @@
    "url": "https://lihsunpeng.github.io/lihsun-studio/angel-church/?v=3",
    "thumb": "angel-church/photos/1.jpg",
    "tags": [
-    "taiwan"
+    "angel"
    ],
    "status": "live",
    "year": 2026,

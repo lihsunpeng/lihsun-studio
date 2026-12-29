@@ -15,6 +15,17 @@ a.home b,button b{font-weight:700} .en{font-size:13px;opacity:.92}
 #toolbar{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;flex-wrap:wrap;z-index:5}
 #toolbar button{background:#fff;color:#0f3d2e;border:2px solid #0f3d2e}
 #toolbar button.on{background:#f5d67b}
+#compactBar{position:fixed;left:50%;transform:translate(-50%,140%);bottom:calc(8px + env(safe-area-inset-bottom));display:flex;gap:6px;z-index:7;background:#0f3d2ee6;border:2px solid #f5d67b;border-radius:999px;padding:6px;transition:transform .45s ease;max-width:calc(100vw - 16px)}
+#compactBar button{background:transparent;box-shadow:none;padding:7px 10px;font-size:14px;min-height:42px;white-space:nowrap}
+#compactBar button .en{font-size:12px}
+body.touring #compactBar{transform:translate(-50%,0)}
+body.touring #toolbar{transform:translateY(160%);opacity:0;pointer-events:none}
+#toolbar{transition:transform .45s ease,opacity .45s ease}
+body.touring .title{display:none}
+body.touring footer{display:none}
+@media(max-width:640px){body.touring #card{bottom:calc(72px + env(safe-area-inset-bottom))}#compactBar button{padding:7px 7px;font-size:13px}}
+#collapseBtn{display:none}
+body.touring-expanded #collapseBtn{display:block}
 .label{position:fixed;transform:translate(-50%,-100%);background:#0f3d2ee8;color:#fff;border-radius:999px;padding:5px 11px;font-size:15px;white-space:nowrap;pointer-events:auto;cursor:pointer;z-index:4;border:2px solid #f5d67b}
 .label .en{font-size:13px}
 #card{position:fixed;right:12px;top:calc(96px + env(safe-area-inset-top));width:min(430px,calc(100vw - 24px));max-height:calc(100dvh - 190px);overflow:auto;background:#fff;border-radius:20px;box-shadow:0 10px 34px #0004;padding:16px;z-index:6;display:none}
@@ -47,7 +58,7 @@ footer{position:fixed;right:12px;bottom:calc(64px + env(safe-area-inset-bottom))
 <div><b>台中市區3D動態導覽地圖</b><br><span class="en">Taichung City 3D Guide Map · Loading…</span></div></div>
 <div id="scene"></div>
 <header>
-<a class="home" href="https://lihsunpeng.github.io/lihsun-studio/?v=80">← 回主網頁 <span class="en">Home</span></a>
+<a class="home" href="https://lihsunpeng.github.io/lihsun-studio/?v=81">← 回主網頁 <span class="en">Home</span></a>
 <div class="title"><h1>台中市區3D動態導覽地圖</h1><p>舊城七景・真經緯度落點 <span class="en">Taichung City 3D Guide Map · Seven old-town sites at true coordinates</span></p></div>
 </header>
 <div id="labels"></div>
@@ -59,8 +70,16 @@ footer{position:fixed;right:12px;bottom:calc(64px + env(safe-area-inset-bottom))
 <button id="photoBtn">🖼 關閉照片看動畫 <span class="en">Hide photos</span></button>
 <button id="invBtn">📋 盤點缺棟 <span class="en">Inventory</span></button>
 <button id="traceBtn">✎ 描摹框線 <span class="en">Tracing</span></button>
+<button id="collapseBtn">⤵ 收合按鈕 <span class="en">Collapse</span></button>
 </nav>
-<footer>v6 · 2026-12-30</footer>
+<nav id="compactBar" aria-label="導覽中按鈕歸類 Tour controls">
+<button id="cStop">⏸ 導覽 <span class="en">Stop</span></button>
+<button id="cDayNight">☀ 晝夜 <span class="en">Day/Night</span></button>
+<button id="cPhoto">🖼 照片 <span class="en">Photos</span></button>
+<button id="cInfo">📋 資料 <span class="en">Info</span></button>
+<button id="cExpand">⤢ 展開 <span class="en">Expand</span></button>
+</nav>
+<footer>v7 · 2026-12-30</footer>
 <script type="importmap">{"imports":{"three":"../domes/vendor/three.module.js","three/addons/":"../domes/vendor/"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -258,10 +277,19 @@ let touring=false,tourIdx=0,tourTimer=null;
 const tourBtn=document.getElementById('tourBtn');
 function tourStep(){if(!touring)return;openSite(SITES[tourIdx%SITES.length].id,true);tourIdx++;
  tourTimer=setTimeout(tourStep,5200)}
-tourBtn.onclick=()=>{touring=!touring;tourBtn.classList.toggle('on',touring);
+function setTouring(on){touring=on;tourBtn.classList.toggle('on',touring);
  tourBtn.innerHTML=touring?'⏸ 停止導覽 <span class="en">Stop tour</span>':'▶ 導覽飛行 <span class="en">Fly tour</span>';
- if(touring)tourStep();else clearTimeout(tourTimer);};
-function setNight(n){scene.background.set(n?0x10222e:0xdcebf2);scene.fog.color.set(n?0x10222e:0xdcebf2);
+ document.body.classList.toggle('touring',touring);
+ if(!touring)document.body.classList.remove('touring-expanded');
+ if(touring)tourStep();else clearTimeout(tourTimer);}
+tourBtn.onclick=()=>setTouring(!touring);
+document.getElementById('cStop').onclick=()=>setTouring(false);
+document.getElementById('cExpand').onclick=()=>{document.body.classList.remove('touring');document.body.classList.add('touring-expanded')};
+document.getElementById('cInfo').onclick=()=>{document.body.classList.remove('touring');document.body.classList.add('touring-expanded')};
+document.getElementById('collapseBtn').onclick=()=>{if(touring){document.body.classList.add('touring');document.body.classList.remove('touring-expanded')}};
+document.getElementById('cDayNight').onclick=e=>{const night=document.body.dataset.mode!=='night';setNight(night);e.currentTarget.innerHTML=night?'🌙 晝夜 <span class="en">Day/Night</span>':'☀ 晝夜 <span class="en">Day/Night</span>'};
+document.getElementById('cPhoto').onclick=()=>document.getElementById('photoBtn').click();
+function setNight(n){document.body.dataset.mode=n?'night':'day';scene.background.set(n?0x10222e:0xdcebf2);scene.fog.color.set(n?0x10222e:0xdcebf2);
  sun.intensity=n?.55:2.6;sun.color.set(n?0xbfd9ff:0xfff2d8);
  (window.__lights||[]).forEach(m=>m.material.emissiveIntensity=n?2.4:.3);
  document.getElementById('dayBtn').classList.toggle('on',!n);
