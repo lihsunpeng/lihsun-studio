@@ -61,6 +61,13 @@ h1 .en{display:block;font-size:34px;color:#26332e}
 .row button,.row a{font-family:inherit;font-size:15px;font-weight:700;min-height:46px;padding:10px 16px;border-radius:999px;border:1px solid #c9b47e;background:#fffaf0;color:#26332e;cursor:pointer;text-decoration:none}
 .row button.on{background:#26332e;color:#ffe9b0}
 .xmas{display:block;margin-top:14px;text-align:center;background:linear-gradient(90deg,#173d2c,#1f5c3d);color:#ffe9b0;text-decoration:none;font-size:17px;font-weight:900;padding:15px;border-radius:14px;min-height:52px}
+.press{position:absolute;left:56%;bottom:10px;transform:translateX(-50%) translateZ(95px);z-index:8;text-align:center;background:#b3271e;color:#fff;border:3px solid #ffe9b0;border-radius:999px;width:248px;padding:6px 12px 8px;font-family:inherit;font-weight:900;font-size:15px;line-height:1.35;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.35);touch-action:none;user-select:none;-webkit-user-select:none}
+.press .en{display:block;font-size:13px;font-weight:700}
+.press .arrow{display:inline-block;font-size:20px;margin-right:4px;line-height:1;animation:arrowBounce .7s ease-in-out infinite alternate}
+@keyframes arrowBounce{from{transform:translateY(-4px)}to{transform:translateY(5px)}}
+.press .meter{display:block;width:170px;height:8px;margin:6px auto 0;background:rgba(255,255,255,.35);border-radius:99px;overflow:hidden}
+.press .meter i{display:block;height:100%;width:0;background:#ffd23f;border-radius:99px}
+.press.holding{transform:translateX(-50%) translateZ(95px) scale(.96)}
 .foot{text-align:center;font-size:13px;color:#8a7a55;padding:12px}
 @media(max-width:430px){.stage{height:520px}h1,h1 .en{font-size:28px}.sub,.sub .en{font-size:19px}.goat{left:62%}.stage.risen .goat{left:50%}}
 </style></head><body><div class="wrap"><div class="card">
@@ -68,7 +75,7 @@ h1 .en{display:block;font-size:34px;color:#26332e}
  <div class="kicker">2027 · 新年賀卡 NEW YEAR CARD</div>
  <h1>一輪紅日賀新年<span class="en">A Red Sun Greets the New Year</span></h1>
  <div class="sub">2027 新年快樂<span class="en">Happy New Year 2027</span></div>
- <div class="hint">點一下太陽，紅日升起 ☀ Tap the sun to rise</div>
+ <div class="hint">⬇ 按下方紅按鈕蓄力才有煙火 Press the red button below for fireworks</div>
  <svg class="rays" viewBox="0 0 300 300"><g stroke="#d9a441" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M150 8v34M150 258v34M8 150h34M258 150h34M50 50l24 24M226 226l24 24M250 50l-24 24M74 226l-24 24"/></g></svg>
  <div class="sun"><div class="sun-text" aria-label="羊年吉祥"><span>羊</span><span>年</span><br><span>吉</span><span>祥</span></div></div><div class="burst" id="burst"></div>
  <svg class="spark" id="spark" viewBox="0 0 64 64"><g stroke="#d9a441" stroke-width="3" stroke-linecap="round"><path d="M32 4v16M32 44v16M4 32h16M44 32h16M12 12l11 11M41 41l11 11M52 12L41 23M23 41L12 52"/></g><circle cx="32" cy="32" r="5" fill="#b3271e"/></svg>
@@ -77,7 +84,7 @@ h1 .en{display:block;font-size:34px;color:#26332e}
  <svg class="mtn m2" viewBox="0 0 600 180" preserveAspectRatio="none" style="height:180px"><path d="M0 180 L120 78 L230 132 L350 54 L470 124 L600 76 L600 180Z" fill="#3d6b5c" opacity=".9"/></svg>
  <svg class="mtn m3" viewBox="0 0 600 130" preserveAspectRatio="none" style="height:130px"><path d="M0 130 L140 58 L300 104 L440 44 L600 96 L600 130Z" fill="#223f36"/></svg>
  <svg class="goat" viewBox="0 0 120 92"><g fill="#1d2b26"><ellipse cx="56" cy="46" rx="34" ry="20"/><path d="M84 34 L104 22 L112 34 L96 50 L82 48Z"/><path d="M96 24q14-16 4-22M104 26q16-10 10-20" stroke="#1d2b26" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M102 40l4 14-8-3z"/><path class="tail" d="M24 40 L8 28 L14 50Z"/><rect class="leg legA" x="34" y="60" width="7" height="28" rx="3"/><rect class="leg legB" x="48" y="62" width="7" height="26" rx="3"/><rect class="leg legB" x="70" y="60" width="7" height="28" rx="3"/><rect class="leg legA" x="82" y="58" width="7" height="28" rx="3"/><circle cx="103" cy="32" r="2.6" fill="#fbf6ea"/></g></svg>
- <canvas id="fw"></canvas><div class="seal">立勛<br>賀年</div>
+ <canvas id="fw"></canvas><button class="press" id="press" aria-label="按住蓄力放煙火 Hold to charge fireworks"><span class="arrow">⬇</span>按住蓄力，放煙火！越久越茂盛<span class="en">Hold to charge — longer = grander fireworks</span><span class="meter"><i id="meterFill"></i></span></button><div class="seal">立勛<br>賀年</div>
 </div>
 <div class="panel">
  <div class="label">臨時區五件最近作品，點燈籠看祝福<span class="en">Five newest works — tap a lantern</span></div>
@@ -85,15 +92,15 @@ h1 .en{display:block;font-size:34px;color:#26332e}
  <div class="row"><button id="m1">🎹 音樂一 日出鋼琴弦樂 Music 1</button><button id="m2">🎹 音樂二 跳躍鋼琴弦樂 Music 2</button></div>
  <div class="row"><button id="replay">↺ 重播 Replay</button><button id="share">🔗 分享 Share</button><a href="https://lihsunpeng.github.io/lihsun-studio/?v=80">🏠 回主網頁 Home</a></div>
  <a class="xmas" href="https://lihsunpeng.github.io/lihsun-studio/christmas2026/">🎄 2026 聖誕動畫 Christmas Animation</a>
- <div class="foot">v2 · 2026-12-30</div>
+ <div class="foot">v3 · 2026-12-30</div>
 </div></div></div>
 <script>
 const stage=document.getElementById('stage'),bless=document.getElementById('bless'),burst=document.getElementById('burst');
 for(let i=0;i<18;i++){const s=document.createElement('i'),a=i/18*Math.PI*2,d=90+Math.random()*70;s.style.setProperty('--x',Math.cos(a)*d+'px');s.style.setProperty('--y',(Math.sin(a)*d-30)+'px');burst.appendChild(s)}
 function show(t,p,url){bless.innerHTML='<b>'+t+'</b><p>'+p+'</p>'+(url?'<a href="'+url+'">去看看 Visit →</a>':'');bless.classList.add('show')}
-stage.addEventListener('click',e=>{if(e.target.closest('.lantern,.spark'))return;stage.classList.add('risen');launchShow();show('☀ 一輪紅日賀新年','紅日升起，山羊一步步爬上山脊——2027，願你步步登高、笑口常開！<br>The red sun rises and the goat climbs step by step — may 2027 lift you higher, with a smile.')});
+stage.addEventListener('click',e=>{if(e.target.closest('.lantern,.spark'))return;stage.classList.add('risen');show('☀ 一輪紅日賀新年','紅日升起，山羊一步步爬上山脊——2027，願你步步登高、笑口常開！<br>The red sun rises and the goat climbs step by step — may 2027 lift you higher, with a smile.')});
 document.getElementById('lantern').onclick=e=>{e.stopPropagation();show('🏮 福燈高照','一盞紅燈，照亮新的一年，福氣滿滿。<br>One red lantern lights the new year with good fortune.')};
-document.getElementById('spark').onclick=e=>{e.stopPropagation();stage.classList.add('risen');launchShow();crackle();show('✨ 火花賀新年','鞭炮不用串，火花一點就熱鬧——劈啪一聲，好運到！<br>A spark of celebration — crackle, and good luck arrives!')};
+document.getElementById('spark').onclick=e=>{e.stopPropagation();stage.classList.add('risen');crackle();show('✨ 火花賀新年','鞭炮不用串，火花一點就熱鬧——劈啪一聲，好運到！<br>A spark of celebration — crackle, and good luck arrives!')};
 const works=[['台灣建築島','台灣建築島','四島合一，粒子匯聚成台灣，金線串起四座城。','https://lihsunpeng.github.io/lihsun-studio/taiwan-island/?v=1'],['台中市區3D動態導覽地圖','台中市區3D','柳川星星燈、全安堂與彰化銀行，照描邊重建。','https://lihsunpeng.github.io/lihsun-studio/taichung-city3d/?v=6'],['台積創新館參觀 TSMC','TSMC參觀','晶圓粒子匯聚台灣，看不見卻無所不在。','https://lihsunpeng.github.io/lihsun-studio/tsmc-museum/?v=1'],['十二寮天使教堂','天使教堂','三位天使拍翅降臨，繞教堂落向噴泉。','https://lihsunpeng.github.io/lihsun-studio/angel-church/?v=3'],['降低LDL食物與食譜','降低LDL','十大食物證據分級，新年吃得聰明一點。','https://lihsunpeng.github.io/lihsun-studio/ldl-foods/?v=4']];
 const five=document.getElementById('five');
 works.forEach((w,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',w[0]);b.innerHTML='<span class="dot">'+(i+1)+'</span><small>🏮 '+w[1]+'</small>';b.onclick=()=>show((i+1)+'. '+w[0],w[2],w[3]);five.appendChild(b)});
@@ -138,14 +145,14 @@ const KINDS=['peony','double','willow','ring','star','cross'];
 function launchOnWords(n){const spots=wordSpots();if(!spots.length)return;
  for(let k=0;k<(n||1);k++){const sp=spots[Math.floor(Math.random()*spots.length)];
   spawn(sp.x+(Math.random()-.5)*40,sp.y+(Math.random()-.5)*26,KINDS[fwKind%KINDS.length],fwKind);fwKind++}}
-function launchShow(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+let fwPower=1;function launchShow(power){fwPower=Math.max(1,Math.min(5,power||1));if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const spots=wordSpots();
  // 開場連環：在「新年快樂」一行由左到右、再在「Happy New Year」一行綻放
- [0,220,440,660,900,1150,1450].forEach((d,i)=>setTimeout(()=>{
+ [0,220,440,660,900,1150,1450].slice(0,2+fwPower).forEach((d,i)=>setTimeout(()=>{
   const sp=spots[[0,2,4,7,5,9,6][i]%spots.length];
-  spawn(sp.x,sp.y,KINDS[i%KINDS.length],i);fwKind=i+1},d));
+  for(let q=0;q<fwPower;q++)spawn(sp.x+(Math.random()-.5)*90,sp.y+(Math.random()-.5)*40,KINDS[(i+q)%KINDS.length],i+q);fwKind=i+fwPower},d));
  clearInterval(fwTimer);
- fwTimer=setInterval(()=>{if(stage.classList.contains('risen'))launchOnWords(Math.random()<.45?2:1)},1500)}
+ fwTimer=setInterval(()=>{if(stage.classList.contains('risen'))launchOnWords(fwPower)},Math.max(450,1500-fwPower*220))}
 (function tick(){requestAnimationFrame(tick);
  // 殘影拖尾：不全清，逐幀淡出
  fx.globalCompositeOperation='destination-out';fx.fillStyle='rgba(0,0,0,.30)';
@@ -171,6 +178,18 @@ function launchShow(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)
   fx.globalAlpha=a*.9;fx.fillStyle='#fffbe8'; // 白熱核心
   fx.beginPath();fx.arc(p.x,p.y,p.size*p.z*.30,0,6.283);fx.fill()}
  fx.globalAlpha=1})();
-if(location.hash==='#risen')setTimeout(launchShow,400);
 
+
+
+const pressBtn=document.getElementById('press'),meterFill=document.getElementById('meterFill');
+let pressStart=0,pressRaf=0,tapCombo=0,lastTap=0;
+function chargeLoop(){const held=Math.min((performance.now()-pressStart)/2000,1);meterFill.style.width=(held*100)+'%';if(pressStart)pressRaf=requestAnimationFrame(chargeLoop)}
+pressBtn.addEventListener('pointerdown',e=>{e.preventDefault();pressBtn.setPointerCapture(e.pointerId);pressStart=performance.now();pressBtn.classList.add('holding');chargeLoop()});
+function releasePress(){if(!pressStart)return;const held=performance.now()-pressStart;pressStart=0;cancelAnimationFrame(pressRaf);pressBtn.classList.remove('holding');
+ const now=performance.now();tapCombo=(now-lastTap<1500)?Math.min(tapCombo+1,4):0;lastTap=now;
+ const power=Math.max(1,Math.min(5,1+Math.floor(held/450)+tapCombo));
+ stage.classList.add('risen');launchShow(power);crackle();
+ show('🎆 煙火蓄力 '+power+' 級','按得越久、連按越多，煙火越茂盛！<br>Fireworks power level '+power+' — hold longer or tap repeatedly for a grander show!');
+ setTimeout(()=>meterFill.style.width='0',600)}
+pressBtn.addEventListener('pointerup',releasePress);pressBtn.addEventListener('pointercancel',releasePress);
 </script></body></html>
