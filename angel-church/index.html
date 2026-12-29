@@ -1,0 +1,152 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>十二寮天使教堂 Chapel of Angels v1</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"PingFang TC","Microsoft JhengHei",sans-serif;background:#10231f;color:#fff;line-height:1.7}
+.home{position:fixed;top:calc(10px + env(safe-area-inset-top));left:10px;z-index:20;background:#c9a227;color:#10231f;padding:10px 16px;border-radius:999px;font-weight:700;text-decoration:none;font-size:16px}
+#hero{position:relative;height:78vh;min-height:520px;overflow:hidden;background:linear-gradient(#bfe3f2,#eaf6ef)}
+#hero canvas{width:100%;height:100%;display:block}
+.heroText{padding:0 14px;position:absolute;left:0;right:0;bottom:64px;text-align:center;pointer-events:none;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.heroText h1{font-size:clamp(34px,7vw,64px);margin:0;color:#fff}.heroText h1 span{display:block;font-size:clamp(20px,4vw,34px);color:#ffe08a}
+.toolbar{position:absolute;left:8px;right:8px;bottom:10px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;z-index:5}
+button{background:#fff;color:#10231f;border:2px solid #c9a227;border-radius:999px;padding:10px 16px;font-size:16px;font-weight:700;min-height:46px;cursor:pointer}
+button[aria-pressed="true"]{background:#ffe08a}
+main{max-width:1100px;margin:auto;padding:16px}.lead{background:#18352e;border:1px solid #c9a227;border-radius:18px;padding:22px;font-size:17px}.en{color:#d9ece4;font-size:16px}
+.card{display:grid;grid-template-columns:1fr 1fr;gap:20px;background:#18352e;border-radius:18px;padding:16px;margin:20px 0}
+.card img{width:100%;height:100%;object-fit:cover;border-radius:12px;min-height:280px}
+h2{color:#ffe08a;font-size:24px}h2 span{display:block;font-size:24px}
+.btn{display:block;text-align:center;background:#c9a227;color:#10231f;font-weight:700;padding:14px;border-radius:12px;text-decoration:none;font-size:17px;margin-top:10px}
+footer{text-align:center;padding:30px 16px calc(30px + env(safe-area-inset-bottom))}footer a{color:#ffe08a}
+.hidden{display:none!important}
+@media(max-width:700px){.card{grid-template-columns:1fr}.card img{min-height:0}#hero{height:72vh}}
+</style></head><body>
+<a class="home" href="https://lihsunpeng.github.io/lihsun-studio/?v=76">← 回主網頁 Home</a>
+<section id="hero" aria-label="天使降臨3D動畫 Angels descending 3D animation">
+<div class="heroText"><h1>十二寮天使教堂<span>Chapel of Angels, Shierliao</span></h1><p>天使降臨 · 峨眉湖畔 · 立勛親拍八張<br>Angels Descending · Lake Emei · Eight Photographs by Lihsun</p></div>
+<div class="toolbar">
+<button id="togglePhotos" aria-pressed="false">🖼 關閉照片看動畫 Hide photos</button>
+<button id="toggleTrace" aria-pressed="false">✏️ 描摹框線 Tracing</button>
+<button id="replay">↺ 重播降臨 Replay descent</button>
+</div></section>
+<main>
+<section class="lead">
+<p>新竹縣峨眉鄉湖光村十二寮23-2號的天使教堂，1963年由美國瑪利諾會馬覺民神父籌建，土地由林為恭老縣長外祖母黃老夫人捐贈。西班牙紅瓦屋頂、地中海圓拱長廊與屋頂愛爾蘭十字架，曾是湖畔信仰中心；1980年代人口外移後荒廢約四十年，被稱為全台最美廢墟教堂。2018年起熱心教友奔走取得所有權，2019至2021年修舊如舊，並迎回紐約停用聖堂的百年天使彩繪玻璃、聖母加冕油畫與聖心顯現玻璃。2022年祝聖重開，如今預約導覽、文藝活動與祈禱並行。立勛親拍八張，從天使噴泉、紅瓦立面到彩窗祭台，記錄廢墟重生的光。</p>
+<p class="en">The Chapel of Angels at No. 23-2 Shierliao, Huguang Village, Emei, Hsinchu, was built in 1963 by Maryknoll Father James A. McCormick on land donated by Madam Huang. Its Spanish red tiles, Mediterranean arches and Irish cross once anchored lakeside faith; after out-migration in the 1980s it lay abandoned for about forty years and was called Taiwan's most beautiful ruined church. From 2018 devotees recovered ownership, restored it faithfully during 2019–2021, and brought century-old angel stained glass, a Coronation of Mary painting and Sacred Heart glass from a closed New York church. Rededicated in 2022, it now hosts booked tours, arts and prayer. Lihsun's eight photographs trace light returning from fountain to altar.</p>
+<a class="btn" href="https://www.chapel-of-angels.org/%E8%AA%8D%E8%AD%98%E5%A4%A9%E4%BD%BF%E6%95%99%E5%A0%82/%E5%A4%A9%E4%BD%BF%E6%95%99%E5%A0%82%E6%AD%B7%E5%8F%B2" target="_blank" rel="noopener">🏛 官方出處 Official source ↗</a>
+</section>
+<section id="traceBox" class="card hidden"><img src="contours/tracing-overlay.jpg" alt="教堂照片透明描邊疊圖 Tracing overlay on church photo">
+<div><h2>照照片先描邊<span>Traced from the Photograph First</span></h2>
+<p>依SOP以透明描圖紙蓋在立勛親拍立面上描摹：紅線為主屋頂與上層牆面，橘線為下層紅瓦坡頂，藍框為聖母壁龕與圓拱窗，綠線為爬藤門廊拱圈。3D模型照此比例建模——米白牆、雙層紅瓦、藍色壁龕、圓拱開口，不用通用方盒。</p>
+<p class="en">Following the SOP, a transparent sheet was traced over Lihsun's façade photo: red for the main roof and upper wall, orange for the lower red-tile slope, blue for the Madonna niche and arched windows, green for the ivy porch arches. The 3D model follows these proportions—cream walls, double red roofs, blue niche and arched openings, no generic box.</p></div></section>
+<div id="cards"></div>
+</main>
+<footer>v1 · 2026-12-29<br><a href="https://lihsunpeng.github.io/lihsun-studio/?v=76">← 回主網頁 Home</a></footer>
+<script>
+const photos=[
+{n:2,t:"紅瓦立面與聖母壁龕",e:"Red-Tile Façade and Madonna Niche",zh:"正佳站在爬藤門廊前，頭上是米白牆面、藍色圓拱壁龕裡的聖母像，兩側圓拱白窗，下方一整排西班牙紅瓦坡頂。這正是描邊建模的依據：雙層屋頂、壁龕位置與拱門節奏全照此照片比例，陰天柔光讓紅瓦與綠藤格外鮮明。",en:"Zhengjia stands before the ivy porch, beneath cream walls, a Madonna in a blue arched niche, white arched windows and a full Spanish red-tile slope. This photo governed the tracing and model: double roofs, niche position and arch rhythm follow its proportions, while overcast light deepens tile and vine."},
+{n:1,t:"天使噴泉與聖誕紅",e:"Angel Fountain and Poinsettias",zh:"庭院圓形水池中央，三位金翼藍裙天使合托圓盤，水幕細細落下，四周聖誕紅圍成紅圈，落花灑在石板地上。封面3D動畫便由此發想：三位天使自天而降、繞教堂盤旋，最後落回噴泉，象徵荒廢四十年後重新降臨的祝福。",en:"In the round courtyard pond, three gold-winged angels in blue gowns hold a disc as water veils down, ringed by poinsettias and fallen petals. The cover animation grows from this scene: three angels descend, circle the chapel and settle back at the fountain, blessing a church reborn after forty abandoned years."},
+{n:3,t:"聖心顯現圓形彩窗",e:"Sacred Heart Round Stained Glass",zh:"祭台上方圓窗描繪耶穌顯露聖心、伸手祝福跪禱的修女，紅藍長袍與金色光環在紅黃圓框中發亮。這件彩繪玻璃來自比利時，修復時跨海迎回，陽光穿過時整面牆染上寶石色，是教堂重生最動人的證據之一。",en:"Above the altar, the round window shows Jesus revealing his Sacred Heart and blessing a kneeling nun, red and blue robes glowing inside a red-and-gold ring. This Belgian stained glass was brought across the sea during restoration; sunlight through it jewel-tones the wall, a moving proof of rebirth."},
+{n:4,t:"祭台、十字架與紫色幔帳",e:"Altar, Crosses and Purple Drapery",zh:"白色祭台前擺著聖誕紅，兩側鑲金十字架發光，圓形彩窗高懸，紫色薄紗自木條天花垂成弧線，星星吊飾點出將臨期氣氛。左側投影寫著「天使教堂風華再現」，導覽與禮儀在此交會，廢墟記憶被溫柔覆蓋。",en:"Poinsettias front the white altar, gilded crosses glow at both sides, the round window hangs high, and purple gauze arcs beneath the timber ceiling with a star for Advent. A projection reads 'The Chapel's Glory Returns'—tour and liturgy meet here, gently covering memories of ruin."},
+{n:5,t:"聖母加冕半圓壁畫",e:"Coronation of Mary Lunette Painting",zh:"入口上方半圓油畫中，天父與耶穌為聖母加冕，四位天使環侍，粉綠金袍在雲端發光。這幅《聖母加冕禮》原在紐約停用聖堂，由丁松青神父協助領回台灣，裝回十二寮後與木天花、吊扇同框，百年藝術重獲家園。",en:"In the lunette above the entrance, God the Father and Jesus crown Mary while four angels attend in pink, green and gold upon clouds. The Coronation painting came from a closed New York church through Father Barry Martinson; reinstalled here beneath timber and fans, century-old art found home again."},
+{n:6,t:"滿堂導覽人潮",e:"A Full House on Tour",zh:"木條斜天花下，長椅坐滿、走道站滿參訪者，神父在祭台前講解，兩側投影與彩窗同時亮著。曾荒廢四十年的小教堂如今一位難求，人們舉起手機記錄，證明修復不只是修建築，更把社區與記憶一起喚回。",en:"Beneath the sloped timber ceiling, pews and aisles fill as a priest speaks at the altar, projections and stained glass glowing together. A chapel abandoned forty years now draws crowds raising phones—restoration rebuilt not only walls, but community and memory."},
+{n:7,t:"天使彩繪玻璃雙扇門",e:"Angel Stained-Glass Double Doors",zh:"深木雙扇門鑲著兩位持壺天使，站在雲水之上，黃綠邊框與下方紅金花紋磚對稱呼應。這是紐約百年天使彩繪玻璃的一部分，十二對守護小天使安置於窗戶間；推門而入，彷彿先通過天使的守望。",en:"Dark timber double doors hold two angels bearing vessels above clouds and water, framed in yellow-green with red-and-gold floral panels below. Part of the century-old New York angel glass, with twelve pairs of guardian angels at the windows, entry feels like passing their watch."},
+{n:8,t:"回望祭台全景",e:"Looking Back to the Altar",zh:"從後排回望，木天花如船底覆蓋全堂，吊扇、紫幔、圓窗與雙十字架層層推進祭台，參訪者背影填滿前景。西班牙式外觀裡是溫暖木構內殿，陰雨天也明亮，難怪被稱為峨眉湖畔最美的重生教堂。",en:"From the rear pews, the timber ceiling covers the nave like a ship's hull; fans, purple drapery, round window and twin crosses lead the eye to the altar above visitors' backs. Inside the Spanish shell is a warm wooden hall, bright even on rainy days—Emei's loveliest reborn chapel."}];
+document.getElementById('cards').innerHTML=photos.map(p=>`<article class="card photoCard"><img src="photos/${p.n}.jpg" alt="${p.t} ${p.e}"><div><h2>${p.t}<span>${p.e}</span></h2><p>${p.zh}</p><p class="en">${p.en}</p><a class="btn" href="photos/${p.n}.jpg" target="_blank">📷 看照片 See photo ↗</a></div></article>`).join('');
+const tp=document.getElementById('togglePhotos');
+tp.onclick=()=>{const hide=document.querySelector('.photoCard').classList.toggle('hidden');document.querySelectorAll('.photoCard').forEach(c=>c.classList.toggle('hidden',hide));tp.setAttribute('aria-pressed',hide);tp.textContent=hide?'🖼 開啟照片 Show photos':'🖼 關閉照片看動畫 Hide photos';if(hide)document.getElementById('hero').scrollIntoView({behavior:'smooth'});};
+const tt=document.getElementById('toggleTrace');
+tt.onclick=()=>{const b=document.getElementById('traceBox');b.classList.toggle('hidden');tt.setAttribute('aria-pressed',!b.classList.contains('hidden'));if(!b.classList.contains('hidden'))b.scrollIntoView({behavior:'smooth'});};
+</script>
+<script type="importmap">{"imports":{"three":"../domes/vendor/three.module.js","three/addons/":"../domes/vendor/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const hero=document.getElementById('hero');
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));hero.prepend(renderer.domElement);
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(0xdff2ea,30,90);
+const camera=new THREE.PerspectiveCamera(45,1,.1,200);
+scene.add(new THREE.HemisphereLight(0xffffff,0x6a8f7a,1.15));
+const sun=new THREE.DirectionalLight(0xfff2cc,2.2);sun.position.set(12,18,8);scene.add(sun);
+const M=(c,r=.75)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
+function box(w,h,d,c,x=0,y=0,z=0){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),M(c));m.position.set(x,y,z);return m;}
+const church=new THREE.Group();scene.add(church);
+// traced proportions: cream nave, double red-tile roofs, blue niche, arched windows, ivy porch
+church.add(box(10,5.2,14,0xf3ead8,0,2.6,0));
+function roof(w,d,h,c,y){const g=new THREE.CylinderGeometry(0.01,1,1,4,1);const m=new THREE.Mesh(new THREE.ConeGeometry(1,1,4),M(c,.9));m.scale.set(w/1.35,h,d/1.35);m.rotation.y=Math.PI/4;m.position.y=y;return m;}
+church.add(roof(11.5,15.5,2.6,0xb84a2e,6.5));
+church.add(box(11,2.6,3.2,0xf3ead8,0,1.3,8.2));
+const porchRoof=box(11.8,.35,4.2,0xc65333,0,2.85,8.2);porchRoof.rotation.x=.22;church.add(porchRoof);
+// tile ridges
+for(let i=-5;i<=5;i++){const t=box(.16,.12,4.1,0xe07a4e,i,3.02,8.2);t.rotation.x=.22;church.add(t);}
+// blue niche + Madonna
+church.add(box(1.7,3,.25,0x2e7fc2,0,3.6,7.08));
+const madonna=new THREE.Group();madonna.add(new THREE.Mesh(new THREE.ConeGeometry(.42,1.7,20),M(0xffffff,.5)));
+const mh=new THREE.Mesh(new THREE.SphereGeometry(.26,20,16),M(0xf2d7c4,.5));mh.position.y=1.05;madonna.add(mh);
+madonna.position.set(0,3.35,7.3);church.add(madonna);
+// arched windows (frame + glass + arch top)
+function archWin(x,y,z,ry=0){const g=new THREE.Group();g.add(box(1.15,2.1,.16,0xffffff));const gl=box(.9,1.85,.2,0x9fd4e8);g.add(gl);
+const top=new THREE.Mesh(new THREE.CylinderGeometry(.575,.575,.16,24,1,false,0,Math.PI),M(0xffffff));top.rotation.z=Math.PI/2;top.rotation.y=Math.PI/2;top.position.y=1.05;g.add(top);
+g.position.set(x,y,z);g.rotation.y=ry;return g;}
+church.add(archWin(-3.4,3.6,7.05));church.add(archWin(3.4,3.6,7.05));
+[-4,0,4].forEach(z=>{church.add(archWin(-5.05,3.4,z,-Math.PI/2));church.add(archWin(5.05,3.4,z,Math.PI/2));});
+// round stained window front gable
+const rose=new THREE.Mesh(new THREE.CircleGeometry(.95,36),new THREE.MeshStandardMaterial({color:0xd94f6a,emissive:0x7a1f35,emissiveIntensity:.7,side:THREE.DoubleSide}));
+rose.position.set(0,5.55,6.2);church.add(rose);
+const roseRing=new THREE.Mesh(new THREE.TorusGeometry(.98,.1,10,40),M(0xc9a227,.4));roseRing.position.copy(rose.position);church.add(roseRing);
+// Irish cross on roof
+const cross=new THREE.Group();cross.add(box(.18,1.7,.18,0xc9a227,0,.85,0));cross.add(box(1,.18,.18,0xc9a227,0,1.15,0));
+const cring=new THREE.Mesh(new THREE.TorusGeometry(.42,.07,10,28),M(0xc9a227,.4));cring.position.y=1.15;cross.add(cring);
+cross.position.set(0,7.7,4.5);church.add(cross);
+// porch arches + ivy
+for(let i=-2;i<=2;i++){const a=new THREE.Mesh(new THREE.TorusGeometry(1.05,.17,10,24,Math.PI),M(0xe8dcc4));a.position.set(i*2.2,1.15,9.85);church.add(a);
+church.add(box(.34,1.2,.34,0xe8dcc4,i*2.2-1.05,.6,9.85));}
+for(let i=0;i<70;i++){const s=new THREE.Mesh(new THREE.SphereGeometry(.16+Math.random()*.2,8,6),M(i%3?0x4d7c4a:0x7a9a4e,.95));
+s.position.set(-5.4+Math.random()*10.8,1.6+Math.random()*1.5,9.7+Math.random()*.5);church.add(s);}
+// ground, lake, trees, fountain
+const ground=new THREE.Mesh(new THREE.CircleGeometry(34,48),M(0x8fbf8a,.95));ground.rotation.x=-Math.PI/2;scene.add(ground);
+const lake=new THREE.Mesh(new THREE.CircleGeometry(13,40),new THREE.MeshStandardMaterial({color:0x5fb6c9,roughness:.25,metalness:.1}));
+lake.rotation.x=-Math.PI/2;lake.position.set(-20,.02,10);scene.add(lake);
+for(let i=0;i<26;i++){const a=Math.random()*Math.PI*2,r=15+Math.random()*14,x=Math.cos(a)*r,z=Math.sin(a)*r*.7;
+if(Math.abs(x)<9&&z>-10&&z<13)continue;const tr=new THREE.Group();tr.add(box(.3,1.6,.3,0x6b4a2f,0,.8,0));
+const c=new THREE.Mesh(new THREE.ConeGeometry(1.3,3.4,10),M(0x3f7350,.95));c.position.y=3.1;tr.add(c);tr.position.set(x,0,z);scene.add(tr);}
+const fountain=new THREE.Group();fountain.position.set(0,0,15);
+const basin=new THREE.Mesh(new THREE.CylinderGeometry(3.4,3.6,.7,36),M(0x9aa39b,.9));basin.position.y=.35;fountain.add(basin);
+const water=new THREE.Mesh(new THREE.CircleGeometry(3.15,36),new THREE.MeshStandardMaterial({color:0x6fc3c9,roughness:.2}));
+water.rotation.x=-Math.PI/2;water.position.y=.72;fountain.add(water);scene.add(fountain);
+for(let i=0;i<18;i++){const a=i/18*Math.PI*2;const p=new THREE.Mesh(new THREE.SphereGeometry(.32,10,8),M(0xd92b3a,.8));
+p.position.set(Math.cos(a)*4.1,.45,15+Math.sin(a)*4.1);scene.add(p);}
+// angels: gold wings, teal gowns (from fountain photo)
+function angel(){const g=new THREE.Group();
+const gown=new THREE.Mesh(new THREE.ConeGeometry(.55,1.9,20),M(0x2e8fa3,.6));gown.position.y=-.4;g.add(gown);
+const torso=new THREE.Mesh(new THREE.SphereGeometry(.42,18,14),M(0xd9a441,.45));torso.scale.y=1.25;torso.position.y=.75;g.add(torso);
+const head=new THREE.Mesh(new THREE.SphereGeometry(.3,18,14),M(0xf2d7c4,.5));head.position.y=1.5;g.add(head);
+const halo=new THREE.Mesh(new THREE.TorusGeometry(.38,.05,8,28),new THREE.MeshStandardMaterial({color:0xffd95e,emissive:0xcc9900,emissiveIntensity:1}));
+halo.rotation.x=Math.PI/2.4;halo.position.y=1.92;g.add(halo);
+const wings=[];
+[-1,1].forEach(s=>{const pivot=new THREE.Group();pivot.position.set(s*.3,1.05,-.15);
+const w=new THREE.Mesh(new THREE.ConeGeometry(.55,2.3,12),new THREE.MeshStandardMaterial({color:0xe8b84b,roughness:.4,emissive:0x664400,emissiveIntensity:.35}));
+w.scale.z=.28;w.position.set(s*.85,.75,0);w.rotation.z=s*-.85;pivot.add(w);g.add(pivot);wings.push({pivot,s});});
+g.userData.wings=wings;return g;}
+const angels=[angel(),angel(),angel()];angels.forEach(a=>{a.scale.setScalar(1.45);scene.add(a);});
+// light particles
+const pGeo=new THREE.BufferGeometry();const N=260,pos=new Float32Array(N*3);
+for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*36;pos[i*3+1]=Math.random()*18;pos[i*3+2]=(Math.random()-.5)*36;}
+pGeo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+const particles=new THREE.Points(pGeo,new THREE.PointsMaterial({color:0xffe9a3,size:.16,transparent:true,opacity:.9}));scene.add(particles);
+let start=performance.now();
+document.getElementById('replay').onclick=()=>start=performance.now();
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function resize(){const w=hero.clientWidth,h=hero.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();}
+addEventListener('resize',resize);resize();
+function tick(now){requestAnimationFrame(tick);if(document.hidden)return;
+const t=(now-start)/1000;const cycle=reduced?1:Math.min(t/9,1);
+angels.forEach((a,i)=>{const ph=i*Math.PI*2/3;const p=Math.max(0,Math.min((cycle*1.25-i*.08),1));
+const ease=1-Math.pow(1-p,3);const ang=ph+t*.45*(1-ease*.6);const r=13-ease*10.5;
+const y=12.5-ease*9.7+Math.sin(t*2+i)*0.25;
+a.position.set(Math.cos(ang)*r,y,7+Math.sin(ang)*r*.72);
+a.rotation.y=-ang+Math.PI/2;a.rotation.z=Math.sin(t*2+i)*.08;
+a.userData.wings.forEach(({pivot,s})=>pivot.rotation.z=s*(.25+Math.sin(t*7+i*2)*.55));});
+particles.rotation.y=t*.03;particles.position.y=Math.sin(t*.7)*.4;
+const ca=reduced?.6:t*.07;const dist=camera.aspect<1?40:27;camera.position.set(Math.sin(ca)*dist,11+Math.sin(t*.25)*1.6,Math.cos(ca)*dist+6);
+camera.lookAt(0,4.2,4);renderer.render(scene,camera);}
+requestAnimationFrame(tick);
+</script></body></html>

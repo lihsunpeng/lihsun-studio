@@ -123,6 +123,21 @@
       ]
     },
     {
+      "id": "angel-church",
+      "nameZh": "十二寮天使教堂：天使降臨",
+      "nameEn": "Chapel of Angels: Angels Descending",
+      "summaryZh": "立勛親拍八張：天使噴泉、紅瓦立面、彩窗祭台，封面天使降臨真3D動畫，教堂照照片描邊建模，中英對照。",
+      "summaryEn": "Eight photographs by Lihsun: angel fountain, red-tile façade, stained glass and altar, with a true-3D angels-descending cover traced from his photo.",
+      "url": "https://lihsunpeng.github.io/lihsun-studio/angel-church/?v=1",
+      "thumb": "angel-church/photos/1.jpg",
+      "tags": [
+        "taichung"
+      ],
+      "status": "live",
+      "year": 2026,
+      "firstLaunch": "2026-12-29"
+    },
+    {
       "id": "fengcheng-moon",
       "nameZh": "風城之月：竹北客家懷舊餐廳",
       "nameEn": "Moon of Wind City: Hakka Nostalgia in Zhubei",
