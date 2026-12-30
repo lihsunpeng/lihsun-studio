@@ -1,12 +1,12 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>台積創新館參觀 TSMC Museum of Innovation v8</title>
+<title>台積創新館參觀 TSMC Museum of Innovation v9</title>
 <meta name="description" content="立勛與正佳參觀新竹台積創新館十九張親拍照片，真3D晶圓粒子開場，中英對照。">
 <link rel="icon" href="../favicon.svg">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:"PingFang TC","Microsoft JhengHei",sans-serif;background:#050d1a;color:#eaf2ff;line-height:1.7}
 .home{position:fixed;top:calc(10px + env(safe-area-inset-top));left:10px;z-index:30;background:#c8102e;color:#fff;padding:10px 16px;border-radius:999px;font-weight:700;text-decoration:none;font-size:16px;box-shadow:0 4px 18px rgba(0,0,0,.45)}
 #hero{position:relative;height:94dvh;min-height:560px;overflow:hidden;background:radial-gradient(1200px 600px at 50% 20%,#0b2a52,#050d1a 70%)}
-#hero canvas{width:100%;height:100%;display:block}
+#hero canvas{width:100%;height:100%;display:block}#heroVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;background:#050d1a}
 /* SOP ch.26: all text/buttons in bottom 20% dock */
 .dock{position:absolute;left:0;right:0;bottom:0;height:20%;min-height:118px;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;padding:6px 10px calc(8px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(3,10,24,.88) 38%);text-align:center}
 .hudline{font-size:13px;letter-spacing:.05em;color:#9fd8ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
@@ -35,6 +35,7 @@ footer{text-align:center;padding:30px 16px calc(30px + env(safe-area-inset-botto
 @media(max-width:700px){.card{grid-template-columns:1fr}.card img{min-height:0}#hero{height:94dvh;min-height:540px}.dock{height:24%;min-height:158px;gap:1px}.heroText p:not(#subtitle){display:none}#subtitle{font-size:13px;line-height:1.35}.heroText h1{font-size:18px}.heroText h1 span{display:block;font-size:13px;margin:0}.toolbar{display:grid;grid-template-columns:repeat(4,auto);justify-content:center;gap:4px}.toolbar button,.home{font-size:11px;padding:5px 4px;min-height:38px;white-space:nowrap}.hudline{font-size:12px;max-width:96vw}.dock{justify-content:center}.hudline{font-size:13px}}
 </style></head><body>
 <section id="hero" aria-label="描繪台灣輪廓飛入竹科真3D開場 Wafer particles converge into Taiwan, true 3D opening">
+<video id="heroVideo" muted playsinline autoplay preload="auto" aria-label="AI合成影片：工廠黑金機器人、康寧一天未來生活、堆疊薄片奈米"></video>
 <div class="dock">
 <div class="hudline"><b>台積創新館 · 新竹</b> 24.77°N·121.01°E · SCAN LOCK <span id="lockPct">0.0%</span> <span id="lockState">PARTICLE CONVERGENCE 粒子匯聚中</span></div>
 <div class="heroText"><h1>台積創新館參觀<span>Visiting the TSMC Museum of Innovation</span></h1>
@@ -64,7 +65,7 @@ footer{text-align:center;padding:30px 16px calc(30px + env(safe-area-inset-botto
 <p lang="en">TSMC Museum of Innovation. (n.d.). <i>About the museum and visitor information</i>. Retrieved December 30, 2026, from https://www.tsmcmoi.com/ch (No DOI)</p>
 </section>
 </main>
-<footer>v8 · 2026-12-30<br><a href="https://lihsunpeng.github.io/lihsun-studio/?v=83">← 回主網頁 Home</a></footer>
+<footer>v9 · 2026-12-30<br><a href="https://lihsunpeng.github.io/lihsun-studio/?v=83">← 回主網頁 Home</a></footer>
 <script>
 const OFF="https://www.tsmcmoi.com/ch";
 const photos=[
@@ -1264,5 +1265,17 @@ musicBtn.onclick=async()=>{if(!audioCtx)audioCtx=new(window.AudioContext||window
  musicBtn.textContent=musicOn?'♪ 音樂開 Music on':'♪ 音樂 Music';
  if(musicOn){start=performance.now();playStep();musicTimer=setInterval(playStep,235);}
  else clearInterval(musicTimer);};
+</script>
+<script>
+(function(){const v=document.getElementById('heroVideo'),sub=document.getElementById('subtitle'),lock=document.getElementById('lockState'),pct=document.getElementById('lockPct');
+const seq=[
+{src:'videos/factory-robots.mp4',label:'CLEANROOM ROBOTS 無塵室黑金機器人',cues:[[0,'1987年張忠謀創立台積公司，全球首家專業晶圓代工（台灣積體電路製造，無日期）。'],[6,'黑色人形機器人抱著FOUP、金色天車吊放晶圓盒——自動化搬運，晶圓不沾一粒灰塵。']]},
+{src:'videos/future-life.mp4',label:'A DAY WITH CHIPS 晶片的一天',cues:[[0,'起床、刷牙、做早餐：鏡面與冰箱裡的晶片量測健康、提醒食材——小毛病早發現。'],[16,'自駕上班、教室黑板：晶片看路、同步平板，每個孩子都跟得上進度。'],[32,'醫療會診到回家：晶片跨國傳影像、點亮家門——看不見，卻無所不在。']]},
+{src:'videos/thin-nano.mp4',label:'THIN AS PAPER 薄片奈米',cues:[[0,'先進封裝堆疊後擠壓，仍是薄薄一片——側面看只剩一條光線。'],[6,'一根頭髮寬約排1,400個電晶體間距，2奈米約十個原子寬——奈米的渺小。']]}];
+let i=0;function play(n){i=n%seq.length;v.src=seq[i].src;lock.textContent=seq[i].label;v.play().catch(()=>{});}
+v.addEventListener('timeupdate',()=>{const c=seq[i].cues;let t=c[0][1];for(const [at,txt] of c)if(v.currentTime>=at)t=txt;if(sub.textContent!==t)sub.textContent=t;if(v.duration)pct.textContent=Math.round((i+v.currentTime/v.duration)/seq.length*100)+'%';});
+v.addEventListener('ended',()=>play(i+1));
+document.getElementById('replay').addEventListener('click',()=>play(0));
+play(0);})();
 </script>
 </body></html>
