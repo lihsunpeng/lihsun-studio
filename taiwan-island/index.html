@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>台灣建築島 Taiwan Architecture Island</title>
+<title>台灣建築島 Taiwan Architecture Island v2</title>
 <meta name="description" content="台灣建築島：台北、台中、台南、高雄四座建築島的 3D 入口。粒子匯聚成台灣島、金線串連四城地標，點選進入各島。">
 <link rel="icon" href="../favicon.svg">
 <style>
@@ -57,11 +57,51 @@ a.tp{background:#14532d}a.tc{background:#7c4a12}a.tn{background:#8c2f1b}a.kh{bac
  #ver{display:none}
 }
 @media(prefers-reduced-motion:reduce){#banner{transition:none}}
-</style></head><body>
+/* SOP ch.26 bottom-20% dock override */
+header{top:auto;bottom:calc(74px + env(safe-area-inset-bottom));align-items:center;flex-wrap:wrap}
+.title{padding:6px 12px;border-radius:999px}.title h1{font-size:17px}.title p{display:none}
+a.home,button{min-height:42px;padding:8px 13px;font-size:15px}
+.hud{top:auto;bottom:calc(124px + env(safe-area-inset-bottom));padding:5px 10px;line-height:1.4;display:flex;gap:12px;align-items:center}
+.hud b{font-size:15px}
+#lock{top:auto;bottom:calc(124px + env(safe-area-inset-bottom));display:flex;gap:8px;align-items:baseline}
+#lockPct{font-size:22px}
+#banner{top:auto;bottom:calc(22% + env(safe-area-inset-bottom));transform:translate(-50%,0) scale(.9);font-size:clamp(19px,4vw,30px);padding:9px 20px}
+#banner.show{transform:translate(-50%,0) scale(1)}
+#tools{bottom:calc(74px + env(safe-area-inset-bottom))}
+#about{bottom:calc(74px + env(safe-area-inset-bottom))}
+#about summary{min-height:42px;padding:8px 13px;font-size:14px}
+#ver{top:auto;bottom:calc(152px + env(safe-area-inset-bottom))}
+#islands a{min-height:56px;padding:7px 6px}
+@media(max-width:700px){
+ #islands{grid-template-columns:repeat(4,1fr)}#islands .zh{font-size:15px}#islands .cnt{display:none}
+ header{bottom:calc(66px + env(safe-area-inset-bottom))}.title h1{font-size:14px}.title .en{display:none}
+ a.home{font-size:13px;padding:7px 10px}
+ .hud{bottom:calc(112px + env(safe-area-inset-bottom));font-size:13px;gap:8px}#hudR{display:none}
+ #lock{bottom:calc(112px + env(safe-area-inset-bottom));left:auto;right:12px;transform:none}#lockPct{font-size:19px}#lockLab{display:none}
+ #tools{bottom:calc(66px + env(safe-area-inset-bottom))}#tools button{font-size:13px;padding:7px 9px}
+ #about{bottom:calc(66px + env(safe-area-inset-bottom))}#about summary{font-size:13px;padding:7px 10px}
+ #banner{bottom:calc(21% + env(safe-area-inset-bottom))}
+}
+
+
+<style>/* bottom dock compact fix */
+#sublink{bottom:calc(124px + env(safe-area-inset-bottom))!important}
+@media(max-width:700px){
+ #islands{bottom:calc(34px + env(safe-area-inset-bottom))}
+ #islands a{min-height:48px;padding:5px 2px}#islands .zh{font-size:13px;white-space:nowrap}#islands .en{font-size:11px;white-space:nowrap}
+ #sublink{bottom:calc(2px + env(safe-area-inset-bottom))!important;left:12px!important;right:12px;transform:none!important;justify-content:center;font-size:13px!important;min-height:30px!important;padding:4px 10px!important}
+ header{bottom:calc(88px + env(safe-area-inset-bottom))}
+ #tools{bottom:calc(88px + env(safe-area-inset-bottom))}#about{bottom:calc(88px + env(safe-area-inset-bottom));left:118px}#about summary{font-size:12px;padding:6px 9px;min-height:38px}header{left:12px}a.home .en{display:none}a.home{font-size:13px;padding:7px 10px;white-space:nowrap}#about{left:104px}#tools button{font-size:13px;padding:6px 9px;white-space:nowrap}#tools .en,#about summary .en{display:none}#about{left:100px}.hud{max-width:calc(100vw - 84px);overflow:hidden}
+ .hud{bottom:calc(132px + env(safe-area-inset-bottom));white-space:nowrap;font-size:12px;padding:4px 8px}
+ #lock{bottom:calc(132px + env(safe-area-inset-bottom))}
+ .title{display:none}
+}
+</style>
+</head><body>
 <div id="scene" aria-label="台灣建築島 3D 動畫 Taiwan Architecture Island 3D animation"></div>
 <div id="loading">載入台灣建築島… <span class="en">Loading Taiwan Architecture Island…</span></div>
 <header>
- <a class="home" href="https://lihsunpeng.github.io/lihsun-studio/?v=82">← 回主網頁 <span class="en">Home</span></a>
+ <a class="home" href="https://lihsunpeng.github.io/lihsun-studio/?v=83">← 回主網頁 <span class="en">Home</span></a>
  <div class="title"><h1>台灣建築島 <span class="en">Taiwan Architecture Island</span></h1>
  <p>四城四島・一條金線串起來 <span class="en">Four cities, four islands, one golden route</span></p></div>
 </header>
@@ -77,7 +117,7 @@ a.tp{background:#14532d}a.tc{background:#7c4a12}a.tn{background:#8c2f1b}a.kh{bac
  <div class="row" data-city="3">KAOHSIUNG <span class="cy">103 件</span></div>
 </div>
 <div id="lock"><div id="lockPct">0%</div><div id="lockLab">四島鎖定進度 <span class="en">Islands locked</span></div></div>
-<div id="ver">v1 · 2026-12-30</div>
+<div id="ver">v2 · 2026-12-30</div>
 <div id="banner">台灣建築島<span class="en">TAIWAN ARCHITECTURE ISLAND</span></div>
 <details id="about"><summary>關於與致敬 <span class="en">About</span></summary>
  <div class="box">

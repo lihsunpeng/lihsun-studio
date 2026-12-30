@@ -1,23 +1,23 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>台積創新館參觀 TSMC Museum of Innovation v1</title>
+<title>台積創新館參觀 TSMC Museum of Innovation v2</title>
 <meta name="description" content="立勛與正佳參觀新竹台積創新館十九張親拍照片，真3D晶圓粒子開場，中英對照。">
 <link rel="icon" href="../favicon.svg">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:"PingFang TC","Microsoft JhengHei",sans-serif;background:#050d1a;color:#eaf2ff;line-height:1.7}
 .home{position:fixed;top:calc(10px + env(safe-area-inset-top));left:10px;z-index:30;background:#c8102e;color:#fff;padding:10px 16px;border-radius:999px;font-weight:700;text-decoration:none;font-size:16px;box-shadow:0 4px 18px rgba(0,0,0,.45)}
-#hero{position:relative;height:86vh;min-height:560px;overflow:hidden;background:radial-gradient(1200px 600px at 50% 20%,#0b2a52,#050d1a 70%)}
+#hero{position:relative;height:94dvh;min-height:560px;overflow:hidden;background:radial-gradient(1200px 600px at 50% 20%,#0b2a52,#050d1a 70%)}
 #hero canvas{width:100%;height:100%;display:block}
-.hud{position:absolute;z-index:6;font-size:13px;letter-spacing:.06em;color:#9fd8ff;background:rgba(4,18,38,.62);border:1px solid rgba(80,180,255,.45);border-radius:10px;padding:8px 12px;pointer-events:none;backdrop-filter:blur(3px)}
-.hud b{color:#ffd76a;font-size:15px}
-#hudTL{top:calc(64px + env(safe-area-inset-top));left:10px}
-#hudTR{top:calc(64px + env(safe-area-inset-top));right:10px;text-align:right}
-#hudBL{left:10px;bottom:86px}
-#lockPct{font-size:26px;color:#ffd76a;font-weight:800}
-.heroText{padding:0 14px;position:absolute;left:0;right:0;bottom:86px;text-align:center;pointer-events:none;text-shadow:0 2px 16px rgba(0,0,0,.7);z-index:5}
-.heroText h1{font-size:clamp(34px,7vw,64px);margin:0;color:#fff}.heroText h1 span{display:block;font-size:clamp(19px,4vw,32px);color:#ffd76a}
-.heroText p{font-size:16px;margin:6px auto 0}
-.toolbar{position:absolute;left:8px;right:8px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px;flex-wrap:wrap;justify-content:center;z-index:7}
-button{background:#0b2a52;color:#eaf2ff;border:2px solid #50b4ff;border-radius:999px;padding:10px 16px;font-size:16px;font-weight:700;min-height:46px;cursor:pointer}
+/* SOP ch.26: all text/buttons in bottom 20% dock */
+.dock{position:absolute;left:0;right:0;bottom:0;height:20%;min-height:118px;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;padding:6px 10px calc(8px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(3,10,24,.88) 38%);text-align:center}
+.hudline{font-size:13px;letter-spacing:.05em;color:#9fd8ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.hudline b{color:#ffd76a}
+#lockPct{font-size:17px;color:#ffd76a;font-weight:800}
+.heroText{pointer-events:none;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.heroText h1{font-size:clamp(21px,4.2vw,34px);margin:0;color:#fff;line-height:1.15}.heroText h1 span{font-size:clamp(14px,2.6vw,21px);color:#ffd76a;margin-left:.4em}
+.heroText p{font-size:13px;margin:1px auto 0;color:#dcefff}
+.toolbar{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+.home{position:static;display:inline-flex;align-items:center;background:#c8102e;color:#fff;padding:8px 14px;border-radius:999px;font-weight:700;text-decoration:none;font-size:15px;min-height:42px}
+button{background:#0b2a52;color:#eaf2ff;border:2px solid #50b4ff;border-radius:999px;padding:8px 14px;font-size:15px;font-weight:700;min-height:42px;cursor:pointer}
 button[aria-pressed="true"]{background:#c8102e;border-color:#ffd76a}
 main{max-width:1100px;margin:auto;padding:16px}
 .lead{background:#0a1e38;border:1px solid #50b4ff;border-radius:18px;padding:22px;font-size:17px}
@@ -32,19 +32,18 @@ h2{color:#ffd76a;font-size:24px;margin-top:0}h2 span{display:block;font-size:21p
 .refs a{color:#9fd8ff;word-break:break-all}
 footer{text-align:center;padding:30px 16px calc(30px + env(safe-area-inset-bottom))}footer a{color:#ffd76a}
 .hidden{display:none!important}
-@media(max-width:700px){.card{grid-template-columns:1fr}.card img{min-height:0}#hero{height:82vh;min-height:580px}.heroText{bottom:150px}.heroText p{font-size:15px;background:rgba(4,18,38,.55);border-radius:12px;padding:6px 12px;max-width:94vw}.toolbar button{font-size:14px;padding:8px 12px;min-height:44px}#hudBL,#hudTL{display:none}.hud{font-size:13px;padding:6px 9px}}
+@media(max-width:700px){.card{grid-template-columns:1fr}.card img{min-height:0}#hero{height:94dvh;min-height:540px}.dock{min-height:132px;gap:2px}.heroText p{display:none}.heroText h1{font-size:20px}.heroText h1 span{display:block;font-size:13px;margin:0}.toolbar{display:grid;grid-template-columns:auto auto;justify-content:center}.toolbar button,.home{font-size:13px;padding:6px 9px;min-height:40px;white-space:nowrap}.hudline{font-size:12px;max-width:96vw}.dock{justify-content:center}.hudline{font-size:13px}}
 </style></head><body>
-<a class="home" href="https://lihsunpeng.github.io/lihsun-studio/?v=82">← 回主網頁 Home</a>
 <section id="hero" aria-label="晶圓粒子匯聚台灣真3D開場 Wafer particles converge into Taiwan, true 3D opening">
-<div class="hud" id="hudTL">TSMC MUSEUM OF INNOVATION<br><b>台積創新館 · 新竹科學園區</b><br>24.77°N · 121.01°E</div>
-<div class="hud" id="hudTR">SCAN LOCK 掃描鎖定新竹<br><span id="lockPct">0.0%</span><br><span id="lockState">PARTICLE CONVERGENCE 粒子匯聚中</span></div>
-<div class="hud" id="hudBL">OPENED 2016-12-05 · 約200坪<br>3 EXHIBITION ZONES 三大展區<br>力行七路1號 Li-Hsin 7th Rd.</div>
+<div class="dock">
+<div class="hudline"><b>台積創新館 · 新竹</b> 24.77°N·121.01°E · SCAN LOCK <span id="lockPct">0.0%</span> <span id="lockState">PARTICLE CONVERGENCE 粒子匯聚中</span></div>
 <div class="heroText"><h1>台積創新館參觀<span>Visiting the TSMC Museum of Innovation</span></h1>
-<p>看不見，卻無所不在 · 立勛與正佳親拍十九張<br>Invisible, Yet Everywhere · Nineteen Photographs by Lihsun &amp; Zhengjia</p></div>
+<p>看不見，卻無所不在 · 立勛與正佳親拍十九張 · Invisible, Yet Everywhere · Nineteen Photographs</p></div>
 <div class="toolbar">
-<button id="togglePhotos" aria-pressed="false">🖼 關閉照片看動畫 Hide photos</button>
-<button id="replay">↺ 重播開場 Replay opening</button>
-</div></section>
+<a class="home" href="https://lihsunpeng.github.io/lihsun-studio/?v=83">← 回主頁 Home</a>
+<button id="togglePhotos" aria-pressed="false">🖼 照片 Photos</button>
+<button id="replay">↺ 重播 Replay</button>
+</div></div></section>
 <main>
 <section class="lead">
 <p>台積創新館位於新竹科學園區力行七路1號、台積公司全球總部與晶圓十二A廠旁，佔地約二百坪，2016年12月5日正式對外開放（台積公司，2018）。館內分「創新無所不在」「釋放創新動能」「台積公司創辦人張忠謀博士」三大展區，以互動技術、數位內容與歷史資料，說明小小積體電路如何無所不在、改變現代生活，也呈現台積對全球積體電路創新與台灣經濟的貢獻（台積創新館，無日期）。這趟立勛與正佳親自到場，從紅色雨棚、晶圓標誌、環幕劇場到懸吊晶圓與VR體驗，親拍十九張；封面真3D開場以晶圓粒子匯聚成台灣、掃描鎖定新竹，向這座代表台灣高科技形象的創新館致敬。</p>
@@ -60,7 +59,7 @@ footer{text-align:center;padding:30px 16px calc(30px + env(safe-area-inset-botto
 <p lang="en">TSMC Museum of Innovation. (n.d.). <i>About the museum and visitor information</i>. Retrieved December 30, 2026, from https://www.tsmcmoi.com/ch (No DOI)</p>
 </section>
 </main>
-<footer>v1 · 2026-12-30<br><a href="https://lihsunpeng.github.io/lihsun-studio/?v=82">← 回主網頁 Home</a></footer>
+<footer>v2 · 2026-12-30<br><a href="https://lihsunpeng.github.io/lihsun-studio/?v=83">← 回主網頁 Home</a></footer>
 <script>
 const OFF="https://www.tsmcmoi.com/ch";
 const photos=[
@@ -85,7 +84,7 @@ const photos=[
 {n:19,t:"VR虛擬實境體驗",e:"Virtual Reality Experience",zh:"訪客戴著VR頭盔、手持控制器，在藍紫光影中與虛擬介面互動，身旁是發光的展示櫃。創新館把最前沿的體驗也搬進來：晶片驅動的虛擬世界，讓人親身感受運算如何創造另一個現實，這是參觀的壓軸驚喜。",en:"Wearing a VR headset and holding controllers, a visitor interacts with a virtual interface amid blue-violet light beside glowing display cases. The museum brings the cutting edge inside: chip-powered virtual worlds let you feel how computing creates another reality—a fitting finale to the visit."}];
 document.getElementById('cards').innerHTML=photos.map((p,i)=>`<article class="card photoCard"><img src="photos/${p.n}.jpg" alt="${p.t} ${p.e}" ${i>2?'loading="lazy"':''}><div><h2>${String(i+1).padStart(2,'0')} ${p.t}<span>${p.e}</span></h2><p>${p.zh}</p><p class="en">${p.en}</p><a class="btn" href="photos/${p.n}.jpg" target="_blank" rel="noopener">📷 看照片 See photo ↗</a><a class="btn official" href="${OFF}" target="_blank" rel="noopener">🏛 官方出處 Official source ↗</a></div></article>`).join('');
 const tp=document.getElementById('togglePhotos');
-tp.onclick=()=>{const hide=document.querySelector('.photoCard').classList.toggle('hidden');document.querySelectorAll('.photoCard').forEach(c=>c.classList.toggle('hidden',hide));tp.setAttribute('aria-pressed',hide);tp.textContent=hide?'🖼 開啟照片 Show photos':'🖼 關閉照片看動畫 Hide photos';if(hide)document.getElementById('hero').scrollIntoView({behavior:'smooth'});};
+tp.onclick=()=>{const hide=document.querySelector('.photoCard').classList.toggle('hidden');document.querySelectorAll('.photoCard').forEach(c=>c.classList.toggle('hidden',hide));tp.setAttribute('aria-pressed',hide);tp.textContent=hide?'🖼 開啟照片 Show photos':'🖼 照片 Photos';if(hide)document.getElementById('hero').scrollIntoView({behavior:'smooth'});};
 </script>
 <script type="importmap">{"imports":{"three":"../domes/vendor/three.module.js","three/addons/":"../domes/vendor/"}}</script>
 <script type="module">
@@ -129,6 +128,61 @@ for(let gx=-6;gx<=6;gx++)for(let gy=-6;gy<=6;gy++){if(gx*gx+gy*gy>38)continue;
  const d=new THREE.Mesh(new THREE.BoxGeometry(.34,.34,.05),new THREE.MeshStandardMaterial({color:dieCols[Math.abs(gx*7+gy*3)%5],emissive:dieCols[Math.abs(gx*7+gy*3)%5],emissiveIntensity:.55,metalness:.6,roughness:.3}));
  d.position.set(gx*.42,gy*.42,.1);wafer.add(d);}
 wafer.position.set(2.9,1.15,-2.6);wafer.scale.setScalar(.001);scene.add(wafer);
+
+// iridescent wafer face (canvas die texture, rainbow thin-film sheen)
+function waferTexture(){const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');
+ const g=x.createConicGradient?x.createConicGradient(0,256,256):x.createLinearGradient(0,0,512,512);
+ ['#37e08b','#50b4ff','#b18cff','#ff8a3d','#ffd76a','#37e08b'].forEach((col,i)=>g.addColorStop(i/5,col));
+ x.fillStyle=g;x.fillRect(0,0,512,512);
+ for(let i=0;i<16;i++)for(let j=0;j<16;j++){const dx=i*32+16-256,dy=j*32+16-256;if(dx*dx+dy*dy>240*240)continue;
+  x.fillStyle=`hsla(${(i*37+j*53)%360},85%,${52+((i+j)%3)*9}%,.82)`;x.fillRect(i*32+2,j*32+2,28,28);
+  x.strokeStyle='rgba(6,20,40,.55)';x.strokeRect(i*32+2,j*32+2,28,28);}
+ const sheen=x.createLinearGradient(0,0,512,512);sheen.addColorStop(0,'rgba(255,255,255,.5)');sheen.addColorStop(.45,'rgba(255,255,255,0)');sheen.addColorStop(1,'rgba(255,255,255,.35)');
+ x.fillStyle=sheen;x.fillRect(0,0,512,512);
+ const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;return tex;}
+const waferFace=new THREE.Mesh(new THREE.CircleGeometry(3.02,72),
+ new THREE.MeshPhysicalMaterial({map:waferTexture(),metalness:.85,roughness:.16,clearcoat:1,iridescence:.9,iridescenceIOR:1.6,emissive:0x112244,emissiveIntensity:.35}));
+waferFace.position.z=.09;wafer.add(waferFace);
+const waferRim=new THREE.Mesh(new THREE.TorusGeometry(3.1,.07,12,90),
+ new THREE.MeshStandardMaterial({color:0xd7e6f5,metalness:1,roughness:.12}));
+wafer.add(waferRim);
+const notch=new THREE.Mesh(new THREE.BoxGeometry(.34,.16,.2),new THREE.MeshBasicMaterial({color:0xffd76a}));
+notch.position.set(0,-3.1,0);wafer.add(notch);
+// cleanroom: yellow light beams + FOUP pods on overhead rail
+const clean=new THREE.Group();
+const rail=new THREE.Mesh(new THREE.BoxGeometry(11,.09,.09),new THREE.MeshStandardMaterial({color:0xcfd8e3,metalness:.9,roughness:.25}));
+rail.position.set(0,3.55,-1.4);clean.add(rail);
+const foups=[];
+for(let i=0;i<4;i++){const pod=new THREE.Group();
+ const body=new THREE.Mesh(new THREE.BoxGeometry(.62,.78,.62),new THREE.MeshStandardMaterial({color:i%2?0xf2f5f8:0xffd76a,metalness:.35,roughness:.3,transparent:true,opacity:.92}));
+ pod.add(body);
+ const lid=new THREE.Mesh(new THREE.BoxGeometry(.68,.1,.68),new THREE.MeshStandardMaterial({color:0x33475e,metalness:.7,roughness:.3}));
+ lid.position.y=.44;pod.add(lid);
+ const grip=new THREE.Mesh(new THREE.BoxGeometry(.08,.42,.08),new THREE.MeshStandardMaterial({color:0x9fb4c8,metalness:.9}));
+ grip.position.y=.68;pod.add(grip);
+ pod.position.set(-4.5+i*3,2.62,-1.4);clean.add(pod);foups.push(pod);}
+const beams=[];
+for(let i=0;i<5;i++){const beam=new THREE.Mesh(new THREE.PlaneGeometry(.9,6.4),
+ new THREE.MeshBasicMaterial({color:0xffc93d,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));
+ beam.position.set(-4.4+i*2.2,.4,-1.9);beam.rotation.z=.22;clean.add(beam);beams.push(beam);}
+clean.visible=false;scene.add(clean);
+// binary rain particles
+const BN=420,bPos=new Float32Array(BN*3);
+for(let i=0;i<BN;i++)bPos.set([(Math.random()-.5)*17,Math.random()*10-3,-3.5+Math.random()*3],i*3);
+const bGeo=new THREE.BufferGeometry();bGeo.setAttribute('position',new THREE.BufferAttribute(bPos,3));
+const binary=new THREE.Points(bGeo,new THREE.PointsMaterial({color:0x37e08b,size:.07,transparent:true,opacity:0}));
+scene.add(binary);
+// scan plane sweeping the island
+const scanPlane=new THREE.Mesh(new THREE.PlaneGeometry(5.4,.07),
+ new THREE.MeshBasicMaterial({color:0x6fd2ff,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));
+scanPlane.position.set(0,3,.85);world.add(scanPlane);
+// circuit pulses
+const pulses=[];
+for(let i=0;i<14;i++){const pu=new THREE.Mesh(new THREE.SphereGeometry(.075,10,8),
+ new THREE.MeshBasicMaterial({color:i%3?0x6fd2ff:0xffd76a,transparent:true,opacity:0}));
+ pu.userData={x:(Math.random()-.5)*12,z:(Math.random()-.5)*6+1,sp:.9+Math.random()*1.6,off:Math.random()*12};
+ pu.position.set(pu.userData.x,-3.28,pu.userData.z);scene.add(pu);pulses.push(pu);}
+
 // circuit floor
 const floor=new THREE.Group();
 for(let i=0;i<26;i++){const horiz=i%2===0,len=4+Math.random()*9;
@@ -179,25 +233,37 @@ let start=performance.now();
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.getElementById('replay').onclick=()=>{start=performance.now();};
 function frame(now){
- let t=reduced?16:(now-start)/1000;
- const conv=ease(seg(t,0,3.2));
+ let t=reduced?27:(now-start)/1000;
+ const conv=ease(seg(t,0,4));
  for(let i=0;i<N*3;i++)pos[i]=src[i]+(tgt[i]-src[i])*conv;
  pGeo.attributes.position.needsUpdate=true;
- particles.material.opacity=.95-seg(t,5.5,8)*.55;
- const isl=seg(t,2.6,4.6);island.material.opacity=isl*.92;edge.material.opacity=isl;
- const lock=seg(t,3.2,6.2);lockPct.textContent=(lock*100).toFixed(1)+'%';
- lockState.textContent=lock>=1?'LOCKED · HSINCHU 已鎖定新竹':(t<3.2?'PARTICLE CONVERGENCE 粒子匯聚中':'SCANNING 掃描中');
+ particles.material.opacity=.95-seg(t,7,10)*.5;
+ binary.material.opacity=seg(t,1,3)*.55;
+ for(let i=0;i<BN;i++){bPos[i*3+1]-=.016;if(bPos[i*3+1]<-3.6)bPos[i*3+1]=6.8;}
+ bGeo.attributes.position.needsUpdate=true;
+ const isl=seg(t,3.2,5.6);island.material.opacity=isl*.92;edge.material.opacity=isl;
+ const lock=seg(t,4.5,8.5);lockPct.textContent=(lock*100).toFixed(1)+'%';
+ lockState.textContent=lock>=1?(t<13?'LOCKED · HSINCHU 已鎖定新竹':t<17?'CLEANROOM 黃光無塵室':t<21?'CIRCUIT PULSE 電路脈衝':'MUSEUM 創新館升起'):(t<4.5?'PARTICLE CONVERGENCE 粒子匯聚中':'SCANNING 掃描中');
+ const sweep=seg(t,4.5,8.5);scanPlane.position.y=3.1-sweep*6.2;scanPlane.material.opacity=(sweep>0&&sweep<1)?.6:0;
  rings.forEach((r,i)=>{const ph=((t*.55)+i/3)%1;r.scale.setScalar(.6+ph*2.6);r.material.opacity=lock*(1-ph)*.9;});
  dot.scale.setScalar(Math.max(.001,ease(lock)));
- routeGeo.setDrawRange(0,Math.floor(seg(t,5,7.6)*81));
- const wf=ease(seg(t,6,9));wafer.scale.setScalar(Math.max(.001,wf));wafer.rotation.z=t*.14;wafer.rotation.y=Math.sin(t*.4)*.35;
- floor.children.forEach((c,i)=>{c.material.opacity=seg(t,6.5+i*.09,8+i*.09)*.85;});
- const bl=ease(seg(t,8,11));bld.scale.y=Math.max(.001,bl);
- const ang=-.32+seg(t,0,14)*.85+Math.max(0,t-14)*.03;
- const dist=13.5-seg(t,0,10)*2.6;
- camera.position.set(Math.sin(ang)*dist,2.1+Math.sin(seg(t,0,12)*Math.PI)*1.6,Math.cos(ang)*dist);
- camera.lookAt(0,.1,0);
- world.rotation.y=Math.sin(t*.22)*.07;
+ routeGeo.setDrawRange(0,Math.floor(seg(t,7.5,10.5)*81));
+ const wf=ease(seg(t,9,13));wafer.scale.setScalar(Math.max(.001,wf));
+ wafer.rotation.z=t*.16;wafer.rotation.y=Math.sin(t*.45)*.42;
+ wafer.position.y=1.15+Math.sin(t*.8)*.14;
+ gold.intensity=40+Math.sin(t*2.2)*26;red.intensity=46+Math.cos(t*1.7)*20;
+ const cl=seg(t,13,15);clean.visible=cl>0;
+ beams.forEach((b,i)=>{b.material.opacity=cl*(.1+.07*Math.sin(t*2+i));});
+ foups.forEach((pod,i)=>{pod.position.x=-5.2+((t*.55+i*2.9)%10.4);pod.position.y=2.62+Math.sin(t*2+i)*.03;});
+ floor.children.forEach((c,i)=>{c.material.opacity=seg(t,14.5+i*.07,16+i*.07)*.85;});
+ pulses.forEach(pu=>{const u=pu.userData;pu.material.opacity=seg(t,15,17)*.95;
+  pu.position.x=-6.5+((t*u.sp+u.off)%13);});
+ const bl=ease(seg(t,18,22));bld.visible=bl>0.01;bld.scale.y=Math.max(.001,bl);
+ const ang=-.34+seg(t,0,24)*1.05+Math.max(0,t-24)*.025;
+ const dist=14.2-seg(t,0,16)*3.1+seg(t,22,27)*.7;
+ camera.position.set(Math.sin(ang)*dist,2.3+Math.sin(seg(t,0,20)*Math.PI)*1.9,Math.cos(ang)*dist);
+ camera.lookAt(0,.15,0);
+ world.rotation.y=Math.sin(t*.2)*.07;
  renderer.render(scene,camera);
  requestAnimationFrame(frame);
 }
