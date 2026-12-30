@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>台積創新館參觀 TSMC Museum of Innovation v7</title>
+<title>台積創新館參觀 TSMC Museum of Innovation v8</title>
 <meta name="description" content="立勛與正佳參觀新竹台積創新館十九張親拍照片，真3D晶圓粒子開場，中英對照。">
 <link rel="icon" href="../favicon.svg">
 <style>
@@ -64,7 +64,7 @@ footer{text-align:center;padding:30px 16px calc(30px + env(safe-area-inset-botto
 <p lang="en">TSMC Museum of Innovation. (n.d.). <i>About the museum and visitor information</i>. Retrieved December 30, 2026, from https://www.tsmcmoi.com/ch (No DOI)</p>
 </section>
 </main>
-<footer>v7 · 2026-12-30<br><a href="https://lihsunpeng.github.io/lihsun-studio/?v=83">← 回主網頁 Home</a></footer>
+<footer>v8 · 2026-12-30<br><a href="https://lihsunpeng.github.io/lihsun-studio/?v=83">← 回主網頁 Home</a></footer>
 <script>
 const OFF="https://www.tsmcmoi.com/ch";
 const photos=[
@@ -94,7 +94,7 @@ tp.onclick=()=>{const hide=document.querySelector('.photoCard').classList.toggle
 <script type="importmap">{"imports":{"three":"../domes/vendor/three.module.js","three/addons/":"../domes/vendor/"}}</script>
 <script type="module">
 import * as THREE from 'three';
-/* TSMC v7 detailed people; v6 — Corning-grade rebuild: articulated silhouette people, transparent glass
+/* TSMC v8 prototype-grade people + black/gold robots; v6 — Corning-grade rebuild: articulated silhouette people, transparent glass
    screens with live UI, touch ripples, camera follows the person and pushes in,
    morning-to-night light, floor reflections. Honest limit: real-time WebGL stylised
    realism, not Corning's live-action film. */
@@ -220,20 +220,47 @@ const uiHome=(x,w,h)=>{uiBase(x,w,h,'歡迎回家 Welcome home','智慧家庭 ·
  x.fillText('💡 燈光已亮 · 24°C',60,185);x.fillText('🤖 掃地機器人完成',60,250);
  x.fillText('🍚 飯已煮好',60,315);
  x.fillStyle='#ffd76a';x.fillText('晶片把家準備好了',60,392);};
-/* ---------- articulated silhouette person ---------- */
+/* ---------- v8 prototype-grade people: fabric texture, tapered limbs, joint spheres ---------- */
+const fabricTex=canvasTex(128,128,(x,w,h)=>{x.fillStyle='#ffffff';x.fillRect(0,0,w,h);
+ x.strokeStyle='rgba(0,0,0,.14)';x.lineWidth=1;
+ for(let i=0;i<w;i+=3){x.beginPath();x.moveTo(i,0);x.lineTo(i,h);x.stroke();
+  x.beginPath();x.moveTo(0,i);x.lineTo(w,i);x.stroke();}
+ x.fillStyle='rgba(255,255,255,.25)';for(let i=0;i<260;i++)x.fillRect(Math.random()*w,Math.random()*h,2,1);});
+fabricTex.wrapS=fabricTex.wrapT=THREE.RepeatWrapping;fabricTex.repeat.set(3,3);
+const FAB=(c,o={})=>M(c,{map:fabricTex,roughness:.82,metalness:0,...o});
+function tapered(r1,r2,len,c,o){const m=new THREE.Mesh(
+ new THREE.CylinderGeometry(r2,r1,len,18),o&&o.fabric?FAB(c):M(c,o||{}));
+ m.castShadow=true;
+ const capT=SPH(r2,c,o&&o.fabric?{map:fabricTex,roughness:.82}:o);capT.position.y=len/2;m.add(capT);
+ const capB=SPH(r1,c,o&&o.fabric?{map:fabricTex,roughness:.82}:o);capB.position.y=-len/2;m.add(capB);
+ return m;}
+/* ---------- articulated person (prototype casting) ---------- */
 function person({shirt=0xff8a3d,pants=0x2a3c55,skin=0xf2c9a0,hair=0x2b1c10,scale=1,
  hairStyle='short',dress=false,skirt=0xff5c7a,apron=false,coat=false,tie=false,
  backpack=false,shoe=0xffffff,longSleeve=false}={}){
  const g=new THREE.Group();
  const hips=new THREE.Group();hips.position.y=1.02;g.add(hips);
  const pelvis=B(.42,.3,.3,dress?skirt:pants,{roughness:.7});pelvis.position.y=.02;hips.add(pelvis);
- if(dress){const sk=new THREE.Mesh(new THREE.CylinderGeometry(.3,.62,.78,24,1,true),
-   M(skirt,{roughness:.75,side:THREE.DoubleSide}));sk.position.y=-.28;sk.castShadow=true;hips.add(sk);
-  const hem=new THREE.Mesh(new THREE.TorusGeometry(.62,.035,8,32),M(0xffffff,{roughness:.7}));
-  hem.rotation.x=Math.PI/2;hem.position.y=-.66;hips.add(hem);}
+ if(dress){const pts=[];for(let i=0;i<=10;i++){const v=i/10;
+   pts.push(new THREE.Vector2(.27+Math.pow(v,1.6)*.34,-v*.82));}
+  const skGeo=new THREE.LatheGeometry(pts,42);
+  const posA=skGeo.attributes.position;
+  for(let i=0;i<posA.count;i++){const px=posA.getX(i),pz=posA.getZ(i),py=posA.getY(i);
+   const ang=Math.atan2(pz,px),fold=1+Math.sin(ang*9)*.045*(-py/.82);
+   posA.setX(i,px*fold);posA.setZ(i,pz*fold);}
+  skGeo.computeVertexNormals();
+  const sk=new THREE.Mesh(skGeo,FAB(skirt,{side:THREE.DoubleSide}));
+  sk.position.y=.1;sk.castShadow=true;hips.add(sk);
+  const hem=new THREE.Mesh(new THREE.TorusGeometry(.6,.03,8,42),FAB(0xffffff));
+  hem.rotation.x=Math.PI/2;hem.position.y=-.71;hips.add(hem);
+  const belt=new THREE.Mesh(new THREE.TorusGeometry(.29,.035,8,32),FAB(0xffffff));
+  belt.rotation.x=Math.PI/2;belt.position.y=.1;hips.add(belt);}
  const torsoG=new THREE.Group();torsoG.position.y=.14;hips.add(torsoG);
- const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.27,.5,8,20),M(coat?0xffffff:shirt,{roughness:.62}));
- torso.position.y=.42;torso.scale.set(1.06,1,.8);torso.castShadow=true;torsoG.add(torso);
+ const tPts=[[.24,-.08],[.285,.1],[.27,.34],[.30,.58],[.26,.8],[.15,.92]].map(a=>new THREE.Vector2(a[0],a[1]));
+ const torso=new THREE.Mesh(new THREE.LatheGeometry(tPts,30),FAB(coat?0xffffff:shirt));
+ torso.scale.set(1.08,1,.78);torso.castShadow=true;torsoG.add(torso);
+ const chest=new THREE.Mesh(new THREE.SphereGeometry(.27,24,18),FAB(coat?0xffffff:shirt));
+ chest.position.set(0,.62,.02);chest.scale.set(1.12,.82,.8);chest.castShadow=true;torsoG.add(chest);
  // collar, buttons / tie / apron / coat details (neat clothing)
  const collar=new THREE.Mesh(new THREE.TorusGeometry(.17,.05,8,24),M(0xffffff,{roughness:.7}));
  collar.rotation.x=Math.PI/2.25;collar.position.set(0,.82,.03);torsoG.add(collar);
@@ -249,22 +276,31 @@ function person({shirt=0xff8a3d,pants=0x2a3c55,skin=0xf2c9a0,hair=0x2b1c10,scale
   const inner=B(.2,.6,.035,0x50b4ff);inner.position.set(0,.45,.225);torsoG.add(inner);
   const cross1=B(.05,.18,.02,0xff3b57);cross1.position.set(-.2,.66,.26);torsoG.add(cross1);
   const cross2=B(.15,.05,.02,0xff3b57);cross2.position.set(-.2,.66,.26);torsoG.add(cross2);}
+ if(coat){const tube=new THREE.Mesh(new THREE.TorusGeometry(.19,.022,8,32,Math.PI*1.25),
+   M(0x223044,{roughness:.4}));tube.position.set(0,.66,.24);tube.rotation.z=Math.PI*.88;torsoG.add(tube);
+  const chestPiece=CYL(.055,.055,.03,0xc9d6e4,{metalness:1,roughness:.15});
+  chestPiece.rotation.x=Math.PI/2;chestPiece.position.set(.16,.42,.27);torsoG.add(chestPiece);}
  if(backpack){const bp=B(.52,.68,.3,0x50b4ff,{roughness:.7});bp.position.set(0,.45,-.34);torsoG.add(bp);
   const bpPocket=B(.36,.34,.06,0xffd76a);bpPocket.position.set(0,.32,-.51);torsoG.add(bpPocket);
   [-.2,.2].forEach(x=>{const st=B(.09,.6,.03,0x1d6fb8);st.position.set(x,.5,.24);torsoG.add(st);});}
  // neck + head with face
  const neck=CYL(.09,.11,.2,skin,{roughness:.55});neck.position.y=.92;torsoG.add(neck);
  const headG=new THREE.Group();headG.position.y=.98;torsoG.add(headG);
- const head=SPH(.27,skin,{roughness:.5});head.position.y=.2;head.scale.set(.94,1.05,.98);headG.add(head);
+ const head=SPH(.245,skin,{roughness:.42});head.position.y=.2;head.scale.set(.92,1.08,.96);headG.add(head);
  [-1,1].forEach(sd=>{const ear=SPH(.07,skin,{roughness:.55});ear.position.set(sd*.255,.2,0);ear.scale.set(.45,1,.7);headG.add(ear);
-  const eye=SPH(.038,0x1c1410,{roughness:.25});eye.position.set(sd*.095,.26,.245);headG.add(eye);
-  const glint=SPH(.013,0xffffff);glint.position.set(sd*.082,.275,.278);headG.add(glint);
+  const white=SPH(.042,0xffffff,{roughness:.2});white.position.set(sd*.09,.26,.222);white.scale.set(1,1.18,.55);headG.add(white);
+  const iris=SPH(.024,0x4a2c14,{roughness:.15});iris.position.set(sd*.09,.26,.252);headG.add(iris);
+  const pupil=SPH(.012,0x120a06);pupil.position.set(sd*.09,.26,.27);headG.add(pupil);
+  const glint=SPH(.008,0xffffff);glint.position.set(sd*.082,.275,.278);headG.add(glint);
+  for(let la=0;la<3;la++){const lash=B(.008,.035,.008,0x1c1410);
+   lash.position.set(sd*(.065+la*.026),.315,.235);lash.rotation.z=sd*(la-1)*.4;headG.add(lash);}
   const brow=B(.11,.022,.02,hair);brow.position.set(sd*.095,.345,.25);brow.rotation.z=sd*-.12;headG.add(brow);
   const blush=SPH(.055,0xff9db0,{roughness:.9,transparent:true,opacity:.75});
   blush.position.set(sd*.16,.15,.225);blush.scale.set(1,.65,.35);headG.add(blush);});
  const nose=SPH(.035,skin,{roughness:.5});nose.position.set(0,.2,.27);nose.scale.set(.8,1.15,.7);headG.add(nose);
  const mouth=new THREE.Mesh(new THREE.TorusGeometry(.075,.016,8,24,Math.PI),
-  M(0xb84a5a,{roughness:.5}));mouth.position.set(0,.115,.245);mouth.rotation.z=Math.PI;headG.add(mouth);
+  M(0xb84a5a,{roughness:.5}));mouth.position.set(0,.115,.228);mouth.rotation.z=Math.PI;headG.add(mouth);
+ const lip=SPH(.045,0xd86a7a,{roughness:.45});lip.position.set(0,.088,.222);lip.scale.set(1.1,.36,.38);headG.add(lip);
  // hair styles
  const hairMat=M(hair,{roughness:.78});
  const cap=new THREE.Mesh(new THREE.SphereGeometry(.29,28,20,0,Math.PI*2,0,Math.PI*.55),hairMat);
@@ -279,6 +315,10 @@ function person({shirt=0xff8a3d,pants=0x2a3c55,skin=0xf2c9a0,hair=0x2b1c10,scale
  if(hairStyle==='ponytail'){const tail=new THREE.Mesh(new THREE.CapsuleGeometry(.11,.55,6,14),hairMat);
   tail.position.set(0,.08,-.38);tail.rotation.x=.5;headG.add(tail);
   const band=SPH(.07,0xff5c7a);band.position.set(0,.38,-.24);headG.add(band);}
+ for(let hs=0;hs<14;hs++){const ang=(hs/13-.5)*2.1;
+  const strand=new THREE.Mesh(new THREE.CapsuleGeometry(.02,.3,4,8),hairMat);
+  strand.position.set(Math.sin(ang)*.24,.3-Math.abs(ang)*.05,-Math.cos(ang)*.2+.04);
+  strand.rotation.z=-ang*.55;strand.rotation.x=.35;headG.add(strand);}
  if(hairStyle==='bun'){const bun=SPH(.15,hair,{roughness:.78});bun.position.set(0,.52,-.1);headG.add(bun);
   const pin=SPH(.045,0xffd76a,{metalness:.9});pin.position.set(.1,.55,-.05);headG.add(pin);}
  if(hairStyle==='bob'){[-1,1].forEach(sd=>{const side=new THREE.Mesh(new THREE.CapsuleGeometry(.11,.3,6,12),hairMat);
@@ -287,13 +327,14 @@ function person({shirt=0xff8a3d,pants=0x2a3c55,skin=0xf2c9a0,hair=0x2b1c10,scale
   back2.position.set(0,.02,-.16);back2.scale.set(1.02,1,.6);headG.add(back2);}
  function arm(side){const sh=new THREE.Group();sh.position.set(side*.34,.72,0);torsoG.add(sh);
   const sleeveCol=coat?0xffffff:shirt;
-  const up=new THREE.Mesh(new THREE.CapsuleGeometry(.105,.32,6,14),M(sleeveCol,{roughness:.65}));
-  up.position.y=-.25;up.castShadow=true;sh.add(up);
+  const shBall=SPH(.125,sleeveCol,{map:fabricTex,roughness:.8});sh.add(shBall);
+  const up=tapered(.082,.108,.46,sleeveCol,{fabric:true});up.position.y=-.25;sh.add(up);
   const cuff=CYL(.115,.115,.09,0xffffff,{roughness:.7});cuff.position.y=-.44;sh.add(cuff);
   const el=new THREE.Group();el.position.y=-.52;sh.add(el);
-  const fo=new THREE.Mesh(new THREE.CapsuleGeometry(.082,.28,6,14),
-   M(longSleeve||coat?sleeveCol:skin,{roughness:.55}));
-  fo.position.y=-.21;fo.castShadow=true;el.add(fo);
+  const elBall=SPH(.082,longSleeve||coat?sleeveCol:skin,{roughness:.55});el.add(elBall);
+  const fo=tapered(.058,.082,.4,longSleeve||coat?sleeveCol:skin,
+   longSleeve||coat?{fabric:true}:{roughness:.48});
+  fo.position.y=-.21;el.add(fo);
   const handG=new THREE.Group();handG.position.y=-.46;el.add(handG);
   const palm=SPH(.095,skin,{roughness:.5});palm.scale.set(.9,1.1,.55);handG.add(palm);
   for(let f=0;f<4;f++){const fin=new THREE.Mesh(new THREE.CapsuleGeometry(.021,.075,4,8),M(skin,{roughness:.5}));
@@ -303,12 +344,14 @@ function person({shirt=0xff8a3d,pants=0x2a3c55,skin=0xf2c9a0,hair=0x2b1c10,scale
   return {sh,el,handG};}
  function leg(side){const hip=new THREE.Group();hip.position.set(side*.15,-.08,0);hips.add(hip);
   const thighCol=dress?skin:pants;
-  const th=new THREE.Mesh(new THREE.CapsuleGeometry(.125,.38,6,14),M(thighCol,{roughness:.65}));
-  th.position.y=-.29;th.castShadow=true;hip.add(th);
+  const th=tapered(.095,.14,.56,thighCol,dress?{roughness:.48}:{fabric:true});
+  th.position.y=-.29;hip.add(th);
   const kn=new THREE.Group();kn.position.y=-.6;hip.add(kn);
-  const sh2=new THREE.Mesh(new THREE.CapsuleGeometry(.1,.34,6,14),
-   M(dress?skin:pants,{roughness:.65}));
-  sh2.position.y=-.25;sh2.castShadow=true;kn.add(sh2);
+  const knBall=SPH(.095,dress?skin:pants,{roughness:.55});kn.add(knBall);
+  const sh2=tapered(.062,.098,.48,dress?skin:pants,dress?{roughness:.48}:{fabric:true});
+  sh2.position.y=-.25;kn.add(sh2);
+  const calf=SPH(.085,dress?skin:pants,{roughness:.55});calf.position.set(0,-.16,-.045);
+  calf.scale.set(.85,1.5,.85);kn.add(calf);
   if(!dress){const cuff=CYL(.115,.12,.1,0xffffff,{roughness:.7});cuff.position.y=-.43;kn.add(cuff);}
   const shoeG=new THREE.Group();shoeG.position.set(0,-.53,.06);kn.add(shoeG);
   const sole=B(.16,.05,.36,0xffffff,{roughness:.6});sole.position.y=-.015;shoeG.add(sole);
@@ -563,6 +606,88 @@ plasma.position.y=-1.55;etch.add(plasma);
 const etchWafer=makeWafer(.62,5);etchWafer.rotation.x=-Math.PI/2;etchWafer.position.y=-2.18;etch.add(etchWafer);
 const engineer=person({shirt:0xf5f8fc,pants:0xf5f8fc,skin:0xf2c9a0,hair:0x2b1c10,hairStyle:'bun',coat:true,longSleeve:true,shoe:0xffffff,scale:.95});
 engineer.position.set(-1.5,-2.6,5.2);engineer.rotation.y=-.5;fab2.add(engineer);
+/* v8 robots (prototype-confirmed): black Optimus-style humanoid + gold FOUP overhead unit */
+function optimus(){const g=new THREE.Group();
+ const blk=0x14181f,wht=0xf2f5f8;
+ const hips2=new THREE.Group();hips2.position.y=1.06;g.add(hips2);
+ const pelvis2=B(.4,.26,.3,blk,{metalness:.85,roughness:.28});hips2.add(pelvis2);
+ const torso2=new THREE.Mesh(new THREE.CapsuleGeometry(.27,.42,8,22),
+  M(wht,{metalness:.55,roughness:.24}));torso2.position.y=.48;torso2.scale.set(1.1,1,.78);
+ torso2.castShadow=true;hips2.add(torso2);
+ const chestPlate=B(.4,.34,.06,blk,{metalness:.9,roughness:.18});
+ chestPlate.position.set(0,.56,.2);hips2.add(chestPlate);
+ const core=SPH(.07,0x6ff2ff,{emissive:0x37c8e0,emissiveIntensity:2.4});
+ core.position.set(0,.56,.25);hips2.add(core);
+ const head2=new THREE.Group();head2.position.y=1.02;hips2.add(head2);
+ const skull=new THREE.Mesh(new THREE.SphereGeometry(.23,28,22),
+  M(wht,{metalness:.5,roughness:.22}));skull.position.y=.18;skull.scale.set(.92,1.06,.97);
+ skull.castShadow=true;head2.add(skull);
+ const visor=new THREE.Mesh(new THREE.SphereGeometry(.215,28,18,Math.PI*.18,Math.PI*.64,Math.PI*.3,Math.PI*.42),
+  M(0x0a0e14,{metalness:.95,roughness:.08,emissive:0x0a2c44,emissiveIntensity:.7}));
+ visor.position.y=.18;visor.rotation.y=Math.PI/2;head2.add(visor);
+ [-1,1].forEach(sd=>{const eye2=SPH(.026,0x6ff2ff,{emissive:0x37c8e0,emissiveIntensity:2.6});
+  eye2.position.set(sd*.08,.22,.2);head2.add(eye2);});
+ function rArm(side){const sh=new THREE.Group();sh.position.set(side*.36,.78,0);hips2.add(sh);
+  const ball=SPH(.13,blk,{metalness:.9,roughness:.22});sh.add(ball);
+  const up=tapered(.07,.105,.46,blk,{metalness:.85,roughness:.26});up.position.y=-.25;sh.add(up);
+  const el=new THREE.Group();el.position.y=-.52;sh.add(el);
+  el.add(SPH(.09,wht,{metalness:.7,roughness:.2}));
+  const fo=tapered(.055,.08,.42,wht,{metalness:.6,roughness:.22});fo.position.y=-.22;el.add(fo);
+  const hand=new THREE.Group();hand.position.y=-.48;el.add(hand);
+  const palm=B(.13,.16,.05,blk,{metalness:.9,roughness:.2});hand.add(palm);
+  for(let f=0;f<4;f++){let parent=hand,py=-.09;
+   for(let segI=0;segI<3;segI++){const j=new THREE.Group();
+    j.position.set(segI?0:-.048+f*.032,segI?-.075:py,0);parent.add(j);
+    const ph=tapered(.016,.02,.07,blk,{metalness:.9,roughness:.2});
+    ph.position.y=-.035;j.add(ph);j.rotation.x=.28;parent=j;}}
+  const thumb2=tapered(.018,.022,.1,blk,{metalness:.9});thumb2.position.set(side*-.085,-.05,.02);
+  thumb2.rotation.z=side*.7;hand.add(thumb2);
+  return {sh,el,hand};}
+ function rLeg(side){const hip=new THREE.Group();hip.position.set(side*.16,-.1,0);hips2.add(hip);
+  const th=tapered(.085,.13,.56,blk,{metalness:.85,roughness:.26});th.position.y=-.29;hip.add(th);
+  const kn=new THREE.Group();kn.position.y=-.6;hip.add(kn);
+  kn.add(SPH(.1,wht,{metalness:.7,roughness:.2}));
+  const sh3=tapered(.055,.09,.48,wht,{metalness:.6,roughness:.22});sh3.position.y=-.25;kn.add(sh3);
+  const foot=B(.16,.07,.38,blk,{metalness:.9,roughness:.2});
+  foot.position.set(0,-.55,.07);kn.add(foot);
+  return {hip,kn};}
+ const raL=rArm(-1),raR=rArm(1),rlL=rLeg(-1),rlR=rLeg(1);
+ const carry=makeFOUP();carry.scale.setScalar(.82);carry.position.set(0,.28,.52);hips2.add(carry);
+ g.userData={hips:hips2,head:head2,core,walk(t){
+  const s=Math.sin(t*4.6);
+  rlL.hip.rotation.x=s*.55;rlR.hip.rotation.x=-s*.55;
+  rlL.kn.rotation.x=Math.max(0,-Math.cos(t*4.6))*.8;
+  rlR.kn.rotation.x=Math.max(0,Math.cos(t*4.6))*.8;
+  raL.sh.rotation.x=-1.05+s*.07;raR.sh.rotation.x=-1.05-s*.07;
+  raL.el.rotation.x=-.55;raR.el.rotation.x=-.55;
+  raL.sh.rotation.z=.32;raR.sh.rotation.z=-.32;
+  hips2.position.y=1.06+Math.abs(Math.cos(t*4.6))*.045;
+  hips2.rotation.y=s*.06;head2.rotation.y=Math.sin(t*.9)*.22;
+  core.material.emissiveIntensity=2.1+Math.sin(t*5)*.7;}};
+ return g;}
+const optimusBot=optimus();optimusBot.position.set(1.55,-2.6,5.6);
+optimusBot.rotation.y=.45;fab2.add(optimusBot);
+/* gold FOUP overhead robot: gold car, articulated gripper arm */
+const goldBot=new THREE.Group();
+const goldCar=B(.78,.42,1.2,0xd8a928,{metalness:1,roughness:.16,emissive:0x664d08,emissiveIntensity:.5});
+goldBot.add(goldCar);
+const goldStripe=B(.82,.12,1.24,0x8a6410,{metalness:1,roughness:.2});goldStripe.position.y=-.12;goldBot.add(goldStripe);
+[-1,1].forEach(sd=>{const eye3=SPH(.055,0x6ff2ff,{emissive:0x37c8e0,emissiveIntensity:2.4});
+ eye3.position.set(sd*.2,-.02,.62);goldBot.add(eye3);});
+const goldArmSh=new THREE.Group();goldArmSh.position.y=-.24;goldBot.add(goldArmSh);
+const goldUpper=tapered(.06,.085,.95,0xd8a928,{metalness:1,roughness:.16});
+goldUpper.position.y=-.48;goldArmSh.add(goldUpper);
+const goldEl=new THREE.Group();goldEl.position.y=-.98;goldArmSh.add(goldEl);
+goldEl.add(SPH(.11,0x8a6410,{metalness:1,roughness:.18}));
+const goldFore=tapered(.045,.065,.8,0xe8bc3c,{metalness:1,roughness:.14});
+goldFore.position.y=-.4;goldEl.add(goldFore);
+const gripper=new THREE.Group();gripper.position.y=-.85;goldEl.add(gripper);
+[-1,1].forEach(sd=>{const claw=B(.06,.42,.16,0xd8a928,{metalness:1,roughness:.16});
+ claw.position.set(sd*.34,-.18,0);claw.rotation.z=sd*-.1;gripper.add(claw);
+ const tip=B(.06,.2,.16,0x8a6410,{metalness:1});tip.position.set(sd*.3,-.44,0);
+ tip.rotation.z=sd*.5;gripper.add(tip);});
+const goldFOUP=makeFOUP();goldFOUP.position.y=-.62;gripper.add(goldFOUP);
+goldBot.position.set(-1.2,2.5,-.5);fab2.add(goldBot);
 /* dicing */
 const diceGroup=new THREE.Group();scene.add(diceGroup);diceGroup.visible=false;
 const dies=[];const dieCols=[0x37e08b,0xffd76a,0x50b4ff,0xff8a3d,0xb18cff,0xff5c7a];
@@ -603,7 +728,7 @@ lifeScene(g=>{g.add(room(0xf6ead6));
  const shade=CYL(.34,.48,.6,0xffe3b3,{emissive:0xffc94d,emissiveIntensity:.9});
  shade.position.set(4.6,-.72,-1);g.add(shade);
  const rug=CYL(1.7,1.7,.05,0xc8102e,{roughness:.95},40);rug.position.set(.4,-2.56,1.1);g.add(rug);
- const per=person({shirt:0xff8a3d,hair:0x3a2415,hairStyle:'long',dress:true,skirt:0xff8a5c,shoe:0xff5c7a});g.add(per);
+ const per=person({shirt:0x7ec8e3,hair:0x3a2415,hairStyle:'long',dress:true,skirt:0x4a90c4,shoe:0xff5c7a});g.add(per);
  g.userData={screens:[wall],per,touch:[1.4,.4],
   update(t,a,b){const walk=easeIO(seg(t,a+.9,a+2.6));
    per.position.set(lerp(-2.2,.9,walk),-2.6,lerp(1.2,-1.15,walk));
@@ -620,7 +745,7 @@ lifeScene(g=>{g.add(room(0xe6f2f2,0x9fc4c4));
  const tub=B(3.4,1,1.7,0xd8ecf4,{roughness:.35});tub.position.set(3.6,-2.1,-1.6);g.add(tub);
  const water=B(3.1,.12,1.4,0x6fd2ff,{transparent:true,opacity:.75,roughness:.1,metalness:.4});
  water.position.set(3.6,-1.66,-1.6);g.add(water);
- const per=person({shirt:0x37e08b,hair:0x1c1410,hairStyle:'ponytail',dress:true,skirt:0x2ea87a,shoe:0xffffff});per.position.set(.65,-2.6,-1.35);per.rotation.y=-.3;g.add(per);
+ const per=person({shirt:0xf2a7bb,hair:0x1c1410,hairStyle:'ponytail',dress:true,skirt:0xd86a8a,shoe:0xffffff});per.position.set(.65,-2.6,-1.35);per.rotation.y=-.3;g.add(per);
  const brush=new THREE.Group();
  const bHandle=B(.035,.035,.34,0x50b4ff);brush.add(bHandle);
  const bHead=B(.05,.05,.12,0xffffff);bHead.position.z=.22;brush.add(bHead);
@@ -925,14 +1050,14 @@ const KEYS=[[0,[0,.4,16.2],[0,.3,0]],[5,[0,.4,14.8],[0,.3,0]],
 function camAt(t){let a=KEYS[0],b=KEYS[KEYS.length-1];
  for(let i=0;i<KEYS.length-1;i++)if(t>=KEYS[i][0]&&t<=KEYS[i+1][0]){a=KEYS[i];b=KEYS[i+1];break;}
  const v=easeIO(clamp((t-a[0])/Math.max(.001,b[0]-a[0]),0,1));
- camera.position.set(lerp(a[1][0],b[1][0],v),lerp(a[1][1],b[1][1],v),lerp(a[1][2],b[1][2],v)*(camera.aspect<1?1.38:camera.aspect<1.35?1.16:1));
+ camera.position.set(lerp(a[1][0],b[1][0],v),lerp(a[1][1],b[1][1],v),lerp(a[1][2],b[1][2],v)*(camera.aspect<1?1.38:camera.aspect<1.35?1.16:1)*(t>34&&t<70?(camera.aspect<1?.92:.72):t>=17.5&&t<30?.96:1));
  camera.lookAt(lerp(a[2][0],b[2][0],v),lerp(a[2][1],b[2][1],v),lerp(a[2][2],b[2][2],v));}
 const SUBS=[
  [0,'描繪台灣輪廓 TRACING TAIWAN','1980年新竹科學園區成立，台灣第一座科學園區，開啟高科技產業基地（新竹科學園區管理局，無日期）。'],
  [5.5,'飛入新竹科學園區 HSINCHU SCIENCE PARK','1987年張忠謀創立台積電，開創純晶圓代工：只製造、不與客戶競爭（台灣積體電路製造，無日期）。'],
  [11,'懸吊晶圓大廳 SUSPENDED WAFERS','創新館天花懸吊巨型晶圓，數百晶粒折射虹彩——奈米精密放大成星空（照片07、08）。'],
  [17.5,'銀色高速公路 SILVER HIGHWAY · FOUP天車','晶圓封在FOUP盒裡，由天花天車沿軌道運送，到機台上方降下吊放，永不裸露（照片11）。'],
- [21.5,'機械手臂取晶圓 ROBOT ARM','機台前端開啟，機械手臂從FOUP取出一片晶圓，精準送上光刻載台。'],
+ [21.5,'黑金機器人協作 ROBOTS AT WORK','黑色人形機器人抱著FOUP走過走道，金色天車機器人夾爪吊放晶圓盒；機械手臂再取晶圓送上光刻載台。'],
  [24.5,'EUV光刻曝光 EUV LITHOGRAPHY','極紫外光狹縫掃過晶圓，把奈米電路圖案曝光在光阻上；黃光保護光阻不被意外曝光。'],
  [27,'電漿蝕刻 PLASMA ETCH','電漿腔體發光蝕刻，把圖案刻進晶圓；光刻與蝕刻之間，天車反覆搬運同一盒晶圓。'],
  [29.5,'切晶粒・飛散重組 DICING','一片晶圓切出成百上千顆晶粒，每一顆都將進入某台裝置，陪你過完一整天。'],
@@ -949,7 +1074,7 @@ const SUBS=[
  [80.5,'循環重播 LOOPING','從台灣出發，晶片陪你走完一天；動畫循環重播，可按重播或往下看十九張照片。']];
 const sceneStarts=[35,40,45,50,55,60,65];
 function frame(now){
- const raw=reduced?37:(now-start)/1000;
+ const q=new URLSearchParams(location.search);const raw=q.has('freeze')?parseFloat(q.get('t')||0):reduced?37:(now-start)/1000;
  const t=raw%LOOP;
  const fade=seg(t,82.2,84);
  /* sun travels: dawn gold -> noon white -> dusk amber -> night blue */
@@ -1030,6 +1155,13 @@ function frame(now){
  etchWafer.rotation.z=t*.7*etchOn;
  engineer.userData.walk(t,.55);
  engineer.position.z=5.2-Math.sin(seg(t,18,30)*Math.PI)*1.6;
+ optimusBot.userData.walk(t);
+ optimusBot.position.z=5.6-Math.sin(seg(t,18.4,29.8)*Math.PI)*3.4;
+ optimusBot.position.x=1.55-Math.sin(seg(t,18.4,29.8)*Math.PI)*.5;
+ goldBot.position.z=lerp(3.4,-3.6,seg(t,19,28.6));
+ goldArmSh.rotation.x=Math.sin(t*1.3)*.34;
+ goldEl.rotation.x=-.4+Math.sin(t*1.3+1.1)*.42;
+ goldBot.position.y=2.5+Math.sin(t*2.6)*.03;
  /* dicing */
  diceGroup.visible=t>29.8&&t<35.6;
  const apart=ease(seg(t,30.4,32.2))*(1-ease(seg(t,33.4,35)));
