@@ -63,6 +63,12 @@ footer{margin-top:18px;text-align:center;color:var(--muted);font-size:14px}
   body{padding:12px 12px 48px}
   section.block,header.hero{padding:16px 14px}
 }
+
+.yt-card{margin:16px 0 6px;max-width:100%}
+.yt-wrap{position:relative;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#0f172a}
+.yt-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yt-card figcaption{font-size:13.5px;color:var(--muted);margin-top:8px;line-height:1.6;overflow-wrap:anywhere}
+.yt-lead{margin:14px 0 0;font-weight:700;color:var(--deep)}
 </style>
 </head>
 <body>
@@ -78,7 +84,7 @@ footer{margin-top:18px;text-align:center;color:var(--muted);font-size:14px}
     <h1>雷根眼中的世界
       <span class="en">The World According to Ronald Reagan: Persuasive Cartography, Cold War Propaganda, and the Taiwan–U.S. Frame of “Our China”</span>
     </h1>
-    <p class="byline">彭立勛（Dr. Li-Hsun PENG）｜視覺文化與設計專文｜2026-12-31</p>
+    <p class="byline">彭立勛（Dr. Li-Hsun PENG）｜視覺文化與設計專文｜2026-12-31（v2 增補人物發言影片）</p>
     <div class="hero-grid">
       <figure>
         <button class="zoom" type="button" data-full="assets/wpc_reagan_map.jpg" aria-label="放大檢視地圖">
@@ -150,7 +156,7 @@ footer{margin-top:18px;text-align:center;color:var(--muted);font-size:14px}
 
     <article class="region" data-region="compass" id="compass">
       <h3>1. 指北針：West (US) / East (THEM)</h3>
-      <p>地圖上方中央的羅盤，不寫東西南北，而寫 <span class="label">West (US)</span> 與 <span class="label">East (THEM)</span>。方向被改寫成陣營。Boston Rare Maps（n.d.-b）指出，Horsey 原作的趣味羅盤在此版被換成這個更簡單、也更二元的標示。對照雷根 1983 年 3 月 8 日在奧蘭多全國福音派協會年會上的演說——後世通稱「邪惡帝國」演說——冷戰修辭確實傾向把蘇聯放進道德對立的位置（Reagan, 1983）。羅盤因此不是導航工具，而是意識形態的定向裝置（Harley, 1989）。</p>
+      <p>地圖上方中央的羅盤，不寫東西南北，而寫 <span class="label">West (US)</span> 與 <span class="label">East (THEM)</span>。方向被改寫成陣營。Boston Rare Maps（n.d.-b）指出，Horsey 原作的趣味羅盤在此版被換成這個更簡單、也更二元的標示。對照雷根 1983 年 3 月 8 日在奧蘭多全國福音派協會年會上的演說——後世通稱「邪惡帝國」演說——冷戰修辭確實傾向把蘇聯放進道德對立的位置（Reagan, 1983; Ronald Reagan Presidential Foundation &amp; Institute, 2026）。羅盤因此不是導航工具，而是意識形態的定向裝置（Harley, 1989）。</p>
     </article>
 
     <article class="region" data-region="na" id="na">
@@ -179,7 +185,7 @@ footer{margin-top:18px;text-align:center;color:var(--muted);font-size:14px}
           <p><span class="label">MARIACHI LAND</span>：墨西哥被以街頭樂隊的刻板印象命名，地理被換成民俗符號。</p>
           <p><span class="label">EL SALVADOR</span>：薩爾瓦多被單獨標出。1980 年代初期，美國支持該國內戰中的政府一方，中美洲因此成為雷根主義的前線之一。</p>
           <p><span class="label">OUR CANAL</span>：巴拿馬運河被寫成「我們的運河」。所有格 “our” 在全圖反覆出現，把水道、石油與盟友都收進美國的所有權語言（Boston Rare Maps, n.d.-b）。</p>
-          <p><span class="label">GRENADA OUR AIRPORT</span>：格瑞那達旁有機場符號。1983 年 10 月，美國發動「緊急狂暴行動」（Operation Urgent Fury）入侵格瑞那達，公開理由之一涉及當地機場與古巴影響。此標籤是本海報版相對 1982 年原作的重要增補，也是斷代依據（Boston Rare Maps, n.d.-b）。</p>
+          <p><span class="label">GRENADA OUR AIRPORT</span>：格瑞那達旁有機場符號。1983 年 10 月，美國發動「緊急狂暴行動」（Operation Urgent Fury）入侵格瑞那達，公開理由之一涉及當地機場與古巴影響。此標籤是本海報版相對 1982 年原作的重要增補，也是斷代依據（Boston Rare Maps, n.d.-b）。雷根在 1983 年 10 月 27 日的全國演說中，把格瑞那達與貝魯特放在同一場冷戰說明裡（Reagan Library, 2016b）。</p>
           <p><span class="label">SOVIET COLONY</span>：古巴被標為蘇聯殖民地。<span class="label">BANANA LAND</span> 則把南美簡化成「香蕉共和國」的舊稱。<span class="label">FALKLANDS</span> 標在南方島群，對應 1982 年英阿福克蘭戰爭。中南美洲整體被縮小，符合兩極放大、邊陲縮小的心智地圖結構（Henrikson, 1980）。</p>
         </div>
         <div class="photos">
@@ -189,13 +195,20 @@ footer{margin-top:18px;text-align:center;color:var(--muted);font-size:14px}
           </figure>
         </div>
       </div>
+    <figure class="yt-card">
+      <div class="yt-wrap">
+        <iframe src="https://www.youtube-nocookie.com/embed/KaCmwE01Ngs" title="President Reagan&#39;s Address to the Nation on Lebanon and Grenada, October 27, 1983" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <figcaption>影片 1．隆納·雷根，1983 年 10 月 27 日向全國發表關於黎巴嫩與格瑞那達的演說，說明貝魯特美軍營舍遇襲與出兵格瑞那達的理由。頻道：Reagan Library（Reagan Library, 2016b）。 若無法內嵌播放，請點此前往 YouTube 觀看原片：<a href="https://www.youtube.com/watch?v=KaCmwE01Ngs" target="_blank" rel="noopener">https://www.youtube.com/watch?v=KaCmwE01Ngs</a></figcaption>
+    </figure>
+
     </article>
 
     <article class="region" data-region="eu" id="eu">
       <h3>4. 歐洲</h3>
       <div class="split">
         <div>
-          <p><span class="label">THATCHER LAND (A SUBSIDIARY OF DISNEYLAND)</span>：英國被寫成「柴契爾之地」，並戲稱為迪士尼的子公司。柴契爾與雷根在意識形態上相互支持，但這個標籤同時把盟友寫成附庸，語氣並不恭維（Boston Rare Maps, n.d.-b）。</p>
+          <p><span class="label">THATCHER LAND (A SUBSIDIARY OF DISNEYLAND)</span>：英國被寫成「柴契爾之地」，並戲稱為迪士尼的子公司。柴契爾與雷根在意識形態上相互支持，但這個標籤同時把盟友寫成附庸，語氣並不恭維（Boston Rare Maps, n.d.-b）。雷根在 1981 年歡迎柴契爾的典禮致詞，以及 1982 年 6 月 8 日在英國國會的演說，都把英美關係說成共同捍衛民主的同盟（Reagan Library, 2016a, 2017a）。</p>
           <p><span class="label">SOCIALISTS AND PACIFISTS</span>：西歐被概括為「社會主義者與和平主義者」。1980 年代初期，西歐出現大規模反核與和平運動，反對北約部署中程飛彈。地圖把盟友內部的異議，寫成一種令人不耐的性格。</p>
           <p><span class="label">OUR MISSILES</span> 與 <span class="label">THEIR MISSILES</span>：歐洲中部畫出兩排飛彈，分別屬於「我們」與「他們」。這對應北約與華約的中程核飛彈對峙，包括美國潘興 II 飛彈在西歐的部署爭議。</p>
           <p><span class="label">POLAND</span>：波蘭被標在兩排飛彈之間。1980 年格但斯克造船廠罷工催生團結工聯；1981 年 12 月波蘭實施戒嚴。波蘭因此成為冷戰歐洲的象徵性地點，夾在兩個飛彈陣營之間。</p>
@@ -215,13 +228,28 @@ footer{margin-top:18px;text-align:center;color:var(--muted);font-size:14px}
           </figure>
         </div>
       </div>
+    <figure class="yt-card">
+      <div class="yt-wrap">
+        <iframe src="https://www.youtube-nocookie.com/embed/qycXiuYE1PM" title="President Reagan at the Arrival Ceremony of Prime Minister Margaret Thatcher on February 26, 1981" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <figcaption>影片 2．隆納·雷根與英國首相柴契爾（Margaret Thatcher），1981 年 2 月 26 日柴契爾訪美抵達典禮上的致詞，呈現兩人早期的同盟關係。頻道：Reagan Library（Reagan Library, 2017a）。 若無法內嵌播放，請點此前往 YouTube 觀看原片：<a href="https://www.youtube.com/watch?v=qycXiuYE1PM" target="_blank" rel="noopener">https://www.youtube.com/watch?v=qycXiuYE1PM</a></figcaption>
+    </figure>
+    <figure class="yt-card">
+      <div class="yt-wrap">
+        <iframe src="https://www.youtube-nocookie.com/embed/Gm35tFTtsuc" title="President Reagan&#39;s Address to British Parliament, June 8, 1982" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <figcaption>影片 3．隆納·雷根，1982 年 6 月 8 日在英國國會西敏寺發表演說，即通稱的「歷史灰燼」（ash heap of history）演說，主張以民主對抗極權。頻道：Reagan Library（Reagan Library, 2016a）。 若無法內嵌播放，請點此前往 YouTube 觀看原片：<a href="https://www.youtube.com/watch?v=Gm35tFTtsuc" target="_blank" rel="noopener">https://www.youtube.com/watch?v=Gm35tFTtsuc</a></figcaption>
+    </figure>
+
     </article>
 
     <article class="region" data-region="ussr" id="ussr">
       <h3>5. 蘇聯與北極</h3>
       <div class="split">
         <div>
-          <p><span class="label">USSR (GODLESS COMMUNISTS, LIARS AND SPIES)</span>：蘇聯被塗成鮮紅色，括號內寫著「無神論共產黨、騙子與間諜」。這是全圖最直接的敵我標籤，呼應雷根把蘇聯道德化的冷戰言說（Reagan, 1983）。從批判製圖學看，顏色與括號共同完成一種他者化：對手不只是國家，而是被賦予道德污名的群體（Harley, 1989）。</p>
+          <p><span class="label">USSR (GODLESS COMMUNISTS, LIARS AND SPIES)</span>：蘇聯被塗成鮮紅色，括號內寫著「無神論共產黨、騙子與間諜」。這是全圖最直接的敵我標籤，呼應雷根把蘇聯道德化的冷戰言說（Reagan, 1983; Ronald Reagan Presidential Foundation &amp; Institute, 2026）。從批判製圖學看，顏色與括號共同完成一種他者化：對手不只是國家，而是被賦予道德污名的群體（Harley, 1989）。</p>
+    
+
           <p><span class="label">PALESTINIAN HOMELAND (PROPOSED)</span>：北冰洋上有一個小紅點，標為「巴勒斯坦家園（提案）」。把一個中東政治訴求放到北極，是空間上的放逐：提案被畫在無人願意居住的邊緣，諷刺相關強權對巴勒斯坦建國缺乏誠意。這是用位置表達政治距離的手法（Henrikson, 1980）。</p>
         </div>
         <div class="photos">
@@ -231,6 +259,13 @@ footer{margin-top:18px;text-align:center;color:var(--muted);font-size:14px}
           </figure>
         </div>
       </div>
+    <figure class="yt-card">
+      <div class="yt-wrap">
+        <iframe src="https://www.youtube-nocookie.com/embed/2cegLXF4DpE" title="Ronald Reagan&#39;s &quot;Evil Empire&quot; Speech, Address to the National Association of Evangelicals, 3/8/1983" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <figcaption>影片 4．隆納·雷根（Ronald Reagan），1983 年 3 月 8 日於奧蘭多全國福音派協會年會發表「邪惡帝國」演說（“Evil Empire” Speech）。頻道：Ronald Reagan Presidential Foundation &amp; Institute（Ronald Reagan Presidential Foundation &amp; Institute, 2026）。 若無法內嵌播放，請點此前往 YouTube 觀看原片：<a href="https://www.youtube.com/watch?v=2cegLXF4DpE" target="_blank" rel="noopener">https://www.youtube.com/watch?v=2cegLXF4DpE</a></figcaption>
+    </figure>
+
     </article>
 
     <article class="region" data-region="mea" id="mea">
@@ -266,7 +301,9 @@ footer{margin-top:18px;text-align:center;color:var(--muted);font-size:14px}
             <p>從說服性製圖來看，顏色與面積一起工作。藍色把台灣編入「我們」的陣營，放大則提高它在心智地圖中的重要性；黃色與 “THEIR” 則把中華人民共和國放進與蘇聯同一套「他們」的語法，儘管 1970 年代末以後美中已經建交（Tyner, 1982; Henrikson, 1980）。所有格在這裡不是法律地位的陳述，而是陣營情感的陳述：台灣被說成「我們的」，大陸被說成「他們的」。</p>
             <p>歷史上，這個二分法比圖面更複雜。美國在 1979 年與中華人民共和國建交，同年國會通過《台灣關係法》，維持非官方關係與對台安全承諾。雷根在政治上對台灣較為親近，但 1982 年 8 月 17 日美中發表聯合公報，美方表示預期對台軍售將逐步減少。同年 7 月，美國也透過管道向台北提出後來所稱的「六項保證」。美國在台協會 2022 年公布的解密電報顯示，1982 年 7 月 10 日國務院致台北的電文說明，雷根決定不承諾在一定期限內終止對台軍售，同時重申軍售在質量與數量上不超過建交以來近年水準，並預期逐步減少（American Institute in Taiwan, 2022）。Sen Gupta（1998）分析雷根時期對台軍售政治時指出，行政部門必須同時處理對北京的承諾與對台灣的安全關係。換言之，真實的台美政策是一種平衡，而地圖把它壓成 “OUR” 與 “THEIR” 兩個所有格。</p>
             <p>因此，這張圖對台灣讀者有雙重意義。一方面，它記錄了冷戰初期雷根形象中，台灣被美國保守派視為「自己人」的情感結構；另一方面，它也提醒我們，把台灣只寫成「我們的中國」，仍然是以中國為參照、以美國為所有者的命名。台灣在圖上沒有自己的名字，只有被借來的 “China”，前面加上一個陣營代名詞。批判製圖學所說的命名權力，在這裡特別清楚：被放大、被塗藍，並不等於被承認為一個以自身名稱出現的政治共同體（Harley, 1989; Crampton, 2002）。</p>
-            <p>作為「台美議題」專欄的開篇，本文採取的閱讀位置是：既看見這張圖如何把台灣放進美國的「我們」，也看見這種看見本身的限制。後續篇章若討論當代台美關係，仍應回到原始文獻與可核對的政策文本，而不是停在冷戰海報的口號上。</p>
+            <p>作為「台美議題」專欄的開篇，本文採取的閱讀位置是：既看見這張圖如何把台灣放進美國的「我們」，也看見這種看見本身的限制。後續篇章若討論當代台美關係，仍應回到原始文獻與可核對的政策文本，而不是停在冷戰海報的口號上。雷根 1984 年 4 月 28 日訪中期間的廣播演說，可作為他本人對中國大陸說法的對照（Reagan Library, 2017b）。</p>
+    
+
           </div>
           <div class="photos">
             <figure>
@@ -275,6 +312,12 @@ footer{margin-top:18px;text-align:center;color:var(--muted);font-size:14px}
             </figure>
           </div>
         </div>
+<figure class="yt-card">
+      <div class="yt-wrap">
+        <iframe src="https://www.youtube-nocookie.com/embed/myKbYi24hC0" title="President Reagan’s Radio Address to the Nation on his Trip to China on April 28, 1984" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <figcaption>影片 5．隆納·雷根，1984 年 4 月 28 日於北京釣魚台國賓館向全國發表訪中廣播演說，說明他對中華人民共和國的看法。可對照地圖把大陸標為 “THEIR CHINA”、台灣標為 “OUR CHINA” 的陣營二分。頻道：Reagan Library（Reagan Library, 2017b）。 若無法內嵌播放，請點此前往 YouTube 觀看原片：<a href="https://www.youtube.com/watch?v=myKbYi24hC0" target="_blank" rel="noopener">https://www.youtube.com/watch?v=myKbYi24hC0</a></figcaption>
+    </figure>
       </div>
     </article>
   </section>
@@ -309,6 +352,14 @@ footer{margin-top:18px;text-align:center;color:var(--muted);font-size:14px}
       <li>Reagan, R. (1983, March 8). <cite>Remarks at the annual convention of the National Association of Evangelicals in Orlando, Florida</cite> [Speech]. Ronald Reagan Presidential Library. <a href="https://www.reaganlibrary.gov/archives/speech/remarks-annual-convention-national-association-evangelicals-orlando-fl">https://www.reaganlibrary.gov/archives/speech/remarks-annual-convention-national-association-evangelicals-orlando-fl</a></li>
       <li>Ruderman Rare Maps. (n.d.). <cite>The world according to Ronald Reagan</cite> [World Peace Council, Helsinki, 1983; stock no. 117589]. <a href="https://raremaps.com/gallery/detail/117589/the-world-according-to-ronald-reagan">https://raremaps.com/gallery/detail/117589/the-world-according-to-ronald-reagan</a></li>
       <li>World Peace Council, Information Centre. (ca. 1983). <cite>The world according to Ronald Reagan</cite> [Map]. Helsinki, Finland: Information Centre of the World Peace Council. 本頁圖 1 所用版本；底端出版字樣為 “Published by the Information Centre of the World Peace Council, PO BOX 114, 00161 Helsinki, Finland”。館藏描述見 Boston Rare Maps（n.d.-b）與 Ruderman Rare Maps（n.d.）。</li>
+    </ol>
+    <h3>影音資料（人物發言影片）</h3>
+    <ol class="refs">
+      <li>Reagan Library. (2016a, May 16). <cite>President Reagan’s address to British Parliament, June 8, 1982</cite> [Video]. YouTube. <a href="https://www.youtube.com/watch?v=Gm35tFTtsuc">https://www.youtube.com/watch?v=Gm35tFTtsuc</a></li>
+      <li>Reagan Library. (2016b, May 18). <cite>President Reagan’s address to the nation on Lebanon and Grenada, October 27, 1983</cite> [Video]. YouTube. <a href="https://www.youtube.com/watch?v=KaCmwE01Ngs">https://www.youtube.com/watch?v=KaCmwE01Ngs</a></li>
+      <li>Reagan Library. (2017a, March 31). <cite>President Reagan at the arrival ceremony of Prime Minister Margaret Thatcher on February 26, 1981</cite> [Video]. YouTube. <a href="https://www.youtube.com/watch?v=qycXiuYE1PM">https://www.youtube.com/watch?v=qycXiuYE1PM</a></li>
+      <li>Reagan Library. (2017b, August 2). <cite>President Reagan’s radio address to the nation on his trip to China on April 28, 1984</cite> [Video]. YouTube. <a href="https://www.youtube.com/watch?v=myKbYi24hC0">https://www.youtube.com/watch?v=myKbYi24hC0</a></li>
+      <li>Ronald Reagan Presidential Foundation &amp; Institute. (2026, March 8). <cite>Ronald Reagan’s “Evil Empire” speech, address to the National Association of Evangelicals, 3/8/1983</cite> [Video]. YouTube. <a href="https://www.youtube.com/watch?v=2cegLXF4DpE">https://www.youtube.com/watch?v=2cegLXF4DpE</a></li>
     </ol>
     <h3>圖版來源</h3>
     <ol class="refs">
