@@ -1,0 +1,302 @@
+[
+  {
+    "id": 1,
+    "filename": "01.jpg",
+    "date": "2026-01-07",
+    "category": "深度",
+    "title": "農稼莊花襯衫歡送會",
+    "caption": "系上同事全員穿上招牌「花襯衫」歡送，為教職歲月留下最溫暖的句點",
+    "width": 1280,
+    "height": 1176
+  },
+  {
+    "id": 2,
+    "filename": "02.jpg",
+    "date": "2026-01-16",
+    "category": "深度",
+    "title": "告別雲科大創設系",
+    "caption": "在雲林科技大學創意生活設計系辦公室前留影，微笑迎向第二人生",
+    "width": 960,
+    "height": 1280
+  },
+  {
+    "id": 3,
+    "filename": "03.jpg",
+    "date": "2026-01-22",
+    "category": "廣度",
+    "title": "雅典露台遙望衛城",
+    "caption": "彭立勛與 Caroline 在雅典屋頂露台合影，遠方就是千年衛城",
+    "width": 1280,
+    "height": 960
+  },
+  {
+    "id": 4,
+    "filename": "04.jpg",
+    "date": "2026-01-27",
+    "category": "廣度",
+    "title": "以弗所塞爾蘇斯圖書館",
+    "caption": "Caroline 在土耳其以弗所古城塞爾蘇斯圖書館遺址前留影",
+    "width": 960,
+    "height": 1280
+  },
+  {
+    "id": 5,
+    "filename": "05.jpg",
+    "date": "2026-01-28",
+    "category": "廣度",
+    "title": "伊斯坦堡藍色清真寺",
+    "caption": "仰望藍色清真寺壯麗穹頂與彩繪窗光，用設計人的眼睛閱讀空間",
+    "width": 960,
+    "height": 1280
+  },
+  {
+    "id": 6,
+    "filename": "06.jpg",
+    "date": "2026-01-30",
+    "category": "廣度",
+    "title": "希臘科孚島海岬合影",
+    "caption": "彭立勛與 Caroline 並肩站在愛奧尼亞海的科孚島海岬",
+    "width": 1280,
+    "height": 960
+  },
+  {
+    "id": 7,
+    "filename": "07.jpg",
+    "date": "2026-01-31",
+    "category": "廣度",
+    "title": "阿爾貝羅貝洛蘑菇屋",
+    "caption": "義大利南部白色圓錐石頂的蘑菇屋聚落，如童話般的建築風景",
+    "width": 1280,
+    "height": 960
+  },
+  {
+    "id": 8,
+    "filename": "08.jpg",
+    "date": "2026-02-04",
+    "category": "廣度",
+    "title": "雅典衛城伊瑞克提翁神殿",
+    "caption": "Caroline 在雅典衛城女神像柱前留下冬日陽光記憶",
+    "width": 1280,
+    "height": 960
+  },
+  {
+    "id": 9,
+    "filename": "09.jpg",
+    "date": "2026-02-10",
+    "category": "廣度",
+    "title": "希臘德爾菲聖域全景",
+    "caption": "群山環抱的德爾菲阿波羅聖域，凝望古希臘世界的中心",
+    "width": 1280,
+    "height": 960
+  },
+  {
+    "id": 10,
+    "filename": "10.jpg",
+    "date": "2026-06-18",
+    "category": "廣度",
+    "title": "仲夏波蘭獨旅啟程",
+    "caption": "六月隻身踏上波蘭獨旅，在夏花盛開的花園裡留下自在微笑",
+    "width": 960,
+    "height": 1280
+  },
+  {
+    "id": 11,
+    "filename": "11.jpg",
+    "date": "2026-06-21",
+    "category": "廣度",
+    "title": "波蘭羅茲紅磚建築",
+    "caption": "漫步羅茲街頭，細讀百年紅磚工業城市的轉生美學",
+    "width": 1280,
+    "height": 960
+  },
+  {
+    "id": 12,
+    "filename": "12.jpg",
+    "date": "2026-06-21",
+    "category": "廣度",
+    "title": "華沙柯希基市場",
+    "caption": "走進華沙百年新藝術風格市集，感受歷史建築與現代生活交會",
+    "width": 1280,
+    "height": 960
+  },
+  {
+    "id": 13,
+    "filename": "13.jpg",
+    "date": "2026-06-23",
+    "category": "廣度",
+    "title": "格但斯克長市集",
+    "caption": "波羅的海港都格但斯克，繽紛山牆立面在夏陽下熠熠生輝",
+    "width": 1280,
+    "height": 960
+  },
+  {
+    "id": 14,
+    "filename": "14.jpg",
+    "date": "2026-06-24",
+    "category": "廣度",
+    "title": "波蘭馬爾堡城堡",
+    "caption": "歐洲規模最宏大的紅磚城堡，層層城牆刻畫波蘭五百年歷史",
+    "width": 1280,
+    "height": 960
+  },
+  {
+    "id": 15,
+    "filename": "15.jpg",
+    "date": "2026-07-04",
+    "category": "廣度",
+    "title": "克拉科夫維斯瓦河畔",
+    "caption": "在克拉科夫貝爾納特克行人橋上迎著微風留影",
+    "width": 1280,
+    "height": 960
+  },
+  {
+    "id": 16,
+    "filename": "16.jpg",
+    "date": "2026-07-04",
+    "category": "廣度",
+    "title": "貝爾納特克橋平衡雕塑",
+    "caption": "懸浮於河面上的平衡人像雕塑，展現波蘭當代公共藝術張力",
+    "width": 1280,
+    "height": 960
+  },
+  {
+    "id": 17,
+    "filename": "17.jpg",
+    "date": "2026-07-05",
+    "category": "廣度",
+    "title": "克拉科夫傳統服飾工藝",
+    "caption": "在民族誌博物館細賞波蘭刺繡、珠飾與繽紛民俗織品",
+    "width": 960,
+    "height": 1280
+  },
+  {
+    "id": 18,
+    "filename": "18.jpg",
+    "date": "2026-10-05",
+    "category": "溫度",
+    "title": "田邊的有機台灣矮蕉",
+    "caption": "以乾草覆蓋、細心照料一年多的台灣矮蕉終於結實累累",
+    "width": 960,
+    "height": 1280
+  },
+  {
+    "id": 19,
+    "filename": "19.jpg",
+    "date": "2026-10-05",
+    "category": "溫度",
+    "title": "農夫的安靜喜悅",
+    "caption": "親手採收等待一年的有機矮蕉，寫下 A farmer's quiet joy",
+    "width": 1280,
+    "height": 960
+  },
+  {
+    "id": 20,
+    "filename": "20.jpg",
+    "date": "2026-11-02",
+    "category": "廣度",
+    "title": "台南奇美博物館法老展",
+    "caption": "戴著草帽與花襯衫造訪奇美博物館，欣賞大英博物館法老特展",
+    "width": 960,
+    "height": 1280
+  },
+  {
+    "id": 21,
+    "filename": "21.jpg",
+    "date": "2026-11-05",
+    "category": "深度",
+    "title": "《台北建築島》3D 創作",
+    "caption": "退而不休的數位創作起點，把台灣城市建築化為可互動的 3D 島嶼",
+    "width": 1280,
+    "height": 800
+  },
+  {
+    "id": 22,
+    "filename": "22.jpg",
+    "date": "2026-11-23",
+    "category": "深度",
+    "title": "《石板路上的足跡》3D 地圖",
+    "caption": "把歐洲行旅與校園演講轉譯成線上 3D 互動地圖，分享給更多人",
+    "width": 1280,
+    "height": 800
+  },
+  {
+    "id": 23,
+    "filename": "23.jpg",
+    "date": "2026-11-29",
+    "category": "廣度",
+    "title": "1935 林烈堂別墅走讀",
+    "caption": "走入 1935 年歷史洋樓，見證台灣老建築的記憶再生",
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "id": 24,
+    "filename": "24.jpg",
+    "date": "2026-12-05",
+    "category": "深度",
+    "title": "雲科大創設系 20 週年",
+    "caption": "重返母系與歷屆系友歡聚，笑聲裡滿是三十年教壇的深厚情誼",
+    "width": 1280,
+    "height": 962
+  },
+  {
+    "id": 25,
+    "filename": "25.jpg",
+    "date": "2026-12-18",
+    "category": "廣度",
+    "title": "《大甲拾光》日式街屋",
+    "caption": "以鏡頭記錄大甲隨意館的石材騎樓與老街立面細節",
+    "width": 960,
+    "height": 1280
+  },
+  {
+    "id": 26,
+    "filename": "26.jpg",
+    "date": "2026-12-18",
+    "category": "廣度",
+    "title": "《大甲拾光》鎮瀾宮工藝",
+    "caption": "仰望鎮瀾宮匾額與盤龍石柱，體會在地信仰與傳統建築之美",
+    "width": 1280,
+    "height": 960
+  },
+  {
+    "id": 27,
+    "filename": "27.jpg",
+    "date": "2026-12-24",
+    "category": "溫度",
+    "title": "耶誕夜的森川日式晚餐",
+    "caption": "彭立勛與 Caroline 在森川大橋橫町店歡度耶誕夜與結婚紀念日",
+    "width": 720,
+    "height": 541
+  },
+  {
+    "id": 28,
+    "filename": "28.jpg",
+    "date": "2026-12-28",
+    "category": "廣度",
+    "title": "新竹峨眉天使教堂",
+    "caption": "冬日造訪修復後的天使教堂，紅花與石雕噴泉映照靜謐山景",
+    "width": 960,
+    "height": 1280
+  },
+  {
+    "id": 29,
+    "filename": "29.jpg",
+    "date": "2026-12-28",
+    "category": "廣度",
+    "title": "1911 台中州廳百年風華",
+    "caption": "凝視百年歷史官廳立面，在歲末為台灣的建築行腳再添一頁",
+    "width": 960,
+    "height": 1280
+  },
+  {
+    "id": 30,
+    "filename": "30.jpg",
+    "date": "2026-12-31",
+    "category": "溫度",
+    "title": "大霸尖山與台灣雲豹賀新年",
+    "caption": "以故鄉新竹大霸尖山與台灣雲豹作畫，敬祝 2027 新年快樂、萬事如意",
+    "width": 864,
+    "height": 1152
+  }
+]
