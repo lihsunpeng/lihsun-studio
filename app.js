@@ -12,6 +12,7 @@ const TAG_LABEL = {
   daily9: '運動健康',
   poland: '波蘭500年',
   'taiwan-us': '台美議題',
+  invest: '投資理財',
   soon: '即將推出'
 };
 
@@ -19,7 +20,7 @@ const TAG_EN = {
   intro: 'Intro Video', footsteps: 'Cobblestones', taiwan: 'Taiwan Architecture Island', dajia: 'Dajia Heritage', greek: 'Classical Orders',
   domes: 'Domes', office: '3D Office', poster: 'Poster Composition',
   renaissance: 'Renaissance', pardon: 'The Pardon Card', daily9: 'Exercise & Health',
-  poland: 'Poland 500 Years', 'taiwan-us': 'Taiwan–U.S. Issues', soon: 'Coming Soon'
+  poland: 'Poland 500 Years', 'taiwan-us': 'Taiwan–U.S. Issues', invest: 'Investment & Finance', soon: 'Coming Soon'
 };
 const VERSION = '84';
 let data = null;
@@ -76,7 +77,8 @@ const CATEGORY_PROJECT = {
   pardon: 'pardon-card',
   daily9: 'daily9-moves',
   poland: 'poland-500-years',
-  'taiwan-us': 'taiwan-us-column'
+  'taiwan-us': 'taiwan-us-column',
+  invest: 'invest-column'
 };
 const CATEGORY_NAME = {
   intro: ['自我介紹影片', 'Intro Video'],
@@ -91,7 +93,8 @@ const CATEGORY_NAME = {
   pardon: ['特赦卡', 'The Pardon Card'],
   daily9: ['運動健康', 'Exercise & Health'],
   poland: ['波蘭500年', 'Poland 500 Years'],
-  'taiwan-us': ['台美議題', 'Taiwan–U.S. Issues']
+  'taiwan-us': ['台美議題', 'Taiwan–U.S. Issues'],
+  invest: ['投資理財', 'Investment & Finance']
 };
 
 function dateParts(iso) {
