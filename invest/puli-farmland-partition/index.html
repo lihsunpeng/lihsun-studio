@@ -44,6 +44,101 @@ footer{margin-top:22px;text-align:center;color:var(--muted);font-size:14px}
   body{padding:12px 12px 48px}
   article.paper{padding:16px 14px}
 }
+
+/* v2 editorial layout */
+body{overflow-x:clip}
+.wrap{max-width:1120px}
+.photo{margin:0;background:#fff;overflow:hidden;min-width:0}
+.photo-frame{overflow:hidden;background:#d6eaf8}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo figcaption{padding:10px 16px 12px;background:#f4f9fc;border-top:1px solid #cfe2ef;color:#27496B;font-size:14px;line-height:1.6}
+.photo .cap{display:block;color:#17304A}
+.photo .cap strong{color:#125b86}
+.photo .credit{display:block;margin-top:4px;font-size:13px;overflow-wrap:anywhere}
+.tags2{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:0;list-style:none}
+.tags2 li{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;border-radius:999px;padding:3px 12px;font-size:13px;line-height:1.6;font-weight:700;background:#EAF4FC;color:#175A8A;border:1px solid #b6d5e9}
+.tags2 li.green{background:#e3f3e8;color:#176044;border-color:#b7dcc6}
+.tags2 li.amber{background:#fff1d6;color:#7a4d08;border-color:#efd39e}
+.tags2 li.dark{background:#17304A;color:#fff;border-color:#17304A}
+.disclaimer{position:relative;margin-top:28px;background:#fff3d6;border:3px solid #b77916;border-left:10px solid #9a5b00;border-radius:16px;padding:18px 22px;color:#3f2905}
+.disclaimer p,.disclaimer strong{font-weight:800;font-size:17px;line-height:1.75;color:#3f2905}
+.disclaimer p{margin:0 0 8px}
+.disclaimer p:last-child{margin:0}
+footer{margin-top:26px}
+@media(max-width:820px){.disclaimer{padding:14px}.disclaimer p,.disclaimer strong{font-size:16px}.photo figcaption{padding:10px 12px}}
+
+article.paper{padding:0;overflow:hidden;border-color:#b4d3e8}
+.article-head{background:linear-gradient(140deg,#102d47,#175A8A);color:#fff;padding:32px 38px 28px}
+.article-head .kicker{color:#f6d38e;margin-bottom:12px}
+.article-head h1{color:#fff}
+.article-head h1 .en{color:#d9edfa}
+.article-head .byline{color:#e4f0f8}
+.article-head .tags2 li{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.35);color:#fff}
+.body-content{padding:4px 38px 30px}
+.inline-photo{margin:26px 0;border:1px solid #c5ddeb;border-radius:18px;box-shadow:0 6px 18px rgba(23,48,74,.09)}
+.inline-photo .photo-frame{aspect-ratio:21/10}
+.photo.hero-photo .photo-frame{aspect-ratio:21/9;max-height:480px;width:100%}
+.photo.hero-photo img{object-position:center 55%}
+.facts{padding:22px 38px;background:#edf6ed;border-bottom:1px solid #d4e7d3}
+.facts-title{margin:0 0 12px;font-weight:900;color:#174b45}
+.facts-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.fact{background:#fff;border-radius:14px;padding:14px 12px;border-top:5px solid #1F6FA8;box-shadow:0 3px 10px rgba(23,48,74,.06);min-width:0}
+.fact:nth-child(2){border-color:#218565}
+.fact:nth-child(3){border-color:#17304A}
+.fact:nth-child(4){border-color:#c68b27}
+.fact .num{display:block;font-size:clamp(23px,2.7vw,32px);font-weight:900;line-height:1.25;color:#17304A}
+.fact .num small{font-size:.52em;font-weight:800;margin-left:3px}
+.fact span{display:block;font-size:14px;line-height:1.55;color:#27496B}
+.facts-source{margin:10px 0 0;font-size:13px;color:#27496B}
+.toc{margin:22px 0 0;padding:14px 16px;background:#EAF4FC;border-radius:14px;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.toc b,.toc>span{font-weight:800;color:#17304A}
+.toc a{display:inline-flex;flex-direction:column;background:#fff;border:1px solid #c6deed;border-radius:10px;padding:5px 11px;text-decoration:none;font-size:14px;line-height:1.4;font-weight:700}
+.toc a:hover{background:#dceef9}
+h2.sec{margin:38px 0 18px;padding:14px 18px;background:linear-gradient(90deg,#e6f2fb,#f6fafd);border-left:8px solid #1F6FA8;border-radius:0 14px 14px 0;scroll-margin-top:16px}
+h2#cases{background:linear-gradient(90deg,#e5f3eb,#f6faf7);border-left-color:#218565}
+h2#risk{background:linear-gradient(90deg,#fff2d9,#fffaf0);border-left-color:#c68b27}
+h2#refs{background:#f1f3f6;border-left-color:#17304A}
+h3{scroll-margin-top:16px}
+.pair{font-size:16px;margin-bottom:16px;line-height:1.9}
+.pair .en{border-left:2px solid #d7e6f0;padding-left:12px;margin-top:6px}
+#intro+.pair,.pair.lead-in{background:#fffaf0}
+.case{--accent:#1F6FA8;background:#fff;border:1px solid #c8dceb;border-top:6px solid var(--accent);border-radius:16px;padding:20px 22px;margin:22px 0;box-shadow:0 6px 18px rgba(23,48,74,.08)}
+.case.c2{--accent:#b77b16}
+.case.c3{--accent:#218565}
+.case h3{margin:10px 0 12px;color:#17304A}
+.case h3 .en{color:#17304A}
+.case-tag{display:inline-flex;flex-wrap:wrap;gap:8px;background:var(--accent);color:#fff;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:800;line-height:1.6}
+.case.c2 .case-tag{background:#8f5b08}
+.case>.pair:last-child{background:#f0f7fb;border-left:4px solid var(--accent);border-radius:8px;padding:12px 14px;margin-bottom:0}
+.case.c2>.pair:last-child{background:#fff8e9}
+.case.c3>.pair:last-child{background:#eef8f1}
+th{background:#17304A;color:#fff}
+th .en{color:#fff}
+tbody tr:nth-child(even){background:#f4f9fc}
+tbody tr:last-child td{border-bottom:0}
+.table-wrap{border-color:#c5ddeb}
+#risk~.pair .zh{background:transparent}
+.risk-grid{display:grid;gap:10px}
+.refs{list-style:none;padding:0;counter-reset:ref}
+.refs li{counter-increment:ref;background:#f7fafc;border:1px solid #dce8f0;border-radius:10px;padding:10px 14px 10px 44px;position:relative;font-size:14px;line-height:1.7}
+.refs li:before{content:counter(ref);position:absolute;left:12px;top:10px;font-weight:800;color:#175A8A}
+.body-content>.pair{overflow-wrap:anywhere}
+@media(max-width:820px){
+ article.paper{padding:0}
+ .article-head{padding:22px 16px}
+ .body-content{padding:2px 16px 20px}
+ .facts{padding:16px 12px}
+ .facts-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .fact{padding:10px}
+ .photo.hero-photo .photo-frame,.inline-photo .photo-frame{aspect-ratio:4/3}
+ h2.sec{margin-top:30px;padding:12px}
+ .case{padding:14px 12px}
+ .pair{font-size:15px}
+ table{table-layout:fixed;font-size:13px;line-height:1.55}
+ th,td{padding:8px 6px;overflow-wrap:anywhere}
+ .toc a{flex:1 1 40%}
+}
+h1,h1 .zh,h1 .en,h2,h2 .zh,h2 .en,h3,h3 .zh,h3 .en,h3 a,h3 a .zh{font-weight:800}
 </style>
 </head>
 <body>
@@ -54,7 +149,9 @@ footer{margin-top:22px;text-align:center;color:var(--muted);font-size:14px}
   </div>
 
   <article class="paper">
-    <p class="kicker">第一篇 · Article 1｜分類：投資理財專欄 · Category: Investment and Personal Finance｜2026-12-31</p>
+<header class="article-head">
+<ul class="tags2 "><li class=""><span>第一篇</span><span lang="en">/ Article 1</span></li><li class=""><span>投資理財專欄</span><span lang="en">/ Investment and Personal Finance</span></li><li class=""><span>共有土地與農地法制</span><span lang="en">/ Co-owned Farmland Law</span></li></ul>
+<p class="kicker">第一篇 · Article 1｜分類：投資理財專欄 · Category: Investment and Personal Finance｜2026-12-31</p>
     <h1>
       <span class="zh">共有農地被請求分割時，為何可能整筆變價拍賣？</span>
       <span class="en" lang="en">When Co-owned Farmland Is Partitioned, Why Might the Whole Parcel Be Sold?</span>
@@ -64,6 +161,34 @@ footer{margin-top:22px;text-align:center;color:var(--muted);font-size:14px}
       <span lang="en">Subtitle: The Puli ancestral farmland case, Article 16 of the Agricultural Development Act, Civil Code partition methods, and related judgments</span><br>
       整理：Golden投資理財｜Compiled by Golden Investment Research｜2026-12-31
     </p>
+</header>
+<figure class="photo hero-photo">
+  <div class="photo-frame"><img src="../assets/puli-basin-aerial.jpg?v=2" alt="埔里盆地鳥瞰，前景可見分割的農田（埔里當地參考示意照，非本案農地） / Aerial view of the Puli Basin with farmland in the foreground (illustrative, not the subject parcel)" width="1600" height="1064"></div>
+  <figcaption>
+   <span class="cap"><strong>圖 1</strong>　埔里盆地鳥瞰，前景可見分割的農田。埔里當地參考示意照，非本案農地。</span>
+   <span class="cap" lang="en"><strong>Figure 1.</strong> Aerial view of the Puli Basin with farmland in the foreground. Illustrative local reference photo of Puli, Nantou — not the subject parcel.</span>
+   <span class="credit">註／Note：攝影／Photograph by Fcuk1203, 2012 · <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:%E5%9F%94%E9%87%8C%E7%9B%86%E5%9C%B0_(cropped).jpg">Wikimedia Commons：埔里盆地 (cropped).jpg</a> · 已縮圖及依版面裁切顯示／Resized and cropped for display</span>
+  </figcaption>
+ </figure>
+    <section class="facts" aria-label="關鍵數據 Key facts">
+      <p class="facts-title"><span>關鍵數據</span> <span lang="en">Key Facts</span></p>
+      <div class="facts-grid">
+        <div class="fact"><b class="num">7,585.84<small>㎡</small></b><span>土地總面積（約 2,294.7 坪）</span><span lang="en">Total parcel area (about 2,294.7 ping)</span></div>
+        <div class="fact"><b class="num">20+</b><span>世代繼承後的共有人</span><span lang="en">Co-owners after successive inheritances</span></div>
+        <div class="fact"><b class="num">0.25<small>公頃 / ha</small></b><span>耕地分割面積門檻（2,500 ㎡）</span><span lang="en">Minimum farmland partition area (2,500 ㎡)</span></div>
+        <div class="fact"><b class="num">≈96<small>㎡</small></b><span>扣除道路後不足的面積（約 29 坪）</span><span lang="en">Shortfall after deducting the road (about 29 ping)</span></div>
+      </div>
+      <p class="facts-source">來源：劉慧茹（2026a）；《農業發展條例》第 16 條。<span lang="en">Sources: 劉慧茹 (2026a); Agricultural Development Act, Article 16.</span></p>
+    </section>
+<div class="body-content">
+    <nav class="toc" aria-label="文章目錄 Contents">
+      <span>目錄 <span lang="en">Contents</span></span>
+      <a href="#intro"><span>事件背景</span><span lang="en">Background</span></a>
+      <a href="#law"><span>法規解析</span><span lang="en">Legal Framework</span></a>
+      <a href="#cases"><span>相關判決</span><span lang="en">Related Judgments</span></a>
+      <a href="#risk"><span>風險與啟示</span><span lang="en">Risks and Lessons</span></a>
+      <a href="#refs"><span>參考文獻</span><span lang="en">References</span></a>
+    </nav>
 
     <h2 class="sec" id="intro"><span class="zh">一、導讀與事件背景</span><span class="en" lang="en">1. Introduction and Background</span></h2>
     <div class="pair">
@@ -120,6 +245,14 @@ footer{margin-top:22px;text-align:center;color:var(--muted);font-size:14px}
       <p class="en" lang="en">Article 34-1, paragraph 4, of the Land Act provides that when a co-owner sells his or her share, the other co-owners may buy it with priority, jointly or individually, at the same price (Laws and Regulations Database, Land Act art. 34-1). This differs from the priority in Article 824, paragraph 7, of the Civil Code, which concerns a sale of the co-owned thing itself in partition. The news refers to the latter: when the whole parcel is later auctioned, a co-owner may still have a priority to buy.</p>
     </div>
 
+<figure class="photo inline-photo">
+  <div class="photo-frame"><img src="../assets/puli-rapeseed-field.jpg?v=2" alt="埔里檳榔樹下的油菜花田（埔里當地參考示意照，非本案農地） / Rapeseed field beneath areca palms in Puli (illustrative, not the subject parcel)" width="1600" height="1200" loading="lazy"></div>
+  <figcaption>
+   <span class="cap"><strong>圖 2</strong>　埔里檳榔樹下的油菜花田。埔里當地參考示意照，非本案農地。</span>
+   <span class="cap" lang="en"><strong>Figure 2.</strong> Rapeseed field beneath areca palms in Puli. Illustrative local reference photo of Puli, Nantou — not the subject parcel.</span>
+   <span class="credit">註／Note：攝影／Photograph by lienyuan lee, 2008 · <a href="https://creativecommons.org/licenses/by/3.0">CC BY 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Rape_Flowers_under_Areca_Palms_%E6%AA%B3%E6%A6%94%E6%A8%B9%E4%B8%8B%E6%B2%B9%E8%8F%9C%E8%8A%B1_-_panoramio.jpg">Wikimedia Commons：Rape Flowers under Areca Palms 檳榔樹下油菜花 - panoramio.jpg</a> · 已縮圖及依版面裁切顯示／Resized and cropped for display</span>
+  </figcaption>
+ </figure>
     <div class="table-wrap">
       <table>
         <thead>
@@ -160,7 +293,8 @@ footer{margin-top:22px;text-align:center;color:var(--muted);font-size:14px}
       <p class="en" lang="en">The three decisions below are not the Puli judgment described in the news. They are verified decisions directly related to farmland partition limits, partition by sale, and inheritance registration.</p>
     </div>
 
-    <div class="case">
+    <div class="case c1">
+      <span class="case-tag"><span>修正前共有耕地的例外</span><span lang="en">/ Exception for pre-amendment co-owned farmland</span></span>
       <h3><span class="zh">1. 最高法院 110 年度台上字第 1832 號民事判決</span><span class="en" lang="en">1. Supreme Court Civil Judgment 110 Tai-Shang No. 1832</span></h3>
       <div class="pair">
         <p class="zh">法院與日期：最高法院，民國 110 年 8 月 26 日（2021 年 8 月 26 日）。案由：請求分割共有物。結果：原判決廢棄，發回臺灣高等法院臺中分院（最高法院，2021a）。</p>
@@ -176,7 +310,8 @@ footer{margin-top:22px;text-align:center;color:var(--muted);font-size:14px}
       </div>
     </div>
 
-    <div class="case">
+    <div class="case c2">
+      <span class="case-tag"><span>原物分配與金錢補償優先審酌</span><span lang="en">/ Consider division in kind and compensation first</span></span>
       <h3><span class="zh">2. 最高法院 110 年度台上字第 1630 號民事判決</span><span class="en" lang="en">2. Supreme Court Civil Judgment 110 Tai-Shang No. 1630</span></h3>
       <div class="pair">
         <p class="zh">法院與日期：最高法院，民國 110 年 7 月 29 日（2021 年 7 月 29 日）。案由：請求分割共有物。結果：原判決廢棄，發回臺灣高等法院臺中分院（最高法院，2021b）。</p>
@@ -192,7 +327,8 @@ footer{margin-top:22px;text-align:center;color:var(--muted);font-size:14px}
       </div>
     </div>
 
-    <div class="case">
+    <div class="case c3">
+      <span class="case-tag"><span>繼承登記與耕地不細分</span><span lang="en">/ Inheritance registration and preserving farmland</span></span>
       <h3><span class="zh">3. 臺灣高等法院臺中分院 114 年度上字第 20 號民事判決</span><span class="en" lang="en">3. Taiwan High Court, Taichung Branch, Civil Judgment 114 Shang No. 20</span></h3>
       <div class="pair">
         <p class="zh">法院與日期：臺灣高等法院臺中分院，民國 114 年 7 月 30 日（2025 年 7 月 30 日）。案由：分割共有物。結果：命部分繼承人辦理繼承登記，上訴駁回（臺灣高等法院臺中分院，2025）。</p>
@@ -207,6 +343,15 @@ footer{margin-top:22px;text-align:center;color:var(--muted);font-size:14px}
         <p class="en" lang="en">Holding: The court stated that judicial partition is a disposition, so heirs cannot participate as co-owners before inheritance registration is completed, but a claim for registration may be joined with the partition claim. On the farmland, the court treated the 0.25-hectare figure in Article 16 as already a minimum-area consideration. The parties could not agree, the appellant’s plan forced some co-owners to remain in co-ownership against their wishes, and the relevant co-owners were unwilling to leave co-ownership through appraised compensation, so the court adopted partition by sale. The court also noted that co-owners currently farming the land could still bid fairly and acquire it at a reasonable price (Taiwan High Court, Taichung Branch, 2025).</p>
       </div>
     </div>
+
+<figure class="photo inline-photo">
+  <div class="photo-frame"><img src="../assets/puli-taomi-lotus-field.jpg?v=2" alt="埔里桃米生態村的蓮田（埔里當地參考示意照，非本案農地） / Lotus field at Taomi Ecological Village in Puli (illustrative, not the subject parcel)" width="1600" height="1067" loading="lazy"></div>
+  <figcaption>
+   <span class="cap"><strong>圖 3</strong>　埔里桃米生態村的蓮田。埔里當地參考示意照，非本案農地。</span>
+   <span class="cap" lang="en"><strong>Figure 3.</strong> Lotus field at Taomi Ecological Village in Puli. Illustrative local reference photo of Puli, Nantou — not the subject parcel.</span>
+   <span class="credit">註／Note：攝影／Photograph by lienyuan lee, 2013 · <a href="https://creativecommons.org/licenses/by/3.0">CC BY 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:%E8%93%AE%E7%94%B0_lotus_field_-_panoramio.jpg">Wikimedia Commons：蓮田 lotus field - panoramio.jpg</a> · 已縮圖及依版面裁切顯示／Resized and cropped for display</span>
+  </figcaption>
+ </figure>
 
     <h2 class="sec" id="risk"><span class="zh">四、實務風險與投資理財啟示</span><span class="en" lang="en">4. Practical Risks and Personal-Finance Implications</span></h2>
     <div class="pair">
@@ -235,25 +380,29 @@ footer{margin-top:22px;text-align:center;color:var(--muted);font-size:14px}
     </div>
 
     <div class="disclaimer">
-      <p class="zh">本專欄內容僅供資訊整理與理財研究參考，不構成個別投資或法律建議，亦不保證報酬。個案結果取決於判決全文、土地登記與後續審級，不宜直接套用。</p>
-      <p class="en" lang="en">This column is for information and personal-finance research only. It is not individual investment or legal advice, and it does not guarantee any return. The outcome of a particular case depends on the full judgment, land registration, and later appeals, and should not be applied directly.</p>
+      <p class="zh"><strong>本專欄內容僅供資訊整理與理財研究參考，不構成個別投資或法律建議，亦不保證報酬。個案結果取決於判決全文、土地登記與後續審級，不宜直接套用。</strong></p>
+      <p class="en" lang="en"><strong>This column is for information and personal-finance research only. It is not individual investment or legal advice, and it does not guarantee any return. The outcome of a particular case depends on the full judgment, land registration, and later appeals, and should not be applied directly.</strong></p>
     </div>
 
     <h2 class="sec" id="refs"><span class="zh">參考文獻</span><span class="en" lang="en">References</span></h2>
     <ol class="refs">
-      <li>全國法規資料庫（無日期）。<i>民法第 759 條</i>。法務部。https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&amp;flno=759<br><span lang="en">Laws and Regulations Database. (n.d.). <i>Civil Code, Article 759</i>. Ministry of Justice. https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&amp;flno=759</span></li>
-      <li>全國法規資料庫（無日期）。<i>民法第 823 條</i>。法務部。https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&amp;flno=823<br><span lang="en">Laws and Regulations Database. (n.d.). <i>Civil Code, Article 823</i>. Ministry of Justice. https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&amp;flno=823</span></li>
-      <li>全國法規資料庫（無日期）。<i>民法第 824 條</i>。法務部。https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&amp;flno=824<br><span lang="en">Laws and Regulations Database. (n.d.). <i>Civil Code, Article 824</i>. Ministry of Justice. https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&amp;flno=824</span></li>
-      <li>全國法規資料庫（無日期）。<i>土地法第 34 條之 1</i>。法務部。https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0060001&amp;flno=34-1<br><span lang="en">Laws and Regulations Database. (n.d.). <i>Land Act, Article 34-1</i>. Ministry of Justice. https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0060001&amp;flno=34-1</span></li>
-      <li>全國法規資料庫（無日期）。<i>農業發展條例第 3 條</i>。法務部。https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=M0020001&amp;flno=3<br><span lang="en">Laws and Regulations Database. (n.d.). <i>Agricultural Development Act, Article 3</i>. Ministry of Justice. https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=M0020001&amp;flno=3</span></li>
-      <li>全國法規資料庫（無日期）。<i>農業發展條例第 16 條</i>。法務部。https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=M0020001&amp;flno=16<br><span lang="en">Laws and Regulations Database. (n.d.). <i>Agricultural Development Act, Article 16</i>. Ministry of Justice. https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=M0020001&amp;flno=16</span></li>
-      <li>最高法院（2021a，8 月 26 日）。<i>110 年度台上字第 1832 號民事判決</i>（請求分割共有物）。https://judgment.judicial.gov.tw/FJUD/data.aspx?ty=JD&amp;id=TPSV%2C110%2C%E5%8F%B0%E4%B8%8A%2C1832%2C20210826%2C1<br><span lang="en">Supreme Court. (2021a, August 26). <i>Civil judgment 110 Tai-Shang No. 1832</i> (partition of co-owned property). https://judgment.judicial.gov.tw/FJUD/data.aspx?ty=JD&amp;id=TPSV%2C110%2C%E5%8F%B0%E4%B8%8A%2C1832%2C20210826%2C1</span></li>
-      <li>最高法院（2021b，7 月 29 日）。<i>110 年度台上字第 1630 號民事判決</i>（請求分割共有物）。https://judgment.judicial.gov.tw/FJUD/data.aspx?ty=JD&amp;id=TPSV%2C110%2C%E5%8F%B0%E4%B8%8A%2C1630%2C20210729%2C1<br><span lang="en">Supreme Court. (2021b, July 29). <i>Civil judgment 110 Tai-Shang No. 1630</i> (partition of co-owned property). https://judgment.judicial.gov.tw/FJUD/data.aspx?ty=JD&amp;id=TPSV%2C110%2C%E5%8F%B0%E4%B8%8A%2C1630%2C20210729%2C1</span></li>
-      <li>臺灣高等法院臺中分院（2025，7 月 30 日）。<i>114 年度上字第 20 號民事判決</i>（分割共有物）。https://judgment.judicial.gov.tw/FILES/TCHV/114%2C%E4%B8%8A%2C20%2C20250730%2C1.pdf<br><span lang="en">Taiwan High Court, Taichung Branch. (2025, July 30). <i>Civil judgment 114 Shang No. 20</i> (partition of co-owned property). https://judgment.judicial.gov.tw/FILES/TCHV/114%2C%E4%B8%8A%2C20%2C20250730%2C1.pdf</span></li>
-      <li>劉慧茹（2026a，12 月 10 日）。祖傳農地20多人共有 投資客法拍買1／6持分提告！法院判整筆拍賣。<i>中時新聞網</i>。https://www.chinatimes.com/realtimenews/20261210002766-260402<br><span lang="en">劉慧茹 (2026a, December 10). Ancestral farmland co-owned by more than 20 people: An investor bought a one-sixth share at auction and sued; the court ordered sale of the whole parcel. <i>China Times</i>. https://www.chinatimes.com/realtimenews/20261210002766-260402</span></li>
-      <li>劉慧茹（2026b，12 月 11 日）。持有農地不足 法院判整筆拍賣。<i>中國時報</i>。https://www.chinatimes.com/newspapers/20261211000656-260107<br><span lang="en">劉慧茹 (2026b, December 11). Farmland held was insufficient; the court ordered sale of the whole parcel. <i>China Times</i>. https://www.chinatimes.com/newspapers/20261211000656-260107</span></li>
-      <li>財訊雙週刊（2026，12 月 11 日）。祖傳農地20多人共有 投資客法拍買6分之1持分提告！法院判整筆拍賣（中時新聞網授權轉載）。https://www.wealth.com.tw/articles/52fc9faf-f13e-49ef-a84d-e890dc5c26ea<br><span lang="en">Wealth Magazine. (2026, December 11). Ancestral farmland co-owned by more than 20 people: An investor bought a one-sixth share at auction and sued; the court ordered sale of the whole parcel (republished with authorization from China Times). https://www.wealth.com.tw/articles/52fc9faf-f13e-49ef-a84d-e890dc5c26ea</span></li>
+      <li>全國法規資料庫（無日期）。<i>民法第 759 條</i>。法務部。<a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&amp;flno=759">https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&amp;flno=759</a><br><span lang="en">Laws and Regulations Database. (n.d.). <i>Civil Code, Article 759</i>. Ministry of Justice. <a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&amp;flno=759">https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&amp;flno=759</a></span></li>
+      <li>全國法規資料庫（無日期）。<i>民法第 823 條</i>。法務部。<a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&amp;flno=823">https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&amp;flno=823</a><br><span lang="en">Laws and Regulations Database. (n.d.). <i>Civil Code, Article 823</i>. Ministry of Justice. <a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&amp;flno=823">https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&amp;flno=823</a></span></li>
+      <li>全國法規資料庫（無日期）。<i>民法第 824 條</i>。法務部。<a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&amp;flno=824">https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&amp;flno=824</a><br><span lang="en">Laws and Regulations Database. (n.d.). <i>Civil Code, Article 824</i>. Ministry of Justice. <a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&amp;flno=824">https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&amp;flno=824</a></span></li>
+      <li>全國法規資料庫（無日期）。<i>土地法第 34 條之 1</i>。法務部。<a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0060001&amp;flno=34-1">https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0060001&amp;flno=34-1</a><br><span lang="en">Laws and Regulations Database. (n.d.). <i>Land Act, Article 34-1</i>. Ministry of Justice. <a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0060001&amp;flno=34-1">https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0060001&amp;flno=34-1</a></span></li>
+      <li>全國法規資料庫（無日期）。<i>農業發展條例第 3 條</i>。法務部。<a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=M0020001&amp;flno=3">https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=M0020001&amp;flno=3</a><br><span lang="en">Laws and Regulations Database. (n.d.). <i>Agricultural Development Act, Article 3</i>. Ministry of Justice. <a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=M0020001&amp;flno=3">https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=M0020001&amp;flno=3</a></span></li>
+      <li>全國法規資料庫（無日期）。<i>農業發展條例第 16 條</i>。法務部。<a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=M0020001&amp;flno=16">https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=M0020001&amp;flno=16</a><br><span lang="en">Laws and Regulations Database. (n.d.). <i>Agricultural Development Act, Article 16</i>. Ministry of Justice. <a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=M0020001&amp;flno=16">https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=M0020001&amp;flno=16</a></span></li>
+      <li>最高法院（2021a，8 月 26 日）。<i>110 年度台上字第 1832 號民事判決</i>（請求分割共有物）。<a href="https://judgment.judicial.gov.tw/FJUD/data.aspx?ty=JD&amp;id=TPSV%2C110%2C%E5%8F%B0%E4%B8%8A%2C1832%2C20210826%2C1">https://judgment.judicial.gov.tw/FJUD/data.aspx?ty=JD&amp;id=TPSV%2C110%2C%E5%8F%B0%E4%B8%8A%2C1832%2C20210826%2C1</a><br><span lang="en">Supreme Court. (2021a, August 26). <i>Civil judgment 110 Tai-Shang No. 1832</i> (partition of co-owned property). <a href="https://judgment.judicial.gov.tw/FJUD/data.aspx?ty=JD&amp;id=TPSV%2C110%2C%E5%8F%B0%E4%B8%8A%2C1832%2C20210826%2C1">https://judgment.judicial.gov.tw/FJUD/data.aspx?ty=JD&amp;id=TPSV%2C110%2C%E5%8F%B0%E4%B8%8A%2C1832%2C20210826%2C1</a></span></li>
+      <li>最高法院（2021b，7 月 29 日）。<i>110 年度台上字第 1630 號民事判決</i>（請求分割共有物）。<a href="https://judgment.judicial.gov.tw/FJUD/data.aspx?ty=JD&amp;id=TPSV%2C110%2C%E5%8F%B0%E4%B8%8A%2C1630%2C20210729%2C1">https://judgment.judicial.gov.tw/FJUD/data.aspx?ty=JD&amp;id=TPSV%2C110%2C%E5%8F%B0%E4%B8%8A%2C1630%2C20210729%2C1</a><br><span lang="en">Supreme Court. (2021b, July 29). <i>Civil judgment 110 Tai-Shang No. 1630</i> (partition of co-owned property). <a href="https://judgment.judicial.gov.tw/FJUD/data.aspx?ty=JD&amp;id=TPSV%2C110%2C%E5%8F%B0%E4%B8%8A%2C1630%2C20210729%2C1">https://judgment.judicial.gov.tw/FJUD/data.aspx?ty=JD&amp;id=TPSV%2C110%2C%E5%8F%B0%E4%B8%8A%2C1630%2C20210729%2C1</a></span></li>
+      <li>臺灣高等法院臺中分院（2025，7 月 30 日）。<i>114 年度上字第 20 號民事判決</i>（分割共有物）。<a href="https://judgment.judicial.gov.tw/FILES/TCHV/114%2C%E4%B8%8A%2C20%2C20250730%2C1.pdf">https://judgment.judicial.gov.tw/FILES/TCHV/114%2C%E4%B8%8A%2C20%2C20250730%2C1.pdf</a><br><span lang="en">Taiwan High Court, Taichung Branch. (2025, July 30). <i>Civil judgment 114 Shang No. 20</i> (partition of co-owned property). <a href="https://judgment.judicial.gov.tw/FILES/TCHV/114%2C%E4%B8%8A%2C20%2C20250730%2C1.pdf">https://judgment.judicial.gov.tw/FILES/TCHV/114%2C%E4%B8%8A%2C20%2C20250730%2C1.pdf</a></span></li>
+      <li>劉慧茹（2026a，12 月 10 日）。祖傳農地20多人共有 投資客法拍買1／6持分提告！法院判整筆拍賣。<i>中時新聞網</i>。<a href="https://www.chinatimes.com/realtimenews/20261210002766-260402">https://www.chinatimes.com/realtimenews/20261210002766-260402</a><br><span lang="en">劉慧茹 (2026a, December 10). Ancestral farmland co-owned by more than 20 people: An investor bought a one-sixth share at auction and sued; the court ordered sale of the whole parcel. <i>China Times</i>. <a href="https://www.chinatimes.com/realtimenews/20261210002766-260402">https://www.chinatimes.com/realtimenews/20261210002766-260402</a></span></li>
+      <li>劉慧茹（2026b，12 月 11 日）。持有農地不足 法院判整筆拍賣。<i>中國時報</i>。<a href="https://www.chinatimes.com/newspapers/20261211000656-260107">https://www.chinatimes.com/newspapers/20261211000656-260107</a><br><span lang="en">劉慧茹 (2026b, December 11). Farmland held was insufficient; the court ordered sale of the whole parcel. <i>China Times</i>. <a href="https://www.chinatimes.com/newspapers/20261211000656-260107">https://www.chinatimes.com/newspapers/20261211000656-260107</a></span></li>
+      <li>財訊雙週刊（2026，12 月 11 日）。祖傳農地20多人共有 投資客法拍買6分之1持分提告！法院判整筆拍賣（中時新聞網授權轉載）。<a href="https://www.wealth.com.tw/articles/52fc9faf-f13e-49ef-a84d-e890dc5c26ea">https://www.wealth.com.tw/articles/52fc9faf-f13e-49ef-a84d-e890dc5c26ea</a><br><span lang="en">Wealth Magazine. (2026, December 11). Ancestral farmland co-owned by more than 20 people: An investor bought a one-sixth share at auction and sued; the court ordered sale of the whole parcel (republished with authorization from China Times). <a href="https://www.wealth.com.tw/articles/52fc9faf-f13e-49ef-a84d-e890dc5c26ea">https://www.wealth.com.tw/articles/52fc9faf-f13e-49ef-a84d-e890dc5c26ea</a></span></li>
+      <li>Fcuk1203（2012 年 11 月 19 日）。<i>埔里盆地 (cropped)</i>［照片］。Wikimedia Commons。CC BY-SA 3.0。<a href="https://commons.wikimedia.org/wiki/File:%E5%9F%94%E9%87%8C%E7%9B%86%E5%9C%B0_(cropped).jpg">https://commons.wikimedia.org/wiki/File:%E5%9F%94%E9%87%8C%E7%9B%86%E5%9C%B0_(cropped).jpg</a><br><span lang="en">Fcuk1203 (November 19, 2012). <i>埔里盆地 (cropped)</i> [Aerial view of the Puli Basin with farmland in the foreground; photograph]. Wikimedia Commons. <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>. <a href="https://commons.wikimedia.org/wiki/File:%E5%9F%94%E9%87%8C%E7%9B%86%E5%9C%B0_(cropped).jpg">https://commons.wikimedia.org/wiki/File:%E5%9F%94%E9%87%8C%E7%9B%86%E5%9C%B0_(cropped).jpg</a></span></li>
+      <li>lienyuan lee（2008 年 3 月 20 日）。<i>Rape Flowers under Areca Palms 檳榔樹下油菜花 - panoramio</i>［照片］。Wikimedia Commons。CC BY 3.0。<a href="https://commons.wikimedia.org/wiki/File:Rape_Flowers_under_Areca_Palms_%E6%AA%B3%E6%A6%94%E6%A8%B9%E4%B8%8B%E6%B2%B9%E8%8F%9C%E8%8A%B1_-_panoramio.jpg">https://commons.wikimedia.org/wiki/File:Rape_Flowers_under_Areca_Palms_%E6%AA%B3%E6%A6%94%E6%A8%B9%E4%B8%8B%E6%B2%B9%E8%8F%9C%E8%8A%B1_-_panoramio.jpg</a><br><span lang="en">lienyuan lee (March 20, 2008). <i>Rape Flowers under Areca Palms 檳榔樹下油菜花 - panoramio</i> [Rapeseed field beneath areca palms in Puli; photograph]. Wikimedia Commons. <a href="https://creativecommons.org/licenses/by/3.0">CC BY 3.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Rape_Flowers_under_Areca_Palms_%E6%AA%B3%E6%A6%94%E6%A8%B9%E4%B8%8B%E6%B2%B9%E8%8F%9C%E8%8A%B1_-_panoramio.jpg">https://commons.wikimedia.org/wiki/File:Rape_Flowers_under_Areca_Palms_%E6%AA%B3%E6%A6%94%E6%A8%B9%E4%B8%8B%E6%B2%B9%E8%8F%9C%E8%8A%B1_-_panoramio.jpg</a></span></li>
+      <li>lienyuan lee（2013 年 3 月 1 日）。<i>蓮田 lotus field - panoramio</i>［照片］。Wikimedia Commons。CC BY 3.0。<a href="https://commons.wikimedia.org/wiki/File:%E8%93%AE%E7%94%B0_lotus_field_-_panoramio.jpg">https://commons.wikimedia.org/wiki/File:%E8%93%AE%E7%94%B0_lotus_field_-_panoramio.jpg</a><br><span lang="en">lienyuan lee (March 1, 2013). <i>蓮田 lotus field - panoramio</i> [Lotus field at Taomi Ecological Village in Puli; photograph]. Wikimedia Commons. <a href="https://creativecommons.org/licenses/by/3.0">CC BY 3.0</a>. <a href="https://commons.wikimedia.org/wiki/File:%E8%93%AE%E7%94%B0_lotus_field_-_panoramio.jpg">https://commons.wikimedia.org/wiki/File:%E8%93%AE%E7%94%B0_lotus_field_-_panoramio.jpg</a></span></li>
     </ol>
+</div>
   </article>
 
   <footer>

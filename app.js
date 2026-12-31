@@ -22,7 +22,7 @@ const TAG_EN = {
   renaissance: 'Renaissance', pardon: 'The Pardon Card', daily9: 'Exercise & Health',
   poland: 'Poland 500 Years', 'taiwan-us': 'Taiwan–U.S. Issues', invest: 'Investment & Finance', soon: 'Coming Soon'
 };
-const VERSION = '84';
+const VERSION = '85';
 let data = null;
 let active = 'all';
 
