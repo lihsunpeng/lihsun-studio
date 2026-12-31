@@ -8,6 +8,8 @@ Dr. Lihsun PENG’s Interactive Design Platform
 
 ## 作品（原網址不變）
 
+- 2026 行旅創生｜年度回顧 https://lihsunpeng.github.io/lihsun-studio/2026-recap/（2026-12-31 加入，放在本倉庫 `2026-recap/`：三十張年度照片、三個關鍵切面與新年祝福）
+
 - 自我介紹影片：我是彭立勛：退休後把教室搬到世界（55 秒） https://lihsunpeng.github.io/lihsun-studio/intro/?v=12（2026-11-29 加入，放在本倉庫 `intro/`，網頁用 1280×720 H.264）
 - 台北建築島 https://lihsunpeng.github.io/taipei-arch-island/?v=71
 - 3D 辦公室 https://lihsunpeng.github.io/lixun-office-3d/index.html?v=14
