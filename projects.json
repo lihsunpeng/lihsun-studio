@@ -84,12 +84,65 @@
    "labelEn": "Chapel of Angels"
   },
   {
+   "id": "taiwan-us",
+   "labelZh": "台美議題",
+   "labelEn": "Taiwan–U.S. Issues"
+  },
+  {
    "id": "soon",
    "labelZh": "即將推出",
    "labelEn": "Coming Soon"
   }
  ],
  "projects": [
+  {
+   "id": "taiwan-us-column",
+   "nameZh": "專欄：台美議題",
+   "nameEn": "Column: Taiwan–U.S. Issues",
+   "summaryZh": "以學術議題的深度解析台灣與美國相關議題：APA 第 7 版內文引用、DOI 學術文獻，並完整列出最原始的新聞或議題出處。",
+   "summaryEn": "Academic essays on Taiwan–U.S. issues, with APA 7th in-text citations, DOI-linked scholarship, and full original news sources.",
+   "url": "https://lihsunpeng.github.io/lihsun-studio/taiwan-us/?v=1",
+   "thumb": "thumbs/taiwan-us.jpg?v=1",
+   "thumbAlt": "專欄：台美議題，收錄《雷根眼中的世界》與《豪豬法案》兩篇專文",
+   "tags": [
+    "taiwan-us"
+   ],
+   "status": "live",
+   "year": 2026,
+   "firstLaunch": "2026-12-31"
+  },
+  {
+   "id": "taiwan-us-porcupine-act",
+   "nameZh": "台美議題第二篇：把台灣寫進「北約＋」名單——《豪豬法案》",
+   "nameEn": "Taiwan–U.S. Issues No. 2: The PORCUPINE Act and the “NATO Plus” List",
+   "summaryZh": "解析 2026 年 12 月 30 日簽署的《豪豬法案》對《武器出口管制法》的修正、嚇阻邏輯與結構性限制。",
+   "summaryEn": "Analysis of the PORCUPINE Act signed on December 30, 2026: its amendments to the Arms Export Control Act, deterrence logic, and structural limits.",
+   "url": "https://lihsunpeng.github.io/lihsun-studio/taiwan-us/porcupine-act/?v=1",
+   "thumb": "thumbs/taiwan-us-porcupine.jpg?v=1",
+   "thumbAlt": "美國國會大廈，《豪豬法案》專文",
+   "tags": [
+    "taiwan-us"
+   ],
+   "status": "live",
+   "year": 2026,
+   "firstLaunch": "2026-12-31"
+  },
+  {
+   "id": "taiwan-us-reagan-map",
+   "nameZh": "台美議題第一篇：雷根眼中的世界",
+   "nameEn": "Taiwan–U.S. Issues No. 1: The World According to Ronald Reagan",
+   "summaryZh": "以說服性製圖學解析冷戰諷刺地圖，聚焦台灣被標為 “OUR CHINA” 的視覺修辭與台美意涵。",
+   "summaryEn": "A persuasive-cartography reading of the Cold War satirical map, focusing on Taiwan labeled “OUR CHINA”.",
+   "url": "https://lihsunpeng.github.io/lihsun-studio/reagan-map/?v=1",
+   "thumb": "thumbs/taiwan-us-reagan.jpg?v=1",
+   "thumbAlt": "《雷根眼中的世界》海報，台灣標為 OUR CHINA",
+   "tags": [
+    "taiwan-us"
+   ],
+   "status": "live",
+   "year": 2026,
+   "firstLaunch": "2026-12-31"
+  },
   {
    "id": "tsmc-museum",
    "nameZh": "台積創新館參觀",
