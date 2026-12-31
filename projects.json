@@ -170,7 +170,7 @@
    "nameEn": "Visiting the TSMC Museum of Innovation",
    "summaryZh": "立勛與正佳親拍十九張：晶圓粒子匯聚台灣、掃描鎖定新竹的真3D開場，環幕劇場、懸吊晶圓與VR，中英對照、官方出處。",
    "summaryEn": "Nineteen photographs by Lihsun and Zhengjia: a true-3D opening of wafer particles converging into Taiwan and scan-locking Hsinchu, wraparound theatre, suspended wafers and VR, bilingual with official source.",
-   "url": "https://lihsunpeng.github.io/lihsun-studio/tsmc-museum/?v=7",
+   "url": "https://lihsunpeng.github.io/lihsun-studio/tsmc-museum/?v=10",
    "thumb": "thumbs/tsmc-museum.jpg",
    "tags": [
     "tsmc"
@@ -185,7 +185,7 @@
    "nameEn": "Lowering LDL Cholesterol: Foods & Recipes",
    "summaryZh": "十大證據食物分級、作用機制、六道食譜、一週輪替，新增五項「隱形膽固醇地雷」查證論述，中英對照 APA 引用，不寫療效保證。",
    "summaryEn": "Ten evidence-graded foods, mechanisms, six recipes, a one-week rotation, plus a fact-check of five claimed hidden cholesterol mines, bilingual with APA citations and no efficacy guarantee.",
-   "url": "https://lihsunpeng.github.io/lihsun-studio/ldl-foods/?v=4",
+   "url": "https://lihsunpeng.github.io/lihsun-studio/ldl-foods/?v=5",
    "thumb": "ldl-foods/photos/oats.jpg",
    "tags": [
     "daily9"
@@ -193,6 +193,21 @@
    "status": "live",
    "year": 2026,
    "firstLaunch": "2026-12-29"
+  },
+  {
+   "id": "chicken-phosphate",
+   "nameZh": "超商雞胸肉磷酸鈉求證",
+   "nameEn": "Convenience-Store Chicken Phosphate Fact-Check",
+   "summaryZh": "原 Shorts 嵌入＋兩支輔助影片＋CC0 照片，逐主張 DOI 文獻求證：保水屬實、骨鬆皮膚講太滿、腎病族群最需小心，中英對照 APA。",
+   "summaryEn": "Original Short embedded with two supporting videos and CC0 photos; claim-by-claim DOI fact-check, bilingual with APA citations.",
+   "url": "https://lihsunpeng.github.io/lihsun-studio/chicken-phosphate/?v=1",
+   "thumb": "chicken-phosphate/photos/chicken-plate.jpg",
+   "tags": [
+    "daily9"
+   ],
+   "status": "live",
+   "year": 2027,
+   "firstLaunch": "2027-01-01"
   },
   {
    "id": "newyear-2027",
