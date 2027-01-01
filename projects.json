@@ -210,6 +210,21 @@
    "firstLaunch": "2027-01-01"
   },
   {
+   "id": "costco-clean-label",
+   "nameZh": "好市多成分單純食品求證",
+   "nameEn": "Costco Clean-Label Fact-Check",
+   "summaryZh": "原 Shorts 嵌入＋兩支輔助影片＋自由授權照片，表格化逐主張求證（芝麻 ADEK 錯誤更正、米米花椰子油 LDL 提醒）與量販／蝦皮雙欄價格，中英對照 APA。",
+   "summaryEn": "Original Short with two supporting videos and freely licensed photos; tabular claim check correcting the sesame A/D/E/K claim, with retail and Shopee prices, bilingual with APA citations.",
+   "url": "https://lihsunpeng.github.io/lihsun-studio/costco-clean-label/?v=1",
+   "thumb": "costco-clean-label/photos/broccoli.jpg",
+   "tags": [
+    "daily9"
+   ],
+   "status": "live",
+   "year": 2027,
+   "firstLaunch": "2027-01-02"
+  },
+  {
    "id": "nuts-factcheck",
    "nameZh": "堅果中毒求證＋CP值排序",
    "nameEn": "Nuts Fact-Check & Value Ranking",
